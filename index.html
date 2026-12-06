@@ -237,6 +237,61 @@ mjx-container svg{max-width:100%}
 .mdh{margin:14px 0 6px;font-size:16px}
 .mdquote .mdh{margin-top:4px}
 .footnote{color:var(--muted);font-size:12.5px;margin-top:34px;border-top:1px solid var(--line);padding-top:12px}
+/* practice test engine */
+.quiz-banner{background:linear-gradient(135deg,var(--accent-soft),var(--info-soft));border:1px solid var(--accent);border-radius:12px;padding:20px 22px;margin:0 0 18px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.quiz-banner:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.quiz-banner h3{margin:0 0 4px;font-size:17px;color:var(--accent)}
+.quiz-banner p{margin:0;font-size:13.5px;color:var(--muted)}
+.quiz-setup{max-width:640px}
+.topic-grid{display:flex;flex-direction:column;gap:8px;margin:14px 0 20px}
+.topic-chk{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;transition:border-color .12s}
+.topic-chk:hover{border-color:var(--accent)}
+.topic-chk input{accent-color:var(--accent);width:18px;height:18px;cursor:pointer}
+.topic-chk .tname{flex:1;font-weight:600;font-size:15px}
+.topic-chk .tcount{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.topic-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.topic-actions .btn-start{background:var(--accent);border-color:var(--accent);color:#fff;font-size:15px;padding:10px 24px;border-radius:10px;font-weight:700;cursor:pointer;border:none;font-family:var(--sans)}
+.topic-actions .btn-start:hover{filter:brightness(1.1)}
+.topic-actions .btn-start:disabled{opacity:.5;cursor:default;filter:none}
+.topic-actions .link-btn{background:none;border:none;color:var(--accent);font:inherit;font-size:13.5px;cursor:pointer;text-decoration:underline}
+.qz-progress{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.qz-bar{flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.qz-bar-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.qz-count{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.qz-topic-tag{font-family:var(--mono);font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.qz-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+.qz-stem{font-weight:600;font-size:16px;line-height:1.5;margin-bottom:14px}
+.qz-opts{display:flex;flex-direction:column;gap:8px}
+.qz-opt{display:flex;gap:10px;align-items:baseline;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 14px;cursor:pointer;font-family:var(--sans);font-size:15px;line-height:1.45;transition:border-color .12s}
+.qz-opt:hover:not(.locked){border-color:var(--accent)}
+.qz-opt .k{font-family:var(--mono);font-weight:700;color:var(--accent);min-width:18px}
+.qz-opt.ok{background:var(--good-soft);border-color:var(--good)}
+.qz-opt.ko{background:var(--bad-soft);border-color:var(--bad)}
+.qz-opt.locked{cursor:default}
+.qz-opt.dimmed{opacity:.55}
+.qz-feedback{margin-top:12px;padding:12px 14px;border-radius:8px;font-size:14px;line-height:1.5}
+.qz-feedback.ok{background:var(--good-soft)}
+.qz-feedback.ko{background:var(--bad-soft)}
+.qz-next{margin-top:16px;display:flex;gap:10px}
+.qz-next .btn{font-size:14px}
+.qz-results{max-width:640px}
+.qz-score{text-align:center;padding:28px 0 20px}
+.qz-score .big{font-size:48px;font-weight:800;line-height:1}
+.qz-score .pct{font-size:20px;font-weight:700;margin-top:4px}
+.qz-score .label{color:var(--muted);font-size:14px;margin-top:4px}
+.qz-breakdown{margin:18px 0}
+.qz-brow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.qz-brow:last-child{border-bottom:none}
+.qz-brow .bname{flex:1;font-weight:600;font-size:14px}
+.qz-brow .bbar{width:100px;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.qz-brow .bbar-fill{height:100%;border-radius:99px}
+.qz-brow .bstat{font-family:var(--mono);font-size:12px;color:var(--muted);min-width:40px;text-align:right}
+.qz-recs{margin:20px 0}
+.qz-recs h3{font-size:16px;margin:0 0 10px}
+.qz-rec{background:var(--bad-soft);border:1px solid var(--bad);border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.qz-rec .rname{font-weight:700;font-size:14px}
+.qz-rec .rdesc{font-size:13px;color:var(--muted);margin-top:2px}
+.qz-rec.ok{background:var(--good-soft);border-color:var(--good)}
 @media (max-width:480px){ h1{font-size:22px} .face{font-size:15.5px;padding:20px} }
 /* Pantalla de contraseña (contenido cifrado en cifrado/) */
 .lock{max-width:380px;margin:56px auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 24px}
@@ -603,6 +658,7 @@ function parseHash(){
   const m = (location.hash || '').replace(/^#/,'');
   const p = m.split('-');
   if (p[0]==='c' && CAT.projects[+p[1]]) return {v:'course', i:+p[1]};
+  if (p[0]==='q' && CAT.projects[+p[1]]) return {v:'quiz', i:+p[1]};
   if (p[0]==='u' && CAT.projects[+p[1]]?.units[+p[2]]) return {v:'unit', i:+p[1], j:+p[2]};
   if (p[0]==='l' && CAT.projects[+p[1]]?.units[+p[2]]?.lecciones[+p[3]]) return {v:'lesson', i:+p[1], j:+p[2], k:+p[3], tab:p[4]||'teoria'};
   return {v:'home'};
@@ -613,7 +669,7 @@ function render(){
   if (!CAT) return;
   const st = parseHash();
   window.scrollTo(0,0);
-  const inCourse = st.v==='course' || st.v==='unit' || st.v==='lesson';
+  const inCourse = st.v==='course' || st.v==='unit' || st.v==='lesson' || st.v==='quiz';
   const $st = document.getElementById('searchToggle');
   $st.style.display = inCourse ? '' : 'none';
   if (inCourse) {
@@ -627,6 +683,7 @@ function render(){
   searchIdx = null;
   if (st.v==='home') return renderHome();
   if (st.v==='course') return renderCourse(st.i);
+  if (st.v==='quiz') return renderQuizSetup(st.i);
   if (st.v==='unit') return renderUnit(st.i, st.j);
   return renderLesson(st.i, st.j, st.k, st.tab);
 }
@@ -658,7 +715,9 @@ function renderCourse(i){
   const en = courseLang(p) === 'en';
   setCrumbs([{label: en ? 'Home' : 'Inicio', href:''},{label:p.label}]);
   const wUnits = en ? 'units' : 'unidades', wLessons = en ? 'lessons' : 'lecciones';
-  let out = `<h1>${esc(p.label)}</h1><p class="sub">${p.units.length} ${wUnits} · ${p.total?.lecciones ?? ''} ${wLessons}</p><div class="list">`;
+  let out = `<h1>${esc(p.label)}</h1><p class="sub">${p.units.length} ${wUnits} · ${p.total?.lecciones ?? ''} ${wLessons}</p>`;
+  if (en) out += `<div class="quiz-banner" tabindex="0" data-go="q-${i}"><h3>&#9889; Practice Test</h3><p>20 random questions across all topics — test your knowledge and find weak spots</p></div>`;
+  out += '<div class="list">';
   p.units.forEach((u,j) => {
     out += `<div class="row" tabindex="0" data-go="u-${i}-${j}">
       <span class="n">${String(j+1).padStart(2,'0')}</span>
@@ -2791,6 +2850,204 @@ function addLogoutButton(){
   });
   document.querySelector('.appbar').appendChild(out);
 }
+/* ---------- practice test engine ---------- */
+let _quiz = null;
+
+async function collectMcqs(courseIdx, unitIndices){
+  const p = CAT.projects[courseIdx];
+  const pool = [];
+  for (const j of unitIndices){
+    const u = p.units[j];
+    for (const l of u.lecciones){
+      let bundle = BUNDLES[l.bundle]?.[l.bkey];
+      if (!bundle){
+        try {
+          if (!BUNDLES[l.bundle]) BUNDLES[l.bundle] = await loadJSON(l.bundle, p.key);
+          bundle = BUNDLES[l.bundle][l.bkey];
+        } catch(e){ continue; }
+      }
+      if (bundle?.mcq) bundle.mcq.forEach(q => pool.push({q, unitIdx:j, unitName: pretty(u.titulo||u.id), lessonTitle: bundle.title||l.titulo}));
+    }
+  }
+  return pool;
+}
+
+function pickQuestions(pool, count){
+  const byUnit = {};
+  pool.forEach(item => { (byUnit[item.unitIdx] = byUnit[item.unitIdx] || []).push(item); });
+  for (const k in byUnit) byUnit[k].sort(() => Math.random()-.5);
+  const unitKeys = Object.keys(byUnit).sort(() => Math.random()-.5);
+  const picked = [];
+  const usedIds = new Set();
+  let round = 0;
+  while (picked.length < count && round < 200){
+    let added = false;
+    for (const k of unitKeys){
+      if (picked.length >= count) break;
+      const arr = byUnit[k];
+      const item = arr.find(x => !usedIds.has(x.q.id));
+      if (item){ usedIds.add(item.q.id); picked.push(item); added = true; }
+    }
+    if (!added) break;
+    round++;
+  }
+  return picked;
+}
+
+function renderQuizSetup(courseIdx){
+  const p = CAT.projects[courseIdx];
+  const en = courseLang(p) === 'en';
+  LANG = en ? 'en' : 'es';
+  setCrumbs([{label:'Home', href:''},{label:p.label, href:`c-${courseIdx}`},{label:'Practice Test'}]);
+  const units = p.units.filter(u => !/exam.paper/i.test(u.id));
+  let out = `<div class="quiz-setup"><h1>Practice Test</h1><p class="sub">Select the topics you want to be tested on, then start. You'll get 20 random questions balanced across your chosen topics.</p>`;
+  out += `<div class="topic-actions"><button class="link-btn" id="qzSelAll">Select all</button><button class="link-btn" id="qzSelNone">Deselect all</button></div>`;
+  out += '<div class="topic-grid">';
+  units.forEach((u, idx) => {
+    const j = p.units.indexOf(u);
+    out += `<label class="topic-chk"><input type="checkbox" checked data-unit="${j}"><span class="tname">${esc(pretty(u.titulo||u.id))}</span><span class="tcount">${u.lecciones.length} lessons</span></label>`;
+  });
+  out += '</div>';
+  out += `<div class="topic-actions"><button class="btn-start" id="qzStart">Start Practice Test</button></div>`;
+  out += '</div>';
+  $main.innerHTML = out;
+
+  const checkboxes = () => $main.querySelectorAll('.topic-chk input[type=checkbox]');
+  document.getElementById('qzSelAll').addEventListener('click', () => checkboxes().forEach(c => c.checked = true));
+  document.getElementById('qzSelNone').addEventListener('click', () => checkboxes().forEach(c => c.checked = false));
+  document.getElementById('qzStart').addEventListener('click', async () => {
+    const selected = [...checkboxes()].filter(c => c.checked).map(c => +c.dataset.unit);
+    if (!selected.length) return;
+    const btn = document.getElementById('qzStart');
+    btn.disabled = true; btn.textContent = 'Loading questions…';
+    const pool = await collectMcqs(courseIdx, selected);
+    if (pool.length < 2){ btn.disabled = false; btn.textContent = 'Start Practice Test'; $main.insertAdjacentHTML('beforeend','<p class="empty">Not enough questions in the selected topics.</p>'); return; }
+    const questions = pickQuestions(pool, 20);
+    _quiz = {courseIdx, questions, current:0, answers: new Array(questions.length).fill(null)};
+    renderQuizQuestion();
+  });
+  typeset();
+}
+
+function renderQuizQuestion(){
+  if (!_quiz) return;
+  const {questions, current, answers, courseIdx} = _quiz;
+  const p = CAT.projects[courseIdx];
+  setCrumbs([{label:'Home', href:''},{label:p.label, href:`c-${courseIdx}`},{label:'Practice Test', href:`q-${courseIdx}`},{label:`Q${current+1}`}]);
+  const item = questions[current];
+  const q = item.q;
+  const answered = answers[current] !== null;
+  const pct = Math.round(((current + (answered?1:0)) / questions.length) * 100);
+
+  let out = `<div class="qz-progress"><div class="qz-bar"><div class="qz-bar-fill" style="width:${pct}%"></div></div><span class="qz-count">${current+1} / ${questions.length}</span></div>`;
+  out += `<div class="qz-topic-tag">${esc(item.unitName)}</div>`;
+  out += '<div class="qz-card">';
+  out += `<div class="qz-stem">${md(q.stem || q.question)}</div>`;
+  out += '<div class="qz-opts">';
+  q.options.forEach(o => {
+    let cls = 'qz-opt';
+    if (answered){
+      cls += ' locked';
+      if (o.key === q.correct) cls += ' ok';
+      else if (o.key === answers[current]) cls += ' ko';
+      else cls += ' dimmed';
+    }
+    out += `<button class="${cls}" data-key="${o.key}"><span class="k">${o.key}</span><span>${md(o.text)}</span></button>`;
+  });
+  out += '</div>';
+
+  if (answered){
+    const correct = answers[current] === q.correct;
+    const chosen = q.options.find(o => o.key === answers[current]);
+    out += `<div class="qz-feedback ${correct?'ok':'ko'}">`;
+    if (correct) out += '<strong>Correct!</strong> ';
+    else out += `<strong>Incorrect.</strong> `;
+    if (q.explanation) out += md(q.explanation);
+    if (!correct && chosen?.why_wrong) out += '<br>' + md(chosen.why_wrong);
+    out += '</div>';
+  }
+  out += '</div>';
+
+  out += '<div class="qz-next">';
+  if (answered){
+    if (current < questions.length - 1) out += '<button class="btn" id="qzNext">Next question →</button>';
+    else out += '<button class="btn" id="qzFinish" style="background:var(--accent);color:#fff;border-color:var(--accent)">See results</button>';
+  }
+  out += '</div>';
+
+  $main.innerHTML = out;
+
+  if (!answered){
+    $main.querySelectorAll('.qz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        _quiz.answers[current] = btn.dataset.key;
+        renderQuizQuestion();
+      });
+    });
+  }
+  const nextBtn = document.getElementById('qzNext');
+  if (nextBtn) nextBtn.addEventListener('click', () => { _quiz.current++; renderQuizQuestion(); window.scrollTo(0,0); });
+  const finBtn = document.getElementById('qzFinish');
+  if (finBtn) finBtn.addEventListener('click', () => { renderQuizResults(); window.scrollTo(0,0); });
+  typeset();
+}
+
+function renderQuizResults(){
+  if (!_quiz) return;
+  const {questions, answers, courseIdx} = _quiz;
+  const p = CAT.projects[courseIdx];
+  setCrumbs([{label:'Home', href:''},{label:p.label, href:`c-${courseIdx}`},{label:'Practice Test', href:`q-${courseIdx}`},{label:'Results'}]);
+
+  let correct = 0;
+  const byUnit = {};
+  questions.forEach((item, idx) => {
+    const right = answers[idx] === item.q.correct;
+    if (right) correct++;
+    if (!byUnit[item.unitIdx]) byUnit[item.unitIdx] = {name: item.unitName, total:0, right:0, unitIdx: item.unitIdx};
+    byUnit[item.unitIdx].total++;
+    if (right) byUnit[item.unitIdx].right++;
+  });
+
+  const pct = Math.round((correct / questions.length) * 100);
+  let scoreColor = pct >= 70 ? 'var(--good)' : pct >= 50 ? 'var(--amber)' : 'var(--bad)';
+
+  let out = '<div class="qz-results">';
+  out += `<div class="qz-score"><div class="big" style="color:${scoreColor}">${correct}/${questions.length}</div><div class="pct" style="color:${scoreColor}">${pct}%</div><div class="label">overall score</div></div>`;
+
+  out += '<h2>Breakdown by topic</h2><div class="qz-breakdown">';
+  const unitList = Object.values(byUnit).sort((a,b) => a.unitIdx - b.unitIdx);
+  unitList.forEach(u => {
+    const upct = Math.round((u.right / u.total) * 100);
+    const color = upct >= 70 ? 'var(--good)' : upct >= 50 ? 'var(--amber)' : 'var(--bad)';
+    out += `<div class="qz-brow"><span class="bname">${esc(u.name)}</span><div class="bbar"><div class="bbar-fill" style="width:${upct}%;background:${color}"></div></div><span class="bstat">${u.right}/${u.total}</span></div>`;
+  });
+  out += '</div>';
+
+  const weak = unitList.filter(u => (u.right / u.total) < 0.6);
+  const strong = unitList.filter(u => (u.right / u.total) >= 0.8);
+  if (weak.length){
+    out += '<div class="qz-recs"><h3>Areas to reinforce</h3>';
+    weak.forEach(u => {
+      const j = u.unitIdx;
+      out += `<div class="qz-rec" style="cursor:pointer" tabindex="0" data-go="u-${courseIdx}-${j}"><div class="rname">${esc(u.name)}</div><div class="rdesc">${u.right}/${u.total} correct — review this unit's lessons and exercises</div></div>`;
+    });
+    out += '</div>';
+  }
+  if (strong.length){
+    out += '<div class="qz-recs"><h3>Strong areas</h3>';
+    strong.forEach(u => {
+      out += `<div class="qz-rec ok"><div class="rname">${esc(u.name)}</div><div class="rdesc">${u.right}/${u.total} correct — well done!</div></div>`;
+    });
+    out += '</div>';
+  }
+
+  out += '<div class="topic-actions" style="margin-top:24px"><button class="btn-start" data-go="q-' + courseIdx + '">Try again</button><button class="btn" data-go="c-' + courseIdx + '">Back to course</button></div>';
+  out += '</div>';
+  $main.innerHTML = out;
+  bindGo();
+  _quiz = null;
+}
+
 /* ---------- buscador de lecciones ---------- */
 const $searchWrap = document.getElementById('searchWrap');
 const $searchInput = document.getElementById('searchInput');
