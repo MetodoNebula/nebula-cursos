@@ -77,6 +77,8 @@ h2{font-size:19px;margin:30px 0 10px;text-wrap:balance}
 .dots{letter-spacing:2px;font-size:11px;color:var(--amber)}
 .chip{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600;letter-spacing:.3px}
 .chip.ext{background:#eee5f5;color:#7952a3;margin-bottom:6px}
+.chip.examstyle{/* NEBULA_EXAMSTYLE_CHIP */background:#e8f0fe;color:#1a5fb4;border:1px solid #c7d7f1;margin-left:8px;vertical-align:middle;letter-spacing:.2px}
+.chip.repaso{/* NEBULA_REPASO_CHIP */background:#fff3e0;color:#9a6d2b;border:1px solid #f0d19b;margin-left:8px;vertical-align:middle;letter-spacing:.2px}
 .tabs{position:sticky;top:calc(env(safe-area-inset-top,0px) + 45px);z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
 .tabs button{flex-shrink:0;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:var(--sans);font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:99px;cursor:pointer}
 .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -249,6 +251,29 @@ mjx-container svg{max-width:100%}
 .lock-err{color:var(--bad);font-size:13.5px;min-height:1.2em;margin-top:10px}
 .lockout{margin-left:auto;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:4px 0}
 .lockout:hover{color:var(--accent)}
+/* ---------- buscador ---------- */
+.search-toggle{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px;margin-left:auto;display:flex;align-items:center}
+.search-toggle:hover{color:var(--accent)}
+.search-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.search-wrap{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding-top:max(60px,10vh)}
+.search-wrap.open{display:flex}
+.search-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:92%;max-width:560px;box-shadow:0 12px 40px rgba(0,0,0,.18);overflow:hidden;max-height:70vh;display:flex;flex-direction:column}
+.search-input-row{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.search-input-row svg{width:18px;height:18px;flex-shrink:0;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.search-input-row input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.search-input-row input::placeholder{color:var(--muted)}
+.search-input-row kbd{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--bg)}
+.search-results{overflow-y:auto;padding:6px 0;-webkit-overflow-scrolling:touch}
+.search-results:empty::after{content:attr(data-empty);display:block;text-align:center;padding:24px 16px;color:var(--muted);font-size:14px}
+.sr-group{padding:4px 16px 2px;font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.sr-item{display:flex;gap:10px;align-items:baseline;padding:9px 16px;cursor:pointer;border-radius:0}
+.sr-item:hover,.sr-item.active{background:var(--accent-soft)}
+.sr-item .sr-title{flex:1;font-size:14.5px;font-weight:600;color:var(--ink)}
+.sr-item .sr-title mark{background:transparent;color:var(--accent);font-weight:700}
+.sr-item .sr-path{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.sr-item .sr-match{font-size:12px;color:var(--muted);font-style:italic;margin-top:1px}
+.sr-hint{text-align:center;padding:16px;color:var(--muted);font-size:13.5px}
+@media (prefers-color-scheme: dark){.search-wrap{background:rgba(0,0,0,.6)}.search-box{box-shadow:0 12px 40px rgba(0,0,0,.4)}}
 </style>
 </head>
 <body>
@@ -257,7 +282,18 @@ mjx-container svg{max-width:100%}
 <header class="app"><div class="appbar">
   <span class="brand" id="brand" tabindex="0" role="link">Nebula Cursos</span>
   <nav class="crumbs" id="crumbs"></nav>
+  <button class="search-toggle" id="searchToggle" title="Buscar lecciones (Ctrl+K)" aria-label="Buscar" style="display:none"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
 </div></header>
+<div class="search-wrap" id="searchWrap">
+  <div class="search-box">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar lecciones por palabra clave…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="searchResults" data-empty="Escribe para buscar lecciones"></div>
+  </div>
+</div>
 <main class="wrap" id="main"><div class="loading">Cargando catálogo…</div></main>
 
 <script>
@@ -284,6 +320,14 @@ const $crumbs = document.getElementById('crumbs');
 let CAT = null;
 let LANG = 'es';
 const BUNDLES = {};
+
+function courseLang(p){
+  if (!p || !p.units) return 'es';
+  const langs = new Set(p.units.map(u => u.lang).filter(Boolean));
+  if (langs.size === 1) return langs.values().next().value;
+  if (langs.has('en') && p.key && (/^gcse_|^ib_/.test(p.key) || /^GCSE|^IB /.test(p.label||''))) return 'en';
+  return 'es';
+}
 
 /* ---------- utilidades ---------- */
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -564,10 +608,23 @@ function parseHash(){
   return {v:'home'};
 }
 
+let searchCourseIdx = -1;
 function render(){
   if (!CAT) return;
   const st = parseHash();
   window.scrollTo(0,0);
+  const inCourse = st.v==='course' || st.v==='unit' || st.v==='lesson';
+  const $st = document.getElementById('searchToggle');
+  $st.style.display = inCourse ? '' : 'none';
+  if (inCourse) {
+    searchCourseIdx = st.i;
+    const en = courseLang(CAT.projects[st.i]) === 'en';
+    $st.title = en ? 'Search lessons (Ctrl+K)' : 'Buscar lecciones (Ctrl+K)';
+    $st.setAttribute('aria-label', en ? 'Search' : 'Buscar');
+    const $lb = document.getElementById('logoutBtn');
+    if ($lb) $lb.textContent = en ? 'Log out' : 'Salir';
+  } else { searchCourseIdx = -1; closeSearch(); }
+  searchIdx = null;
   if (st.v==='home') return renderHome();
   if (st.v==='course') return renderCourse(st.i);
   if (st.v==='unit') return renderUnit(st.i, st.j);
@@ -583,9 +640,10 @@ function renderHome(){
   for (const g of Object.keys(groups)){
     out += `<div class="grouplabel">${esc(g)}</div><div class="grid">`;
     for (const [p,i] of groups[g]){
+      const en = courseLang(p) === 'en';
       out += `<div class="card" tabindex="0" data-go="c-${i}">
         <p class="t">${esc(p.label)}</p>
-        <p class="m">${p.units.length} unidades · ${p.total?.lecciones ?? ''} lecciones</p></div>`;
+        <p class="m">${p.units.length} ${en?'units':'unidades'} · ${p.total?.lecciones ?? ''} ${en?'lessons':'lecciones'}</p></div>`;
     }
     out += '</div>';
   }
@@ -597,13 +655,15 @@ function renderHome(){
 
 function renderCourse(i){
   const p = CAT.projects[i];
-  setCrumbs([{label:'Inicio', href:''},{label:p.label}]);
-  let out = `<h1>${esc(p.label)}</h1><p class="sub">${p.units.length} unidades · ${p.total?.lecciones ?? ''} lecciones</p><div class="list">`;
+  const en = courseLang(p) === 'en';
+  setCrumbs([{label: en ? 'Home' : 'Inicio', href:''},{label:p.label}]);
+  const wUnits = en ? 'units' : 'unidades', wLessons = en ? 'lessons' : 'lecciones';
+  let out = `<h1>${esc(p.label)}</h1><p class="sub">${p.units.length} ${wUnits} · ${p.total?.lecciones ?? ''} ${wLessons}</p><div class="list">`;
   p.units.forEach((u,j) => {
     out += `<div class="row" tabindex="0" data-go="u-${i}-${j}">
       <span class="n">${String(j+1).padStart(2,'0')}</span>
       <span class="t">${esc(pretty(u.titulo || u.id))}</span>
-      <span class="meta">${u.lecciones.length} lecciones${u.itinerario?' · '+esc(u.itinerario):''}</span></div>`;
+      <span class="meta">${u.lecciones.length} ${wLessons}${u.itinerario?' · '+esc(u.itinerario):''}</span></div>`;
   });
   $main.innerHTML = out + '</div>';
   bindGo();
@@ -612,13 +672,20 @@ function renderCourse(i){
 
 function renderUnit(i,j){
   const p = CAT.projects[i], u = p.units[j];
-  setCrumbs([{label:'Inicio', href:''},{label:p.label, href:`c-${i}`},{label:pretty(u.titulo||u.id)}]);
+  const en = courseLang(p) === 'en';
+  LANG = en ? 'en' : 'es';
+  setCrumbs([{label: en ? 'Home' : 'Inicio', href:''},{label:p.label, href:`c-${i}`},{label:pretty(u.titulo||u.id)}]);
   let out = `<h1>${esc(pretty(u.titulo || u.id))}</h1><p class="sub">${esc(p.label)}${u.itinerario?' · '+esc(u.itinerario):''}</p><div class="list">`;
 
-  const lessonRow = (l,k) => `<div class="row" tabindex="0" data-go="l-${i}-${j}-${k}">
+  const lessonRow = (l,k) => {
+    const isBank = /exercise[_ ]?bank/i.test(l.bkey||'') || /exercise bank/i.test(l.titulo||'');
+    const chipTip = en ? 'Review exercise bank — regroups exercises from the unit lessons' : 'Banco de ejercicios de repaso — reagrupa ejercicios ya vistos en las lecciones de la unidad';
+    const chip = isBank ? `<span class="chip repaso" title="${esc(chipTip)}">${esc(en?'Review':'Repaso')}</span>` : '';
+    return `<div class="row" tabindex="0" data-go="l-${i}-${j}-${k}">
       <span class="n">${String(l.n).padStart(2,'0')}</span>
-      <span class="t">${esc(l.titulo)}</span>
-      <span class="meta"><span class="dots" title="dificultad">${dots(l.dificultad)}</span><span>${esc(l.duracion||'')}</span></span></div>`;
+      <span class="t">${esc(l.titulo)}${chip}</span>
+      <span class="meta"><span class="dots" title="${en?'difficulty':'dificultad'}">${dots(l.dificultad)}</span><span>${esc(l.duracion||'')}</span></span></div>`;
+  };
 
   if (u.nav_groups && u.nav_groups.length) {
     u.nav_groups.forEach(g => {
@@ -658,6 +725,8 @@ const TABS_I18N = {
   fichas:      {es:'Fichas',      en:'Flashcards'},
   test:        {es:'Test',        en:'Quiz'},
   ejercicios:  {es:'Ejercicios',  en:'Exercises'},
+  formato_examen: {es:'Formato examen', en:'Exam-style'},
+  formato_examen_tt: {es:'Preguntas redactadas al estilo de los papers GCSE, no son copias literales de exámenes reales', en:'Questions written in the style of GCSE papers, not verbatim copies of real exams'},
   vocab:       {es:'Vocabulario', en:'Vocabulary'},
   repaso:      {es:'Repaso',      en:'Review'}
 };
@@ -682,10 +751,11 @@ function tabContentFlags(d){
 
 async function renderLesson(i,j,k,tab){
   const p = CAT.projects[i], u = p.units[j], l = u.lecciones[k];
-  setCrumbs([{label:'Inicio', href:''},{label:p.label, href:`c-${i}`},{label:pretty(u.titulo||u.id), href:`u-${i}-${j}`},{label:l.titulo}]);
+  const enCourse = courseLang(p) === 'en';
+  setCrumbs([{label: enCourse ? 'Home' : 'Inicio', href:''},{label:p.label, href:`c-${i}`},{label:pretty(u.titulo||u.id), href:`u-${i}-${j}`},{label:l.titulo}]);
   let data = BUNDLES[l.bundle]?.[l.bkey];
   if (!data){
-    $main.innerHTML = '<div class="loading">Cargando lección…</div>';
+    $main.innerHTML = `<div class="loading">${enCourse ? 'Loading lesson…' : 'Cargando lección…'}</div>`;
     try{
       if (!BUNDLES[l.bundle]) BUNDLES[l.bundle] = await loadJSON(l.bundle, p.key);
       data = BUNDLES[l.bundle][l.bkey];
@@ -2415,7 +2485,7 @@ function viewEjercicios(el, d){
     [t('ejemplos_resueltos'), d.worked_examples, null, 'we'],
     [t('ejercicios_guiados'), d.guided_exercises, null, 'ge'],
     [t('ejercicios'), d.exercises, null, 'ex'],
-    [t('preguntas_examen'), d.exam_questions, e => e.marks ? `<div class="marks">[${e.marks} ${t('puntos')}]</div>` : '', 'eq'],
+    [t('preguntas_examen'), d.exam_questions, e => (e.marks ? `<div class="marks">[${e.marks} ${t('puntos')}] <span class="chip examstyle" title="${esc(t('formato_examen_tt'))}">${esc(t('formato_examen'))}</span></div>` : `<div class="marks"><span class="chip examstyle" title="${esc(t('formato_examen_tt'))}">${esc(t('formato_examen'))}</span></div>`), 'eq'],
     [t('desafios'), d.challenge_questions, null, 'cq'],
   ];
   let html = '';
@@ -2713,7 +2783,7 @@ async function unlock(){
 /* ---------- arranque ---------- */
 function addLogoutButton(){
   const out = document.createElement('button');
-  out.className = 'lockout'; out.type = 'button'; out.textContent = 'Salir';
+  out.className = 'lockout'; out.type = 'button'; out.id = 'logoutBtn'; out.textContent = 'Salir';
   out.addEventListener('click', async () => {
     forgetKey();
     if (SB_CLIENT) await SB_CLIENT.auth.signOut();
@@ -2721,6 +2791,217 @@ function addLogoutButton(){
   });
   document.querySelector('.appbar').appendChild(out);
 }
+/* ---------- buscador de lecciones ---------- */
+const $searchWrap = document.getElementById('searchWrap');
+const $searchInput = document.getElementById('searchInput');
+const $searchResults = document.getElementById('searchResults');
+let searchActive = -1;
+
+function openSearch(){
+  if (!CAT || searchCourseIdx < 0) return;
+  const p = CAT.projects[searchCourseIdx];
+  const en = courseLang(p) === 'en';
+  $searchWrap.classList.add('open');
+  $searchInput.value = '';
+  $searchInput.placeholder = en ? `Search in ${p?.label || 'this course'}…` : `Buscar en ${p?.label || 'este curso'}…`;
+  $searchResults.innerHTML = '';
+  $searchResults.setAttribute('data-empty', en ? 'Type to search lessons' : 'Escribe para buscar lecciones');
+  searchActive = -1;
+  setTimeout(() => $searchInput.focus(), 60);
+  maybeLoadBundles();
+}
+function closeSearch(){
+  $searchWrap.classList.remove('open');
+  $searchInput.value = '';
+  searchActive = -1;
+}
+
+document.getElementById('searchToggle').addEventListener('click', openSearch);
+$searchWrap.addEventListener('mousedown', e => { if (e.target === $searchWrap) closeSearch(); });
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k'){ e.preventDefault(); openSearch(); }
+  if (e.key === 'Escape' && $searchWrap.classList.contains('open')) closeSearch();
+});
+
+function normalize(s){ return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); }
+
+function buildSearchIndex(){
+  const idx = [];
+  if (!CAT || searchCourseIdx < 0) return idx;
+  const i = searchCourseIdx;
+  const p = CAT.projects[i];
+  if (!p) return idx;
+  p.units.forEach((u,j) => {
+    u.lecciones.forEach((l,k) => {
+      idx.push({
+        title: l.titulo,
+        norm: normalize(l.titulo),
+        unit: pretty(u.titulo || u.id),
+        unitNorm: normalize(pretty(u.titulo || u.id)),
+        course: p.label,
+        hash: `l-${i}-${j}-${k}`,
+        i, j, k,
+        bundle: l.bundle,
+        bkey: l.bkey,
+        courseKey: p.key
+      });
+    });
+  });
+  return idx;
+}
+
+function searchLessons(query, idx){
+  const q = normalize(query.trim());
+  if (!q) return [];
+  const terms = q.split(/\s+/).filter(Boolean);
+  const scored = [];
+
+  for (const entry of idx){
+    let score = 0;
+    let matchSources = [];
+    let allMatch = true;
+
+    for (const term of terms){
+      let termMatch = false;
+      if (entry.norm.includes(term)){ termMatch = true; score += 10; }
+      if (entry.unitNorm.includes(term)){ termMatch = true; score += 3; }
+
+      const bdata = BUNDLES[entry.bundle]?.[entry.bkey];
+      if (bdata){
+        const kws = bdata.keywords || [];
+        for (const kw of kws){
+          const kwNorm = normalize(kw.term || '');
+          if (kwNorm.includes(term)){
+            termMatch = true; score += 8;
+            if (!matchSources.includes(kw.term)) matchSources.push(kw.term);
+          }
+        }
+      }
+      if (!termMatch) allMatch = false;
+    }
+    if (allMatch && score > 0) scored.push({...entry, score, matchSources});
+  }
+
+  scored.sort((a,b) => b.score - a.score);
+  return scored.slice(0, 30);
+}
+
+function highlightMatch(text, query){
+  const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
+  if (!terms.length) return esc(text);
+  const chars = [...text];
+  const normChars = [...normalize(text)];
+  const marks = new Uint8Array(chars.length);
+  for (const term of terms){
+    let pos = 0;
+    while (pos <= normChars.length - term.length){
+      const sub = normChars.slice(pos, pos + term.length).join('');
+      if (sub === term){ for (let x = pos; x < pos + term.length; x++) marks[x] = 1; pos += term.length; }
+      else pos++;
+    }
+  }
+  let html = '';
+  let inMark = false;
+  for (let i = 0; i < chars.length; i++){
+    if (marks[i] && !inMark){ html += '<mark>'; inMark = true; }
+    if (!marks[i] && inMark){ html += '</mark>'; inMark = false; }
+    html += esc(chars[i]);
+  }
+  if (inMark) html += '</mark>';
+  return html;
+}
+
+function renderSearchResults(results, query){
+  if (!results.length){
+    $searchResults.innerHTML = '';
+    const en = searchCourseIdx >= 0 && courseLang(CAT.projects[searchCourseIdx]) === 'en';
+    $searchResults.setAttribute('data-empty', en ? 'No results' : 'Sin resultados');
+    searchActive = -1;
+    return;
+  }
+  $searchResults.removeAttribute('data-empty');
+  let lastUnit = '';
+  let html = '';
+  const grouped = [...results].sort((a,b) => a.j - b.j || a.k - b.k || b.score - a.score);
+  grouped.forEach((r,idx) => {
+    if (r.unit !== lastUnit){
+      lastUnit = r.unit;
+      html += `<div class="sr-group">${esc(r.unit)}</div>`;
+    }
+    const kwLabel = searchCourseIdx >= 0 && courseLang(CAT.projects[searchCourseIdx]) === 'en' ? 'Keywords' : 'Palabras clave';
+    const matchInfo = r.matchSources.length
+      ? `<div class="sr-match">${kwLabel}: ${esc(r.matchSources.slice(0,3).join(', '))}</div>`
+      : '';
+    html += `<div class="sr-item" data-idx="${idx}" data-go="${r.hash}">
+      <div style="flex:1;min-width:0">
+        <div class="sr-title">${highlightMatch(r.title, query)}</div>
+        ${matchInfo}
+      </div>
+    </div>`;
+  });
+  $searchResults.innerHTML = html;
+  searchActive = -1;
+  $searchResults.querySelectorAll('.sr-item').forEach(el => {
+    el.addEventListener('click', () => { closeSearch(); go(el.dataset.go); });
+  });
+}
+
+let searchIdx = null;
+let searchTimer = null;
+$searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    if (!searchIdx) searchIdx = buildSearchIndex();
+    const q = $searchInput.value;
+    if (!q.trim()){
+      $searchResults.innerHTML = '';
+      $searchResults.setAttribute('data-empty','Escribe para buscar lecciones');
+      searchActive = -1;
+      return;
+    }
+    const results = searchLessons(q, searchIdx);
+    renderSearchResults(results, q);
+    maybeLoadBundles();
+  }, 180);
+});
+
+$searchInput.addEventListener('keydown', e => {
+  const items = $searchResults.querySelectorAll('.sr-item');
+  if (!items.length) return;
+  if (e.key === 'ArrowDown'){ e.preventDefault(); searchActive = Math.min(searchActive+1, items.length-1); }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); searchActive = Math.max(searchActive-1, 0); }
+  else if (e.key === 'Enter' && searchActive >= 0){ e.preventDefault(); items[searchActive].click(); return; }
+  else return;
+  items.forEach((el,i) => el.classList.toggle('active', i===searchActive));
+  items[searchActive]?.scrollIntoView({block:'nearest'});
+});
+
+const _loadingBundles = new Set();
+let _loadingCourse = null;
+async function maybeLoadBundles(){
+  if (!CAT || searchCourseIdx < 0) return;
+  const p = CAT.projects[searchCourseIdx];
+  if (!p || _loadingCourse === p.key) return;
+  _loadingCourse = p.key;
+  const needed = [];
+  const seen = new Set();
+  for (const u of p.units)
+    for (const l of u.lecciones)
+      if (!BUNDLES[l.bundle] && !_loadingBundles.has(l.bundle) && !seen.has(l.bundle))
+        { seen.add(l.bundle); needed.push(l.bundle); }
+  for (const bundle of needed){
+    if (!$searchWrap.classList.contains('open') || searchCourseIdx < 0) break;
+    _loadingBundles.add(bundle);
+    try { BUNDLES[bundle] = await loadJSON(bundle, p.key); } catch(e){ continue; }
+    if ($searchInput.value.trim()){
+      searchIdx = buildSearchIndex();
+      const r = searchLessons($searchInput.value, searchIdx);
+      renderSearchResults(r, $searchInput.value);
+    }
+  }
+  if (_loadingCourse === p.key) _loadingCourse = null;
+}
+
 async function start(){
   await supabaseLogin();
   if (SB_CLIENT) addLogoutButton();
@@ -2730,7 +3011,7 @@ async function start(){
       if (r.ok){
         CAT = await r.json();
         if (!await showCatalogOrEmpty()) return;
-        render(); return;
+        searchIdx = null; render(); return;
       }
     } catch(e){}
     PLAIN = false;
@@ -2742,7 +3023,7 @@ async function start(){
   try {
     CAT = await loadJSON('catalog.json');
     if (!await showCatalogOrEmpty()) return;
-    render();
+    searchIdx = null; render();
   }
   catch(e){ $main.innerHTML = '<div class="empty">No se pudo cargar el catálogo.</div>'; }
 }
