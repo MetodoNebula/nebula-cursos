@@ -1,0 +1,1862 @@
+{
+ "paquete": "SEL_MAT_CCSS_01",
+ "area": "SEL_MAT_CCSS",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_derivadas.json",
+   "lesson_key": "01_La_derivada_en_un_punto_tasa_de_variación_y_límite.json",
+   "title": "La derivada en un punto: tasa de variación y límite",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Derivadas",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD01-0",
+     "det": "los primeros 220 caracteres van al 27% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD01-1",
+     "det": "los primeros 220 caracteres van al 29% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD01-2",
+     "det": "los primeros 220 caracteres van al 32% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD01-4",
+     "det": "los primeros 220 caracteres van al 45% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD01-5",
+     "det": "los primeros 220 caracteres van al 51% de notacion"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-MD01-0",
+     "det": "la leccion abre al 21% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MD01-2",
+     "det": "cohesion 0.020 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MD01-4",
+     "det": "cohesion 0.032 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.055 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 15.0,
+   "objectives": [
+    {
+     "id": "LO-MD01-1",
+     "statement": "Calcular la tasa de variación media (TVM) de una función en un intervalo $[a,a+h]$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD01-2",
+     "statement": "Definir la derivada de una función en un punto $a$ como $f'(a)=\\lim_{h\\to0}\\dfrac{f(a+h)-f(a)}{h}$, el límite de la TVM cuando $h\\to0$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD01-3",
+     "statement": "Calcular la derivada de una función en un punto aplicando directamente la definición (límite), incluyendo casos en los que haga falta racionalizar.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD01-4",
+     "statement": "Reconocer, mediante las derivadas laterales, cuándo la derivada de una función en un punto no existe.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD01-1",
+     "statement": "Resolver indeterminaciones $0/0$ mediante factorización o racionalización (lección 5 de límites).",
+     "blocking": true,
+     "why_it_matters": "El límite que define la derivada siempre produce, al sustituir $h=0$ sin más, una indeterminación $0/0$: hay que operar algebraicamente antes de tomar el límite."
+    },
+    {
+     "id": "P-MD01-2",
+     "statement": "Calcular límites laterales y saber que un límite existe si y solo si los dos laterales existen y coinciden (lección 2 de límites).",
+     "blocking": true,
+     "why_it_matters": "La derivada en un punto es, por definición, un límite; si los dos límites laterales de ese cociente no coinciden, la derivada en ese punto no existe."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Tasa de variación media (TVM)",
+     "definition": "$\\dfrac{f(a+h)-f(a)}{h}$, pendiente de la recta secante en $[a,a+h]$.",
+     "concept_id": "C-MD01"
+    },
+    {
+     "term": "Derivada en un punto",
+     "definition": "$f'(a)=\\lim_{h\\to0}\\dfrac{f(a+h)-f(a)}{h}$, pendiente de la recta tangente.",
+     "concept_id": "C-MD01"
+    },
+    {
+     "term": "Función derivable en un punto",
+     "definition": "Aquella cuya derivada en ese punto existe (es un número finito).",
+     "concept_id": "C-MD01"
+    },
+    {
+     "term": "Derivadas laterales",
+     "definition": "Límites laterales del cociente de la definición de derivada; deben coincidir para que exista $f'(a)$.",
+     "concept_id": "C-MD01"
+    }
+   ],
+   "summary": {
+    "big_idea": "La derivada de una función en un punto es el límite de su tasa de variación media cuando el incremento $h$ tiende a cero: mide la pendiente de la recta tangente, y existe solo si ese límite (comprobado mediante las derivadas laterales) existe de verdad.",
+    "key_points": [
+     "TVM$(a,h)=\\dfrac{f(a+h)-f(a)}{h}$: pendiente de la secante, para un $h$ concreto.",
+     "$f'(a)=\\lim_{h\\to0}\\dfrac{f(a+h)-f(a)}{h}$: pendiente de la tangente, el límite de la TVM.",
+     "El cociente de la definición da siempre $0/0$ al sustituir $h=0$ sin más: hay que operar algebraicamente antes.",
+     "$f'(a)$ existe si y solo si las dos derivadas laterales existen y coinciden; si no, la función no es derivable en $a$."
+    ],
+    "formulas": [
+     "f'(a)=\\lim_{h\\to0}\\dfrac{f(a+h)-f(a)}{h}"
+    ],
+    "what_to_remember_if_nothing_else": "La derivada es un límite (el de la TVM cuando $h\\to0$), nunca una sustitución directa: simplifica siempre antes de tomar el límite."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD01-0",
+     "type": "intuition",
+     "title": "De la secante a la tangente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "objective_ids": [
+      "LO-MD01-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Si tomas dos puntos de una gráfica, $(a,f(a))$ y $(a+h,f(a+h))$, la pendiente de la recta que los une (la recta **secante**) es $\\dfrac{f(a+h)-f(a)}{h}$: esta es la **tasa de variación media** (TVM) de $f$ en $[a,a+h]$.\n\nSi acercas el segundo punto al primero, haciendo $h$ cada vez más pequeño, la secante gira hasta \"pegarse\" a la curva en el punto $a$: esa posición límite es la recta **tangente**, y su pendiente es la **derivada** de $f$ en $a$.\n\nTraducido a lo que te van a preguntar: si $f$ son los beneficios de una empresa por mes, la TVM entre enero y diciembre es *cuánto creció en media al mes durante el año*, un resumen de doce meses en un número. La derivada en septiembre es otra cosa: *a qué ritmo estaba creciendo el beneficio en septiembre*, el dato que de verdad sirve para decidir en septiembre.\n\nY fíjate en que $h$ nunca llega a valer $0$: con $h=0$ el cociente sería $\\tfrac00$. La derivada es el **límite** de esas tasas medias cuando el intervalo se encoge, no la tasa de un intervalo de longitud cero.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD01-1",
+     "type": "formalisation",
+     "title": "Tasa de variación media",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "objective_ids": [
+      "LO-MD01-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La **tasa de variación media** de $f$ en el intervalo $[a,a+h]$ es $$\\mathrm{TVM}(a,h)=\\dfrac{f(a+h)-f(a)}{h}.$$ Es un cociente entre cuánto cambia $f$ y cuánto cambia $x$: resume en un solo número el comportamiento de $f$ en todo ese intervalo, pero no dice nada sobre lo que ocurre en un instante concreto dentro de él.\n\nSi el intervalo es $[a,b]$ (con $b=a+h$), la misma idea se escribe $\\mathrm{TVM}[a,b]=\\dfrac{f(b)-f(a)}{b-a}$.\n\nPor ejemplo, si $B(x)$ es el beneficio (en euros) al producir $x$ unidades, $\\mathrm{TVM}_B[100,150]=\\dfrac{B(150)-B(100)}{150-100}$ es el beneficio medio obtenido por cada unidad adicional producida entre esos dos niveles.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD01-2",
+     "type": "formalisation",
+     "title": "Definición de derivada en un punto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "objective_ids": [
+      "LO-MD01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La **derivada** de $f$ en el punto $a$, escrita $f'(a)$, es el límite de la TVM cuando $h\\to0$: $$f'(a)=\\lim_{h\\to0}\\dfrac{f(a+h)-f(a)}{h}.$$ Si este límite existe y es finito, se dice que $f$ es **derivable** en $a$.\n\nAl sustituir $h=0$ sin más se obtiene siempre $0/0$, así que hace falta operar (desarrollar, factorizar la $h$, racionalizar) antes de tomar el límite.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD01-3",
+     "type": "worked_rule",
+     "title": "Cálculo de la derivada en un punto por definición",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "objective_ids": [
+      "LO-MD01-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "1. Escribe $\\dfrac{f(a+h)-f(a)}{h}$.\n2. Desarrolla $f(a+h)$ y simplifica el numerador.\n3. El numerador se anula en $h=0$, así que se puede sacar factor común $h$ (o racionalizar si hay raíces) y cancelarla con la $h$ del denominador.\n4. Ahora sí, sustituye $h=0$ en lo que quede.\n\nEjemplo con raíz: $f(x)=\\sqrt{x}$ en $a=4$: $\\dfrac{\\sqrt{4+h}-2}{h}$. Multiplicando por el conjugado $\\sqrt{4+h}+2$: $\\dfrac{(4+h)-4}{h(\\sqrt{4+h}+2)}=\\dfrac{h}{h(\\sqrt{4+h}+2)}=\\dfrac{1}{\\sqrt{4+h}+2}\\to\\dfrac{1}{4}$ cuando $h\\to0$.\n\nAsí, $f'(4)=\\dfrac14$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD01-4",
+     "type": "formalisation",
+     "title": "Derivadas laterales y existencia de f'(a)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "objective_ids": [
+      "LO-MD01-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Igual que con los límites, se definen las **derivadas laterales**: $f'(a^-)=\\lim_{h\\to0^-}\\dfrac{f(a+h)-f(a)}{h}$ y $f'(a^+)=\\lim_{h\\to0^+}\\dfrac{f(a+h)-f(a)}{h}$.\n\nLa derivada $f'(a)$ **existe** si y solo si existen las dos laterales **y coinciden**; en ese caso, $f'(a)$ es ese valor común.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD01-5",
+     "type": "caveat",
+     "title": "Estar definida no es lo mismo que ser derivable",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "objective_ids": [
+      "LO-MD01-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "$f(x)=|x|$ está perfectamente definida en $x=0$ ($f(0)=0$), pero no es derivable ahí: $f'(0^-)=\\lim_{h\\to0^-}\\dfrac{|h|}{h}=\\lim_{h\\to0^-}\\dfrac{-h}{h}=-1$, mientras que $f'(0^+)=\\lim_{h\\to0^+}\\dfrac{|h|}{h}=\\lim_{h\\to0^+}\\dfrac{h}{h}=1$.\n\nComo $-1\\neq1$, $f'(0)$ no existe: la gráfica tiene un \"pico\" en $x=0$, y no hay una única recta tangente ahí.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. TVM y derivada se calculan con la misma fracción. ¿Qué las distingue?**\n\n> El **paso al límite**. La TVM es un número para un intervalo concreto —la variación media del beneficio entre producir 100 y 120 unidades—; la derivada es el valor instantáneo, el beneficio marginal **en** 100 unidades. Confundirlas es el error nº 1 del tema.\n\n**2. ¿Garantiza estar definida en $a$ que exista la derivada en $a$?**\n\n> No. Una función de coste puede estar perfectamente definida en un punto donde cambia de tarifa y no ser derivable ahí, porque las pendientes por la izquierda y por la derecha difieren.\n\n**3. ¿Qué significa económicamente la derivada?**\n\n> El **cambio por unidad adicional**: coste marginal, ingreso marginal, beneficio marginal. Esa lectura es la que piden los enunciados.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_muestreo_inferencia.json",
+   "lesson_key": "06_Intervalo_de_confianza_para_una_proporción_y_tamaño.json",
+   "title": "Intervalo de confianza para una proporción y tamaño de muestra",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Muestreo e inferencia",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MU06-1",
+     "det": "los primeros 220 caracteres van al 58% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-MU06-1",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MU06-2",
+     "det": "los primeros 220 caracteres van al 26% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-MU06-4",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MU06-5",
+     "det": "los primeros 220 caracteres van al 28% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-AUTOTEST",
+     "det": "los primeros 220 caracteres van al 33% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MU06-5",
+     "det": "cohesion 0.020 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.016 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-MU06-1",
+     "statement": "Construir el intervalo de confianza para una proporción poblacional $p$ en muestras grandes, usando el estimador $\\hat p$ y su desviación típica estimada $\\sqrt{\\hat p(1-\\hat p)/n}$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU06-IC"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MU06-2",
+     "statement": "Reconocer que, a diferencia del caso de la media con $\\sigma$ conocida, en el intervalo para una proporción la propia desviación típica del estimador se **estima** a partir de la muestra.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MU06-IC"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MU06-3",
+     "statement": "Determinar el tamaño mínimo de muestra necesario para un error admisible dado, cuando se dispone de una estimación previa de $p$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU06-EN"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MU06-4",
+     "statement": "Determinar el tamaño mínimo de muestra cuando no se dispone de ninguna estimación previa de $p$, usando la cota $p(1-p)\\le 1/4$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU06-EN"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MU06-1",
+     "statement": "La proporción muestral $\\hat p$ se distribuye $N\\!\\left(p,\\sqrt{p(1-p)/n}\\right)$ para $n$ suficientemente grande.",
+     "blocking": true,
+     "why_it_matters": "Es la distribución que se tipifica para construir el intervalo, igual que en la lección anterior con $\\bar X$."
+    },
+    {
+     "id": "P-MU06-2",
+     "statement": "Construcción de un intervalo de confianza con un valor crítico $z_{1-\\alpha/2}$ (lección 5).",
+     "blocking": true,
+     "why_it_matters": "La estructura centro ± margen es idéntica; solo cambia el estimador y su desviación típica."
+    },
+    {
+     "id": "P-MU06-3",
+     "statement": "Encontrar el máximo de una función cuadrática sencilla, como $y=x(1-x)$.",
+     "blocking": false,
+     "why_it_matters": "Es la base de la cota $p(1-p)\\le 1/4$ que se usa cuando $p$ es desconocida."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Proporción muestral $\\hat p$",
+     "definition": "Fracción de elementos de la muestra que cumplen la característica estudiada; estimador puntual de la proporción poblacional $p$.",
+     "concept_id": "C-MU06-IC"
+    },
+    {
+     "term": "Desviación típica estimada",
+     "definition": "En el caso de una proporción, $\\sqrt{\\hat p(1-\\hat p)/n}$: se calcula con el propio $\\hat p$ de la muestra, al no haber ningún $\\sigma$ dado.",
+     "concept_id": "C-MU06-IC"
+    },
+    {
+     "term": "Peor caso ($p=0{,}5$)",
+     "definition": "Valor de $p$ que maximiza $p(1-p)$ y por tanto exige el mayor tamaño de muestra; se usa cuando no hay estimación previa de $p$.",
+     "concept_id": "C-MU06-EN"
+    },
+    {
+     "term": "Estudio piloto",
+     "definition": "Estudio previo, más pequeño, que aporta una primera estimación de $p$ para diseñar un estudio mayor con tamaño de muestra ajustado.",
+     "concept_id": "C-MU06-EN"
+    },
+    {
+     "term": "Margen de error",
+     "definition": "Semiamplitud del intervalo de confianza para una proporción, $E=z_{1-\\alpha/2}\\sqrt{\\hat p(1-\\hat p)/n}$.",
+     "concept_id": "C-MU06-EN"
+    }
+   ],
+   "summary": {
+    "big_idea": "El intervalo para una proporción se construye como el de la media, pero la propia muestra tiene que aportar también la desviación típica que se usa en la fórmula.",
+    "key_points": [
+     "**Fórmula:** $\\hat p \\pm z_{1-\\alpha/2}\\sqrt{\\hat p(1-\\hat p)/n}$, válida para $n$ grande.",
+     "A diferencia de la media con σ conocida, aquí no hay ningún dato de dispersión dado: se estima con $\\hat p$.",
+     "**Con estimación previa $p_0$:** $n=(z_{1-\\alpha/2}/E)^2\\,p_0(1-p_0)$.",
+     "**Sin estimación previa:** se usa el peor caso, $p(1-p)\\le 1/4$, es decir $n=(z_{1-\\alpha/2}/E)^2/4$.",
+     "Un porcentaje del enunciado se convierte siempre a proporción (entre 0 y 1) antes de sustituir en cualquier fórmula."
+    ],
+    "formulas": [
+     "\\hat p \\pm z_{1-\\alpha/2}\\sqrt{\\dfrac{\\hat p(1-\\hat p)}{n}}",
+     "n=\\left(\\dfrac{z_{1-\\alpha/2}}{E}\\right)^2 p_0(1-p_0)",
+     "n=\\left(\\dfrac{z_{1-\\alpha/2}}{E}\\right)^2\\cdot\\dfrac14"
+    ],
+    "what_to_remember_if_nothing_else": "Misma estructura que la media, pero la desviación típica sale de $\\hat p$; y si no hay estimación previa de $p$, se usa siempre el peor caso $p=0{,}5$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MU06-0",
+     "type": "intuition",
+     "title": "La misma idea, un estimador distinto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06-IC"
+     ],
+     "objective_ids": [
+      "LO-MU06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La lección anterior estimaba una media $\\mu$ a partir de $\\bar x$. Ahora el parámetro que interesa es una **proporción** $p$: la fracción de una población que cumple cierta condición (vota a un partido, tiene un defecto, pasó una enfermedad…).\n\nEl estimador natural es la proporción muestral $\\hat p$, y ya sabes (lección 3) que para $n$ grande\n$$\\hat p \\sim N\\!\\left(p,\\ \\sqrt{\\dfrac{p(1-p)}{n}}\\right).$$\n\nLa construcción del intervalo va a ser formalmente igual que en la lección 5: tipificar, acotar con $z_{1-\\alpha/2}$ y despejar el parámetro.\n\nLo único distinto —y es un detalle real, no un tecnicismo— es de dónde sale la desviación típica que se usa en la fórmula.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MU06-1",
+     "type": "formalisation",
+     "title": "El intervalo de confianza para una proporción",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06-IC"
+     ],
+     "objective_ids": [
+      "LO-MU06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Tipificando $\\hat p$ y despejando $p$ exactamente igual que en la lección 5, se obtiene:\n$$\\left(\\hat p - z_{1-\\alpha/2}\\sqrt{\\dfrac{p(1-p)}{n}},\\ \\ \\hat p + z_{1-\\alpha/2}\\sqrt{\\dfrac{p(1-p)}{n}}\\right).$$\n\nHay un problema: dentro de la propia desviación típica aparece $p$, que es precisamente lo que se quiere estimar. La solución que se usa en la práctica es sustituir ese $p$ desconocido por su mejor estimación disponible, $\\hat p$:\n$$\\left(\\hat p - z_{1-\\alpha/2}\\sqrt{\\dfrac{\\hat p(1-\\hat p)}{n}},\\ \\ \\hat p + z_{1-\\alpha/2}\\sqrt{\\dfrac{\\hat p(1-\\hat p)}{n}}\\right).$$\n\nEs una aproximación razonable cuando $n$ es grande, que es justo la condición que ya se exige para que valga la distribución normal de partida.\n\nEn la práctica se considera $n$ grande si $n\\ge30$ y $n\\hat p\\ge5$, $n(1-\\hat p)\\ge5$ (la misma condición de la lección 3).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MU06-2",
+     "type": "connection",
+     "title": "Comparación con el intervalo para la media",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06-IC"
+     ],
+     "objective_ids": [
+      "LO-MU06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Conviene tener las dos fórmulas una junto a otra, porque es fácil mezclarlas:\n\n- **Media** (lección 5): $\\bar x \\pm z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}$. Aquí $\\sigma$ es un dato del problema, conocido de antemano, y no cambia de un problema a otro con los mismos datos.\n- **Proporción** (esta lección): $\\hat p \\pm z_{1-\\alpha/2}\\sqrt{\\dfrac{\\hat p(1-\\hat p)}{n}}$. Aquí no hay ningún $\\sigma$ dado: la 'desviación típica' del estimador, $\\sqrt{\\hat p(1-\\hat p)/n}$, se calcula **a partir de la misma muestra** que da $\\hat p$.\n\nEsta diferencia no es un capricho de notación: en la media, la incertidumbre sobre la dispersión de la población ($\\sigma$) y la incertidumbre sobre su valor central ($\\mu$) son cosas separadas; en una proporción, ambas dependen del mismo número $p$, así que se estiman juntas con un único dato muestral.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MU06-3",
+     "type": "worked_rule",
+     "title": "Tamaño de muestra con una estimación previa de $p$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06-EN"
+     ],
+     "objective_ids": [
+      "LO-MU06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si se dispone de una estimación previa $p_0$ de la proporción (por ejemplo, de un estudio piloto o de una encuesta anterior), el error máximo admisible es\n$$E = z_{1-\\alpha/2}\\sqrt{\\dfrac{p_0(1-p_0)}{n}}\\ \\Longrightarrow\\ n = \\left(\\dfrac{z_{1-\\alpha/2}}{E}\\right)^{2} p_0(1-p_0),$$\ny, como siempre, se redondea hacia arriba. Observa que, a diferencia del caso de la media, aquí $\\sigma$ no aparece: en su lugar, lo que multiplica a $(z_{1-\\alpha/2}/E)^2$ es $p_0(1-p_0)$,\n\nun número que depende de lo cerca o lejos que esté $p_0$ de $0{,}5$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MU06-4",
+     "type": "worked_rule",
+     "title": "Tamaño de muestra sin estimación previa: el peor caso $p=0{,}5$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06-EN"
+     ],
+     "objective_ids": [
+      "LO-MU06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si no se tiene ninguna estimación de $p$, hay que elegir un tamaño de muestra que funcione **sea cual sea** el valor real de $p$.\n\nLa clave es que la función $y=p(1-p)$ es una parábola con máximo en $p=0{,}5$, donde vale $0{,}25$; para cualquier otro valor de $p$ es menor.\n\nComo $n$ depende de $p(1-p)$ en el numerador, usar el valor máximo, $p(1-p)\\le 1/4$, garantiza un tamaño de muestra suficiente para **cualquier** proporción real, aunque sea un poco mayor de lo estrictamente necesario si el $p$ real resulta alejado de $0{,}5$:\n$$n = \\left(\\dfrac{z_{1-\\alpha/2}}{E}\\right)^{2}\\cdot \\dfrac14.$$",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MU06-5",
+     "type": "worked_rule",
+     "title": "Problema inverso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06-EN"
+     ],
+     "objective_ids": [
+      "LO-MU06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Es muy frecuente en la PAU dar directamente el intervalo $(L,U)$ para $p$ y pedir, a partir de él, $\\hat p$, $E$ o el nivel de confianza.\n\nSe calcula $\\hat p=\\dfrac{L+U}{2}$ (el centro del intervalo) y $E=\\dfrac{U-L}{2}$ (la semiamplitud), y con esos dos valores se despeja lo que falte: si se conoce también $n$,\n\nel valor crítico es $z=\\dfrac{E}{\\sqrt{\\hat p(1-\\hat p)/n}}$ y el nivel de confianza es $1-\\alpha=2\\Phi(z)-1$.\n\n*Ejemplo*: con $n=400$ se obtuvo el intervalo de confianza $(0{,}2108;\\ 0{,}2892)$. Entonces $\\hat p=\\dfrac{0{,}2108+0{,}2892}{2}=0{,}25$, $E=\\dfrac{0{,}2892-0{,}2108}{2}=0{,}0392$, $\\sqrt{\\hat p(1-\\hat p)/n}=\\sqrt{0{,}25\\cdot0{,}75/400}=0{,}02165$, $z=0{,}0392/0{,}02165\\approx1{,}81$ y el nivel de confianza es $2\\Phi(1{,}81)-1\\approx0{,}93$, es decir, un $93\\,\\%$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: proporción y tamaño",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Se usa para la proporción la misma fórmula que para la media?**\n\n> No: en la media el error es $z\\cdot\\dfrac{\\sigma}{\\sqrt n}$; en la proporción, $z\\cdot\\sqrt{\\dfrac{\\hat p(1-\\hat p)}{n}}$. Son expresiones distintas porque la variabilidad de una proporción depende de la propia $p$.\n\n**2. No conoces $p$ y tienes que calcular el tamaño de muestra. ¿Qué valor usas?**\n\n> $p=0{,}5$, que es el caso **más desfavorable**: maximiza $p(1-p)$ y por tanto el tamaño necesario. Así el resultado garantiza el error pedido sea cual sea la $p$ real. Elegir $0{,}3$ «porque parece razonable» puede dejar la muestra corta.\n\n**3. Al despejar $n$, ¿cómo se redondea?**\n\n> **Siempre hacia arriba**, porque con el entero inferior el error superaría el límite exigido.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_estadistica.json",
+   "lesson_key": "02_Regresion_lineal_la_recta_de_minimos_cuadrados.json",
+   "title": "Regresión lineal: la recta de mínimos cuadrados",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Estadística bidimensional",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-ME02-1",
+     "det": "los primeros 220 caracteres van al 60% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-ME02-1",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-ME02-2",
+     "det": "los primeros 220 caracteres van al 33% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-ME02-4",
+     "det": "los primeros 220 caracteres van al 51% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ME02-1",
+     "det": "cohesion 0.020 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ME02-2",
+     "det": "cohesion 0.056 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ME02-3",
+     "det": "cohesion 0.018 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.000 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 11.0,
+   "objectives": [
+    {
+     "id": "LO-ME02-1",
+     "statement": "Obtener la recta de regresión de $y$ sobre $x$: $y-\\bar{y}=\\frac{S_{xy}}{S_x^2}(x-\\bar{x})$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ME04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ME02-2",
+     "statement": "Obtener la recta de regresión de $x$ sobre $y$ y distinguirla de la de $y$ sobre $x$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ME04",
+      "C-ME05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ME02-3",
+     "statement": "Usar la recta de regresión para hacer predicciones y valorar su fiabilidad con $r$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ME04",
+      "C-ME06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ME02-4",
+     "statement": "Interpretar la pendiente y la ordenada en el origen de la recta de regresión.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ME04"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ME-04",
+     "statement": "Calcular la covarianza $S_{xy}$ y las varianzas $S_x^2$, $S_y^2$.",
+     "blocking": true,
+     "why_it_matters": "La pendiente de la recta de regresión es $S_{xy}/S_x^2$."
+    },
+    {
+     "id": "P-ME-05",
+     "statement": "Conocer e interpretar el coeficiente de correlación $r$.",
+     "blocking": true,
+     "why_it_matters": "$r$ determina la fiabilidad de la predicción con la recta de regresión."
+    },
+    {
+     "id": "P-ME-06",
+     "statement": "Manejar la ecuación de una recta: $y=mx+b$.",
+     "blocking": true,
+     "why_it_matters": "La recta de regresión se expresa en forma $y=mx+b$."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Recta de regresión de $y$ sobre $x$",
+     "definition": "$y-\\bar{y}=\\frac{S_{xy}}{S_x^2}(x-\\bar{x})$: la recta que minimiza $\\sum(y_i-\\hat{y}_i)^2$.",
+     "concept_id": "C-ME04"
+    },
+    {
+     "term": "Recta de regresión de $x$ sobre $y$",
+     "definition": "$x-\\bar{x}=\\frac{S_{xy}}{S_y^2}(y-\\bar{y})$: la recta que minimiza $\\sum(x_i-\\hat{x}_i)^2$.",
+     "concept_id": "C-ME05"
+    },
+    {
+     "term": "Mínimos cuadrados",
+     "definition": "Método que obtiene la recta minimizando la suma de los cuadrados de los residuos.",
+     "concept_id": "C-ME04"
+    },
+    {
+     "term": "Coeficiente de determinación ($R^2$)",
+     "definition": "$R^2=r^2$: proporción de la variabilidad explicada por la relación lineal.",
+     "concept_id": "C-ME06"
+    },
+    {
+     "term": "Interpolación",
+     "definition": "Predicción dentro del rango de los datos observados.",
+     "concept_id": "C-ME06"
+    },
+    {
+     "term": "Extrapolación",
+     "definition": "Predicción fuera del rango: menos fiable.",
+     "concept_id": "C-ME06"
+    }
+   ],
+   "summary": {
+    "big_idea": "La recta de regresión es la recta de mínimos cuadrados que mejor resume la tendencia lineal de la nube de puntos.",
+    "key_points": [
+     "Recta de $y/x$: $y-\\bar{y}=\\frac{S_{xy}}{S_x^2}(x-\\bar{x})$.",
+     "Recta de $x/y$: $x-\\bar{x}=\\frac{S_{xy}}{S_y^2}(y-\\bar{y})$.",
+     "Ambas pasan por $(\\bar{x},\\bar{y})$.",
+     "Predecir $y$ → recta de $y/x$; predecir $x$ → recta de $x/y$.",
+     "$m_1\\cdot m_2=r^2$.",
+     "Fiabilidad: $|r|$ alto + interpolación."
+    ],
+    "formulas": [
+     "y-\\bar{y}=\\frac{S_{xy}}{S_x^2}(x-\\bar{x})",
+     "x-\\bar{x}=\\frac{S_{xy}}{S_y^2}(y-\\bar{y})",
+     "m_1\\cdot m_2=r^2"
+    ],
+    "what_to_remember_if_nothing_else": "La recta de regresión resume la tendencia lineal y pasa por $(\\bar{x},\\bar{y})$. Para predecir, usar la recta correcta y valorar la fiabilidad con $|r|$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ME02-0",
+     "type": "intuition",
+     "title": "La recta que mejor se ajusta a la nube de puntos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME04"
+     ],
+     "objective_ids": [
+      "LO-ME02-1",
+      "LO-ME02-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si dibujamos los datos $(x_i,y_i)$ en un diagrama de dispersión y la nube de puntos sigue una tendencia lineal, queremos encontrar la recta que mejor «resume» esa tendencia.\n\n¿Qué significa «mejor»? Que las distancias verticales entre los puntos y la recta sean, en conjunto, lo más pequeñas posible.\n\n[[blue:Criterio de mínimos cuadrados]]: la recta que minimiza la suma de los cuadrados de las distancias verticales $\\sum(y_i-\\hat{y}_i)^2$, donde $\\hat{y}_i$ es el valor que predice la recta para $x_i$.\n\nEsta recta pasa siempre por el punto $(\\bar{x},\\bar{y})$: el «centro de gravedad» de la nube.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ME02-1",
+     "type": "formalization",
+     "title": "Las dos rectas de regresión",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME04",
+      "C-ME05"
+     ],
+     "objective_ids": [
+      "LO-ME02-1",
+      "LO-ME02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Recta de regresión de $y$ sobre $x$** (para predecir $y$ dado $x$):\n$$y-\\bar{y}=\\frac{S_{xy}}{S_x^2}(x-\\bar{x})$$\n\nEquivalentemente: $y=\\frac{S_{xy}}{S_x^2}x+\\left(\\bar{y}-\\frac{S_{xy}}{S_x^2}\\bar{x}\\right)$.\n\n**Recta de regresión de $x$ sobre $y$** (para predecir $x$ dado $y$):\n$$x-\\bar{x}=\\frac{S_{xy}}{S_y^2}(y-\\bar{y})$$\n\n[[orange:¿Cuándo usar cada una?]]\n\n- Quieres predecir $y$ → usa la recta de $y$ sobre $x$.\n- Quieres predecir $x$ → usa la recta de $x$ sobre $y$.\n- [[red:Nunca despejes $x$ de la recta de $y$ sobre $x$]] para predecir $x$: es la recta equivocada.\n\n**Ambas rectas pasan por $(\\bar{x},\\bar{y})$** y coinciden solo si $|r|=1$ (correlación perfecta).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ME02-2",
+     "type": "procedure",
+     "title": "Cómo calcular la recta de regresión paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME04"
+     ],
+     "objective_ids": [
+      "LO-ME02-1",
+      "LO-ME02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Paso 1.** Calcular $\\bar{x}$, $\\bar{y}$, $S_{xy}$, $S_x^2$ (y $S_y^2$ si se pide la otra recta).\n\n**Paso 2.** Calcular la pendiente: $m=\\dfrac{S_{xy}}{S_x^2}$ (para $y$ sobre $x$).\n\n**Paso 3.** Escribir la recta: $y-\\bar{y}=m(x-\\bar{x})$.\n\n**Paso 4.** Simplificar a la forma $y=mx+b$.\n\n**Paso 5.** Para predicciones, sustituir el valor dado de $x$ (o $y$) en la recta correspondiente.\n\n[[green:Comprobación rápida]]: sustituir $x=\\bar{x}$ → debe dar $y=\\bar{y}$ (la recta pasa por el centro de gravedad).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ME02-3",
+     "type": "caveat",
+     "title": "Fiabilidad de la predicción y extrapolación",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME06"
+     ],
+     "objective_ids": [
+      "LO-ME02-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "[[red:No toda predicción con la recta es fiable]]. Dos factores clave:\n\n**1. El coeficiente de correlación**: si $|r|$ es cercano a $1$, la predicción es fiable; si $|r|$ es bajo, la recta de regresión no representa bien los datos y la predicción será imprecisa.\n\n**2. Interpolación vs. extrapolación**:\n\n- **Interpolación** (predecir dentro del rango de datos): razonablemente fiable si $|r|$ es alto.\n- **Extrapolación** (predecir fuera del rango): arriesgada, incluso con $|r|$ alto. La relación lineal puede no mantenerse fuera del rango observado.\n\n[[blue:Regla para el examen]]: si te piden valorar la predicción, menciona siempre $|r|$ y si es interpolación o extrapolación.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ME02-4",
+     "type": "worked_rule",
+     "title": "Relación entre las pendientes y el coeficiente de determinación",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME04",
+      "C-ME06"
+     ],
+     "objective_ids": [
+      "LO-ME02-3",
+      "LO-ME02-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si $m_1=\\frac{S_{xy}}{S_x^2}$ es la pendiente de $y$ sobre $x$ y $m_2=\\frac{S_{xy}}{S_y^2}$ es la pendiente de $x$ sobre $y$, entonces:\n\n$$m_1\\cdot m_2=\\frac{S_{xy}^2}{S_x^2 S_y^2}=r^2$$\n\n[[blue:Coeficiente de determinación]]: $R^2=r^2$ indica la proporción de variabilidad de $y$ explicada por la relación lineal con $x$.\n\n- $R^2=0{,}81$ ($r=0{,}9$): el $81\\%$ de la variación de $y$ se explica por la relación lineal con $x$.\n- $R^2=0{,}25$ ($r=0{,}5$): solo el $25\\%$ se explica → ajuste pobre.\n\n[[green:En el examen]]: si te piden el coeficiente de determinación, es $r^2$ (no $r$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: dos rectas, no una",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Puedes despejar $x$ de la recta de regresión de $y$ sobre $x$ para predecir $x$?**\n\n> **No.** Hay **dos** rectas distintas, según qué variable se minimice: la de $y$ sobre $x$ para predecir $y$, y la de $x$ sobre $y$ para predecir $x$. Solo coinciden si la correlación es perfecta. Despejar es un error de método que da predicciones sesgadas.\n\n**2. ¿Son siempre fiables las predicciones?**\n\n> No. Dependen de que $|r|$ sea alto **y** de que no se **extrapole** lejos del rango de los datos. Predecir fuera de ese rango supone que la tendencia se mantiene, lo que no está respaldado por nada.\n\n**3. ¿Por dónde pasa siempre la recta?**\n\n> Por el punto $(\\bar x,\\bar y)$, el centro de gravedad de la nube. Es una comprobación rápida de que la has calculado bien.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_muestreo_inferencia.json",
+   "lesson_key": "04_Estimación_puntual_y_la_idea_de_intervalo_de_confianza.json",
+   "title": "Estimación puntual y la idea de intervalo de confianza",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Muestreo e inferencia estadística",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO",
+     "bloque": "TH-04-4",
+     "det": "1227 car al 45% de notacion"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-04-0",
+     "det": "la leccion abre al 11% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.049 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 9.0,
+   "objectives": [
+    {
+     "id": "LO-04-1",
+     "statement": "Definir **estimador puntual** y **estimación puntual**, reconociendo $\\bar x$ como estimador puntual de $\\mu$ y $\\hat p$ como estimador puntual de $p$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-04-2",
+     "statement": "Explicar qué hace a un estimador **centrado** (insesgado) y **eficiente**, y calcular la eficiencia de la media muestral ($n/\\sigma^2$) y de la proporción muestral ($n/(p(1-p))$) en un caso concreto.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-04-3",
+     "statement": "Argumentar por qué una única estimación puntual no es suficiente, relacionándolo con la variabilidad de $\\bar x$ o $\\hat p$ entre muestras distintas (distribución muestral de $\\bar X$ y de $\\hat p$).",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-04-4",
+     "statement": "Describir la idea general de **intervalo de confianza** mediante el método del estadístico pivote, e interpretar correctamente qué significa (y qué no significa) el **nivel de confianza** de un intervalo ya calculado.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MU-7",
+     "statement": "La distinción estadístico/parámetro y la notación $\\mu,\\sigma,\\bar x,\\bar X,p,\\hat p,n$ fijada en las lecciones anteriores de muestreo.",
+     "blocking": true,
+     "why_it_matters": "Esta lección gira entera sobre usar un estadístico ($\\bar x$ o $\\hat p$) para decir algo sobre un parámetro ($\\mu$ o $p$): sin esa distinción asentada, 'estimador' es solo una palabra nueva sin contenido."
+    },
+    {
+     "id": "P-MU-8",
+     "statement": "Tipificar una variable normal y calcular probabilidades simétricas del tipo $P(-z<Z<z)$, como en la lección de la distribución normal.",
+     "blocking": true,
+     "why_it_matters": "El método del estadístico pivote construye el intervalo de confianza exactamente a partir de una probabilidad simétrica de este tipo; sin ese procedimiento automatizado, no se puede seguir la construcción."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Estimador puntual",
+     "definition": "Estadístico usado para aproximar un parámetro con un único número ($\\bar x$ para $\\mu$, $\\hat p$ para $p$).",
+     "concept_id": "C-MU07"
+    },
+    {
+     "term": "Estimador centrado (insesgado)",
+     "definition": "Estimador cuya distribución tiene media exactamente igual al parámetro que estima.",
+     "concept_id": "C-MU07"
+    },
+    {
+     "term": "Eficiencia",
+     "definition": "Inversa de la varianza de un estimador: $n/\\sigma^2$ para la media, $n/(p(1-p))$ para la proporción.",
+     "concept_id": "C-MU07"
+    },
+    {
+     "term": "Estadístico pivote",
+     "definition": "Estadístico que depende del parámetro a estimar pero tiene una distribución conocida y libre de ese parámetro, usado para construir intervalos de confianza.",
+     "concept_id": "C-MU07"
+    },
+    {
+     "term": "Nivel de confianza ($1-\\alpha$)",
+     "definition": "Probabilidad, fijada de antemano, que exige el método de construcción del intervalo; describe el procedimiento, no un intervalo ya calculado.",
+     "concept_id": "C-MU07"
+    },
+    {
+     "term": "Margen de error",
+     "definition": "Semiamplitud de un intervalo de confianza: la distancia desde la estimación central hasta cualquiera de los extremos.",
+     "concept_id": "C-MU07"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un único número (la estimación puntual) nunca cuenta toda la historia, porque varía de muestra a muestra; el intervalo de confianza añade, con un método preciso, un rango razonable y una medida de cuánta confianza merece.",
+    "key_points": [
+     "**Estimador puntual**: $\\bar x$ para $\\mu$, $\\hat p$ para $p$; son centrados, y su eficiencia ($n/\\sigma^2$ o $n/(p(1-p))$) aumenta con $n$.",
+     "**Una estimación puntual no basta**: no dice cuánto podría haberse alejado del parámetro real, por mucha precisión decimal que muestre.",
+     "**Método del estadístico pivote**: tipificar, usar una probabilidad conocida y despejar, para obtener un intervalo con un nivel de confianza fijado.",
+     "**El nivel de confianza describe el método, no el intervalo ya calculado**: una vez fijado el intervalo, el parámetro o está dentro o no lo está."
+    ],
+    "formulas": [
+     "\\text{Eficiencia de }\\bar x = \\dfrac{n}{\\sigma^2}",
+     "\\text{Eficiencia de }\\hat p = \\dfrac{n}{p(1-p)}",
+     "P(-z_{\\alpha/2}<Z<z_{\\alpha/2}) = 1-\\alpha"
+    ],
+    "what_to_remember_if_nothing_else": "Una estimación puntual es un solo número sin margen; un intervalo de confianza añade un rango, y su nivel de confianza describe el método, no el intervalo concreto ya calculado."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-04-0",
+     "type": "intuition",
+     "title": "Cambiando de dirección: de la población a la muestra",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "objective_ids": [
+      "LO-04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En las lecciones de la media y la proporción muestral el punto de partida era conocer $\\mu$ (o $p$) y $\\sigma$, y a partir de ahí predecir cómo se comportaría $\\bar X$ (o $\\hat p$) en una muestra futura.\n\nEsa es la dirección natural de la probabilidad: de la población hacia la muestra.\n\nLa **inferencia estadística**, que empieza en esta lección, invierte el sentido: en la práctica casi nunca se conoce $\\mu$ (si se conociera, no haría falta muestrear).\n\nLo que se tiene es **una** muestra concreta, con su $\\bar x$ calculado, y la pregunta pasa a ser: ¿qué se puede decir, a partir de ese único $\\bar x$, sobre el $\\mu$ desconocido?",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-1",
+     "type": "formalisation",
+     "title": "Estimador puntual y estimación puntual",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "objective_ids": [
+      "LO-04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un **estimador puntual** de un parámetro es un estadístico que se usa para aproximarlo. Cuando se calcula sobre una muestra concreta y da un número, a ese número (y al hecho de darlo) se le llama **estimación puntual**.\n\n- $\\bar x$ es el estimador puntual habitual de $\\mu$.\n- $\\hat p$ es el estimador puntual habitual de $p$.\n\nDar una estimación puntual es dar un solo número como respuesta a '¿cuánto vale $\\mu$?' (o $p$). Es la forma más simple de inferencia, pero —como se verá en el bloque «Por qué un único número no basta»— también la más pobre en información.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-04-2",
+     "type": "formalisation",
+     "title": "Qué hace bueno a un estimador",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "objective_ids": [
+      "LO-04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un estimador es **centrado** (o insesgado) si la media de su distribución coincide con el parámetro que estima. $\\bar x$ y $\\hat p$ son estimadores centrados de $\\mu$ y $p$,\n\nporque $E(\\bar X)=\\mu$ y $E(\\hat p)=p$ (lo que se vio al estudiar sus distribuciones muestrales), sea cual sea $n$: sus medias son, exactamente, el parámetro buscado.\n\nUn estimador es **eficiente** si tiene varianza mínima entre los estimadores centrados disponibles. La eficiencia se mide como la inversa de esa varianza:\n\n- Eficiencia de $\\bar x$: $\\dfrac{n}{\\sigma^2}$\n- Eficiencia de $\\hat p$: $\\dfrac{n}{p(1-p)}$\n\nFíjate en que, en los dos casos, la eficiencia **aumenta** con $n$: es la misma idea de las distribuciones muestrales de $\\bar X$ y $\\hat p$ (más muestra, menos dispersión) expresada ahora como un número que crece en vez de como una desviación típica que decrece.\n\n(En rigor, estas expresiones miden la **precisión** o **información** de *estos* estimadores concretos; la noción general de eficiencia compara varianzas entre estimadores, así que $n/\\sigma^2$ no debe leerse como una definición universal de «eficiencia».)",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-3",
+     "type": "caveat",
+     "title": "Por qué un único número no basta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "objective_ids": [
+      "LO-04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una estimación puntual, por sí sola, no dice nada sobre **cuánto** podría haberse alejado del parámetro real.\n\nDos muestras distintas de la misma población, del mismo tamaño, dan casi con toda seguridad valores de $\\bar x$ distintos entre sí (y distintos de $\\mu$): ya se vio, al estudiar la distribución de la media muestral, que $\\bar X$ tiene una distribución entera alrededor de $\\mu$, no un único valor fijo.\n\nPor eso interesa acompañar la estimación puntual de algo más: un **rango** de valores razonables para el parámetro, junto con una medida de cuánta confianza merece ese rango.\n\nEsa es la idea de **intervalo de confianza**, que se introduce a continuación.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-4",
+     "type": "formalisation",
+     "title": "La idea de intervalo de confianza: el estadístico pivote",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "objective_ids": [
+      "LO-04-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para construir un intervalo de confianza de un parámetro desconocido (por ejemplo, $\\mu$) se necesita una cantidad especial: el **estadístico pivote**, una expresión que depende del parámetro pero cuya distribución se conoce sin necesidad de conocerlo.\n\nPor ejemplo, $Z=\\dfrac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\sim N(0,1)$ depende de $\\mu$ (desconocido), pero su distribución (la normal estándar) es siempre la misma, sea $\\mu$ el que sea.\n\nSe elige un **nivel de confianza** $1-\\alpha$ y el **valor crítico** $z_{\\alpha/2}$ tal que $P(-z_{\\alpha/2}<Z<z_{\\alpha/2})=1-\\alpha$ (los más usados: $90\\,\\%\\to1{,}645$; $95\\,\\%\\to1{,}96$; $99\\,\\%\\to2{,}576$).\n\nDespejando el parámetro paso a paso: $P\\left(-z_{\\alpha/2}<\\dfrac{\\bar X-\\mu}{\\sigma/\\sqrt n}<z_{\\alpha/2}\\right)=1-\\alpha$ $\\Rightarrow$ $P\\left(-z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}<\\bar X-\\mu<z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\right)=1-\\alpha$ $\\Rightarrow$ $P\\left(\\bar x-z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}<\\mu<\\bar x+z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\right)=1-\\alpha$.\n\nEl **margen de error** $E$ es la semiamplitud del intervalo. Si el intervalo es $(L,U)$, entonces $E=(U-L)/2$ y su centro es $(L+U)/2$. Por tanto, el intervalo puede escribirse como estimación $\\pm E$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-5",
+     "type": "caveat",
+     "title": "Lo que SÍ y lo que NO significa el nivel de confianza",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "objective_ids": [
+      "LO-04-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Una vez que el intervalo está calculado con números concretos —por ejemplo, $(1{,}80;\\,2{,}20)$—, el parámetro (fijo, aunque desconocido) o está dentro de él, o no lo está: ya no hay ningún 95\\,\\% de por medio para *ese* intervalo en particular.\n\nLo que sí es cierto, y es lo que de verdad dice el '95\\,\\%', es esto: si se repitiera el proceso de muestreo una y otra vez —otra muestra, otro intervalo, otra muestra, otro intervalo…—, aproximadamente el 95\\,\\% de los intervalos construidos de esta forma contendrían al verdadero parámetro.\n\nEl nivel de confianza es una propiedad del **método**, verificada antes de mirar ningún dato concreto; no es una probabilidad sobre un intervalo ya calculado y fijo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-6",
+     "type": "connection",
+     "title": "Qué viene después",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU07"
+     ],
+     "objective_ids": [
+      "LO-04-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Aquí se ha visto la idea general con el ejemplo resuelto 4 (una variable $X$ con $\\mu$ y $\\sigma$ ya conocidos, solo para mostrar el método).\n\nEn las próximas lecciones el mismo procedimiento se aplica, con todo detalle, al caso real que de verdad interesa: estimar la **media poblacional desconocida** $\\mu$ a partir de $\\bar X$ (usando la distribución de la media muestral, $\\bar X\\sim N(\\mu,\\sigma/\\sqrt n)$, de la lección anterior), y estimar una **proporción desconocida** $p$ a partir de $\\hat p$ (usando la distribución de la proporción muestral, $\\hat p\\sim N\\big(p,\\sqrt{p(1-p)/n}\\big)$).\n\nTambién se verá cómo elegir el tamaño de muestra $n$ necesario para un margen de error dado.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: qué hace bueno a un estimador",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es bueno un estimador si en esta muestra coincide con el parámetro?**\n\n> No: eso sería **suerte**. Un buen estimador es **centrado** (de media, acierta: su esperanza es el parámetro) y **eficiente** (poca dispersión). La calidad es una propiedad del procedimiento a largo plazo, no del acierto en una muestra concreta.\n\n**2. ¿Es más fiable una estimación con más decimales?**\n\n> No: los decimales no añaden información. Una estimación puntual **siempre** falla un poco, y por eso se acompaña de un **intervalo** que cuantifica la incertidumbre. Dar $0{,}4237$ en lugar de $0{,}42$ no la mejora.\n\n**3. Qué aporta el intervalo que no aporta el punto.**\n\n> La **medida del error**: sin él, una estimación no dice cuánto puede equivocarse.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_probabilidad.json",
+   "lesson_key": "06_El_teorema_de_Bayes.json",
+   "title": "El teorema de Bayes",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Probabilidad",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MP06-1",
+     "det": "los primeros 220 caracteres van al 35% de notacion"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MP06-SEL",
+     "det": "parrafo de 890 caracteres"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-MP06-0",
+     "det": "la leccion abre al 13% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MP06-SEL",
+     "det": "cohesion 0.042 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.034 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 9.0,
+   "objectives": [
+    {
+     "id": "LO-MP06-1",
+     "concept_ids": [
+      "C-MP13"
+     ],
+     "statement": "Enunciar y aplicar el teorema de Bayes para invertir una probabilidad condicionada conocida.",
+     "bloom": "comprender",
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MP06-2",
+     "concept_ids": [
+      "C-MP13"
+     ],
+     "statement": "Distinguir $P(A/B)$ de $P(B/A)$ y explicar por qué confundirlas es un error grave.",
+     "bloom": "analizar",
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MP06-3",
+     "concept_ids": [
+      "C-MP14"
+     ],
+     "statement": "Interpretar una probabilidad a posteriori en un problema de diagnóstico o control de calidad, incluyendo la paradoja del falso positivo.",
+     "bloom": "interpretar",
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MP09",
+     "why_it_matters": "El teorema de Bayes usa exactamente ese mismo $P(B)$ como denominador: sin saber calcularlo, no se puede terminar ningún problema de Bayes.",
+     "statement": "Teorema de la probabilidad total (lección 5): saber calcular $P(B)$ a partir de un sistema completo de causas.",
+     "blocking": true
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Teorema de Bayes",
+     "definition": "$P(A_k/B)=\\dfrac{P(B/A_k)P(A_k)}{\\sum_i P(B/A_i)P(A_i)}$: calcula la probabilidad de una causa conocido el efecto.",
+     "concept_id": "C-MP13"
+    },
+    {
+     "term": "Probabilidad a posteriori",
+     "definition": "Probabilidad de una causa recalculada tras observar el efecto; se distingue de la probabilidad a priori, previa a la observación.",
+     "concept_id": "C-MP14"
+    },
+    {
+     "term": "Paradoja del falso positivo",
+     "definition": "Fenómeno por el que un test fiable puede dar una probabilidad posterior baja de enfermedad cuando esta es rara.",
+     "concept_id": "C-MP14"
+    },
+    {
+     "term": "Sensibilidad",
+     "definition": "$P(+/\\text{Enf})$: probabilidad de que el test dé positivo si la persona tiene la enfermedad.",
+     "concept_id": "C-MP14"
+    },
+    {
+     "term": "Especificidad",
+     "definition": "$P(-/\\text{Sano})$: probabilidad de que el test dé negativo si la persona no tiene la enfermedad.",
+     "concept_id": "C-MP14"
+    },
+    {
+     "term": "Prevalencia",
+     "definition": "$P(\\text{Enf})$: proporción de la población que tiene la enfermedad, usada como probabilidad a priori.",
+     "concept_id": "C-MP14"
+    }
+   ],
+   "summary": {
+    "big_idea": "El teorema de Bayes invierte una condicionada conocida, P(efecto/causa), para obtener la condicionada que realmente interesa, P(causa/efecto), dividiendo entre la probabilidad total del efecto.",
+    "key_points": [
+     "**Fórmula:** $P(A_k/B)=\\dfrac{P(B/A_k)P(A_k)}{\\sum_i P(B/A_i)P(A_i)}$: numerador = hoja de árbol, denominador = $P(B)$.",
+     "**No es una fórmula nueva:** reorganiza el teorema de la probabilidad total de la lección 5.",
+     "**Paradoja del falso positivo:** con enfermedades raras, un test fiable puede dar P(enfermo/positivo) sorprendentemente baja.",
+     "**$P(A/B)\\neq P(B/A)$** en general: confundirlas es un error grave y frecuente (falacia del fiscal)."
+    ],
+    "formulas": [
+     "P(A_k/B)=\\dfrac{P(B/A_k)\\cdot P(A_k)}{\\sum_i P(B/A_i)\\cdot P(A_i)}"
+    ],
+    "what_to_remember_if_nothing_else": "El numerador de Bayes es una hoja del árbol; el denominador es $P(B)$ de la lección anterior. Nunca olvides dividir."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MP06-0",
+     "type": "intuition",
+     "title": "Invertir una condicionada: la pregunta de Bayes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MP13"
+     ],
+     "objective_ids": null,
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Hasta ahora, dado un suceso $A$ (una causa), sabíamos calcular $P(B/A)$ (el efecto, conocida la causa).\n\nEl teorema de Bayes responde a la pregunta inversa: **conocido el efecto $B$, ¿cuál es la probabilidad de cada causa $A_k$?** Es decir, calcula $P(A_k/B)$ a partir de las $P(B/A_k)$ y las $P(A_k)$.\n\nEsta inversión es exactamente lo que se necesita en diagnóstico médico (conocido un test positivo, ¿cuál es la probabilidad real de enfermedad?), en control de calidad (conocida una pieza defectuosa, ¿de qué máquina vino?) o en peritaje (conocida una prueba, ¿cuál es la probabilidad de cada hipótesis?).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MP06-1",
+     "type": "formalisation",
+     "title": "El teorema de Bayes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MP13"
+     ],
+     "objective_ids": null,
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si $\\{A_1,\\dots,A_n\\}$ es un sistema completo de sucesos y $B$ es un suceso con $P(B)>0$, entonces para cada $A_k$:\n$$P(A_k/B)=\\dfrac{P(B/A_k)\\cdot P(A_k)}{P(B)}=\\dfrac{P(B/A_k)\\cdot P(A_k)}{\\displaystyle\\sum_{i=1}^n P(B/A_i)\\cdot P(A_i)}$$\nEl numerador es la misma hoja de árbol que ya se calculaba en la lección 5; el denominador es exactamente $P(B)$ según el teorema de la probabilidad total.\n\nPor eso Bayes no es una fórmula nueva que aprender de memoria, sino el teorema de la probabilidad total reorganizado: se divide la hoja de interés entre la suma de todas las hojas que terminan en $B$.\n\n**De dónde sale la fórmula.** Por la regla del producto, la misma intersección $A_k\\cap B$ se puede escribir de dos formas: $P(A_k\\cap B)=P(A_k/B)\\cdot P(B)=P(B/A_k)\\cdot P(A_k)$. Igualando las dos expresiones y despejando $P(A_k/B)$ se obtiene directamente la fórmula de Bayes: no hay que memorizarla como algo nuevo, sale de despejar en la definición de probabilidad condicionada.\n\n**Caso con dos causas, $\\{A,\\bar A\\}$.** Cuando solo hay una causa y su contraria, la fórmula se simplifica a $$P(A/B)=\\dfrac{P(B/A)\\cdot P(A)}{P(B/A)\\cdot P(A)+P(B/\\bar A)\\cdot P(\\bar A)}$$ que es la versión que más aparece en la PAU de CCSS.\n\n**Vocabulario.** $P(A_k)$ es la probabilidad **a priori** de la causa (antes de observar $B$); $P(B/A_k)$ es la **verosimilitud** (lo probable que es el efecto dentro de cada causa); $P(A_k/B)$ es la probabilidad **a posteriori** (la causa, recalculada después de observar el efecto).\n\n**Vocabulario de los tests diagnósticos.** En un problema de enfermedad y test: la **prevalencia** es $P(\\text{Enf})$, la probabilidad a priori de estar enfermo; la **sensibilidad** es $P(+/\\text{Enf})$, la probabilidad de que el test detecte correctamente a un enfermo; la **especificidad** es $P(-/\\text{Sano})$, la probabilidad de que el test dé negativo en un sano; la **tasa de falsos positivos** es $P(+/\\text{Sano})=1-\\text{especificidad}$; la **tasa de falsos negativos** es $P(-/\\text{Enf})=1-\\text{sensibilidad}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MP06-2",
+     "type": "caveat",
+     "title": "La paradoja del falso positivo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MP14"
+     ],
+     "objective_ids": null,
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Un test con sensibilidad muy alta (detecta casi siempre la enfermedad cuando está presente) puede, aun así, dar una probabilidad a posteriori baja de enfermedad, si la enfermedad es rara.\n\nLa razón: con una población sana mucho más grande que la enferma, incluso una tasa pequeña de falsos positivos entre los sanos genera, en número absoluto, muchos más falsos positivos que verdaderos positivos entre los pocos enfermos.\n\nEsto no es un fallo del teorema: es una propiedad real e importante de los tests de cribado en enfermedades poco frecuentes, y es la razón por la que un resultado positivo aislado suele confirmarse con una segunda prueba (véase el reto de esta lección).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MP06-SEL",
+     "type": "connection",
+     "title": "¿Qué regla de probabilidad uso?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MP13",
+      "C-MP14"
+     ],
+     "objective_ids": [
+      "LO-MP06-1",
+      "LO-MP06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Casi todos los ejercicios de probabilidad se resuelven identificando **qué conecta los sucesos**. Palabras clave y la regla que disparan:\n\n- **Casos igualmente probables** («una carta al azar», «un dado»): **regla de Laplace**, $P=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}$.\n- **«al menos uno», «alguno», «no»**: suele salir mejor por el **suceso contrario**, $P(A)=1-P(\\overline{A})$.\n- **«A o B» (unión)**: $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$ (si son incompatibles, el último término es $0$).\n- **«A y B», o una secuencia de pasos**: **producto**. Si son **independientes**, $P(A\\cap B)=P(A)\\,P(B)$; si no, $P(A\\cap B)=P(A)\\,P(B\\mid A)$ (extracciones sin reemplazo, etapas encadenadas).\n- **«sabiendo que», «si ha ocurrido…»**: **condicionada**, $P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}$.\n- **El resultado llega por varias «fuentes» o causas** (máquinas, urnas, grupos): **probabilidad total**; y si piden **la causa a partir del efecto** («ha salido defectuosa, ¿de qué máquina es más probable?»): **teorema de Bayes**.\n\n[[blue:Consejo]]: dibuja un **diagrama de árbol** en cuanto haya etapas o fuentes. Cada rama es un producto y la probabilidad total es la suma de las ramas que llevan al suceso.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: Bayes invierte",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Son parecidas $P(A/B)$ y $P(B/A)$?**\n\n> Pueden ser **radicalmente distintas**. La probabilidad de que alguien juegue en primera división dado que mide dos metros es mínima; la de que mida dos metros dado que juega en primera es alta. Bayes existe para pasar de una a la otra.\n\n**2. Un test detecta la enfermedad en el 99 % de los enfermos. Da positivo. ¿Estás enfermo con probabilidad 0,99?**\n\n> No: eso es la **sensibilidad**, $P(+/\\text{enfermo})$. Lo que importa es $P(\\text{enfermo}/+)$, y depende además de lo **rara** que sea la enfermedad. Si afecta a 1 de cada 10.000, los falsos positivos de la enorme población sana dominan el resultado y la probabilidad real puede quedar por debajo del 10 %.\n\n**3. Por eso los enunciados son médicos.**\n\n> Es el contexto donde la intuición falla de forma más espectacular.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_limites.json",
+   "lesson_key": "02_Límites_laterales_y_existencia_del_límite.json",
+   "title": "Límites laterales y existencia del límite",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Límites y continuidad",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-ML02-0",
+     "det": "los primeros 220 caracteres van al 34% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-ML02-1",
+     "det": "los primeros 220 caracteres van al 32% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-ML02-2",
+     "det": "los primeros 220 caracteres van al 36% de notacion"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-ML02-0",
+     "det": "la leccion abre al 36% de notacion"
+    }
+   ],
+   "prioridad": 8.8,
+   "objectives": [
+    {
+     "id": "LO-ML02-1",
+     "statement": "Calcular los límites laterales izquierdo $\\lim_{x\\to a^-} f(x)$ y derecho $\\lim_{x\\to a^+} f(x)$ de una función en un punto, a partir de su expresión algebraica o de su gráfica.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML02-2",
+     "statement": "Enunciar la condición de existencia del límite: $\\lim_{x\\to a} f(x)$ existe si y solo si existen los dos límites laterales y coinciden, en cuyo caso su valor común es el límite.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML02-3",
+     "statement": "Calcular el límite de una función definida a trozos en el punto de empalme de las ramas, aplicando a cada rama el entorno lateral que le corresponde.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML02-4",
+     "statement": "Concluir, a partir de dos límites laterales finitos pero distintos, que el límite global no existe, sin confundir esta conclusión con que el límite valga infinito.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-ML03"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ML02-1",
+     "statement": "Conocer la idea intuitiva y la definición de límite de la lección anterior, y la noción de entorno $E(a,\\delta)$.",
+     "blocking": true,
+     "why_it_matters": "El límite lateral es el mismo concepto, restringido a un entorno que solo mira hacia un lado."
+    },
+    {
+     "id": "P-ML02-2",
+     "statement": "Evaluar correctamente una función definida a trozos, identificando qué rama corresponde a cada valor de $x$.",
+     "blocking": true,
+     "why_it_matters": "Casi todos los ejemplos de esta lección son funciones a trozos; equivocar la rama da un resultado sin sentido."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Límite lateral izquierdo",
+     "definition": "Tendencia de $f(x)$ cuando $x$ se acerca a $a$ solo por valores menores que $a$.",
+     "concept_id": "C-ML03"
+    },
+    {
+     "term": "Límite lateral derecho",
+     "definition": "Tendencia de $f(x)$ cuando $x$ se acerca a $a$ solo por valores mayores que $a$.",
+     "concept_id": "C-ML03"
+    },
+    {
+     "term": "Entorno lateral",
+     "definition": "Mitad de un entorno completo, a un solo lado del punto y sin incluirlo.",
+     "concept_id": "C-ML03"
+    },
+    {
+     "term": "Función a trozos",
+     "definition": "Función definida con fórmulas distintas en distintos tramos de su dominio.",
+     "concept_id": "C-ML03"
+    },
+    {
+     "term": "Punto de empalme",
+     "definition": "Valor de $x$ en el que cambia la fórmula de una función definida a trozos.",
+     "concept_id": "C-ML03"
+    },
+    {
+     "term": "Discontinuidad de salto (primer contacto)",
+     "definition": "Situación en la que los dos límites laterales existen, son finitos, pero son distintos.",
+     "concept_id": "C-ML03"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un límite existe exactamente cuando acercarse por la izquierda y por la derecha lleva al mismo número.",
+    "key_points": [
+     "El límite lateral izquierdo $\\lim_{x\\to a^-} f(x)$ y el derecho $\\lim_{x\\to a^+} f(x)$ usan entornos que solo miran a un lado de $a$.",
+     "$\\lim_{x\\to a} f(x)$ existe si y solo si los dos laterales existen y coinciden; en ese caso, el límite es ese valor común.",
+     "En una función a trozos, el límite en el punto de empalme se calcula con un lateral por cada rama.",
+     "Si los laterales son finitos pero distintos, la conclusión correcta es que el límite no existe, no una aproximación entre los dos valores.",
+     "Una expresión con valor absoluto que cambia de signo en el punto de estudio es una función a trozos disfrazada."
+    ],
+    "formulas": [
+     "\\lim_{x\\to a} f(x) = L \\iff \\lim_{x\\to a^-} f(x) = \\lim_{x\\to a^+} f(x) = L"
+    ],
+    "what_to_remember_if_nothing_else": "Para que un límite exista, los dos límites laterales tienen que existir Y coincidir; si no coinciden, el límite global no existe, sin más."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ML02-0",
+     "type": "intuition",
+     "title": "Cuando acercarse por un lado no es lo mismo que por el otro",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML03"
+     ],
+     "objective_ids": [
+      "LO-ML02-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Considera la función $f(x)=x+1$ si $x<1$, y $f(x)=4-x$ si $x\\geq1$. Si te acercas a $x=1$ por la izquierda, usas la primera rama: $f(0{,}9)=1{,}9$, $f(0{,}99)=1{,}99$...\n\nlos valores se acercan a $2$. Si te acercas por la derecha, usas la segunda rama: $f(1{,}1)=2{,}9$, $f(1{,}01)=2{,}99$... los valores se acercan a $3$.\n\nDos tendencias distintas según el lado por el que se mire. Para describir esto con precisión hacen falta los **límites laterales**.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML02-1",
+     "type": "formalisation",
+     "title": "Entornos laterales y límites laterales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML03"
+     ],
+     "objective_ids": [
+      "LO-ML02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Se llama **entorno lateral izquierdo** de $a$ y radio $\\delta$ al intervalo $E^-(a,\\delta)=(a-\\delta,\\ a)$, y **entorno lateral derecho** a $E^+(a,\\delta)=(a,\\ a+\\delta)$: cada uno es la mitad del entorno completo, sin incluir el propio punto $a$.\n\nDe forma intuitiva, $f$ tiene **límite por la izquierda** $L$ en $a$ (y se escribe $\\lim_{x\\to a^-} f(x)=L$) si $f(x)$ se acerca a $L$ tanto como se quiera cuando $x$ se acerca a $a$ por valores menores que $a$.\n\nEl **límite por la derecha**, $\\lim_{x\\to a^+} f(x)$, se define igual pero acercándose por valores mayores que $a$.\n\n**Ampliación** (no exigida en la PAU de CCSS): con precisión métrica, $\\lim_{x\\to a^-} f(x)=L$ si para todo $\\varepsilon>0$ existe $\\delta>0$ tal que, si $x\\in E^-(a,\\delta)$ (es decir, $a-\\delta<x<a$), entonces $|f(x)-L|<\\varepsilon$; análogamente con $E^+(a,\\delta)$ para el límite por la derecha.\n\nEn el ejemplo anterior: $\\lim_{x\\to 1^-} f(x) = 2$ y $\\lim_{x\\to 1^+} f(x) = 3$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ML02-2",
+     "type": "formalisation",
+     "title": "Condición de existencia del límite",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML03"
+     ],
+     "objective_ids": [
+      "LO-ML02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "$$\\lim_{x\\to a} f(x) = L \\iff \\lim_{x\\to a^-} f(x) = \\lim_{x\\to a^+} f(x) = L.$$\n\nEs decir: el límite global existe **exactamente cuando** los dos límites laterales existen y además **coinciden**; en ese caso el límite global es ese valor común.\n\nSi existen pero son distintos, o si alguno de los dos no existe, el límite global **no existe**.\n\nEn el ejemplo: como $2\\neq3$, $\\lim_{x\\to1} f(x)$ no existe, aunque los dos laterales sí existan por separado y sean finitos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML02-3",
+     "type": "worked_rule",
+     "title": "Procedimiento con funciones a trozos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML03"
+     ],
+     "objective_ids": [
+      "LO-ML02-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para calcular el límite de una función a trozos en su punto de empalme $a$:\n\n1. Identifica qué rama se usa a la izquierda de $a$ y cuál a la derecha.\n2. Calcula el límite de la rama izquierda cuando $x\\to a^-$ (sustituyendo $x=a$ en esa fórmula, si es continua ahí).\n3. Calcula el límite de la rama derecha cuando $x\\to a^+$.\n4. Compara: si coinciden, ese es el límite; si no, el límite no existe.\n\nEn puntos **distintos** del empalme no hace falta ningún lateral: se usa directamente la rama que corresponde a ese valor de $x$, como en cualquier otra función.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML02-4",
+     "type": "caveat",
+     "title": "No existe es una conclusión, no un fallo de cálculo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML03"
+     ],
+     "objective_ids": [
+      "LO-ML02-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuando los dos límites laterales son finitos pero distintos, la respuesta correcta es **el límite no existe**: no es un error ni un cálculo incompleto, es la conclusión correcta del problema.\n\nNo tiene sentido \"promediar\" los dos valores ni quedarse con uno de los dos porque \"parece más razonable\": el límite, sencillamente, no existe en ese punto.\n\nEsto es distinto de que un límite lateral sea $+\\infty$ o $-\\infty$ (lo que se estudiará en la lección «Límites infinitos y límites en el infinito»): ahí el límite lateral tampoco es finito, pero el procedimiento para detectarlo es el mismo que aquí.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML02-5",
+     "type": "connection",
+     "title": "Por qué importa esto más adelante",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML03"
+     ],
+     "objective_ids": [
+      "LO-ML02-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La igualdad entre los límites laterales reaparecerá, con una condición extra, cuando se defina la **continuidad** de una función en un punto, y la propia idea de laterales distintos da nombre a uno de los tipos de **discontinuidad** que se estudiará más adelante en esta misma unidad.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: existen y además coinciden",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Los dos laterales existen y valen $3$ y $7$. ¿Existe el límite?**\n\n> **No.** Tienen que existir *y* **coincidir**. Si son distintos, el límite no existe; tampoco «vale un intervalo».\n\n**2. En el empalme de una función a trozos, ¿puedes sustituir en una rama?**\n\n> No: hay que calcular **los dos** laterales, cada uno con su rama, y compararlos.\n\n**3. Dónde aparece esto en el examen.**\n\n> En tarifas por tramos y escalas de impuestos: el punto de empalme es donde cambia la tarifa, y la pregunta es si la función es continua ahí, es decir, si no hay un salto brusco en el precio.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_programacion_lineal.json",
+   "lesson_key": "01_Inecuaciones_lineales_con_dos_incógnitas_el_semiplano.json",
+   "title": "Inecuaciones lineales con dos incógnitas: el semiplano solución",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Programación lineal",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-PL01-1",
+     "det": "los primeros 220 caracteres van al 28% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-PL01-1",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-PL01-0",
+     "det": "la leccion abre al 12% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-PL01-1",
+     "det": "cohesion 0.045 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 8.8,
+   "objectives": [
+    {
+     "id": "LO-PL01-1",
+     "statement": "Reconocer una inecuación lineal con dos incógnitas y distinguir sus cuatro formas reducidas ($<$, $>$, $\\le$, $\\ge$) según sean estrictas o amplias.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-PL01-A"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-PL01-2",
+     "statement": "Representar la recta frontera de una inecuación lineal a partir de dos puntos, y explicar por qué esa recta divide el plano en exactamente dos semiplanos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-PL01-A"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-PL01-3",
+     "statement": "Decidir, usando un punto de prueba, cuál de los dos semiplanos es la solución de una inecuación lineal dada, y si la frontera pertenece o no a esa solución (semiplano abierto o cerrado).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-PL01-B"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-PL01-4",
+     "statement": "Dada la representación gráfica de un semiplano sombreado, reconstruir la inecuación lineal que lo genera.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-PL01-B"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-PL01-1",
+     "statement": "Despejar $y$ en una ecuación lineal $ax+by=c$ y obtener, a partir de dos valores de $x$, dos puntos de su recta.",
+     "blocking": true,
+     "why_it_matters": "La recta frontera de toda inecuación de esta lección se dibuja así; sin esto no se puede ni empezar."
+    },
+    {
+     "id": "P-PL01-2",
+     "statement": "Sustituir las coordenadas de un punto en una expresión algebraica del tipo $ax+by$ y comparar el resultado con un número.",
+     "blocking": true,
+     "why_it_matters": "Es exactamente lo que exige el método del punto de prueba, la herramienta central de la lección."
+    },
+    {
+     "id": "P-PL01-3",
+     "statement": "Interpretar un plano cartesiano: ejes, cuadrantes y coordenadas de un punto.",
+     "blocking": false,
+     "why_it_matters": "Toda la lección se apoya en leer y dibujar sobre el plano $XY$."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Inecuación lineal",
+     "definition": "Desigualdad entre una expresión lineal $ax+by$ y un número $c$.",
+     "concept_id": "C-PL01-A"
+    },
+    {
+     "term": "Recta frontera",
+     "definition": "Recta $ax+by=c$ que separa los dos semiplanos candidatos a ser la solución.",
+     "concept_id": "C-PL01-A"
+    },
+    {
+     "term": "Semiplano",
+     "definition": "Cada una de las dos regiones en que una recta divide al plano.",
+     "concept_id": "C-PL01-A"
+    },
+    {
+     "term": "Desigualdad estricta",
+     "definition": "La que usa $<$ o $>$; su solución es un semiplano abierto (frontera excluida).",
+     "concept_id": "C-PL01-A"
+    },
+    {
+     "term": "Desigualdad amplia",
+     "definition": "La que usa $\\le$ o $\\ge$; su solución es un semiplano cerrado (frontera incluida).",
+     "concept_id": "C-PL01-A"
+    },
+    {
+     "term": "Punto de prueba",
+     "definition": "Punto fuera de la recta frontera que se sustituye en la inecuación para identificar el semiplano solución.",
+     "concept_id": "C-PL01-B"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una inecuación lineal con dos incógnitas tiene como solución uno de los dos semiplanos que su recta frontera dibuja en el plano, y un único punto de prueba basta para saber cuál.",
+    "key_points": [
+     "Cuatro tipos: $<,>$ (estrictas, frontera excluida) y $\\le,\\ge$ (amplias, frontera incluida).",
+     "La recta frontera sale de cambiar la desigualdad por $=$ y se dibuja con dos puntos.",
+     "El punto de prueba (normalmente el origen) decide el semiplano: si lo cumple, es la solución; si no, es el otro.",
+     "Invertir el símbolo de la desigualdad sin tocar la recta intercambia los dos semiplanos."
+    ],
+    "formulas": [
+     "ax+by=c",
+     "ax+by<c,\\ ax+by>c,\\ ax+by\\le c,\\ ax+by\\ge c"
+    ],
+    "what_to_remember_if_nothing_else": "Dibuja la recta, prueba un punto, y mira el símbolo para decidir el trazo (continuo si es amplia, discontinuo si es estricta)."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-PL01-0",
+     "type": "intuition",
+     "title": "Una ecuación parte el plano en dos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-PL01-A"
+     ],
+     "objective_ids": [
+      "LO-PL01-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una inecuación lineal con dos incógnitas se parece mucho a una ecuación lineal: la misma expresión $ax+by$, pero comparada con un número mediante $<$, $>$, $\\le$ o $\\ge$ en lugar de $=$.\n\nLa idea clave es esta: si la ecuación $ax+by=c$ dibuja una **recta**, esa recta separa el resto del plano en dos mitades, dos **semiplanos**.\n\nEn cada una de esas dos mitades el signo de $ax+by-c$ no cambia: es positivo en toda una mitad y negativo en toda la otra (nunca mezclado).\n\nPor eso **todos** los puntos de un semiplano cumplen la misma desigualdad a la vez, y resolver una inecuación lineal es, literalmente, identificar cuál de los dos semiplanos es.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-PL01-1",
+     "type": "formalisation",
+     "title": "Los cuatro tipos, y qué distingue a cada uno",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-PL01-A"
+     ],
+     "objective_ids": [
+      "LO-PL01-1",
+      "LO-PL01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En su forma reducida hay cuatro inecuaciones lineales posibles:\n\n$$ax+by<c \\qquad ax+by>c \\qquad ax+by\\le c \\qquad ax+by\\ge c$$\n\nLas dos primeras son **estrictas**: la recta frontera **no** forma parte de la solución (semiplano **abierto**). Las dos últimas son **amplias**: la recta **sí** forma parte de la solución (semiplano **cerrado**).\n\nEsa distinción se traduce en el dibujo en el **trazo** de la frontera: discontinuo para una desigualdad estricta, continuo para una amplia.\n\nEl sombreado (qué lado) y el trazo (si incluye la raya) son dos decisiones independientes: hay que tomar las dos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-PL01-2",
+     "type": "worked_rule",
+     "title": "Cómo decidir el semiplano: el punto de prueba",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-PL01-B"
+     ],
+     "objective_ids": [
+      "LO-PL01-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para saber cuál de los dos semiplanos es la solución de $ax+by \\lessgtr c$ (con $\\lessgtr$ cualquiera de los cuatro símbolos):\n\n1. Dibuja la recta frontera $ax+by=c$ a partir de dos puntos.\n2. Elige un punto $(x_0,y_0)$ que **no** esté sobre esa recta. El origen $(0,0)$ es casi siempre el más cómodo, salvo que la recta pase por él.\n3. Sustituye y compara: si $(x_0,y_0)$ cumple la desigualdad, su semiplano **es** la solución. Si no la cumple, la solución es el **otro** semiplano.\n\nEste método funciona siempre, sin excepción, porque dentro de cada semiplano el signo de $ax+by-c$ no cambia: basta con un único punto de muestra para conocer el signo de todos los demás.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-PL01-3",
+     "type": "connection",
+     "title": "Un atajo: mirar los signos (con cuidado)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-PL01-B"
+     ],
+     "objective_ids": [
+      "LO-PL01-3",
+      "LO-PL01-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si se despeja $y$ (suponiendo $b\\neq 0$), la desigualdad se reescribe como $y \\lessgtr \\dfrac{c-ax}{b}$. Dividir entre $b$ **invierte** el símbolo cuando $b<0$, igual que al dividir cualquier desigualdad entre un número negativo.\n\nDe ahí sale un atajo útil: con $b>0$, '$>$' significa *por encima* de la recta y '$<$' significa *por debajo*; con $b<0$, se invierte.\n\nAnálogamente, despejando $x$ (si $a\\neq0$): con $a>0$, '$>$' es a la derecha de la recta y '$<$' a la izquierda; con $a<0$, al revés.\n\nEs un atajo real, pero exige mirar el signo de $a$ o $b$ cada vez: es frecuente aplicarlo de memoria sin comprobarlo, y ahí es donde aparece el error.\n\nAnte cualquier duda, el punto de prueba (explicado en el bloque anterior) es la comprobación que nunca falla.\n\n**Del dibujo a la inecuación** (el camino inverso): 1) Halla la ecuación de la recta frontera a partir del dibujo; si se ven sus dos cortes con los ejes, $(p,0)$ y $(0,q)$, la forma segmentaria $\\dfrac{x}{p}+\\dfrac{y}{q}=1$ la da directamente (o usa dos puntos cualesquiera y la pendiente). 2) Mira el trazo: continuo significa amplia ($\\le$ o $\\ge$) y discontinuo significa estricta ($<$ o $>$). 3) Sustituye un punto cualquiera de la zona sombreada en la ecuación de la recta: si al despejar resulta mayor, el símbolo es '$>$' (o '$\\ge$'); si resulta menor, es '$<$' (o '$\\le$').",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de seguir",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Se dibuja la recta frontera siempre con trazo continuo?**\n\n> No: **continuo** si la desigualdad incluye el igual ($\\leq$, $\\geq$) y **discontinuo** si es estricta ($<$, $>$). El trazo indica si los puntos de la recta pertenecen a la solución.\n\n**2. Con coeficiente de $x$ positivo, ¿está la solución de $ax+by>c$ por encima?**\n\n> No se puede decidir por el signo de $a$: depende del signo de **$b$**. El método seguro es **probar un punto**: toma el origen (si no está en la recta), sustituye, y si cumple la inecuación el semiplano es el suyo. Diez segundos y cero riesgo.\n\n**3. Por qué importa el trazo.**\n\n> En programación lineal el óptimo suele estar justo en la frontera; si es discontinua, el máximo no se alcanza ahí.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_muestreo_inferencia.json",
+   "lesson_key": "03_La_distribución_de_una_proporción_muestral.json",
+   "title": "La distribución de una proporción muestral",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Muestreo e inferencia estadística",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-AUTOTEST",
+     "det": "los primeros 220 caracteres van al 35% de notacion"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-03-0",
+     "det": "la leccion abre al 10% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-03-4",
+     "det": "cohesion 0.000 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-03-5",
+     "det": "cohesion 0.048 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.036 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 8.6,
+   "objectives": [
+    {
+     "id": "LO-03-1",
+     "statement": "Enunciar la distribución de la proporción muestral: $\\hat p \\sim N\\!\\left(p,\\sqrt{\\dfrac{p(1-p)}{n}}\\right)$, explicando de dónde sale a partir de la binomial $B(n,p)$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MU06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-2",
+     "statement": "Calcular probabilidades sobre $\\hat p$ tipificando con $z=\\dfrac{\\hat p-p}{\\sqrt{p(1-p)/n}}$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-3",
+     "statement": "Comparar, para un mismo $p$, cómo cambia la dispersión de $\\hat p$ al cambiar $n$, en paralelo con lo estudiado para $\\bar X$.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MU06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-4",
+     "statement": "Evaluar si la aproximación normal de $\\hat p$ es razonable en un caso concreto, atendiendo a que $p$ no esté muy próximo a 0 o a 1 y a que $n$ sea suficientemente grande.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-MU06"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MU-5",
+     "statement": "La distribución binomial $B(n,p)$ y su propiedad de reproductividad: la suma de $n$ variables $B(1,p)$ independientes es una $B(n,p)$.",
+     "blocking": true,
+     "why_it_matters": "La proporción muestral se obtiene dividiendo entre $n$ el número de éxitos de una $B(n,p)$: sin tener clara esa relación, la fórmula de la desviación típica de $\\hat p$ parece sacada de la nada."
+    },
+    {
+     "id": "P-MU-6",
+     "statement": "El resultado de la lección anterior sobre la distribución de la media muestral, $\\bar X\\sim N(\\mu,\\sigma/\\sqrt n)$, y el procedimiento para calcular probabilidades con ella.",
+     "blocking": true,
+     "why_it_matters": "Esta lección repite exactamente la misma estructura para una proporción: si el procedimiento de tipificar y usar la tabla normal (visto con la media muestral) no está asentado, aquí se duplica el esfuerzo en vez de aplicar lo ya aprendido."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Proporción muestral ($\\hat p$)",
+     "definition": "Proporción de éxitos observada en una muestra concreta de tamaño $n$; es un estadístico.",
+     "concept_id": "C-MU06"
+    },
+    {
+     "term": "Proporción poblacional ($p$)",
+     "definition": "Proporción real (casi siempre desconocida) de éxitos en toda la población; es un parámetro.",
+     "concept_id": "C-MU06"
+    },
+    {
+     "term": "Distribución de $\\hat p$",
+     "definition": "$\\hat p\\sim N(p,\\sqrt{p(1-p)/n})$, aproximada para $n$ grande y $p$ no próximo a 0 ni a 1.",
+     "concept_id": "C-MU06"
+    },
+    {
+     "term": "Condición de validez $np, n(1-p)$",
+     "definition": "Criterio práctico para decidir si la aproximación normal de $\\hat p$ es fiable: ambos productos deben ser razonablemente grandes (orientación: 5 o más).",
+     "concept_id": "C-MU06"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una proporción muestral es, en el fondo, la media de una variable de ceros y unos: por eso sigue el mismo tipo de distribución que la media muestral, cambiando $\\sigma$ por $\\sqrt{p(1-p)}$, con un matiz extra de cautela cuando $p$ está cerca de 0 o de 1.",
+    "key_points": [
+     "**$\\hat p\\sim N(p,\\sqrt{p(1-p)/n})$**: misma estructura que $\\bar X\\sim N(\\mu,\\sigma/\\sqrt n)$.",
+     "**No olvidar la raíz cuadrada**: $p(1-p)/n$ es la varianza, no la desviación típica.",
+     "**La aproximación exige dos condiciones**, no una: $n$ grande, y además $p$ no muy próximo a 0 o a 1 (orientación: $np$ y $n(1-p)$ no muy por debajo de 5).",
+     "**El procedimiento de cálculo** es idéntico al de $\\bar X$: tipificar con la desviación típica correcta y usar la normal estándar."
+    ],
+    "formulas": [
+     "\\hat p \\sim N\\!\\left(p,\\ \\sqrt{\\dfrac{p(1-p)}{n}}\\right)",
+     "z=\\dfrac{\\hat p-p}{\\sqrt{p(1-p)/n}}"
+    ],
+    "what_to_remember_if_nothing_else": "$\\hat p\\sim N(p,\\sqrt{p(1-p)/n})$, y antes de usarla hay que comprobar que $p$ no esté cerca de 0 ni de 1."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-03-0",
+     "type": "intuition",
+     "title": "Una proporción es, en el fondo, otra media",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En un experimento de éxito/fracaso repetido $n$ veces de forma independiente —cada repetición es una $B(1,p)$, el número total de éxitos sigue una binomial $B(n,p)$, por la propiedad de reproductividad ya conocida.\n\nLa **proporción muestral**, $\\hat p$, es ese número de éxitos dividido entre $n$. Y dividir entre $n$ una suma de $n$ cosas es, exactamente, calcular una media: si a cada repetición se le asigna un 1 (éxito) o un 0 (fracaso), $\\hat p$ es ni más ni menos que la **media** de esos $n$ ceros y unos.\n\nPor eso el teorema central del límite, que ya se aplicó a la media de datos cualesquiera en la lección anterior, se puede aplicar también aquí: solo cambia qué media se está calculando.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-1",
+     "type": "formalisation",
+     "title": "Distribución de la proporción muestral",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Sea $p$ la proporción (parámetro) de una población, y $\\hat p$ la proporción observada en una muestra de tamaño $n$. Si $X\\sim B(n,p)$ es el número de éxitos en esa muestra, se sabe que $E(X)=np$ y $\\sigma_X=\\sqrt{np(1-p)}$.\n\nComo $\\hat p=X/n$, al dividir entre la constante $n$: $E(\\hat p)=\\dfrac{np}{n}=p$ y $\\sigma_{\\hat p}=\\dfrac{\\sqrt{np(1-p)}}{n}=\\sqrt{\\dfrac{p(1-p)}{n}}$.\n\nEquivalentemente, cada observación es una $B(1,p)$ con media $p$ y desviación típica $\\sqrt{p(1-p)}$, y $\\hat p$ es la media de $n$ de esas observaciones, así que se aplica el mismo $\\sigma/\\sqrt n$ que para $\\bar X$.\n\nPor el teorema central del límite:\n\n$$\\hat p \\sim N\\!\\left(p,\\ \\sqrt{\\dfrac{p(1-p)}{n}}\\right)$$\n\na medida que $n$ crece, siempre que $p$ no tome valores muy próximos a 0 o a 1.\n\nLa estructura es idéntica a la de $\\bar X$: la media de la distribución es el parámetro $p$ (no se desplaza), y la desviación típica $\\sqrt{p(1-p)/n}$ disminuye al crecer $n$, concentrando $\\hat p$ cada vez más cerca de $p$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-2",
+     "type": "worked_rule",
+     "title": "Cómo calcular probabilidades sobre la proporción muestral",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06"
+     ],
+     "objective_ids": [
+      "LO-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El procedimiento es, otra vez, el mismo de siempre:\n\n1. Identifica $p$ y $n$ en el enunciado.\n2. Calcula $\\sqrt{p(1-p)/n}$, la desviación típica de $\\hat p$ (varianza primero, raíz después, igual que con la media muestral).\n3. Tipifica: $z=\\dfrac{\\hat p-p}{\\sqrt{p(1-p)/n}}$.\n4. Calcula la probabilidad con la normal estándar.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-3",
+     "type": "caveat",
+     "title": "Cuándo la aproximación normal de $\\hat p$ deja de ser fiable",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06"
+     ],
+     "objective_ids": [
+      "LO-03-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La condición $n$ grande no basta por sí sola: también importa que $p$ no esté muy próximo a 0 o a 1.\n\nLa razón es que una binomial con $p$ muy pequeño (o muy grande) es muy **asimétrica** —hay muchos más fracasos que éxitos, o al revés, y hace falta un $n$ mayor para que esa asimetría se difumine y la forma se parezca a una normal.\n\nUna forma práctica de comprobarlo, habitual en estadística, es exigir que tanto $n\\cdot p$ como $n\\cdot(1-p)$ no sean números pequeños (en torno a 5 o más, como orientación).\n\nSi alguno de los dos sale claramente por debajo de ese valor, la probabilidad calculada con la normal debe tomarse con mucha cautela, aunque $n$ parezca grande a simple vista.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-4",
+     "type": "connection",
+     "title": "$\\hat p$ frente a $p$: el mismo cuidado de siempre",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06",
+      "C-MU04"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Como con $\\bar x$ y $\\mu$: $p$ es el parámetro, un número fijo (casi siempre desconocido) de toda la población; $\\hat p$ es el estadístico, calculado sobre una muestra concreta, y cambia si se elige otra muestra.\n\nToda la notación $\\mu,\\sigma,\\bar x,\\bar X,p,\\hat p,n$ fijada en la lección de la media muestral se mantiene sin cambios en esta lección.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-5",
+     "type": "connection",
+     "title": "Qué viene después",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU06"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Con la distribución de $\\bar X$ y la de $\\hat p$ ya establecidas, queda resuelta la pregunta de 'cómo se comportan las muestras'.\n\nLa que falta es la inversa, y es la más práctica de todas: dada **una única** muestra, ¿qué se puede decir sobre $\\mu$ o sobre $p$, que son los que en realidad interesan y no se conocen?\n\nEsa es la idea de estimación con la que arranca la próxima lección.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: la raíz y las condiciones",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es $\\sigma_{\\hat p}=\\dfrac{p(1-p)}{n}$?**\n\n> Falta la **raíz cuadrada**: $\\sigma_{\\hat p}=\\sqrt{\\dfrac{p(1-p)}{n}}$. Sin ella el valor es mucho menor y el intervalo sale absurdamente estrecho.\n\n**2. ¿Vale la aproximación normal solo con que $n$ sea grande?**\n\n> No: hace falta además que $p$ no esté muy próximo a 0 ni a 1. La condición práctica es $np\\geq5$ y $n(1-p)\\geq5$. Con $p=0{,}001$ y $n=1000$ la aproximación falla aunque $n$ parezca grande.\n\n**3. Comprobación de sentido.**\n\n> $\\hat p$ y su desviación son siempre números entre 0 y 1; y la desviación es máxima cuando $p=0{,}5$, que es el caso de mayor incertidumbre.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

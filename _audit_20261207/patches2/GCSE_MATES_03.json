@@ -1,0 +1,266 @@
+{
+ "paquete": "GCSE_MATES_03",
+ "patches": [
+  {
+   "bundle": "gcse_mates__U09_Statistics.json",
+   "lesson_key": "02_Statistical_Charts_and_Diagrams.json",
+   "diagnostico_propio": "El contenido y el orden son correctos y la idea rectora (una magnitud visual hace de sustituta de la frecuencia) esta bien planteada en el bloque 0, pero los cuatro cambios de seccion (barras->pictogramas, tarta->tallo y hojas, tallo y hojas->graficos enganosos, enganosos->eleccion de grafico) se producen sin una sola frase que recupere el bloque anterior, asi que el alumno los lee como fichas independientes en vez de como una escalera.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-02-4",
+     "body": "Bars — single, dual or stacked — all let the HEIGHT of a shape stand in for frequency. A pictogram changes the stand-in without changing the idea: here you count symbols instead of measuring a height.\n\nA **pictogram** uses a symbol to represent a fixed number of items. The **key** tells you how many items ONE whole symbol stands for; a part of a symbol (such as a half) stands for the corresponding fraction of that number."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-02-10",
+     "body": "A pie chart shows proportions but hides the individual numbers completely. A stem-and-leaf diagram goes to the opposite extreme: it is the one diagram in this lesson that keeps every single data value on the page.\n\nA **stem-and-leaf diagram** lists every data value while also showing the shape of the distribution. Each value splits into a **stem** (its leading digit(s)) and a **leaf** (its last digit).\n\nThe leaves in each row are written in increasing order, and a **key** explains exactly how to read a stem-leaf pair (e.g. '$4\\mid3$ means $43$')."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-02-13",
+     "body": "A stem-and-leaf diagram is hard to distort, because every value is written out in full. Every other chart here shows the data only through a stand-in — a height, an angle, a symbol — and a stand-in can be made to lie while the numbers behind it stay true. Three things do it most often:\n\n- A vertical axis that does NOT start at $0$, or bars of unequal width: the visual size of the bars is then no longer proportional to the actual frequencies, exaggerating or hiding real differences.\n- Missing axis labels, a title, a key, or units.\n- Drawing pie-chart sectors by eye instead of calculating and measuring each angle."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-02-14",
+     "body": "Those three faults are all about HOW a chart is drawn. The decision that comes before them is WHICH chart to draw at all.\n\nMatch the chart to what needs to be shown: a **pie chart** for proportions of a whole; a **dual bar chart** to compare two groups category by category; a **stem-and-leaf diagram** to keep every individual value visible. In the exam, 'draw' rewards accuracy (ruler, protractor, a readable scale); 'complete' means adding to an existing diagram.\n\nWhen reading a frequency from a chart, state which bar, symbol or sector was used and show the calculation."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U09_Statistics.json",
+   "lesson_key": "04_Interpreting_and_Comparing_Data.json",
+   "diagnostico_propio": "La leccion esta bien construida y los bloques de autotest y de consejo de examen no necesitan nada, pero tiene dos costuras de verdad: el salto del bloque de los tres ingredientes al de leer tablas, y el salto de la palabra clave \"compare\" a la fiabilidad de la muestra, que es media leccion nueva sin anunciar. Ademas TH-STA-04-11 empieza con \"Besides a truncated vertical axis\", una referencia a algo que ningun bloque anterior de la leccion ha explicado.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-04-1",
+     "body": "Those three ingredients all depend on numbers taken correctly off the page, so a comparison really starts one step earlier: with reading the table or the diagram in front of you.\n\nTables and diagrams hold more information than the headline numbers. Before answering any question about one, read the **title**, the **axis labels**, the **units** and the **scale**.\n\nA two-way table lets you find a sub-total, a row total, a column total and a fraction of any group; a dual bar chart lets you compare two groups side by side at each category."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-04-9",
+     "body": "Everything so far has treated the data in the question as sound and asked how to compare it. The rest of the lesson asks the other question, the one that comes before any average or spread: is this data worth drawing a conclusion from at all?\n\nA conclusion is only as good as the data behind it. A **small sample** may not represent the whole group. A **biased sample** (for instance, surveying only members of the football club about school sports) systematically favours one answer.\n\nData collected a long time ago, or in a different place, may not apply now."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-04-11",
+     "body": "A sample can be large and fair and the conclusion still be wrong, because of how the data has been DRAWN. The commonest case is a **truncated axis**: a vertical axis that does not start at $0$, so bar heights are no longer proportional to the values and a small real difference looks enormous.\n\nBesides a truncated vertical axis, a graph can mislead by using unequal scale steps on an axis, three-dimensional pictures where the area or volume (not the height) changes, or showing only a very short time period chosen to display only the good news.\n\nAlso beware of **correlation without cause**: two quantities can rise together without one causing the other."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "12_Money_Simple_and_Compound_Interest.json",
+   "diagnostico_propio": "El bloque de intuicion solo motiva el interes compuesto, asi que las tres secciones de dinero cotidiano (divisa, nomina, beneficio) llegan sin anuncio y encadenadas sin enlace, y el pivote hacia el interes simple no se marca. Encima hay dos frases cortadas por una linea en blanco: TH-NUM-12-7 parte la comparacion simple/compuesto en mitad de la frase y TH-NUM-12-10 corta un resaltado [[green:...]] entre dos parrafos, que es un fallo de renderizado y no solo de estilo. Varias formulas destacadas no tenian glosa de simbolos ni unidades.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-12-1",
+     "body": "Not every money problem is about interest. The plainest use of a multiplier is changing money from one currency into another, where the whole difficulty is deciding whether to multiply or to divide.\n\nWrite the exchange rate as \"$1$ unit of the FIRST currency $=x$ units of the SECOND\", then decide which currency you HAVE and which you WANT.\n\nChanging into the currency with the BIGGER number in the rate: **multiply** by the rate. Changing back into the currency with the number $1$: **divide** by the rate.\n\nA quick sense check: if US\\$ are worth LESS than €, a euro amount becomes a LARGER dollar number."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-12-2",
+     "body": "Converting currency rewrites the SAME sum of money in different units. A payslip does something different: it starts from one figure and takes parts of it away.\n\n**Gross pay** is the total earned before anything is taken away. **Net pay** is what is left after deductions such as tax and pension:\n\n$$\\text{net pay}=\\text{gross pay}-\\text{deductions}.$$\n\n**Overtime** is paid at a higher rate for hours beyond the basic week: *time and a half* means $1.5\\times$ the basic hourly rate, *double time* means $2\\times$. In **piece work** the pay depends on the number of articles made, not on the time taken."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-12-3",
+     "body": "Pay is money coming in. The next idea is money changing hands over an object: what it cost, what it sold for, and the size of the gap between the two.\n\nIf the selling price is greater than the cost price there is a **profit**; if it is smaller there is a **loss**:\n\n$$\\text{profit}=\\text{selling price}-\\text{cost price},\\qquad \\text{percentage profit}=\\frac{\\text{profit}}{\\text{cost price}}\\times100\\%.$$\n\nA **discount** is a reduction in the normal price; a **deposit** is a first payment, often a percentage of the price, with the rest paid later. Percentage profit or loss is always taken on the COST price, unless the question says otherwise."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-12-5",
+     "body": "That last slip turned on one question: a percentage OF WHAT? The two kinds of interest in the rest of the lesson are the two possible answers to it — always of the original sum, or of the sum as it stands now.\n\nWhen you save money, the bank pays you **interest**; when you borrow, you pay it. In **simple interest** the same amount is paid every year, always calculated on the ORIGINAL sum (the **principal**).\n\n$$\\text{simple interest}=P\\times\\frac{R}{100}\\times T,\\qquad \\text{total amount}=P+\\text{interest}.$$\n\nwhere $P$ is the principal (the sum invested or borrowed at the start, in pounds or dollars), $R$ is the interest rate per year as a percentage and $T$ is the time in years; the interest comes out in the same currency unit as $P$.\n\nThis formula is NOT given in the exam, but it rebuilds easily: find one year's interest ($R\\%$ of $P$) and multiply by the number of years $T$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-12-6",
+     "body": "With **compound interest** the interest earned each year is added to the account, so next year's interest is calculated on a BIGGER amount: you earn \"interest on interest\".\n\nAt $r\\%$ compound interest, the amount after one year is $\\text{amount}\\times\\left(1+\\tfrac r{100}\\right)$; after $n$ years the same multiplication has been done $n$ times:\n\n$$\\text{amount after }n\\text{ years}=P\\times\\left(1+\\frac{r}{100}\\right)^{n},\\qquad \\text{compound interest}=\\text{final amount}-P.$$\n\nwhere $P$ is the principal (the sum in the account at the start), $r$ is the percentage rate per year and $n$ is the number of years; the power $n$ is simply a record of how many times that one yearly multiplier has been applied."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-12-7",
+     "body": "The opening example already showed this gap in one case — £1500 by simple interest against £1629 by compound, at the same rate over the same decade. It holds in general, which makes it a free check on your own arithmetic.\n\nCompound interest must be LARGER than simple interest at the same rate over more than one year.\n\nFor \\$4\\,000 at $2.5\\%$ for $3$ years, simple interest would be $4000\\times0.025\\times3=\\$300$, and the compound interest, $\\$307.56$, is bigger — if your compound-interest answer comes out smaller than or equal to the simple-interest value for the same data (beyond year $1$), you have made a slip. Keep the full calculator value until the last step and round only then."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-12-10",
+     "body": "Multiplying multipliers together turns known rates into one overall multiplier. The reverse question is just as common, and needs the same machinery run backwards.\n\nSometimes the starting value and the final value are given and the RATE is what you have to find. Growth over $n$ equal periods at the same rate multiplies by $b^{\\,n}$, so work backwards:\n\n1. Divide the final value by the starting value to get the **overall multiplier** $b^{\\,n}$.\n2. Take the $n$th root to get the multiplier for ONE period: $b=\\sqrt[n]{b^{\\,n}}$.\n3. Turn that one-period multiplier back into a rate: $r=(b-1)\\times100$.\n\nFor two periods this is a square root, for three a cube root. Never read the rate straight off the overall multiplier: [[red:an overall multiplier of $1.1025$ over $2$ years is NOT $10.25\\%$ per year]] — it is [[green:$\\sqrt{1.1025}=1.05$, that is $5\\%$ per year]]."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U08_Probability.json",
+   "lesson_key": "03_Probability_of_Combined_Events.json",
+   "diagnostico_propio": "El bloque de intuicion es excelente y anuncia los tres diagramas, pero luego cada diagrama empieza en frio: ni la rejilla recoge la pregunta de los dos dados que acaba de plantear, ni el Venn ni el arbol dicen por que se cambia de dibujo. Ademas TH-PROB-03-10 tiene una frase partida por una linea en blanco (las dos ramas de \"sin reemplazamiento\" quedan como dos parrafos sueltos) y la formula destacada de la rejilla no decia que una \"celda\" es un par de resultados.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-PROB-03-1",
+     "body": "The two-dice question at the start of the lesson is exactly what this first diagram is built for.\n\nWhen two things happen (e.g. two dice are thrown), every outcome can be listed in a grid. If every cell is equally likely,\n\n$$P(\\text{event})=\\frac{\\text{number of cells in the event}}{\\text{total number of cells}}.$$\n\nwhere a **cell** is one square of the grid, holding one PAIR of outcomes — so the top and the bottom of that fraction are both counts of squares, never counts of dice scores.\n\nThe grid below shows the total score when two fair dice are thrown; the gold cells are the outcomes with total $7$.\n\nThere are $6\\times6=36$ equally likely outcomes, and $6$ of them give a total of $7$, so $P(\\text{total }7)=\\tfrac6{36}=\\tfrac16$.\n\nThe diagonal pattern shows that a total of $7$ is the most likely total, while $2$ and $12$ (one cell each) are the least likely."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-PROB-03-3",
+     "body": "A grid works when the two stages are separate and every cell is equally likely. Overlapping groups — the students who play tennis, football, both or neither — do not come in pairs like that, so they need the second of the three pictures.\n\nA Venn diagram shows how groups overlap. The rectangle is the **universal set** (everyone or everything being considered); each circle is a set.\n\nOf $30$ students asked which sports they play: $13$ play tennis only, $5$ play both, $7$ play football only and $5$ play neither.\n\nThe number written in each region counts the students in THAT REGION ONLY, so the four numbers add up to the universal total, $30$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-PROB-03-7",
+     "body": "A grid and a Venn diagram both lay out a whole situation at once. When the experiment happens in STAGES — take one counter, then take another — the natural picture runs left to right instead, one stage after the other.\n\nA tree diagram shows the stages of an experiment one after another. Each **branch** carries a probability and each path ends in an outcome.\n\n“With replacement” means the item is put back after each draw, so the probabilities do NOT change from one stage to the next.\n\nA bag contains $3$ red and $2$ blue counters. One counter is taken, noted, and *replaced*; a second is then taken. Since the bag is unchanged between draws, every second-stage branch repeats the same two fractions, $\\tfrac35$ and $\\tfrac25$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-PROB-03-6",
+     "body": "The regions of a Venn diagram have names, and the names have symbols. Nothing new happens here: the overlap and the whole of both circles simply acquire a notation compact enough to write in a line of algebra.\n\nFor events (or sets) $A$ and $B$:\n\n- $A\\cap B$ (“$A$ *and* $B$”, the **intersection**) is the overlap: both $A$ and $B$ happen;\n- $A\\cup B$ (“$A$ *or* $B$”, the **union**) is everything in $A$ or in $B$ or in both;\n- $A'$ (“not $A$”) is everything outside $A$, so $P(A')=1-P(A)$.\n\n$$P(A\\cup B)=P(A)+P(B)-P(A\\cap B).$$\n\nThe subtraction corrects the double counting of the overlap — exactly the same correction as step 2 of the Venn-diagram strategy above, now written as a formula."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-PROB-03-10",
+     "body": "Back to the bag of counters, with the one rule removed that kept every second-stage branch the same.\n\nIf the first item is NOT put back, the numbers in the bag change, and the second-stage probabilities depend on what happened at the first stage.\n\nWith the same bag ($3$ red, $2$ blue) but drawing WITHOUT replacement: after a red is removed, $2$ red and $2$ blue remain ($\\tfrac24$ and $\\tfrac24$); after a blue is removed, $3$ red and $1$ blue remain ($\\tfrac34$ and $\\tfrac14$). The outcome probabilities still add up to $1$: $\\tfrac3{10}+\\tfrac3{10}+\\tfrac3{10}+\\tfrac1{10}=1$."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "09_Ratio_and_Proportion.json",
+   "diagnostico_propio": "La leccion abre con una afirmacion general sin ningun caso concreto detras, el aviso de unidades arranca directamente con notacion dentro de un resaltado, y el paso de razon a proporcion (directa y luego inversa) se da sin ninguna frase de transicion, que es justo donde el alumno confunde los dos metodos. TH-NUM-09-9 tiene ademas el parentesis \"(inverse: ...)\" separado de su pregunta por una linea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-09-0",
+     "body": "Two glasses of squash, one mixed from $2$ parts cordial to $3$ parts water and one from $20$ parts to $30$, taste exactly the same. The second glass is ten times as much drink, and the ratio cannot tell them apart — which is the whole point of it.\n\nA ratio is only about [[blue:RELATIVE SIZE]]. The ratio $2:3$ tells you nothing about how big the quantities are, only that the second is $1.5$ times the first. Nearly every ratio problem is solved by finding the value of ONE PART."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-09-2",
+     "body": "A ratio compares quantities, so the quantities have to be measured in the same thing before the numbers may be touched at all. Skipping that step is the commonest ratio error there is.\n\n[[red:Simplifying $2\\text{ kg}:500\\text{ g}$ as $2:500=1:250$]] is WRONG. Ratios can be simplified only when the UNITS are the same. Also, a ratio has no units in its final form: write $4:1$, not '$4\\text{ g}:1\\text{ g}$'."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-09-3",
+     "body": "With the units matched and the ratio simplified, the usual task runs the other way: a total is known and has to be split in a given ratio.\n\nTo share a quantity in a ratio: add the parts to find the TOTAL number of parts, find the VALUE OF ONE PART, and multiply."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-09-6",
+     "body": "Sharing questions all divide a FIXED total between parts. A recipe behaves differently: double the number of people and every ingredient doubles too — nothing is being shared out, the whole situation is being scaled. That is the second half of this lesson.\n\nTwo quantities are in DIRECT PROPORTION if, when one is multiplied by a number, so is the other. The graph is a straight line through the origin.\n\nThe most reliable method is the UNITARY METHOD: find the value for ONE unit, then scale."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-09-7",
+     "body": "Best value is direct proportion used as a comparison: it scales every option down to the same single unit before judging it.\n\nFor best value, compare either the PRICE PER UNIT (price $\\div$ quantity) or the QUANTITY PER UNIT OF MONEY (quantity $\\div$ price). Lower price per unit or higher quantity per pound is better.\n\nUse the SAME unit in both, and say clearly which is better in a sentence."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-09-8",
+     "body": "Price per unit and the unitary method both rest on the same assumption: twice as much of one quantity means twice as much of the other. Some pairs of quantities refuse to behave like that.\n\nTwo quantities are in INVERSE PROPORTION if, when one is multiplied by a number, the other is DIVIDED by it: more workers means fewer days for the same job.\n\nThe PRODUCT of the two quantities stays constant."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-09-9",
+     "body": "Before applying the unitary method, ask: does more of one give MORE of the other? (direct: multiply/divide the same way) or more of one gives LESS of the other? (inverse: find the total 'amount of work' first).\n\nMany wrong answers come from using the direct method on an inverse problem: $6$ workers do NOT take $12\\times6\\div8=9$ days."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U03_Coordinate_Geometry.json",
+   "lesson_key": "02_Gradient_of_a_Straight_Line.json",
+   "diagnostico_propio": "El bloque de intuicion es de los mejores del paquete, pero los tres bloques de formalizacion meten prosa, formula destacada y glosa en un unico parrafo monolitico, asi que la formula no se ve y la glosa se pierde dentro del muro. Tambien falta el escalon entre contar cuadraditos en una rejilla y los dos usos que vienen despues: la pendiente como tasa con unidades y la formula de dos puntos.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-COORD-02-1",
+     "body": "Because any two points on the line give the same answer, the measurement can start anywhere on it.\n\nTake any two points on a line and build a right-angled triangle whose hypotenuse is the segment joining them. The horizontal side is the **run** and the vertical side is the **rise**.\n\n$$\\text{gradient}=\\frac{\\text{change in }y}{\\text{change in }x}=\\frac{\\text{rise}}{\\text{run}}.$$\n\nThe gradient is usually denoted $m$. The run is measured left to right; the rise is positive if the line goes up and negative if it goes down.\n\nThe same gradient value comes from ANY gradient triangle drawn on the same line, since all such triangles are similar."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-COORD-02-8",
+     "body": "Those slips all come from counting squares. On a graph of real data there is a further reason to be careful with squares: the two axes no longer measure the same kind of thing, so a square across and a square up are not comparable.\n\nOn a graph of a real quantity, the gradient has a UNIT: it is the change in the vertical quantity per unit of the horizontal quantity.\n\nOn a distance–time graph the gradient is a speed; on a cost graph it is a price per unit. Where the two axes have different units or scales, do not count grid squares — read the values directly from the axes and divide."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-COORD-02-5",
+     "body": "Counting squares needs a grid, and points that sit exactly on its corners. Subtracting the coordinates does the same job wherever the two points happen to be.\n\nFor lines with no grid, or with awkward coordinates, use two points $A(x_1,y_1)$ and $B(x_2,y_2)$. The rise is $y_2-y_1$ and the run is $x_2-x_1$:\n\n$$m=\\frac{y_2-y_1}{x_2-x_1}.$$\n\nIt does not matter which point is called $A$ and which $B$, provided the SAME order is used in the numerator and the denominator — swapping both gives exactly the same value."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U04_Geometry.json",
+   "lesson_key": "02_Constructions_and_Nets.json",
+   "diagnostico_propio": "El contenido es solido y el bloque largo de los once desarrollos del cubo esta bien troceado, pero la leccion son en realidad dos mitades (construcciones y desarrollos) y el paso de una a otra no se anuncia en ninguna parte. Lo mismo ocurre al entrar en las herramientas de medida y al cerrar con area y volumen, que es el para que de todo lo anterior y llega como un bloque mas.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-GEO-02-1",
+     "body": "Before any of that can be drawn, the two basic instruments have to be used properly: a construction that is $3^{\\circ}$ out proves nothing, however carefully the arcs are kept.\n\nUse a sharp pencil, and **always use a ruler for every straight line**. Measure lengths to the nearest millimetre (for example $6.4$\\,cm), lining up the $0$ mark exactly with the start of the line, not the end of the ruler.\n\nTo measure or draw an angle with a protractor:\n\n1. Put the centre mark of the protractor exactly on the vertex.\n2. Place the base line of the protractor along one arm, so that this arm passes through a $0$ mark.\n3. Read the scale that starts from $0$ on that arm. Estimate first: acute angles are less than $90^{\\circ}$, obtuse ones more."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-GEO-02-6",
+     "body": "The SSS method is not limited to one triangle. Any shape that can be cut into triangles of known side lengths can be constructed the same way, with the compasses still doing the work of the protractor.\n\nA rhombus has four equal sides, so it can be built from two *identical* triangles glued along a diagonal.\n\nFor instance, a rhombus with side $5$\\,cm and diagonal $6$\\,cm is two $5,5,6$ triangles: compasses set to $5$\\,cm, with the point first on one end of the known diagonal and then on the other, give both the triangle above the diagonal and its mirror image below it in a single pair of constructions."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-GEO-02-7",
+     "body": "Constructions build a flat shape from given lengths. The second half of the lesson makes the opposite journey, and it is the unfolding idea from the very first block: take a solid, cut it along some edges, and lay it out flat.\n\nA **net** is a flat pattern of faces that folds up to make a solid. Every face of the solid appears exactly once, and faces that share an edge in the solid must fit together in the fold.\n\nA cube has $11$ different valid nets; some arrangements of six squares are *not* nets, because they overlap when folded."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-GEO-02-9",
+     "body": "The cube is the fussy case, because all six faces are identical squares and the only question is where each one lands. In other solids the faces differ, which makes a net easier to read: each kind of face has its own count.\n\nThe cuboid net has three pairs of equal rectangles. The prism net has one rectangle for each side of the triangular cross-section, plus the two triangular ends.\n\nThe pyramid net has a base polygon with one triangle on each side; the dashed line on a pyramid net is the **slant height** of a triangular face, not the solid's perpendicular height."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-GEO-02-11",
+     "body": "A net is not only a way of picturing a solid. It is also the shortest route to its surface area, because the net and the solid have exactly the same faces, each one exactly once.\n\nThe **surface area** of a solid is the total area of all the faces, that is, the area of its net. Read the dimensions from the net, find the area of each face, and add.\n\nFor volume use the solid itself: for any prism, $V=(\\text{area of cross-section})\\times\\text{length}$, and for a pyramid $V=\\tfrac13\\times(\\text{base area})\\times\\text{perpendicular height}$.\n\nIn both formulas $V$ is the volume, in cubic units, so every length that goes into them must be converted to the same unit first."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U09_Statistics.json",
+   "lesson_key": "05_Scatter_Diagrams_and_Correlation.json",
+   "diagnostico_propio": "La leccion esta casi acabada: la intuicion del helado abre muy bien y el autotest no necesita nada. Lo que falta son cuatro costuras: nombrar el patron despues de dibujarlo, anunciar para que sirve la recta antes de soltar interpolacion y extrapolacion en lista, recoger la instruccion \"ignora los outliers\" del metodo cuando por fin se define outlier, y marcar que el ultimo aviso es de otra escala que el anterior.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-05-2",
+     "body": "With the crosses on the page, the pattern they make can be named — and the naming has two separate parts: which way the pattern leans, and how tightly it holds together.\n\n**Correlation** describes the relationship between the two variables.\n\n- **Positive correlation**: as $x$ increases, $y$ tends to increase (points rise from left to right).\n- **Negative correlation**: as $x$ increases, $y$ tends to decrease (points fall from left to right).\n- **Zero correlation** (no correlation): no pattern, the points are scattered randomly.\n\nThe closer the points lie to a straight line, the **stronger** the correlation; if they are widely spread about the trend, the correlation is **weak**."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-05-6",
+     "body": "Readings taken off the line are the whole point of drawing it, but they are not all equally safe. How much an estimate can be trusted depends on whether it sits inside the data or outside it:\n\n- **Interpolation**: estimating a value INSIDE the range of the data. It is generally reliable if the correlation is strong.\n- **Extrapolation**: estimating a value OUTSIDE the range of the data by extending the line. It is much less reliable, because it is not known whether the trend continues."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-05-8",
+     "body": "Step 5 of the method said to ignore obvious outliers when positioning the line. That instruction needs a definition behind it.\n\nAn **outlier** is a point that lies far from the general pattern. It may be a measurement error or a genuinely unusual case. Circle it, do not let it drag the line, and comment on it if asked."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-05-9",
+     "body": "An outlier is one point that can pull a line the wrong way. The last warning of the lesson is bigger than that: the pattern can be entirely real, strong and correctly drawn, and still support a conclusion that is false.\n\nTwo variables can be correlated because a third factor affects both. Ice-cream sales and the number of people swimming both rise on hot days; that does not mean eating ice cream makes people swim.\n\nIn an exam answer, it is safe to say 'there is a correlation between $x$ and $y$' but not '$x$ causes $y$' unless the question gives a specific reason to justify it."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "U09_Statistics / 02_Statistical_Charts_and_Diagrams: las marcas SALTO_SIN_ENLACE de TH-STA-02-8 y TH-STA-02-12 no se sostienen. TH-STA-02-8 arranca con \"The sector angles must add to exactly 360\" justo detras del bloque de la tarta, y TH-STA-02-12 arranca con \"Because the leaves are ordered\", que es literalmente el paso 3 del bloque anterior. Sin tocar.",
+  "U09_Statistics / 02_Statistical_Charts_and_Diagrams: TH-HIST (enrichment sobre Playfair y Nightingale) tambien sale marcado. Es un aside historico deliberadamente autonomo y su primera frase ya funciona como apertura; forzarle un enlace con el bloque de eleccion de grafico lo empeoraria. Sin tocar.",
+  "U09_Statistics / 04_Interpreting_and_Comparing_Data: el orden de bloques es 0-5, 9-13 y luego 6-8 (ADVANCED). La marca de TH-STA-04-6 mide su cohesion contra TH-STA-04-13, que es el bloque de consejos de examen que cierra la parte CORE: el salto es un artefacto del reordenado por scope, no un defecto del texto. Mismo caso en TH-PROB-03-6 (08_Probability/03) y TH-COORD-02-5 (03_Coordinate_Geometry/02). Sin tocar por ese motivo.",
+  "Bloques de formato fijo marcados y no tocados: TH-STA-04-12 y TH-STA-04-13 (04_Interpreting), TH-NUM-09-4 (09_Ratio) y TH-STA-05-10 (05_Scatter). Son self_explanation de pregunta/respuesta y cierres de consejo de examen; su primera linea en negrita es el formato, no una entrada seca.",
+  "U01_Number / 12_Money: en TH-NUM-12-7 la frase de la comparacion simple/compuesto venia cortada por una linea en blanco (acababa en \"...=\\$300,\" y seguia en \"and the compound interest...\"), asi que el visor la pintaba como dos parrafos sueltos. Recompuesta sin cambiar una palabra ni una cifra.",
+  "U01_Number / 12_Money: en TH-NUM-12-10 el resaltado [[green:...]] del contraejemplo de 1.1025 abria en un parrafo y cerraba en el siguiente. No es solo estetico: el visor procesa los resaltados por parrafo, asi que probablemente salian las marcas en crudo. Recompuesto en un solo parrafo, texto literal.",
+  "U01_Number / 09_Ratio_and_Proportion: en TH-NUM-09-9 el parentesis \"(inverse: find the total amount of work first)\" estaba separado de su pregunta por una linea en blanco, de modo que el contraste directo/inverso se leia roto. Recompuesto y partido en dos parrafos con una idea cada uno, texto literal.",
+  "U08_Probability / 03_Probability_of_Combined_Events: en TH-PROB-03-10 las dos ramas de \"sin reemplazamiento\" (despues de sacar roja / despues de sacar azul) estaban separadas por una linea en blanco en mitad de la frase. Recompuestas, fracciones intactas.",
+  "U04_Geometry / 02_Constructions_and_Nets: TH-GEO-02-10 sale marcado pero ya empieza con \"For a solid with a curved surface the same idea applies\", que es un enlace explicito. Sin tocar.",
+  "SINTAXIS HEREDADA (no tocada, conviene pasada global): por todo el bundle aparece el espacio fino de LaTeX fuera de modo matematico, del tipo \"$6.4$\\,cm\", \"$5$\\,cm\", \"$6,5,4$\\,cm\" (02_Constructions_and_Nets, TH-GEO-02-1/5/6). Dentro de $...$ seria correcto; en texto plano es probable que el visor pinte \"\\,cm\" literal. Tambien hay comillas tipograficas rizadas en TH-PROB-03-4 y TH-PROB-03-5.",
+  "U03_Coordinate_Geometry / 02_Gradient_of_a_Straight_Line: la marca ENTRADA_SECA de TH-COORD-02-4 no se sostiene; el bloque abre con \"Three errors are common when reading a gradient from a grid:\" y la notacion viene despues, dentro de la lista. Sin tocar.",
+  "U09_Statistics / 05_Scatter_Diagrams_and_Correlation: TH-STA-05-12 (hallar la ecuacion de la recta de mejor ajuste) va DESPUES del bloque de consejos de examen TH-STA-05-11, que funciona como cierre de leccion. El orden cojea, pero reordenar bloques no entra en las ops disponibles, asi que queda como aviso.",
+  "No he encontrado ningun error de contenido, formula, unidad o convenio de signo en las ocho lecciones. Todas las cifras, fracciones y resultados estan reutilizados literalmente del original; el texto nuevo es solo andamiaje y glosa de simbolos."
+ ]
+}

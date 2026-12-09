@@ -1,0 +1,909 @@
+{
+ "paquete": "SEL_QUIMICA_02",
+ "area": "SEL_QUIMICA",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_quimica__U05_Equilibrio.json",
+   "lesson_key": "08_Ecuación_de_Arrhenius_interpretación_cualitativa.json",
+   "title": "Ecuación de Arrhenius: interpretación cualitativa",
+   "course_label": "Química · 2º Bachillerato · Cinética y equilibrio químico",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-Q05-08-3",
+     "det": "los primeros 220 caracteres van al 29% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-Q05-08-3",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-Q05-08-3",
+     "det": "cohesion 0.021 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-Q05-08-5",
+     "det": "cohesion 0.059 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.8,
+   "objectives": [
+    {
+     "id": "LO-Q05-08-1",
+     "statement": "Calcular la constante de velocidad k a una temperatura dada usando la ecuación de Arrhenius $k=A\\,e^{-E_a/RT}$, y calcular el cociente $k_2/k_1$ entre dos temperaturas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q05-08-1"
+     ]
+    },
+    {
+     "id": "LO-Q05-08-2",
+     "statement": "Interpretar cualitativamente que k aumenta al aumentar T y disminuye al aumentar Ea, y explicar por qué pequeños cambios de T o de Ea pueden producir cambios muy grandes en k, debido a la dependencia exponencial.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q05-08-1"
+     ]
+    },
+    {
+     "id": "LO-Q05-08-3",
+     "statement": "Obtener la energía de activación Ea a partir de dos valores de k medidos a dos temperaturas distintas, usando la forma logarítmica de la ecuación de Arrhenius.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q05-08-2"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q05-08-1",
+     "statement": "Conocer la energía de activación Ea y la teoría de colisiones: solo los choques con energía suficiente y orientación adecuada son eficaces (lección 2: Teoría de colisiones y energía de activación).",
+     "blocking": true,
+     "why_it_matters": "La ecuación de Arrhenius es, precisamente, la formulación matemática de la idea de que la fracción de choques con energía suficiente depende exponencialmente de Ea y de T."
+    },
+    {
+     "id": "P-Q05-08-2",
+     "statement": "Operar con la función exponencial $e^x$ y con logaritmos naturales, incluidas sus propiedades $\\ln(e^x)=x$ y $\\ln(a/b)=\\ln a-\\ln b$.",
+     "blocking": true,
+     "why_it_matters": "Tanto calcular k con la ecuación de Arrhenius como despejar Ea de dos valores de k exige manejar con soltura exponenciales y logaritmos naturales."
+    },
+    {
+     "id": "P-Q05-08-3",
+     "statement": "Usar la temperatura en kelvin (K) y la constante de los gases $R=8{,}314$ J·mol⁻¹·K⁻¹, prestando atención a que Ea debe expresarse en julios, no en kilojulios, al sustituir en la ecuación.",
+     "blocking": true,
+     "why_it_matters": "Un error muy frecuente es sustituir Ea en kJ/mol en una ecuación que exige julios, lo que da un resultado erróneo por un factor de 1000."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Ecuación de Arrhenius",
+     "definition": "Relación $k=Ae^{-E_a/(RT)}$ entre la constante de velocidad, la energía de activación y la temperatura."
+    },
+    {
+     "term": "Factor de frecuencia (A)",
+     "definition": "Factor de la ecuación de Arrhenius relacionado con la frecuencia y orientación de las colisiones, prácticamente constante con la temperatura."
+    },
+    {
+     "term": "Forma logarítmica de Arrhenius",
+     "definition": "Expresión $\\ln k=\\ln A-(E_a/R)(1/T)$, que representa una recta al graficar $\\ln k$ frente a $1/T$, de pendiente $-E_a/R$."
+    }
+   ],
+   "summary": {
+    "big_idea": "La ecuación de Arrhenius $k=Ae^{-E_a/(RT)}$ expresa que k crece al aumentar T y decrece al aumentar Ea, con una dependencia exponencial que hace que cambios relativamente pequeños de T o Ea produzcan variaciones grandes en la velocidad de reacción.",
+    "key_points": [
+     "$k=Ae^{-E_a/(RT)}$, con Ea en J/mol, R=8,314 J·mol⁻¹·K⁻¹, T en kelvin.",
+     "k aumenta con T y disminuye con Ea, debido al signo del exponente.",
+     "La forma logarítmica $\\ln k=\\ln A-(E_a/R)(1/T)$ permite hallar Ea a partir de dos pares (T,k).",
+     "La dependencia exponencial explica por qué pequeños cambios de T o reducciones de Ea (como las de un catalizador) pueden multiplicar k por factores muy grandes."
+    ],
+    "formulas": [
+     "k=A\\,e^{-E_a/(RT)}",
+     "\\ln k=\\ln A-\\frac{E_a}{R}\\cdot\\frac{1}{T}",
+     "\\frac{k_2}{k_1}=e^{\\frac{E_a}{R}\\left(\\frac{1}{T_1}-\\frac{1}{T_2}\\right)}"
+    ],
+    "what_to_remember_if_nothing_else": "k depende exponencialmente de T y de Ea: Ea siempre debe convertirse a J/mol si R está en J·mol⁻¹·K⁻¹, y pequeños cambios de T o Ea pueden multiplicar k por factores muy grandes.",
+    "exit_check": {
+     "question": "En $k=A\\,e^{-E_a/RT}$, ¿en qué unidad debe ir $E_a$ si $R$ está en J$\\cdot$mol$^{-1}\\cdot$K$^{-1}$?",
+     "answer": "En J/mol. $k$ depende exponencialmente de $T$ y de $E_a$: pequeños cambios pueden multiplicar $k$ por factores muy grandes."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q05-08-1",
+     "type": "intuition",
+     "title": "¿Cómo depende k de la temperatura y de Ea?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-08-1"
+     ],
+     "objective_ids": [
+      "LO-Q05-08-2"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Un alimento se conserva días en la nevera y horas fuera de ella. La diferencia de temperatura es de unos 20 grados, y la velocidad de las reacciones de deterioro cambia en un factor enorme. Esa desproporción es lo que la ecuación de Arrhenius explica.\n\nSegún la teoría de colisiones (lección 2: Teoría de colisiones y energía de activación), solo una fracción de los choques tiene energía suficiente para superar la energía de activación.\n\nEsa fracción depende, de forma muy sensible, tanto de la temperatura como del propio valor de Ea: cuanto mayor es T, mayor es la fracción de choques con energía suficiente; cuanto mayor es Ea, menor es esa fracción. La ecuación de Arrhenius recoge matemáticamente esta dependencia.\n\nLa clave de esa sensibilidad está en que $T$ y $E_a$ aparecen en un **exponente**, $k=A\\,e^{-E_a/RT}$, no multiplicando. Por eso una subida modesta de temperatura puede duplicar o triplicar la velocidad, y por eso dos reacciones con energías de activación parecidas pueden diferir en órdenes de magnitud. Y una advertencia de cálculo: aquí la $T$ va siempre en **kelvin**, porque está en un cociente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-08-1B",
+     "type": "intuition",
+     "title": "La distribución de energías y la fracción con E ≥ Ea",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-08-1"
+     ],
+     "objective_ids": [
+      "LO-Q05-08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A una temperatura dada, las moléculas no tienen todas la misma energía cinética: se reparten según una distribución de energías (curva de Maxwell-Boltzmann).\n\nEl área bajo la curva a la derecha de $E_a$ representa la fracción de choques con energía suficiente para reaccionar.\n\nAl subir la temperatura (de $T_1$ a $T_2$), la curva se ensancha y su máximo se desplaza hacia energías mayores: aunque la curva a $T_2$ parece más baja cerca del origen, el área a la derecha de $E_a$ es mucho mayor que a $T_1$.\n\nEsta es la causa microscópica de que $k$ crezca tan deprisa con la temperatura, y es exactamente la misma idea con la que un catalizador consigue acelerar una reacción sin cambiar $T$: al reducir $E_a$,\n\ndesplaza la línea vertical hacia la izquierda, de modo que una fracción mayor de la misma curva queda por encima de ella.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-Q05-08-2",
+     "type": "formalisation",
+     "title": "La ecuación de Arrhenius",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-08-1",
+      "C-Q05-08-2"
+     ],
+     "objective_ids": [
+      "LO-Q05-08-1",
+      "LO-Q05-08-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "$$k=A\\,e^{-E_a/(RT)}$$\n\ndonde $A$ es el factor de frecuencia (relacionado con la frecuencia de colisiones y su orientación, prácticamente constante para una reacción dada), $E_a$ es la energía de activación (en J/mol), $R=8{,}314$ J·mol⁻¹·K⁻¹ es la constante de los gases, y $T$ es la temperatura absoluta (en K).\n\nComo el término exponencial es adimensional, $A$ tiene exactamente las mismas unidades que $k$ (lección 6: Unidades de la constante de velocidad k): $\\mathrm{s^{-1}}$ para una reacción de orden 1, $\\mathrm{L\\,mol^{-1}\\,s^{-1}}$ para orden 2, etc.\n\nTomando logaritmos naturales:\n\n$$\\ln k=\\ln A-\\frac{E_a}{R}\\cdot\\frac{1}{T}$$\n\nque es una recta si se representa $\\ln k$ frente a $1/T$: la pendiente es $-E_a/R$ y la ordenada en el origen es $\\ln A$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-08-3",
+     "type": "worked_rule",
+     "title": "Comparar k a dos temperaturas, o hallar Ea a partir de dos k",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-08-1",
+      "C-Q05-08-2"
+     ],
+     "objective_ids": [
+      "LO-Q05-08-1",
+      "LO-Q05-08-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dividiendo la ecuación de Arrhenius a $T_2$ entre la misma ecuación a $T_1$ (el factor $A$ se cancela):\n\n$$\\frac{k_2}{k_1}=e^{-\\frac{E_a}{R}\\left(\\frac{1}{T_2}-\\frac{1}{T_1}\\right)}=e^{\\frac{E_a}{R}\\left(\\frac{1}{T_1}-\\frac{1}{T_2}\\right)}$$\n\nEsta relación permite calcular el cociente $k_2/k_1$ sin conocer $A$, si se conoce $E_a$; o, al revés, despejar $E_a$ si se conocen $k_1$, $k_2$, $T_1$ y $T_2$:\n\n$$E_a=\\frac{R\\,\\ln(k_2/k_1)}{\\dfrac{1}{T_1}-\\dfrac{1}{T_2}}$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-08-4",
+     "type": "caveat",
+     "title": "Unidades: Ea en julios, T en kelvin",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-08-1"
+     ],
+     "objective_ids": [
+      "LO-Q05-08-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El error más frecuente en esta ecuación es de unidades: si $R=8{,}314$ J·mol⁻¹·K⁻¹, entonces $E_a$ debe expresarse en **J/mol**, no en kJ/mol (hay que multiplicar por 1000 si el enunciado da Ea en kJ/mol).\n\nAdemás, $T$ debe estar siempre en **kelvin**, nunca en grados Celsius (recordar $T(\\text{K})=T(^{\\circ}\\text{C})+273$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-08-5",
+     "type": "caveat",
+     "title": "Errores habituales sobre la ecuación de Arrhenius",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-08-1"
+     ],
+     "objective_ids": [
+      "LO-Q05-08-1",
+      "LO-Q05-08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dos errores frecuentes con la ecuación de Arrhenius:\n\n- **«Un pequeño aumento de T produce un pequeño aumento de k.»** Al ser una dependencia exponencial, pequeños cambios de T (o de Ea) pueden multiplicar k por factores grandes.\n- **«Ea se sustituye en kJ/mol sin convertir.»** Hay que convertirla a J/mol para que sea coherente con $R=8{,}314$ J·mol⁻¹·K⁻¹.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: Arrhenius es exponencial",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Subes la temperatura 10 K. ¿Aumenta la velocidad «un poco»?**\n\n> Suele **duplicarse o triplicarse**. La dependencia es **exponencial**, $k=A\\,e^{-E_a/RT}$, no lineal: un pequeño aumento de $T$ eleva mucho la fracción de moléculas que superan la barrera. Leer la relación como proporcional subestima el efecto por completo.\n\n**2. $E_a$ viene en kJ/mol. ¿La sustituyes tal cual?**\n\n> No: hay que pasarla a **J/mol**, porque $R=8{,}31\\ \\mathrm{J\\,mol^{-1}K^{-1}}$. Es un error de factor mil dentro de una exponencial, lo que produce resultados absurdos. Y $T$, en kelvin.\n\n**3. ¿Qué forma tiene la versión lineal?**\n\n> $\\ln k=\\ln A-\\dfrac{E_a}{R}\\cdot\\dfrac{1}{T}$: una recta de $\\ln k$ frente a $1/T$ cuya **pendiente** es $-E_a/R$. Así se determina $E_a$ experimentalmente.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U07_Electroquimica.json",
+   "lesson_key": "02_Oxidación_reducción_oxidante_y_reductor.json",
+   "title": "Oxidación, reducción, oxidante y reductor",
+   "course_label": "Química · 2º Bachillerato · Electroquímica",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-Q07-02-4",
+     "det": "los primeros 220 caracteres van al 45% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-Q07-02-7",
+     "det": "los primeros 220 caracteres van al 30% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-Q07-02-8",
+     "det": "los primeros 220 caracteres van al 30% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-Q07-02-2",
+     "det": "cohesion 0.048 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.8,
+   "objectives": [
+    {
+     "id": "LO-Q07-02-1",
+     "statement": "Enunciar las definiciones modernas de oxidación (pérdida de electrones, aumento del estado de oxidación) y de reducción (ganancia de electrones, disminución del estado de oxidación).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q07-02-1"
+     ]
+    },
+    {
+     "id": "LO-Q07-02-2",
+     "statement": "Dado un par redox conjugado, identificar la especie que se oxida y la que se reduce comparando sus estados de oxidación antes y después de la reacción.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q07-02-2"
+     ]
+    },
+    {
+     "id": "LO-Q07-02-3",
+     "statement": "Distinguir correctamente oxidante de reductor, evitando la trampa de asociar el nombre 'oxidante' con la especie que se oxida.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-Q07-02-2"
+     ]
+    },
+    {
+     "id": "LO-Q07-02-4",
+     "statement": "Relacionar el concepto clásico de oxidación-reducción (combinación o pérdida de oxígeno) con el concepto moderno (transferencia de electrones), reconociendo que el primero queda incluido en el segundo.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q07-02-1"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q07-02-1",
+     "statement": "Asignar el estado de oxidación de cualquier átomo en un compuesto o ion, incluyendo los casos con excepción.",
+     "blocking": true,
+     "why_it_matters": "Identificar quién se oxida y quién se reduce es, en la práctica, comparar un estado de oxidación antes y después de la reacción."
+    },
+    {
+     "id": "P-Q07-02-2",
+     "statement": "Saber que un átomo neutro tiene el mismo número de protones que de electrones, y que ganar o perder electrones cambia su carga.",
+     "blocking": true,
+     "why_it_matters": "Sin esta idea, 'ganar electrones' y 'disminuir el estado de oxidación' parecen dos hechos sin relación, en vez de ser la misma cosa."
+    },
+    {
+     "id": "P-Q07-02-3",
+     "statement": "Leer una ecuación química sencilla identificando reactivos y productos.",
+     "blocking": false,
+     "why_it_matters": "Toda esta lección trabaja comparando una especie antes (reactivo) y después (producto) de reaccionar."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Oxidación",
+     "definition": "Pérdida de electrones por una especie; aumento de su estado de oxidación.",
+     "concept_id": "C-Q07-02-1"
+    },
+    {
+     "term": "Reducción",
+     "definition": "Ganancia de electrones por una especie; disminución de su estado de oxidación.",
+     "concept_id": "C-Q07-02-1"
+    },
+    {
+     "term": "Oxidante",
+     "definition": "Especie que se reduce y, al hacerlo, provoca la oxidación de la otra especie.",
+     "concept_id": "C-Q07-02-2"
+    },
+    {
+     "term": "Reductor",
+     "definition": "Especie que se oxida y, al hacerlo, provoca la reducción de la otra especie.",
+     "concept_id": "C-Q07-02-2"
+    },
+    {
+     "term": "Par redox conjugado",
+     "definition": "Pareja oxidante/reductor de una misma especie en sus dos estados (por ejemplo, Cu$^{2+}$/Cu).",
+     "concept_id": "C-Q07-02-2"
+    },
+    {
+     "term": "Desproporción",
+     "definition": "Reacción en la que un mismo elemento se oxida y se reduce a la vez, repartido entre dos productos distintos.",
+     "concept_id": "C-Q07-02-1"
+    }
+   ],
+   "summary": {
+    "big_idea": "Oxidación y reducción son siempre simultáneas; el oxidante es quien se reduce y el reductor quien se oxida, y los electrones que uno cede son exactamente los que el otro gana.",
+    "key_points": [
+     "Oxidación = pérdida de electrones = aumento del estado de oxidación. Reducción = ganancia de electrones = disminución del estado de oxidación.",
+     "El oxidante SE REDUCE; el reductor SE OXIDA. El nombre describe el efecto sobre la otra especie, no lo que le pasa a sí mismo.",
+     "El concepto moderno no necesita oxígeno: basta con que haya transferencia de electrones.",
+     "En toda reacción redox ajustada, los electrones cedidos por el reductor coinciden exactamente con los ganados por el oxidante."
+    ],
+    "formulas": [
+     "\\text{Oxidante}_1 + \\text{Reductor}_2 \\rightleftharpoons \\text{Reductor}_1 + \\text{Oxidante}_2"
+    ],
+    "what_to_remember_if_nothing_else": "El oxidante se reduce; el reductor se oxida. Compara siempre el estado de oxidación antes y después para decidir quién es quién.",
+    "exit_check": {
+     "question": "El oxidante, ¿se oxida o se reduce? ¿Y el reductor?",
+     "answer": "El oxidante se reduce (gana electrones); el reductor se oxida (los pierde). Se decide comparando el estado de oxidación antes y después."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q07-02-1",
+     "type": "intuition",
+     "title": "Dos caras de la misma transferencia",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-02-1"
+     ],
+     "objective_ids": [
+      "LO-Q07-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ningún átomo pierde electrones «al vacío»: si uno los pierde, otro tiene que ganarlos. Por eso **nunca existe una oxidación sin una reducción simultánea**: son dos caras de un mismo proceso, igual que en un balancín un extremo no puede subir sin que el otro baje.\n\nEsto es justo lo que separa una reacción redox de cualquier otra: en ella hay una especie que cede electrones y otra que los recibe, al mismo tiempo y en la misma cantidad.\n\nEl resto de esta lección consiste en aprender a identificar, en una reacción dada, cuál es cuál.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q07-02-2",
+     "type": "connection",
+     "title": "De dónde viene el nombre: el concepto clásico",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-02-1"
+     ],
+     "objective_ids": [
+      "LO-Q07-02-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Históricamente, «oxidación» se llamaba así porque se definía de forma mucho más restringida: **proceso en el que una sustancia se combina con oxígeno** (gana oxígeno), y «reducción» era el proceso contrario, en el que una sustancia **pierde** oxígeno (literalmente, 'se reduce' su contenido en oxígeno).\n\nEsta idea sigue siendo correcta en los casos en los que de verdad hay oxígeno de por medio, pero es **demasiado limitada**: deja fuera reacciones tan comunes como la de un metal con un ácido, o la de dos elementos combinándose sin oxígeno alguno.\n\nEl concepto moderno, que se ve a continuación, incluye al clásico como un caso particular y funciona siempre, haya o no oxígeno.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q07-02-3",
+     "type": "formalisation",
+     "title": "El concepto moderno: electrones y estado de oxidación",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-02-1"
+     ],
+     "objective_ids": [
+      "LO-Q07-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Oxidación**: proceso en el que una especie **pierde electrones**; equivalentemente, un átomo **aumenta** su estado de oxidación.\n\n**Reducción**: proceso en el que una especie **gana electrones**; equivalentemente, un átomo **disminuye** su estado de oxidación.\n\nLa equivalencia entre 'perder electrones' y 'aumentar el estado de oxidación' es directa: si un átomo pierde electrones (carga negativa), su carga neta se vuelve más positiva, y eso es justo lo que mide un aumento del estado de oxidación.\n\nAl revés para la reducción.\n\nEste concepto no exige que haya oxígeno en la reacción: basta con que un elemento cambie su estado de oxidación de un lado a otro de la ecuación.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q07-02-4",
+     "type": "formalisation",
+     "title": "Pares redox conjugados: oxidante y reductor",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-02-2"
+     ],
+     "objective_ids": [
+      "LO-Q07-02-2",
+      "LO-Q07-02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Como la oxidación y la reducción ocurren siempre juntas, en toda reacción redox hay dos pares enfrentados:\n\n$$\\text{Oxidante}_1 + \\text{Reductor}_2 \\rightleftharpoons \\text{Reductor}_1 + \\text{Oxidante}_2$$\n\n- La especie que **pierde** electrones y **se oxida** se llama **reductor**, porque es la responsable de que la otra especie se reduzca (le cede los electrones que necesita para reducirse).\n- La especie que **gana** electrones y **se reduce** se llama **oxidante**, porque es la responsable de que la otra especie se oxide (le quita los electrones, forzándola a oxidarse).\n\nFíjate en la lógica del nombre: no describe lo que le pasa a la propia especie, sino **el efecto que provoca en la otra**.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-Q07-02-5",
+     "type": "caveat",
+     "title": "La trampa clásica: el oxidante no es quien se oxida",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-02-2"
+     ],
+     "objective_ids": [
+      "LO-Q07-02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El error más frecuente de toda esta lección es creer que el 'oxidante' es la especie que se oxida, simplemente porque el nombre se parece. **Es justo al revés**:\n\n- **Oxidante $\\rightarrow$ se reduce** (gana electrones).\n- **Reductor $\\rightarrow$ se oxida** (pierde electrones).\n\nUna forma de recordarlo sin dudas: el oxidante **hace** que la otra especie se oxide, igual que un «calentador» es lo que calienta a otra cosa (y él mismo se enfría), el oxidante oxida a otra especie y él mismo se reduce.\n\nEl oxidante actúa sobre el reductor, forzándolo a perder electrones; al hacerlo, el propio oxidante los gana y se reduce.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q07-02-6",
+     "type": "worked_rule",
+     "title": "Procedimiento para identificarlo en una reacción dada",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-02-2"
+     ],
+     "objective_ids": [
+      "LO-Q07-02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dada una reacción cualquiera, para identificar quién se oxida, quién se reduce, el oxidante y el reductor:\n\n1. Asigna el estado de oxidación de cada átomo que pueda cambiar, **antes** (en los reactivos) y **después** (en los productos) de la reacción.\n2. Localiza el átomo cuyo estado de oxidación **aumenta**: esa especie **se oxida**, y es el **reductor**.\n3. Localiza el átomo cuyo estado de oxidación **disminuye**: esa especie **se reduce**, y es el **oxidante**.\n4. Como comprobación final, cuenta los electrones perdidos por el reductor y los ganados por el oxidante: deben coincidir exactamente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q07-02-7",
+     "type": "caveat",
+     "title": "Contraejemplo: no toda reacción es redox",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-02-1"
+     ],
+     "objective_ids": [
+      "LO-Q07-02-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En muchas reacciones no cambia el estado de oxidación de ningún elemento, y por tanto no son redox.\n\nPor ejemplo, en la neutralización $\\text{HCl}+\\text{NaOH}\\rightarrow\\text{NaCl}+\\text{H}_2\\text{O}$, los estados de oxidación se conservan en los dos lados: H es $+1$, Cl es $-1$, Na es $+1$ y O es $-2$, tanto en reactivos como en productos.\n\nEs una reacción ácido-base, no redox. Lo mismo ocurre en una precipitación como $\\text{AgNO}_3+\\text{NaCl}\\rightarrow\\text{AgCl}+\\text{NaNO}_3$: ningún elemento cambia su estado de oxidación.\n\nAntes de ponerse a ajustar una reacción como si fuera redox, conviene comprobar primero que de verdad lo es, calculando los estados de oxidación de cada lado.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q07-02-8",
+     "type": "connection",
+     "title": "Un caso especial: la desproporción (dismutación)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-02-1"
+     ],
+     "objective_ids": [
+      "LO-Q07-02-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A veces una misma especie actúa a la vez de oxidante y de reductor: es lo que se llama **desproporción** o **dismutación**.\n\nOcurre, por ejemplo, en $\\text{Cl}_2+\\text{H}_2\\text{O}\\rightarrow\\text{HCl}+\\text{HClO}$: el Cl$_2$ parte con estado de oxidación $0$, y de sus dos átomos uno termina en el HCl (se reduce a $-1$) y el otro en el HClO (se oxida a $+1$).\n\nSolo es posible cuando el elemento tiene un estado de oxidación intermedio entre otros dos que también puede alcanzar. Se trata con detalle en el reto de esta lección.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: quién gana y quién pierde",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Pierde electrones el oxidante?**\n\n> **No: los gana.** El oxidante es el que **se reduce** (gana electrones) y provoca la oxidación del otro. El reductor es el que **se oxida** (pierde electrones). Es un cruce de nombres que confunde a casi todo el mundo al principio, y conviene fijarlo con una frase: *el oxidante oxida a otro, y para hacerlo él se reduce*.\n\n**2. ¿Hace falta oxígeno para que haya oxidación?**\n\n> No. El nombre es histórico, pero la definición moderna es **transferencia de electrones**. En $\\mathrm{Zn+Cu^{2+}\\to Zn^{2+}+Cu}$ no hay oxígeno y es una reacción redox de libro.\n\n**3. Mnemotecnia útil.**\n\n> «Redox»: **Red**ucción es **gan**ancia de electrones (el estado de oxidación **baja**), oxidación es pérdida (el estado de oxidación **sube**). Comprobar los estados de oxidación antes y después es la forma segura de identificar quién es quién.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U03_Enlace.json",
+   "lesson_key": "01_Tipos_de_enlace_iónico_covalente_y_metálico.json",
+   "title": "Tipos de enlace: iónico, covalente y metálico",
+   "course_label": "Química · 2º Bachillerato · Enlace químico y propiedades de las sustancias",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-Q03-01-2",
+     "det": "parrafo de 896 caracteres"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-Q03-01-3",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-Q03-01-4",
+     "det": "cohesion 0.050 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.036 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.6,
+   "objectives": [
+    {
+     "id": "LO-Q03-01-1",
+     "statement": "Explicar por qué se forma un enlace químico en términos energéticos: un conjunto de átomos enlazados tiene menor energía que los átomos separados, y completar el octeto es, generalmente, el camino hacia esa estabilidad.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q03-01-1"
+     ]
+    },
+    {
+     "id": "LO-Q03-01-2",
+     "statement": "Distinguir enlace iónico, covalente y metálico según cómo se transfieren o comparten los electrones de valencia entre los átomos implicados.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q03-01-2"
+     ]
+    },
+    {
+     "id": "LO-Q03-01-3",
+     "statement": "Predecir el tipo de enlace de una pareja de elementos usando el criterio cualitativo (metal/no metal) y el cuantitativo (diferencia de electronegatividad $|\\Delta EN|$), y saber que ambos criterios son la misma idea vista de dos formas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q03-01-3"
+     ]
+    },
+    {
+     "id": "LO-Q03-01-4",
+     "statement": "Definir 'cristal' en sentido químico (orden estructural repetido en el espacio) y reconocer que ese concepto es independiente del tipo de enlace.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q03-01-4"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q03-01-1",
+     "statement": "Escribir la configuración electrónica de un átomo y reconocer cuántos electrones tiene en su capa de valencia.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección se apoya en contar electrones de valencia: sin saber cuántos tiene cada átomo, no se puede decidir si cede, capta o comparte."
+    },
+    {
+     "id": "P-Q03-01-2",
+     "statement": "Situar un elemento en la tabla periódica como metal, no metal o metaloide, y saber que la electronegatividad crece hacia arriba y hacia la derecha (salvo gases nobles).",
+     "blocking": true,
+     "why_it_matters": "El criterio metal/no metal y la tendencia de electronegatividad son la base del criterio de predicción de esta lección."
+    },
+    {
+     "id": "P-Q03-01-3",
+     "statement": "Saber que un ion es un átomo (o grupo de átomos) que ha ganado o perdido electrones, y distinguir catión de anión.",
+     "blocking": false,
+     "why_it_matters": "El enlace iónico se describe directamente en términos de cationes y aniones."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Electronegatividad",
+     "definition": "Tendencia de un átomo a atraer hacia sí los electrones de un enlace en el que participa.",
+     "concept_id": "C-Q03-01-3"
+    },
+    {
+     "term": "Catión",
+     "definition": "Ion con carga positiva, formado cuando un átomo pierde uno o más electrones.",
+     "concept_id": "C-Q03-01-2"
+    },
+    {
+     "term": "Anión",
+     "definition": "Ion con carga negativa, formado cuando un átomo gana uno o más electrones.",
+     "concept_id": "C-Q03-01-2"
+    },
+    {
+     "term": "Octeto",
+     "definition": "Configuración de 8 electrones en la capa de valencia, característica de los gases nobles (salvo el helio, con 2), hacia la que tienden los demás átomos al enlazarse.",
+     "concept_id": "C-Q03-01-1"
+    },
+    {
+     "term": "Cristal",
+     "definition": "Sólido cuyas unidades estructurales (átomos, iones o moléculas) se distribuyen de forma regular y repetida en el espacio.",
+     "concept_id": "C-Q03-01-4"
+    },
+    {
+     "term": "Nube de electrones (enlace metálico)",
+     "definition": "Conjunto de electrones de valencia deslocalizados sobre toda la red de cationes metálicos, compartidos por todos a la vez.",
+     "concept_id": "C-Q03-01-2"
+    }
+   ],
+   "summary": {
+    "big_idea": "Los átomos se enlazan porque el conjunto enlazado es energéticamente más estable que los átomos separados; según cómo se repartan sus electrones de valencia (transferencia completa, compartición entre dos, o compartición entre toda una red), el enlace resultante es iónico, covalente o metálico.",
+    "key_points": [
+     "El criterio de fondo es energético (menor energía del sistema enlazado), no el número 8 en sí mismo; el enlace metálico lo demuestra, porque no hay octeto local y aun así el enlace se forma.",
+     "Iónico: metal + no metal, |ΔEN| grande, transferencia completa de electrones (cationes y aniones).",
+     "Covalente: no metal + no metal, |ΔEN| pequeña, compartición de pares de electrones entre dos átomos.",
+     "Metálico: metal + metal, |ΔEN| pequeña, nube de electrones deslocalizada sobre toda la red de cationes.",
+     "El tipo de enlace es una propiedad de la pareja de átomos, no de un elemento aislado, y el umbral numérico que los separa es orientativo, no una frontera física exacta.",
+     "Un cristal es cualquier sólido con unidades estructurales ordenadas y repetidas en el espacio, con independencia de qué tipo de enlace las una."
+    ],
+    "formulas": [
+     "|\\Delta EN| = |EN_{\\text{mayor}} - EN_{\\text{menor}}|"
+    ],
+    "what_to_remember_if_nothing_else": "Metal + no metal → iónico; no metal + no metal → covalente; metal + metal → metálico; y en los tres casos, el motivo de fondo es que el sistema enlazado tiene menor energía que los átomos separados.",
+    "exit_check": {
+     "question": "¿Qué tipo de enlace cabe esperar entre un metal y un no metal? ¿Cuál es el motivo de fondo de que se forme cualquier enlace?",
+     "answer": "Iónico. El motivo de fondo (en iónico, covalente y metálico) es que el sistema enlazado tiene **menor energía** que los átomos separados."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q03-01-1",
+     "type": "intuition",
+     "title": "Por qué se enlazan los átomos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q03-01-1"
+     ],
+     "objective_ids": [
+      "LO-Q03-01-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Casi todos los elementos de la tabla periódica reaccionan: se combinan con otros formando enlaces. Hay una excepción notable, los **gases nobles**, que en condiciones normales no reaccionan prácticamente con nada. ¿Qué tienen de especial?\n\nTienen su capa de valencia **completa** ($ns^2np^6$, el llamado octeto, salvo el helio con solo $1s^2$). Esa configuración resulta ser especialmente estable, de baja energía.\n\nEl resto de los átomos 'quieren parecerse' a un gas noble: tienden a ganar, perder o compartir electrones hasta alcanzar una configuración de valencia completa.\n\nLa razón de fondo no es el número 8 en sí mismo, sino la **energía**: un conjunto de átomos enlazados tiene menor energía que los mismos átomos separados.\n\nComo la formación del enlace rebaja la energía del sistema (es un proceso exotérmico), el estado enlazado resulta más estable que los átomos separados: **al formarse un enlace se libera energía**, y para romperlo hay que aportar esa misma energía desde fuera.\n\nCuanto más fuerte es un enlace, más energía se libera al formarse y más cuesta romperlo después.\n\n(En rigor, que un proceso sea espontáneo depende de $\\Delta G=\\Delta H-T\\Delta S$, como se estudia en Termoquímica; pero en la formación de un enlace el factor energético, $\\Delta H$, es el que domina con diferencia.)\n\nEsto se puede representar con una curva de energía potencial frente a la distancia entre los dos átomos.\n\nSi se acercan dos átomos de H inicialmente muy separados (energía potencial ≈ 0), al principio la energía baja porque empieza a actuar la atracción entre el núcleo de uno y el electrón del otro; a distancias muy cortas la energía vuelve a subir con fuerza porque dominan las repulsiones núcleo-núcleo y electrón-electrón.\n\nEl resultado es una curva con un mínimo: esa distancia de mínima energía es la **distancia de enlace** ($r_0$, 74 pm en el H₂) y la profundidad del mínimo, medida desde el nivel de los átomos separados, es la **energía de enlace** (436 kJ/mol en el H₂, la energía que hay que aportar para separar de nuevo los dos átomos).\n\nEsta idea es el hilo de toda la lección: los tres tipos de enlace son, simplemente, tres maneras distintas de repartir electrones para llegar a esa situación de menor energía.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q03-01-2",
+     "type": "formalisation",
+     "title": "Los tres tipos de enlace",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q03-01-2"
+     ],
+     "objective_ids": [
+      "LO-Q03-01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Los átomos tienen distinta tendencia a atraer hacia sí los electrones de un enlace: esa propiedad se llama **electronegatividad**.\n\nSegún sea la diferencia de electronegatividad entre los dos átomos que se enlazan, los electrones de valencia se reparten de tres maneras:\n\n- **Enlace iónico**: entre un **metal** (electronegatividad baja) y un **no metal** (electronegatividad alta), con una diferencia de electronegatividad **grande**. El metal cede uno o varios electrones por completo (se convierte en catión); el no metal los capta por completo (se convierte en anión). El enlace es la atracción electrostática entre cargas de signo opuesto.\n- **Enlace covalente**: entre dos **no metales**, ambos con electronegatividad alta y **parecida**. Ninguno cede: los dos **comparten** uno o más pares de electrones, que ocupan una región común a ambos núcleos.\n- **Enlace metálico**: entre átomos **metálicos**, todos con electronegatividad baja y parecida. Todos ceden sus electrones de valencia a la vez, formando una 'nube' o mar de electrones deslocalizados que rodea a los núcleos (convertidos en cationes) y los mantiene unidos a todos conjuntamente, no por parejas.\n\nEn los tres casos los átomos buscan lo mismo (una configuración más estable); lo único que cambia es **qué pasa con los electrones**: si se transfieren por completo, se comparten entre dos, o se comparten entre todos los átomos de la red a la vez.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-Q03-01-3",
+     "type": "worked_rule",
+     "title": "Criterio práctico para predecir el tipo de enlace",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q03-01-3"
+     ],
+     "objective_ids": [
+      "LO-Q03-01-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hay dos maneras equivalentes y complementarias de predecir el tipo de enlace de un par de elementos:\n\n**Criterio cualitativo (rápido): mirar la tabla periódica.**\n\n| Pareja | Tipo de enlace |\n|---|---|\n| metal + no metal | iónico |\n| no metal + no metal | covalente |\n| metal + metal | metálico |\n\n**Criterio cuantitativo (más fino): la diferencia de electronegatividad $|\\Delta EN|$.**\n\n- $|\\Delta EN|$ **grande** (típicamente mayor que ≈1,7-2,0): el reparto es tan desigual que equivale a una transferencia completa → **iónico**.\n- $|\\Delta EN|$ **pequeña** y ambos elementos de electronegatividad **alta**: ninguno arrastra los electrones del todo → **covalente**.\n- $|\\Delta EN|$ **pequeña** y ambos elementos de electronegatividad **baja**: ningún átomo retiene con fuerza sus electrones, que quedan deslocalizados entre todos → **metálico**.\n\nDentro del propio enlace covalente hay además una escala orientativa según $|\\Delta EN|$: **≈0 (menor que ≈0,4)** covalente apolar (los electrones se comparten por igual, como en Cl₂ o H₂);\n\n**≈0,4-1,7** covalente polar (el par compartido se desplaza hacia el átomo más electronegativo, que queda con una carga parcial $\\delta^-$, mientras el otro queda $\\delta^+$: así son HCl, $|\\Delta EN|=0{,}96$, o Si-Cl, $|\\Delta EN|=1{,}26$);\n\n**>1,7-2,0** predominantemente iónico. El HF ($|\\Delta EN|=1{,}78$) es un caso límite: aunque su diferencia numérica supera el umbral orientativo, H y F son dos no metales que forman moléculas discretas, así que se clasifica como covalente muy polar; el criterio metal/no metal y el numérico se combinan, no se sustituyen el uno al otro.\n\nEl valor umbral no es una frontera física exacta: el carácter iónico/covalente de un enlace real es un continuo, y ese umbral es solo una referencia orientativa.\n\nLos dos criterios no son dos reglas distintas: son la misma idea mirada de dos formas, porque la posición en la tabla periódica es precisamente lo que determina la electronegatividad de cada elemento.\n\n$$|\\Delta EN| = |EN_{\\text{mayor}} - EN_{\\text{menor}}|$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q03-01-4",
+     "type": "connection",
+     "title": "El concepto de cristal",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q03-01-4"
+     ],
+     "objective_ids": [
+      "LO-Q03-01-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un **cristal**, en química, no es lo que se entiende en el lenguaje cotidiano (una copa de 'cristal' es en realidad vidrio).\n\nUn cristal es, por definición, **un sólido cuyas unidades estructurales —átomos, iones o moléculas— están distribuidas de forma regular y repetida en el espacio**, formando una red ordenada.\n\nEste concepto es independiente del tipo de enlace: existen cristales iónicos (NaCl), cristales covalentes (diamante, cuarzo), cristales metálicos (cualquier metal sólido, como el hierro o el cobre) y cristales moleculares (hielo, yodo, hielo seco), cuyas moléculas, ya formadas por enlaces covalentes internos, se mantienen unidas entre sí por fuerzas intermoleculares.\n\nLo que cambia de un tipo a otro no es *si* hay orden —lo hay en los cuatro—, sino *qué fuerza* mantiene unidas las unidades de la red: atracción entre iones, enlaces covalentes direccionales, la nube de electrones deslocalizados o, en el caso molecular, fuerzas intermoleculares más débiles que un enlace.\n\nLa porción más pequeña de la red que, repetida en las tres direcciones del espacio, reconstruye el cristal completo se llama **celda unidad**.\n\nPor eso el enlace químico y la estructura cristalina son dos ideas que se estudian juntas: el tipo de enlace es, en buena medida, lo que explica después las propiedades físicas (dureza, punto de fusión, conductividad) del sólido cristalino resultante.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de seguir",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Por qué se enlazan los átomos?**\n\n> Para alcanzar una situación de **menor energía**, no para «tener más electrones» ni para completar el octeto como un fin en sí mismo. El octeto es una regla empírica que describe cuándo suele ocurrir eso, no la causa. Esta distinción explica por qué hay excepciones al octeto.\n\n**2. ¿Es el enlace una propiedad de un elemento?**\n\n> No: de la **pareja**. El cloro forma enlace iónico con el sodio y covalente consigo mismo. Preguntar «qué enlace forma el cloro» sin decir con quién no tiene respuesta.\n\n**3. ¿Hay una frontera numérica exacta entre iónico y covalente?**\n\n> No: es un **continuo** según la diferencia de electronegatividad. Los valores de referencia ($\\Delta\\chi$ en torno a 1,7-2) son orientativos, no una ley. Hay compuestos con carácter intermedio, y conviene decirlo así.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U07_Electroquimica.json",
+   "lesson_key": "06_Pilas_galvánicas.json",
+   "title": "Pilas galvánicas",
+   "course_label": "Química · 2º Bachillerato · Electroquímica",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-Q07-06-4",
+     "det": "parrafo de 1244 caracteres"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-Q07-06-1",
+     "det": "la leccion abre al 14% de notacion"
+    }
+   ],
+   "prioridad": 5.4,
+   "objectives": [
+    {
+     "id": "LO-Q07-06-1",
+     "statement": "Describir una celda electroquímica (pila o celda galvánica) como un dispositivo de dos semiceldas conectadas por un puente salino, que transforma energía de una reacción redox espontánea en energía eléctrica.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q07-06-1"
+     ]
+    },
+    {
+     "id": "LO-Q07-06-2",
+     "statement": "Definir ánodo (oxidación) y cátodo (reducción), y aplicar el convenio de polaridad de una pila: ánodo polo negativo, cátodo polo positivo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q07-06-2"
+     ]
+    },
+    {
+     "id": "LO-Q07-06-3",
+     "statement": "Describir completamente la pila Daniell: semirreacciones de cada electrodo, reacción global, sentido del flujo de electrones por el circuito externo y función del puente salino.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q07-06-1"
+     ]
+    },
+    {
+     "id": "LO-Q07-06-4",
+     "statement": "Aplicar la relación estequiométrica entre las dos semirreacciones de una pila para calcular masas consumidas o depositadas en cada electrodo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q07-06-3"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q07-06-1",
+     "statement": "Distinguir, en una semirreacción dada, si es de oxidación (pérdida de electrones) o de reducción (ganancia de electrones).",
+     "blocking": true,
+     "why_it_matters": "Toda la lección consiste en situar físicamente esas dos semirreacciones, una en cada electrodo; sin distinguirlas no se puede decidir cuál va en el ánodo y cuál en el cátodo."
+    },
+    {
+     "id": "P-Q07-06-2",
+     "statement": "Usar los coeficientes de dos semirreacciones ya ajustadas como factores de conversión entre moles de las dos especies, tratando los electrones como una magnitud de cambio más.",
+     "blocking": false,
+     "why_it_matters": "Los cálculos de masa consumida o depositada en cada electrodo son el mismo tipo de problema de estequiometría redox visto justo antes, aplicado ahora a una pila concreta."
+    },
+    {
+     "id": "P-Q07-06-3",
+     "statement": "Calcular cantidad de sustancia a partir de una masa y una masa molar, $n=m/M$.",
+     "blocking": true,
+     "why_it_matters": "Es el paso de entrada y de salida de cualquier cálculo de masa en los dos electrodos de la pila."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Celda galvánica (o voltaica)",
+     "definition": "Dispositivo que obtiene energía eléctrica a partir de una reacción redox espontánea.",
+     "concept_id": "C-Q07-06-1"
+    },
+    {
+     "term": "Semicelda",
+     "definition": "Electrodo sumergido en un electrolito, donde ocurre una de las dos semirreacciones de la pila.",
+     "concept_id": "C-Q07-06-1"
+    },
+    {
+     "term": "Ánodo",
+     "definition": "Electrodo donde ocurre la oxidación; polo negativo en una pila.",
+     "concept_id": "C-Q07-06-2"
+    },
+    {
+     "term": "Cátodo",
+     "definition": "Electrodo donde ocurre la reducción; polo positivo en una pila.",
+     "concept_id": "C-Q07-06-2"
+    },
+    {
+     "term": "Puente salino",
+     "definition": "Conexión entre las dos semiceldas que permite el paso de iones para mantener la neutralidad eléctrica, sin mezclar las disoluciones.",
+     "concept_id": "C-Q07-06-1"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una pila separa físicamente oxidación y reducción en dos electrodos distintos, unidos por un cable (por donde viajan los electrones) y un puente salino (por donde viajan los iones que mantienen la neutralidad eléctrica).",
+    "key_points": [
+     "Ánodo = oxidación (polo negativo en una pila); cátodo = reducción (polo positivo en una pila).",
+     "En la pila Daniell: Zn se oxida en el ánodo, Cu$^{2+}$ se reduce en el cátodo, reacción global Zn + Cu$^{2+}$ → Zn$^{2+}$ + Cu.",
+     "Los electrones circulan por el cable externo; los iones (aniones al ánodo, cationes al cátodo) circulan por el puente salino.",
+     "Los cálculos de masa en cada electrodo son estequiometría redox ordinaria, electrodo a electrodo."
+    ],
+    "formulas": [
+     "n(\\text{Zn})=\\dfrac{m(\\text{Zn})}{M(\\text{Zn})}"
+    ],
+    "what_to_remember_if_nothing_else": "Ánodo-oxidación y cátodo-reducción nunca cambian; la polaridad (+/-) sí depende de si es pila o electrólisis.",
+    "exit_check": {
+     "question": "En una pila, ¿dónde ocurre la oxidación y dónde la reducción? ¿Cambia eso en la electrólisis?",
+     "answer": "Ánodo $=$ oxidación, cátodo $=$ reducción: eso nunca cambia. Entre pila y electrólisis lo que cambia es la polaridad ($+/-$)."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q07-06-1",
+     "type": "intuition",
+     "title": "Por qué una reacción redox, por sí sola, no da corriente útil",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-06-1"
+     ],
+     "objective_ids": [
+      "LO-Q07-06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si se introduce una lámina de Zn directamente en una disolución de Cu$^{2+}$, la reacción Zn + Cu$^{2+}$ $\\rightarrow$ Zn$^{2+}$ + Cu ocurre igualmente, pero los electrones pasan **directamente** del Zn a los iones Cu$^{2+}$ sobre la propia superficie del metal, sin pasar por ningún circuito.\n\nEs una reacción redox real, pero no se puede aprovechar como corriente eléctrica: no hay ningún cable por el que \"engancharse\" a ese flujo de electrones.\n\nLa idea de una celda electroquímica es justamente **separar físicamente** los dos procesos —oxidación en un sitio, reducción en otro— y obligar a los electrones a viajar por un cable externo para llegar de uno al otro.\n\nEsa separación espacial es la que convierte una reacción química en una fuente de corriente eléctrica aprovechable.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q07-06-2",
+     "type": "formalisation",
+     "title": "Celda, semicelda, electrodo y electrolito",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-06-1"
+     ],
+     "objective_ids": [
+      "LO-Q07-06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- **Celda electroquímica**: dispositivo que obtiene energía eléctrica a partir de una reacción química (celda galvánica o voltaica, el caso de esta lección) o que usa energía eléctrica para forzar una reacción química (electrólisis, en otra lección).\n- **Semicelda**: cada una de las dos partes de una celda galvánica, formada por un electrodo sumergido en un electrolito, donde ocurre una de las dos semirreacciones.\n- **Electrodo**: conductor (normalmente metálico) que hace contacto eléctrico con el electrolito.\n- **Electrolito**: sustancia que contiene iones libres y conduce la electricidad; en una pila suele ser una disolución acuosa de una sal.\n\nUna celda galvánica completa junta dos semiceldas mediante algún tipo de unión (un puente salino, en el caso que se estudia aquí) y un conductor externo que cierra el circuito.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q07-06-3",
+     "type": "formalisation",
+     "title": "Ánodo y cátodo: definición y polaridad en una pila",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-06-2"
+     ],
+     "objective_ids": [
+      "LO-Q07-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- **Ánodo**: electrodo en el que se produce la **oxidación**.\n- **Cátodo**: electrodo en el que se produce la **reducción**.\n\nUna regla mnemotécnica útil: \"vocal con vocal y consonante con consonante\" — **á**nodo con **o**xidación, **c**átodo con **r**educción.\n\nEn una **pila** (celda galvánica), el cátodo es el polo positivo y el ánodo el polo negativo. Los cationes reciben su nombre porque migran hacia el cátodo y los aniones hacia el ánodo, tanto en la pila como en la electrólisis.\n\nOjo: en la pila los cationes van hacia el cátodo aunque sea el polo +, porque allí se consumen cationes (Cu$^{2+}$) y hay que reponer carga positiva; no es una atracción eléctrica del electrodo.\n\nEn la pila con puente salino, los iones de la sal inerte solo compensan la carga de cada semicelda sin oxidarse ni reducirse.\n\nEsta asociación de polaridad —ánodo negativo, cátodo positivo— es propia de la pila. En otros dispositivos electroquímicos, como la electrólisis, el convenio cambia: el ánodo es el polo positivo y el cátodo el negativo, porque es el generador externo quien impone la polaridad y extrae electrones del ánodo.\n\nLa asociación oxidación-ánodo y reducción-cátodo, en cambio, se mantiene siempre.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q07-06-4",
+     "type": "worked_rule",
+     "title": "La pila Daniell, completa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-06-1"
+     ],
+     "objective_ids": [
+      "LO-Q07-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La pila Daniell combina dos semiceldas de Zn y de Cu:\n\n- **Ánodo**: una lámina de Zn sumergida en disolución de ZnSO$_4$. Semirreacción de oxidación: Zn $\\rightarrow$ Zn$^{2+}$ + 2e$^-$. El metal se disuelve y la masa del electrodo disminuye con el tiempo.\n- **Cátodo**: una lámina de Cu sumergida en disolución de CuSO$_4$. Semirreacción de reducción: Cu$^{2+}$ + 2e$^-$ $\\rightarrow$ Cu. Los iones Cu$^{2+}$ de la disolución se depositan como Cu metálico y la masa del electrodo aumenta.\n- **Reacción global**: Zn + Cu$^{2+}$ $\\rightarrow$ Zn$^{2+}$ + Cu.\n- **Puente salino**: conecta ambas disoluciones y cierra el circuito.\n- **Circuito externo**: un cable conecta los dos electrodos por fuera de las disoluciones; por él circulan los electrones, del ánodo (Zn) hacia el cátodo (Cu). El sentido convencional de la corriente eléctrica es el contrario: va del cátodo al ánodo por el circuito externo. Mientras la pila funciona, se observa que la lámina de Zn pierde masa, la de Cu la gana, y la disolución de Cu$^{2+}$ (azulada) se va decolorando. El puente salino puede sustituirse por un simple tabique poroso que separe las disoluciones sin impedir el paso de iones. La fem de esta pila, que se calculará en la próxima lección a partir de potenciales estándar, es de aproximadamente $1{,}10$ V.\n\nFíjate en que las dos semirreacciones intercambian el mismo número de electrones (2 en este caso): es la misma idea de \"moneda de cambio\" entre semirreacciones que ya conoces de la estequiometría redox, aplicada aquí a dos electrodos físicamente separados en vez de a una única mezcla.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-Q07-06-5",
+     "type": "formalisation",
+     "title": "Función del puente salino",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-06-1"
+     ],
+     "objective_ids": [
+      "LO-Q07-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si no existiera ningún tipo de unión entre las dos semiceldas, el electrodo de Zn acumularía carga negativa (electrones que no pueden escapar hacia ningún sitio) y su disolución acumularía carga positiva (por los Zn$^{2+}$ que se van formando); en el otro lado ocurriría lo contrario. Ese desequilibrio de carga frenaría la reacción casi de inmediato.\n\nEl **puente salino** —normalmente un tubo con una disolución de una sal inerte cuyos iones no reaccionen con las especies de las semiceldas\n\n(KCl, KNO$_3$, NH$_4$NO$_3$ o Na$_2$SO$_4$; si hay Ag$^+$ se usa KNO$_3$, porque el Cl$^-$ precipitaría AgCl) retenida con un gel o con algodón en los extremos— soluciona esto permitiendo el paso de iones entre ambas disoluciones **sin mezclarlas**:\n\n- Los **aniones** del puente migran hacia la semicelda del ánodo, compensando el exceso de cationes (Zn$^{2+}$) que se van formando allí.\n- Los **cationes** del puente migran hacia la semicelda del cátodo, compensando el déficit de cationes (Cu$^{2+}$) que se van consumiendo allí.\n\nDe esta manera, ambas disoluciones se mantienen eléctricamente neutras en todo momento y el circuito queda cerrado: los electrones circulan por el cable externo y los iones por el puente salino, dos caminos distintos para una misma corriente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: por dónde van los electrones",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Viajan los electrones por el puente salino?**\n\n> **No**: por el **circuito externo** (el cable). Por el puente salino circulan **iones**, cuya función es mantener la neutralidad eléctrica de cada semicelda a medida que avanza la reacción. Sin puente, la acumulación de carga detendría la pila de inmediato. Confundir las dos vías es el error central del bloque.\n\n**2. ¿Es el ánodo siempre el polo negativo?**\n\n> En una **pila** sí, pero no en una **electrólisis**, donde el ánodo es el positivo. Lo que no cambia nunca es que **la oxidación ocurre en el ánodo** y la reducción en el cátodo, en cualquier dispositivo. Esa es la definición; la polaridad es una consecuencia que depende del tipo de celda.\n\n**3. Regla para no fallar.**\n\n> Identifica primero **dónde se oxida algo**: ese electrodo es el ánodo, por definición. La polaridad, después.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

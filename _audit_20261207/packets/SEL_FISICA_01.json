@@ -1,0 +1,2572 @@
+{
+ "paquete": "SEL_FISICA_01",
+ "area": "SEL_FISICA",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_fisica__ondas.json",
+   "lesson_key": "04_Congelar_una_variable_y(x)_y(t)_y_las_dos_velocidades.json",
+   "title": "Congelar una variable: $y(x)$, $y(t)$ y las dos velocidades",
+   "course_label": "Física 2.º Bachillerato · Ondas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 3 'formalisation' 1543 car, densidad 0.41"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 8 'formalisation' 1967 car, densidad 0.39"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "media",
+     "det": "2 formulas destacadas sin explicar sus simbolos"
+    }
+   ],
+   "prioridad": 16.8,
+   "objectives": [
+    {
+     "id": "LO-04-1",
+     "statement": "Obtener, a partir de $y(x,t)$, la ecuación del MAS de una partícula concreta, identificando su fase inicial $\\xi=-kx+\\varphi$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-20"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-04-2",
+     "statement": "Obtener la forma de la onda en un instante dado y representarla, tabulando fases notables.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-21"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-04-3",
+     "statement": "Explicar qué magnitudes se pueden leer en cada una de las dos gráficas y cuáles no.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-20",
+      "C-OND-21"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-04-4",
+     "statement": "Calcular la velocidad de vibración por derivación respecto del tiempo y su valor máximo $A\\omega$, distinguiéndola de $v=\\lambda f$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-22"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-04-5",
+     "statement": "Obtener la aceleración de vibración $a_y=-\\omega^2 y$ y reconocer en ella la firma del MAS.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-23"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-04-6",
+     "statement": "Convertir una ecuación de seno a coseno y al revés, con el signo de $x$ intacto.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-24"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-04-7",
+     "statement": "Comprobar la plausibilidad física de los datos mediante $2\\pi A/\\lambda = v_{\\max}/v$.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-OND-25"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "L03",
+     "statement": "Saber construir $y(x,t)=A\\,\\mathrm{sen}(\\omega t-kx+\\varphi)$ por retardo, y leer en el signo de $kx$ hacia dónde avanza la onda.",
+     "blocking": true,
+     "why_it_matters": "Esta lección no construye la ecuación: la lee. Sin tenerla escrita y con el signo entendido, no hay nada que congelar."
+    },
+    {
+     "id": "P-OND-03",
+     "statement": "Del MAS: $v=A\\omega\\cos(\\omega t+\\varphi_0)$, $v_{\\max}=A\\omega$ y $a=-\\omega^2 x$.",
+     "blocking": true,
+     "why_it_matters": "La velocidad de vibración de esta lección es literalmente la velocidad del MAS, y la aceleración también. Lo único nuevo es de dónde sale la fase inicial."
+    },
+    {
+     "id": "P-OND-09",
+     "statement": "Derivar $\\mathrm{sen}$ y $\\cos$ con la regla de la cadena.",
+     "blocking": true,
+     "why_it_matters": "Toda la segunda mitad de la lección es una derivada respecto de $t$. Y hay un detalle que decide el resultado: al derivar en $t$, la $x$ es una constante."
+    },
+    {
+     "id": "P-OND-06",
+     "statement": "Radianes, y valores de seno y coseno fuera del primer giro: $\\cos(-\\pi)$, $\\mathrm{sen}(200{,}5\\pi)$.",
+     "blocking": true,
+     "why_it_matters": "Las tablas de fases de esta lección recorren más de una vuelta. Quien solo sepa evaluar en el primer giro no puede rellenarlas."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Forma de la onda (la foto)",
+     "definition": "Gráfica de la elongación frente a la posición en un instante fijo: el estado de vibración de todas las partículas a la vez. En ella se mide $\\lambda$.",
+     "concept_id": "C-OND-21"
+    },
+    {
+     "term": "Película de una partícula",
+     "definition": "Gráfica de la elongación de un punto fijo frente al tiempo. Es la ecuación del MAS de ese punto, y en ella se mide $T$.",
+     "concept_id": "C-OND-20"
+    },
+    {
+     "term": "Fase inicial de una partícula",
+     "definition": "La constante $\\xi=-kx+\\varphi$ que queda al congelar $x$. Es lo único que distingue el MAS de una partícula del de otra de la misma onda.",
+     "concept_id": "C-OND-20"
+    },
+    {
+     "term": "Velocidad de propagación (o de fase)",
+     "definition": "$v=\\lambda f=\\omega/k$. Velocidad a la que avanza el perfil de la onda. Es constante y es una propiedad del medio.",
+     "concept_id": "C-OND-22"
+    },
+    {
+     "term": "Velocidad de vibración (o transversal)",
+     "definition": "$v_y=\\mathrm{d}y/\\mathrm{d}t=A\\omega\\cos(\\cdot)$. Velocidad del MAS de una partícula; varía con el tiempo y su máximo es $A\\omega$.",
+     "concept_id": "C-OND-22"
+    },
+    {
+     "term": "Aceleración de vibración",
+     "definition": "$a_y=-\\omega^2y$. Proporcional a la elongación y de signo opuesto: apunta siempre hacia la posición de equilibrio.",
+     "concept_id": "C-OND-23"
+    },
+    {
+     "term": "Forma cosenoidal",
+     "definition": "Escritura de la onda con coseno: $\\cos\\alpha=\\mathrm{sen}(\\alpha+\\pi/2)$, sin cambiar los signos internos del argumento.",
+     "concept_id": "C-OND-24"
+    },
+    {
+     "term": "Régimen de pequeñas amplitudes",
+     "definition": "Hipótesis implícita de todo el tema: $2\\pi A/\\lambda\\ll1$, es decir, la velocidad máxima de vibración es mucho menor que la de propagación.",
+     "concept_id": "C-OND-25"
+    },
+    {
+     "term": "Lectura por identificación",
+     "definition": "Obtener $A$, $\\omega$, $k$ y $\\varphi$ comparando término a término la ecuación dada con la forma general, sin despejar nada.",
+     "concept_id": "C-OND-20"
+    }
+   ],
+   "summary": {
+    "big_idea": "La ecuación de una onda es una función de dos variables, y casi todo lo que se le pregunta consiste en congelar una de las dos: congela el tiempo y tienes la foto del medio entero; congela el punto y tienes la película de una partícula, que es un movimiento armónico simple.",
+    "key_points": [
+     "**Congelar $x$** deja $y(t)=A\\,\\mathrm{sen}(\\omega t+\\xi)$ con $\\xi=-kx+\\varphi$: el MAS de esa partícula. Todas las partículas tienen la misma $A$ y la misma $\\omega$; solo cambia la fase inicial.",
+     "**Congelar $t$** deja $y(x)=A\\,\\mathrm{sen}(-kx+\\xi')$: la forma instantánea de la onda.",
+     "**Las dos gráficas son sinusoides idénticas** y significan cosas distintas. En la espacial se mide $\\lambda$; en la temporal, $T$. La velocidad, $v=\\lambda/T$, necesita las dos.",
+     "**Velocidad de vibración:** $v_y=\\mathrm{d}y/\\mathrm{d}t=A\\omega\\cos(\\cdot)$, máxima $A\\omega$ al pasar por el equilibrio. No es la velocidad de la onda, que vale $\\lambda f$ y es constante.",
+     "**Aceleración de vibración:** $a_y=-\\omega^2y$, máxima en los extremos y nula en el equilibrio. Es la firma del MAS.",
+     "**Al derivar en $t$, la $x$ es constante:** el término $-kx$ no se deriva, pero tampoco desaparece.",
+     "**De seno a coseno** se resta $\\pi/2$ al argumento completo y no se toca nada más; en particular, **el signo de $x$ sobrevive**, porque es lo que dice hacia dónde va la onda.",
+     "**Test de plausibilidad:** $2\\pi A/\\lambda=v_{y,\\max}/v$ debe ser mucho menor que 1 para que la teoría de pequeñas amplitudes valga."
+    ],
+    "formulas": [
+     "y(a,t)=A\\,\\mathrm{sen}\\,(\\omega t+\\xi),\\qquad \\xi=-ka+\\varphi",
+     "v_y=\\frac{\\mathrm{d}y}{\\mathrm{d}t}=A\\omega\\cos\\,(\\omega t-kx+\\varphi),\\qquad v_{y,\\max}=A\\omega",
+     "a_y=-\\omega^2 y,\\qquad |a_y|_{\\max}=A\\omega^2",
+     "\\mathrm{sen}\\,\\alpha=\\cos\\!\\left(\\alpha-\\frac{\\pi}{2}\\right),\\qquad \\cos\\alpha=\\mathrm{sen}\\!\\left(\\alpha+\\frac{\\pi}{2}\\right)",
+     "\\frac{v_{y,\\max}}{v}=\\frac{2\\pi A}{\\lambda}\\ll 1"
+    ],
+    "what_to_remember_if_nothing_else": "Una sola ecuación y dos cortes. Mira el rótulo del eje antes de medir; al derivar en el tiempo la posición es constante; y la onda y sus partículas tienen velocidades distintas, con nombres distintos."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-04-0",
+     "type": "intuition",
+     "title": "Una ecuación, dos preguntas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-20",
+      "C-OND-21"
+     ],
+     "objective_ids": [
+      "LO-04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ya tienes escrita la ecuación de una onda:\n\n$$\n\ny(x,t)=A\\,\\mathrm{sen}\\,(\\omega t-kx+\\varphi)\n\n$$\n\nFíjate en lo que acabas de escribir. $A$, $\\omega$, $k$ y $\\varphi$ son **cuatro constantes**: no cambian en todo el problema.\n\nLas variables son solo dos, $x$ y $t$. Y ahí está la dificultad y la riqueza de esta lección: una función de dos variables no se puede dibujar en una hoja de papel.\n\nPero sí se puede **cortar**. Y hay exactamente dos cortes útiles, que responden a dos preguntas distintas:\n\n- **«¿Qué está haciendo esta partícula?»** Se fija un valor de $x$ —se elige una partícula del medio— y se deja correr el tiempo. Lo que queda es **la película** de ese punto.\n\n- **«¿Qué forma tiene la cuerda ahora?»** Se fija un valor de $t$ —se elige un instante— y se recorre el medio entero. Lo que queda es **la foto**.\n\nLas dos salen de la misma ecuación y las dos son sinusoides. No son la misma gráfica.\n\nPara que esto no se quede en una idea bonita, toda la lección va a seguir **una sola onda concreta**, la que recorre una cuerda según\n\n$$\n\ny(x,t)=0{,}40\\cos\\,(100t-0{,}5x)\\qquad\\text{(S.I.)}\n\n$$\n\nDe ella vamos a sacar la película de un punto, la foto de un instante, las dos velocidades y la aceleración. Al final de la lección la habrás mirado por los cuatro lados.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-1",
+     "type": "formalisation",
+     "title": "Congelar $x$: la película de una partícula",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-20"
+     ],
+     "objective_ids": [
+      "LO-04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Elige una partícula del medio, la que está en $x=a$. Como $a$ es un número fijo, $ka$ también lo es, y se puede juntar con la fase inicial:\n\n$$\n\ny(a,t)=A\\,\\mathrm{sen}\\,(\\omega t-ka+\\varphi)=A\\,\\mathrm{sen}\\,(\\omega t+\\xi),\\qquad \\boxed{\\;\\xi=-ka+\\varphi\\;}\n\n$$\n\nCompara esa expresión con la del MAS que ya conoces, $x(t)=A\\,\\mathrm{sen}(\\omega t+\\varphi_0)$. **Son la misma ecuación.** Y eso significa algo muy concreto:\n\n> Cada partícula del medio hace un movimiento armónico simple con la **misma** amplitud $A$ y la **misma** frecuencia angular $\\omega$. Lo único que cambia de una partícula a otra es **la fase inicial**.\n\nCambiar de punto del medio es cambiar de fase inicial, nada más.\n\nDe aquí sale, sin ningún trabajo adicional, todo lo que verás en la próxima lección sobre puntos en fase y en oposición.\n\n**En nuestra onda.** Para la partícula situada en $x=0{,}20$ m:\n\n$$\n\ny(0{,}20\\,;t)=0{,}40\\cos\\,(100t-0{,}5\\cdot0{,}20)=0{,}40\\cos\\,(100t-0{,}1)\n\n$$\n\nSu fase inicial es $\\xi=-0{,}1$ rad. Es un MAS de amplitud $0{,}40$ m y $\\omega=100$ rad·s⁻¹, es decir, de periodo $T=2\\pi/100=0{,}0628$ s.\n\nEn esa gráfica **se mide $T$, y se mide en segundos.**",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-2",
+     "type": "formalisation",
+     "title": "Congelar $t$: la foto de la cuerda entera",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-21"
+     ],
+     "objective_ids": [
+      "LO-04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ahora al contrario: elige un instante, $t=b$. Entonces $\\omega b$ es un número fijo y vuelve a absorberse en la fase:\n\n$$\n\ny(x,b)=A\\,\\mathrm{sen}\\,(\\omega b-kx+\\varphi)=A\\,\\mathrm{sen}\\,(-kx+\\xi'),\\qquad \\xi'=\\omega b+\\varphi\n\n$$\n\nLo que queda es el **estado de vibración de todas las partículas a la vez**: la forma que tiene la cuerda en ese momento. Es, literalmente, una fotografía instantánea de la onda.\n\n**En nuestra onda**, al cabo de medio periodo. Primero $T/2$:\n\n$$\n\nT=\\frac{2\\pi}{\\omega}=\\frac{2\\pi}{100}=0{,}0628\\ \\mathrm{s}\\quad\\Longrightarrow\\quad \\frac T2=0{,}0314\\ \\mathrm{s}=\\frac{\\pi}{100}\\ \\mathrm{s}\n\n$$\n\ny sustituyendo ese instante:\n\n$$\n\ny\\!\\left(x,\\frac T2\\right)=0{,}40\\cos\\!\\left(100\\cdot\\frac{\\pi}{100}-0{,}5x\\right)=0{,}40\\cos\\,(\\pi-0{,}5x)\n\n$$\n\nEn esa gráfica el eje horizontal está **en metros** y lo que se repite es la longitud de onda:\n\n$$\n\n\\lambda=\\frac{2\\pi}{k}=\\frac{2\\pi}{0{,}5}=4\\pi=12{,}6\\ \\mathrm{m}\n\n$$\n\n**Y aquí está el puente.** Con $\\lambda$ de la foto y $T$ de la película:\n\n$$\n\nv=\\frac{\\lambda}{T}=\\frac{12{,}57}{0{,}0628}=200\\ \\mathrm{m\\,s^{-1}}\n\n$$\n\nque es el mismo valor que da el atajo $v=\\omega/k=100/0{,}5=200$ m·s⁻¹.\n\nAñade a tu repertorio el método de tabulación: elige fases notables ($0$, $\\pi/2$, $\\pi$, $3\\pi/2$, $2\\pi$) y despeja $x$ (o $t$) en cada una para obtener unos pocos puntos de la gráfica sin tabular al azar.\n\nLas dos vías de calcular $v$ coinciden, y conviene usarlas siempre las dos: es la comprobación más rápida que existe de que se han identificado bien $\\omega$ y $k$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-3",
+     "type": "worked_rule",
+     "title": "Qué se lee en cada gráfica, y qué no",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-20",
+      "C-OND-21"
+     ],
+     "objective_ids": [
+      "LO-04-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Las dos gráficas de abajo son de **la misma onda**, la nuestra. Tienen la **misma forma**. Y **no son la misma gráfica**.\n\n| | **La FOTO** · se congela $t$ | **La PELÍCULA** · se congela $x$ |\n|---|---|---|\n| Qué muestra | La cuerda **entera** en un instante | **Una** partícula a lo largo del tiempo |\n| Eje horizontal | $x$ (m) | $t$ (s) |\n| Lo que se repite | $\\lambda=12{,}6$ m | $T=0{,}0628$ s |\n| Radianes por unidad | $k=2\\pi/\\lambda$ (rad·m⁻¹) | $\\omega=2\\pi/T$ (rad·s⁻¹) |\n| La función que queda | $y=A\\,\\mathrm{sen}(-kx+\\xi')$ | $y=A\\,\\mathrm{sen}(\\omega t+\\xi)$ — **es un MAS** |\n| En ella se mide… | $\\lambda$ y $A$ | $T$ y $A$ |\n| **Lo que NO se puede leer** | **$T$ ni $f$** | **$\\lambda$ ni $v$** |\n\n**El hábito más rentable de toda la unidad cabe en una frase: mira el rótulo del eje horizontal antes de medir nada.** Si está en metros, lo que se repite es $\\lambda$.\n\nSi está en segundos, es $T$. Es lo único que distingue las dos figuras, y confundirlas no es equivocarse en una cuenta: es equivocarse en qué es una onda.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-04-4",
+     "type": "derivation",
+     "title": "Velocidad de vibración: derivar respecto del tiempo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-22"
+     ],
+     "objective_ids": [
+      "LO-04-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La elongación $y$ de una partícula cambia con el tiempo, así que esa partícula tiene velocidad. Y como su movimiento es un MAS, su velocidad es la del MAS.\n\n**Antes de derivar, lo que decide el resultado:** se está mirando **una** partícula, la de abscisa $x$. Esa $x$ es un **número fijo**.\n\nAl derivar respecto de $t$, el término $-kx$ es una constante dentro del argumento: no se deriva y no desaparece.\n\n$$\n\nv_y=\\frac{\\mathrm{d}y}{\\mathrm{d}t}=\\frac{\\mathrm{d}}{\\mathrm{d}t}\\Big[A\\,\\mathrm{sen}(\\omega t-kx+\\varphi)\\Big]=A\\omega\\cos\\,(\\omega t-kx+\\varphi)\n\n$$\n\nEl coseno vale como máximo $1$ en valor absoluto, de modo que\n\n$$\n\n\\boxed{\\;v_{y,\\max}=A\\omega\\;}\n\n$$\n\ny ese máximo se alcanza cuando el coseno vale $\\pm1$, es decir cuando el seno vale $0$: **al pasar la partícula por su posición de equilibrio.** Es el mismo resultado del MAS, y por la misma razón.\n\n**En nuestra onda**, con $y=0{,}40\\cos(100t-0{,}5x)$:\n\n$$\n\nv_y=\\frac{\\mathrm{d}y}{\\mathrm{d}t}=-0{,}40\\cdot100\\,\\mathrm{sen}\\,(100t-0{,}5x)=-40\\,\\mathrm{sen}\\,(100t-0{,}5x)\n\n$$\n\n$$\n\nv_{y,\\max}=A\\omega=0{,}40\\cdot100=40\\ \\mathrm{m\\,s^{-1}}\n\n$$\n\nLa figura muestra las tres gráficas de **una sola partícula** —elongación, velocidad y aceleración— dibujadas sobre el mismo eje de tiempos.\n\nLo que hay que ver en ella es que cada una va adelantada un cuarto de periodo respecto de la anterior: donde la elongación es máxima la velocidad es cero, y al revés.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-04-5",
+     "type": "formalisation",
+     "title": "Aceleración de vibración: $a_y=-\\omega^2 y$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-23"
+     ],
+     "objective_ids": [
+      "LO-04-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Deriva otra vez, con la misma precaución: la $x$ sigue siendo constante.\n\n$$\n\na_y=\\frac{\\mathrm{d}v_y}{\\mathrm{d}t}=\\frac{\\mathrm{d}}{\\mathrm{d}t}\\Big[A\\omega\\cos\\,(\\omega t-kx+\\varphi)\\Big]=-A\\omega^2\\,\\mathrm{sen}\\,(\\omega t-kx+\\varphi)\n\n$$\n\nY ahora mira el paréntesis: $A\\,\\mathrm{sen}(\\omega t-kx+\\varphi)$ **es $y$**. Por tanto\n\n$$\n\n\\boxed{\\;a_y=-\\omega^2 y\\;}\\qquad\\text{y}\\qquad |a_y|_{\\max}=A\\omega^2\n\n$$\n\nEsa relación no es un resultado nuevo de ondas: es **la firma del movimiento armónico simple**, la misma que ya conocías.\n\nReconocerla aquí es la confirmación de que cada punto del medio hace un MAS y nada más.\n\nDos lecturas que conviene tener a mano:\n\n- El **signo menos** dice que la aceleración apunta siempre **hacia la posición de equilibrio**. Es lo que hace que la partícula vuelva.\n\n- La aceleración es **máxima donde la elongación es máxima** (en los extremos) y **nula al pasar por el equilibrio**, justo al contrario que la velocidad.\n\n**En nuestra onda:** $a_y=-100^2\\,y=-10\\,000\\,y$. Para la partícula de $x=0{,}20$ m en $t=0{,}500$ s, donde veremos que $y=0{,}374$ m, sale $a_y=-10\\,000\\cdot0{,}374=-3{,}74\\cdot10^3$ m·s⁻².",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-6",
+     "type": "caveat",
+     "title": "Las dos velocidades no se llaman igual",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-22"
+     ],
+     "objective_ids": [
+      "LO-04-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Esta es la confusión que más problemas arruina de toda la unidad, y conviene cortarla aquí con notación, no con buena voluntad.\n\n| Magnitud | Expresión | Qué es | ¿Cambia con el tiempo? |\n|---|---|---|---|\n| **Velocidad de propagación** (o **de fase**) $v$ | $v=\\lambda f=\\dfrac{\\omega}{k}$ | La velocidad a la que **avanza el perfil** | **No.** Es constante; es una propiedad del medio |\n| **Velocidad de vibración** (en una onda transversal, también velocidad transversal) $v_y$ |<br><br>$v_y=\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=A\\omega\\cos(\\cdot)$ | La velocidad del **MAS de una partícula** | **Sí**, a cada instante.<br><br>Su máximo es $A\\omega$ |\n\n**En nuestra onda son $200$ m·s⁻¹ y, como máximo, $40$ m·s⁻¹.** Dos números distintos que responden a dos preguntas distintas.\n\nEn algunos textos verás «velocidad de fase» usada para la segunda, y a veces incluso el mismo símbolo $v$ para las dos.\n\nNo lo hagas, y no lo aceptes: **velocidad de fase es la de propagación**, la que vale $\\lambda f$.\n\nLa de las partículas se llama de vibración o transversal, se escribe $v_y$, y no se llama de fase nunca.\n\n**Cómo no caer.** Ante un enunciado que diga «la velocidad», pregúntate antes de calcular: ¿me están preguntando con qué rapidez **avanza la onda**, o con qué rapidez **se mueve un punto**? Si te dan o piden un único valor de «la velocidad» de la onda, sin «máxima» ni instante, es la de propagación.\n\nSi dice «velocidad máxima» o «en el instante $t$», es la de vibración, porque la de propagación es constante y no tiene máximo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-7",
+     "type": "formalisation",
+     "title": "De seno a coseno sin tocar el signo de $x$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-24"
+     ],
+     "objective_ids": [
+      "LO-04-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Unas veces la ecuación viene con seno y otras con coseno. Pasar de una a otra es inmediato con la identidad\n\n$$\n\n\\mathrm{sen}\\,\\alpha=\\cos\\!\\left(\\alpha-\\frac{\\pi}{2}\\right)\n\n$$\n\ny conviene leer despacio lo que esa identidad hace: **le resta $\\pi/2$ al argumento completo, y no toca nada más.** El argumento entra tal cual y sale tal cual, solo con $\\pi/2$ menos.\n\nDos ejemplos, con el argumento marcado:\n\n$$\n\nA\\,\\mathrm{sen}\\,(\\omega t-kx+\\varphi)=A\\cos\\,(\\omega t-kx+\\varphi-\\tfrac{\\pi}{2})\n\n$$\n\n$$\n\nA\\,\\mathrm{sen}\\,(\\omega t+kx+\\varphi)=A\\cos\\,(\\omega t+kx+\\varphi-\\tfrac{\\pi}{2})\n\n$$\n\nEn el primero el signo de $kx$ es menos antes y después. En el segundo es más antes y después.\n\n**El signo de $x$ sobrevive a la conversión**, y tiene que sobrevivir: ese signo dice hacia dónde va la onda, y una identidad trigonométrica no puede dar la vuelta a una onda.\n\n> **Cuidado, porque este es un error que circula.** Puedes encontrar escrito algo como\n\n>\n\n$$\n\nA\\,\\mathrm{sen}\\!\\left(2\\pi\\!\\left[\\frac tT+\\frac x\\lambda\\right]+\\varphi\\right)=A\\cos\\!\\left(2\\pi\\!\\left[\\frac tT-\\frac x\\lambda\\right]+\\varphi-\\frac{\\pi}{2}\\right)\n\n$$\n\n> y **es falso**: el signo de $x/\\lambda$ ha cambiado de más a menos por el camino. El miembro de la izquierda describe una onda que avanza hacia $-x$ y el de la derecha, una que avanza hacia $+x$. No son la misma onda: van en sentidos opuestos. Lo correcto es conservar el signo:\n\n>\n\n$$\n\nA\\,\\mathrm{sen}\\!\\left(2\\pi\\!\\left[\\frac tT+\\frac x\\lambda\\right]+\\varphi\\right)=A\\cos\\!\\left(2\\pi\\!\\left[\\frac tT+\\frac x\\lambda\\right]+\\varphi-\\frac{\\pi}{2}\\right)\n\n$$\n\n**Y en sentido contrario**, de coseno a seno, se usa $\\cos\\alpha=\\mathrm{sen}(\\alpha+\\pi/2)$, con la misma regla: se suma $\\pi/2$ al argumento y no se toca nada más.\n\nNuestra onda, por ejemplo:\n\n$$\n\ny=0{,}40\\cos\\,(100t-0{,}5x)=0{,}40\\,\\mathrm{sen}\\,(100t-0{,}5x+\\tfrac{\\pi}{2})\n\n$$\n\nSigno menos antes, signo menos después: avanza hacia $+x$ en las dos escrituras, como debe ser.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-9",
+     "type": "self_explanation",
+     "title": "Compruébate antes de seguir",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-20",
+      "C-OND-21",
+      "C-OND-22",
+      "C-OND-24"
+     ],
+     "objective_ids": [
+      "LO-04-3",
+      "LO-04-4",
+      "LO-04-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cierra los apuntes y responde en voz alta. Si alguna se atasca, el apartado que la cubre está arriba.\n\n1. Te dan una gráfica sinusoidal. ¿Qué es lo primero que miras, antes de medir cualquier cosa?\n\n2. ¿Qué tienen en común el MAS de la partícula $x=1$ m y el de la partícula $x=7$ m de la misma onda? ¿Y en qué se diferencian?\n\n3. Al derivar $y(x,t)$ respecto del tiempo, ¿por qué no desaparece el término $-kx$?\n\n4. ¿Por qué $v_{\\max}=A\\omega$ se alcanza en el equilibrio y no en los extremos?\n\n5. ¿Qué parte de la ecuación cambia al pasar de seno a coseno, y qué parte no puede cambiar bajo ningún concepto?\n\n6. Si te dicen «la velocidad de esta onda es 300 m·s⁻¹», ¿de qué velocidad te están hablando y cómo lo sabes?",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-04-8",
+     "type": "connection",
+     "title": "Un test de dos segundos: $2\\pi A/\\lambda$",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OND-25"
+     ],
+     "objective_ids": [
+      "LO-04-7"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nYa tienes las dos velocidades. Divídelas:\n\n$$\n\n\\frac{v_{y,\\max}}{v}=\\frac{A\\omega}{\\lambda f}=\\frac{A\\cdot 2\\pi f}{\\lambda f}=\\frac{2\\pi A}{\\lambda}\n\n$$\n\nEl resultado es un número **sin unidades** que compara lo deprisa que vibra un punto con lo deprisa que avanza la onda, y que solo depende de la relación entre la amplitud y la longitud de onda.\n\nTodo el formalismo de esta unidad supone, sin decirlo, que las ondas son **de pequeña amplitud**: que la cuerda se aparta poco de la línea recta. Eso se traduce en\n\n$$\n\n\\frac{2\\pi A}{\\lambda}\\ll 1\n\n$$\n\n**En nuestra onda:** $2\\pi\\cdot0{,}40/12{,}57=0{,}20$. La partícula vibra cinco veces más despacio de lo que avanza la onda. Los datos son perfectamente razonables.\n\nPero no siempre lo son. Conviene calcular ese cociente ante cualquier conjunto de datos, porque **detecta en dos segundos un enunciado con números físicamente imposibles**,\n\ny los hay: con $A=25$ m y $\\lambda=2$ m sale $78{,}5$, es decir, una cuerda cuyos puntos se moverían ochenta veces más rápido de lo que la onda avanza, lo cual no describe ninguna cuerda.\n\nEl problema sigue siendo un buen ejercicio de álgebra; simplemente no es una onda.\n\n> Cuando el cociente sale grande, el enunciado no se arregla solo: hay que decirlo. Calcularlo y comentarlo es parte de resolver bien el problema.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__campo_gravitatorio.json",
+   "lesson_key": "10_Momento_angular_y_leyes_de_Kepler.json",
+   "title": "Momento angular y leyes de Kepler",
+   "course_label": "Física · 2.º Bachillerato · Campo gravitatorio",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.02→0.36"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 5 'worked_rule' 1049 car, densidad 0.44"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 6→7 (coh 0.041)"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-MK10-1",
+     "statement": "Definir el momento angular de una partícula respecto a un punto y explicar por qué se conserva bajo una fuerza central.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MK50"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MK10-2",
+     "statement": "Enunciar y explicar las tres leyes de Kepler, relacionándolas con la ley de gravitación de Newton.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MK51"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MK10-3",
+     "statement": "Aplicar la tercera ley de Kepler ($T^2 \\propto a^3$) para calcular periodos orbitales y radios de órbitas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MK52"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MK10-4",
+     "statement": "Calcular la velocidad orbital de un satélite en órbita circular y relacionarla con la conservación del momento angular.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MK50",
+      "C-MK52"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MK-50",
+     "statement": "Conocer la ley de gravitación universal: $F = G\\frac{Mm}{r^2}$.",
+     "blocking": true,
+     "why_it_matters": "Las leyes de Kepler son consecuencia directa de la ley de Newton; sin ella, la tercera ley es solo una receta empírica."
+    },
+    {
+     "id": "P-MK-51",
+     "statement": "Saber que la fuerza centrípeta en una trayectoria circular es $F_c = mv^2/r$.",
+     "blocking": true,
+     "why_it_matters": "La deducción de la velocidad orbital iguala la fuerza gravitatoria a la centrípeta."
+    },
+    {
+     "id": "P-MK-52",
+     "statement": "Manejar el producto vectorial $\\vec{a} \\times \\vec{b}$ a nivel básico (dirección perpendicular al plano de los vectores, regla de la mano derecha).",
+     "blocking": false,
+     "why_it_matters": "El momento angular se define como $\\vec{L} = \\vec{r} \\times \\vec{p}$, lo que requiere al menos la intuición del producto vectorial."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Momento angular",
+     "definition": "$\\vec{L} = \\vec{r} \\times m\\vec{v}$; magnitud vectorial que se conserva bajo fuerzas centrales.",
+     "concept_id": "C-MK50"
+    },
+    {
+     "term": "Leyes de Kepler",
+     "definition": "Tres leyes empíricas del movimiento planetario: órbitas elípticas, áreas iguales en tiempos iguales, y $T^2 \\propto a^3$.",
+     "concept_id": "C-MK51"
+    },
+    {
+     "term": "Órbita geoestacionaria",
+     "definition": "Órbita circular ecuatorial con $T = 24$ h; el satélite permanece sobre el mismo punto de la Tierra.",
+     "concept_id": "C-MK52"
+    },
+    {
+     "term": "Velocidad orbital",
+     "definition": "$v = \\sqrt{GM/r}$; velocidad de un satélite en órbita circular de radio $r$.",
+     "concept_id": "C-MK52"
+    }
+   ],
+   "summary": {
+    "big_idea": "El momento angular se conserva bajo fuerzas centrales como la gravedad, lo que explica las tres leyes de Kepler; la tercera ley ($T^2 = 4\\pi^2 a^3/(GM)$) permite calcular órbitas y periodos.",
+    "key_points": [
+     "$\\vec{L} = \\vec{r} \\times m\\vec{v}$; se conserva si la fuerza es central.",
+     "2.ª ley de Kepler = conservación de $\\vec{L}$.",
+     "3.ª ley: $T^2 = \\frac{4\\pi^2}{GM}a^3$.",
+     "Velocidad orbital: $v = \\sqrt{GM/r}$ (no depende de $m$).",
+     "Radio orbital $r = R_T + h$ (¡no confundir con $h$!).",
+     "La forma de proporción solo vale para objetos alrededor del mismo cuerpo central."
+    ],
+    "formulas": [
+     "\\vec{L} = \\vec{r} \\times m\\vec{v}",
+     "T^2 = \\frac{4\\pi^2}{GM}a^3",
+     "v = \\sqrt{\\frac{GM}{r}}"
+    ],
+    "what_to_remember_if_nothing_else": "$T^2 \\propto r^3$ (3.ª ley); $v = \\sqrt{GM/r}$ (velocidad orbital); $r = R_T + h$ (¡no olvidar!); $\\vec{L}$ se conserva porque la gravedad es central."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MK10-0",
+     "type": "intuition",
+     "title": "El patinador, el planeta y la peonza",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MK50"
+     ],
+     "objective_ids": [
+      "LO-MK10-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Una patinadora gira con los brazos extendidos y, al recogerlos, gira más rápido. No ha aplicado ningún momento externo: lo que se conserva es el [[blue:momento angular]]. Este mismo principio gobierna las órbitas planetarias.\n\nUn planeta en órbita elíptica no va siempre a la misma velocidad: acelera al acercarse al Sol y frena al alejarse. ¿Por qué? Porque su momento angular se conserva. Al reducirse la distancia $r$, la velocidad $v$ debe aumentar para mantener $L = mvr$ constante (en la aproximación de movimiento circular; la expresión exacta usa el componente perpendicular de la velocidad). Kepler descubrió este comportamiento empíricamente en 1609 (su segunda ley), pero la explicación profunda tuvo que esperar a Newton y al concepto de momento angular.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MK10-1",
+     "type": "formalisation",
+     "title": "Momento angular: definición y conservación",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MK50"
+     ],
+     "objective_ids": [
+      "LO-MK10-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El **momento angular** de una partícula de masa $m$ respecto a un punto $O$ se define como:\n\n$$\\vec{L} = \\vec{r} \\times \\vec{p} = \\vec{r} \\times (m\\vec{v})$$\n\ndonde $\\vec{r}$ es el vector de posición de la partícula respecto a $O$ y $\\vec{p} = m\\vec{v}$ su momento lineal.\n\nSu módulo es:\n\n$$L = m v r \\sin\\alpha$$\n\ndonde $\\alpha$ es el ángulo entre $\\vec{r}$ y $\\vec{v}$. En una órbita circular, $\\alpha = 90°$ y $L = mvr$.\n\n**Conservación:** la variación temporal del momento angular es:\n\n$$\\frac{d\\vec{L}}{dt} = \\vec{r} \\times \\vec{F}$$\n\nSi la fuerza $\\vec{F}$ es siempre **paralela** a $\\vec{r}$ (fuerza central, como la gravitación), entonces $\\vec{r} \\times \\vec{F} = \\vec{0}$ y:\n\n$$\\boxed{\\frac{d\\vec{L}}{dt} = \\vec{0} \\quad \\Rightarrow \\quad \\vec{L} = \\text{constante}}$$\n\n**Consecuencias:**\n1. La dirección de $\\vec{L}$ es constante → la órbita es **plana** (siempre en el mismo plano).\n2. El módulo de $\\vec{L}$ es constante → cuando $r$ disminuye, $v$ aumenta (y viceversa).\n\nEsto último es exactamente la **segunda ley de Kepler**, que ahora tiene fundamento físico.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MK10-2",
+     "type": "formalisation",
+     "title": "Las tres leyes de Kepler",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MK51",
+      "C-MK52"
+     ],
+     "objective_ids": [
+      "LO-MK10-2",
+      "LO-MK10-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Johannes Kepler enunció tres leyes empíricas del movimiento planetario (1609–1619) a partir de los datos de observación de Tycho Brahe:\n\n**1.ª ley (de las órbitas):** Los planetas se mueven en **elipses** con el Sol en uno de los focos.\n\nUna elipse se caracteriza por su semieje mayor $a$ y su excentricidad $e$ ($0 \\leq e < 1$; $e = 0$ es una circunferencia). La distancia al Sol varía entre $r_{\\text{min}} = a(1-e)$ (perihelio) y $r_{\\text{max}} = a(1+e)$ (afelio).\n\n**2.ª ley (de las áreas):** El radio vector que une el Sol con el planeta barre **áreas iguales en tiempos iguales**.\n\nMatemáticamente: $\\frac{dA}{dt} = \\frac{L}{2m} = \\text{constante}$, donde $L$ es el momento angular (constante, como acabamos de demostrar). Esta ley equivale a la conservación del momento angular.\n\n**3.ª ley (de los periodos):** El cuadrado del periodo orbital es proporcional al cubo del semieje mayor:\n\n$$\\boxed{T^2 = \\frac{4\\pi^2}{GM}\\,a^3}$$\n\ndonde $M$ es la masa del cuerpo central (el Sol, para los planetas). Para dos planetas (o satélites) que orbitan el mismo cuerpo:\n\n$$\\frac{T_1^2}{T_2^2} = \\frac{a_1^3}{a_2^3}$$\n\n**Deducción para órbitas circulares** ($a = r$): igualando la fuerza gravitatoria con la centrípeta:\n\n$$G\\frac{Mm}{r^2} = \\frac{mv^2}{r} = \\frac{m(2\\pi r/T)^2}{r} = \\frac{4\\pi^2 mr}{T^2}$$\n\nDespejando: $T^2 = \\frac{4\\pi^2}{GM}r^3$. La constante $\\frac{4\\pi^2}{GM}$ es la misma para todos los objetos que orbiten $M$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MK10-3",
+     "type": "procedure",
+     "title": "Velocidad orbital y órbitas circulares",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MK52"
+     ],
+     "objective_ids": [
+      "LO-MK10-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para un satélite de masa $m$ en órbita circular de radio $r$ alrededor de un cuerpo de masa $M$:\n\nIgualando gravedad y centrípeta:\n$$G\\frac{Mm}{r^2} = \\frac{mv^2}{r}$$\n\nSimplificando $m$ y un $r$:\n$$v = \\sqrt{\\frac{GM}{r}}$$\n\n**Observaciones clave:**\n- La velocidad orbital **no depende de la masa del satélite** $m$, solo de $M$ y $r$.\n- A mayor radio, menor velocidad: un satélite lejano va más lento.\n- El periodo es $T = 2\\pi r/v = 2\\pi\\sqrt{\\frac{r^3}{GM}}$, que es la tercera ley de Kepler.\n\n**Órbita geoestacionaria:** un satélite con $T = 24$ h (86400 s) que orbite en el plano del ecuador permanece siempre sobre el mismo punto de la Tierra. De la tercera ley se obtiene $r \\approx 42\\,164$ km (unos 35\\,786 km sobre la superficie). Estos satélites se usan para telecomunicaciones.\n\n**Velocidad de escape** (para comparar): $v_{\\text{esc}} = \\sqrt{\\frac{2GM}{r}} = v_{\\text{orb}} \\sqrt{2}$. Un objeto lanzado a la velocidad de escape desde la superficie escapa del campo gravitatorio sin retorno.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MK10-4",
+     "type": "worked_rule",
+     "title": "Cómo resolver problemas de Kepler y órbitas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MK51",
+      "C-MK52"
+     ],
+     "objective_ids": [
+      "LO-MK10-3",
+      "LO-MK10-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La mayoría de problemas de PAU sobre este tema se resuelven con estas herramientas:\n\n**(1)** Si piden el periodo a partir del radio (o viceversa): tercera ley de Kepler.\n$$T^2 = \\frac{4\\pi^2}{GM}r^3 \\quad \\Rightarrow \\quad r = \\left(\\frac{GMT^2}{4\\pi^2}\\right)^{1/3}$$\n\n**(2)** Si comparan dos órbitas alrededor del mismo cuerpo: usar la forma de proporción.\n$$\\frac{T_1^2}{T_2^2} = \\frac{r_1^3}{r_2^3}$$\n\n**(3)** Si piden la velocidad orbital: $v = \\sqrt{GM/r}$.\n\n**(4)** Si piden la órbita geoestacionaria: $T = 86\\,400$ s y despejar $r$.\n\n**(5)** Si piden demostrar la segunda ley de Kepler: partir de $\\vec{L} = $ constante (fuerza central) y mostrar que $dA/dt = L/(2m) = $ constante.\n\n**Datos que suelen dar (o que conviene tener en mente):**\n- $G = 6{,}674 \\times 10^{-11}$ N·m²/kg²\n- $M_{\\text{Tierra}} = 5{,}972 \\times 10^{24}$ kg\n- $R_{\\text{Tierra}} = 6{,}371 \\times 10^6$ m\n- $M_{\\text{Sol}} = 1{,}989 \\times 10^{30}$ kg\n- $r_{\\text{Tierra-Sol}} = 1{,}496 \\times 10^{11}$ m\n- $T_{\\text{Tierra}} = 365{,}25$ días = $3{,}156 \\times 10^7$ s",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MK10-5",
+     "type": "caveat",
+     "title": "Trampas habituales: radio vs. altura y unidades",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MK52"
+     ],
+     "objective_ids": [
+      "LO-MK10-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "**Error nº 1: confundir altura con radio orbital.** Si un satélite orbita a una «altura $h$ sobre la superficie terrestre», su radio orbital es $r = R_T + h$, no $h$. Este error cambia el resultado por un orden de magnitud.\n\n**Error nº 2: unidades.** La tercera ley con la constante $4\\pi^2/(GM)$ requiere unidades del SI: $r$ en metros, $T$ en segundos. Si se usa la forma de proporción ($T_1^2/T_2^2 = r_1^3/r_2^3$), las unidades se cancelan y se pueden usar km y días.\n\n**Error nº 3: olvidar que la tercera ley se refiere al semieje mayor $a$, no al radio.** En órbitas circulares, $a = r$, así que no importa. Pero si la órbita es elíptica, hay que usar $a$, no el perihelio ni el afelio.\n\n**Error nº 4: aplicar la tercera ley comparando objetos que orbitan cuerpos distintos.** La constante $4\\pi^2/(GM)$ es diferente para el Sol y para la Tierra. No se puede comparar un satélite terrestre con un planeta alrededor del Sol usando la misma proporción.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MK10-6",
+     "type": "intuition",
+     "title": "De Kepler a Newton y vuelta: historia y lógica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MK51"
+     ],
+     "objective_ids": [
+      "LO-MK10-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La relación entre Kepler y Newton es uno de los momentos más bellos de la historia de la ciencia:\n\n1. **Kepler (1609–1619):** Usando los datos de Tycho Brahe, descubrió las tres leyes **empíricamente**. No sabía *por qué* funcionaban.\n\n2. **Newton (1687):** Demostró que las tres leyes de Kepler son **consecuencia** de su ley de gravitación universal ($F \\propto 1/r^2$) y de las leyes del movimiento:\n   - 1.ª ley → una fuerza $\\propto 1/r^2$ produce órbitas cónicas (elipses, parábolas, hipérbolas).\n   - 2.ª ley → la fuerza es central, luego $\\vec{L}$ se conserva.\n   - 3.ª ley → consecuencia directa de $F = GMm/r^2$ y la dinámica circular/elíptica.\n\n3. **La vuelta:** las leyes de Kepler, a su vez, proporcionan la **evidencia observacional** de que la gravedad es $\\propto 1/r^2$ y no otra potencia.\n\nEn PAU, a menudo piden «deducir la 3.ª ley de Kepler a partir de la ley de gravitación de Newton» para órbitas circulares. Es la demostración que hemos visto en el bloque anterior.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__relatividad.json",
+   "lesson_key": "06_Por_qué_nada_con_masa_alcanza_la_velocidad_c.json",
+   "title": "Por qué nada con masa alcanza la velocidad $c$",
+   "course_label": "Física 2.º Bachillerato · Física relativista",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→derivation) densidad 0.10→0.44"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 2 'derivation' 1047 car, densidad 0.44"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "2 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.046), bloque 7→8 (coh 0.042)"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-06-1",
+     "statement": "Deducir $E=\\gamma mc^{2}$ sustituyendo $p=vE/c^{2}$ en la relación fundamental, siguiendo el álgebra paso a paso.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-REL-30"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-2",
+     "statement": "Escribir la energía cinética relativista como $E_{c}=E-E_{0}=(\\gamma-1)mc^{2}$ y aplicarla numéricamente.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REL-31"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-3",
+     "statement": "Deducir y aplicar $p=\\gamma m v$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REL-32"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-4",
+     "statement": "Argumentar, a partir de que $E$ y $p$ tienden a infinito cuando $v$ tiende a $c$, que ninguna partícula con masa puede alcanzar la velocidad de la luz.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-REL-23",
+      "C-REL-30"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-5",
+     "statement": "Demostrar que una partícula que viaje a $c$ debe tener masa nula, y explicar el recíproco: una partícula sin masa no puede ir a ninguna otra velocidad.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-REL-34"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-6",
+     "statement": "Explicar por qué la masa es un invariante y por qué se abandona el concepto de masa relativista.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-REL-33"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-7",
+     "statement": "Comprobar que para $v\\ll c$ se recuperan $E_{c}=\\frac{1}{2}mv^{2}$ y $p=mv$, y enunciar que la mecánica de Newton no es un error sino un caso particular contenido en la relativista.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-REL-35"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-8",
+     "statement": "Comparar numéricamente $\\frac{1}{2}mv^{2}$ con $(\\gamma-1)mc^{2}$ y decir a partir de qué velocidad la diferencia es inaceptable.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-REL-35",
+      "C-REL-31"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "C-REL-24",
+     "statement": "Manejar la relación fundamental $E^{2}=(mc^{2})^{2}+(pc)^{2}$ y la segunda ecuación $p=vE/c^{2}$, ambas de la lección anterior.",
+     "blocking": true,
+     "why_it_matters": "Las tres fórmulas de esta lección salen de combinar esas dos. Sin ellas no hay nada que deducir, solo tres resultados que memorizar."
+    },
+    {
+     "id": "C-REL-26",
+     "statement": "Saber que $E_{0}=mc^{2}$ es la energía medida en el sistema donde la partícula está en reposo.",
+     "blocking": true,
+     "why_it_matters": "La energía cinética relativista se define como $E-E_{0}$: es la diferencia entre lo que mide quien ve pasar la partícula y lo que mediría quien viajase con ella."
+    },
+    {
+     "id": "P-REL-05",
+     "statement": "Recordar la energía cinética clásica $E_{c}=\\frac{1}{2}mv^{2}$ y saber usarla.",
+     "blocking": true,
+     "why_it_matters": "Media lección consiste en contrastarla con la expresión relativista. Hay que tenerla a mano para poder ver dónde coinciden y dónde se separan."
+    },
+    {
+     "id": "P-REL-06",
+     "statement": "Recordar el momento lineal clásico $p=m v$.",
+     "blocking": true,
+     "why_it_matters": "Es el término que hay que corregir, y el caso lento debe devolverlo intacto: esa comprobación es lo que hace creíble la fórmula nueva."
+    },
+    {
+     "id": "P-REL-07",
+     "statement": "Saber qué predice $F=ma$ para un cuerpo libre sometido a una fuerza constante durante mucho tiempo.",
+     "blocking": true,
+     "why_it_matters": "Es el punto de partida de la lección: Newton no pone ningún límite a la velocidad, y esta lección explica por qué la realidad sí lo pone."
+    },
+    {
+     "id": "P-REL-13",
+     "statement": "Saber que el fotón tiene masa nula y, sin embargo, momento lineal no nulo.",
+     "blocking": false,
+     "why_it_matters": "Solo hace falta para la última parte de la lección. Si no se ha estudiado el fotón, puede tomarse como dato: es una partícula de masa cero que transporta energía."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Factor de Lorentz ($\\gamma$)",
+     "definition": "Cantidad $\\gamma=1/\\sqrt{1-v^{2}/c^{2}}$, siempre mayor o igual que 1, que mide cuánto se apartan las predicciones relativistas de las clásicas.",
+     "concept_id": "C-REL-30"
+    },
+    {
+     "term": "Energía total",
+     "definition": "Energía de una partícula medida por un observador respecto del cual se mueve con velocidad $v$: $E=\\gamma mc^{2}$. Incluye la energía en reposo.",
+     "concept_id": "C-REL-30"
+    },
+    {
+     "term": "Energía cinética relativista",
+     "definition": "Lo que la energía total excede a la de reposo: $E_{c}=(\\gamma-1)mc^{2}$.",
+     "concept_id": "C-REL-31"
+    },
+    {
+     "term": "Momento lineal relativista",
+     "definition": "Momento de una partícula en movimiento, $p=\\gamma mv$. Se reduce a $mv$ cuando la velocidad es pequeña frente a $c$.",
+     "concept_id": "C-REL-32"
+    },
+    {
+     "term": "Masa invariante",
+     "definition": "La masa de una partícula, que vale lo mismo para todos los observadores. Es el invariante de la relación fundamental.",
+     "concept_id": "C-REL-33"
+    },
+    {
+     "term": "Masa relativista",
+     "definition": "Magnitud $\\gamma m$ que aparece en algunos textos y que este curso no usa, porque sale distinta según la dirección en que se empuje el cuerpo y no es un escalar bien definido.",
+     "concept_id": "C-REL-33"
+    },
+    {
+     "term": "Límite newtoniano",
+     "definition": "Régimen $v\\ll c$ en el que las expresiones relativistas se reducen a las clásicas. Es el motivo por el que la mecánica de Newton funciona.",
+     "concept_id": "C-REL-35"
+    },
+    {
+     "term": "Partícula sin masa",
+     "definition": "Partícula de masa nula, como el fotón. Cumple $E=pc$ y viaja necesariamente a $c$: no puede ir a ninguna otra velocidad.",
+     "concept_id": "C-REL-34"
+    }
+   ],
+   "summary": {
+    "big_idea": "Nada con masa llega a la velocidad de la luz, y no porque esté prohibido: porque el precio en energía crece sin cota. Rehacer la dinámica para poder decir eso con números deja, de regalo, a la mecánica de Newton dentro, como caso lento.",
+    "key_points": [
+     "**$E=\\gamma mc^{2}$** sale de combinar la relación fundamental con $p=vE/c^{2}$. Con $v=0$ se recupera $E_{0}=mc^{2}$.",
+     "**$E_{c}=(\\gamma-1)mc^{2}$** es la energía cinética correcta. Se anula en reposo y diverge cuando $v\\to c$.",
+     "**$p=\\gamma mv$**: el momento clásico multiplicado por $\\gamma$. También diverge en $v=c$.",
+     "**Nada con masa alcanza $c$** porque haría falta energía infinita. No es una prohibición: es un precio que no se puede pagar.",
+     "**$m=0 \\Leftrightarrow v=c$**, en los dos sentidos. Una partícula sin masa no puede ir a otra velocidad: el fotón no «alcanza» $c$, nace a $c$.",
+     "**La masa no cambia con la velocidad.** Es un invariante. Lo que cambian son la energía y el momento, y para eso hay fórmulas propias.",
+     "**Newton está contenido, no equivocado:** para $v\\ll c$, $\\gamma\\approx1+\\frac{1}{2}v^{2}/c^{2}$ y se recuperan $\\frac{1}{2}mv^{2}$ y $mv$. La frontera del 1 % de error está en torno a $0{,}11\\,c$."
+    ],
+    "formulas": [
+     "\\gamma=\\frac{1}{\\sqrt{1-\\frac{v^{2}}{c^{2}}}}",
+     "E=\\gamma\\,m\\,c^{2}",
+     "E_{c}=(\\gamma-1)\\,m\\,c^{2}",
+     "p=\\gamma\\,m\\,v",
+     "E=pc \\quad (m=0)",
+     "\\frac{v}{c}=\\sqrt{1-\\frac{1}{\\gamma^{2}}}"
+    ],
+    "what_to_remember_if_nothing_else": "Nada con masa llega a $c$ porque $E=\\gamma mc^{2}$ se hace infinita; y lo que sí va a $c$ no puede ir a ninguna otra velocidad."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-06-0",
+     "type": "intuition",
+     "title": "La pregunta que Newton no sabe contestar",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-23"
+     ],
+     "objective_ids": [
+      "LO-06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Empuja un cuerpo libre con una fuerza constante y mantenla. Según $F=ma$, la aceleración no cambia y la velocidad crece como $v=at$: espera lo suficiente y pasarás de $c$.\n\n**Newton no pone ningún tope, y eso es incompatible con todo lo visto hasta aquí.**\n\nLa salida fácil sería decir que superar $c$ «está prohibido por los postulados». Pero una prohibición no explica nada: hay que decir **qué ocurre** cuando se empuja y se empuja.\n\nY lo que ocurre es que **el precio sube**. Cada incremento de velocidad cuesta más energía que el anterior, y cerca de $c$ el precio se dispara: para llegar exactamente a $c$ haría falta energía infinita.\n\nPara poder decir eso con números hay que rehacer la dinámica entera. Son tres fórmulas, y las tres salen de las dos ecuaciones de la lección anterior:\n\n$$\n\nE=\\gamma mc^{2} \\qquad E_{c}=(\\gamma-1)mc^{2} \\qquad p=\\gamma m v\n\n$$\n\nY al final, el premio: cuando $v$ es pequeña frente a $c$, **las tres devuelven exactamente lo que decía Newton**.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-1",
+     "type": "derivation",
+     "title": "La energía de una partícula en movimiento",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-30"
+     ],
+     "objective_ids": [
+      "LO-06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Partimos de las dos ecuaciones de la lección anterior:\n\n$$\n\nE^{2}=(mc^{2})^{2}+(pc)^{2} \\qquad\\qquad p=v\\,\\frac{E}{c^{2}}\n\n$$\n\nDe la segunda, multiplicando por $c$: $\\;pc=\\dfrac{vE}{c}$, y por tanto \n\n$$(pc)^{2}=\\left(\\dfrac{vE}{c}\\right)^{2}=\\dfrac{v^{2}E^{2}}{c^{2}}$$\n\n.\n\nSustituyendo en la primera:\n\n$$\n\nE^{2}=(mc^{2})^{2}+\\frac{v^{2}E^{2}}{c^{2}}\n\n$$\n\nSe pasan a la izquierda los términos con $E^{2}$ y se saca factor común:\n\n$$\n\nE^{2}-\\frac{v^{2}E^{2}}{c^{2}}=(mc^{2})^{2} \\qquad\\Longrightarrow\\qquad E^{2}\\left(1-\\frac{v^{2}}{c^{2}}\\right)=(mc^{2})^{2}\n\n$$\n\nY despejando:\n\n$$\n\nE=\\frac{mc^{2}}{\\sqrt{1-\\dfrac{v^{2}}{c^{2}}}}=\\gamma\\,m\\,c^{2}\n\n$$\n\n**Aparece el mismo $\\gamma$ de la dilatación del tiempo y de la contracción de longitudes.** No es una coincidencia de notación: es la misma cantidad, con la misma $v$, y por el mismo motivo.\n\nComprobación obligada: si $v=0$, entonces $\\gamma=1$ y queda $E=mc^{2}=E_{0}$, la energía en reposo de la lección anterior.\n\n**Una fórmula nueva que no supera su propio caso trivial está mal copiada.**",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-2",
+     "type": "formalisation",
+     "title": "Energía cinética relativista",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-31",
+      "C-REL-23"
+     ],
+     "objective_ids": [
+      "LO-06-2",
+      "LO-06-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La energía total de una partícula es **la de estar ahí más la de ir deprisa**:\n\n$$\n\nE = E_{0} + E_{c}\n\n$$\n\nDespejando la energía cinética y sustituyendo:\n\n$$\n\n\\boxed{\\;E_{c}=E-E_{0}=\\gamma mc^{2}-mc^{2}=(\\gamma-1)\\,m\\,c^{2}\\;}\n\n$$\n\nEsta forma compacta es la que se usa en todos los ejercicios, y conviene leerla despacio porque **no se parece en nada a $\\frac{1}{2}mv^{2}$**:\n\n- No aparece $v$ por ninguna parte, sino $\\gamma$, que depende de $v$ de un modo mucho más brusco.\n\n- El factor que multiplica a $mc^{2}$ es $\\gamma-1$, que vale **cero** cuando el cuerpo está quieto, como debe ser.\n\n- Y $\\gamma-1$ **no tiene cota superior**. Cuando $v\\to c$, $\\gamma\\to\\infty$ y $E_{c}\\to\\infty$.\n\nEse último punto es el argumento que la lección buscaba, y conviene enunciarlo con cuidado:\n\n> **No es que esté prohibido llegar a $c$. Es que haría falta energía infinita, y eso no es una prohibición: es un precio.**\n\nAlgunos números, para que la escala no sea una metáfora: llevar una masa a $0{,}99c$ cuesta **6,09 veces** su energía en reposo; a $0{,}999c$, **21,4 veces**; a $c$, infinitas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-3",
+     "type": "derivation",
+     "title": "Momento lineal relativista",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-32"
+     ],
+     "objective_ids": [
+      "LO-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El momento sale del mismo sitio, y en dos líneas. De $p=vE/c^{2}$, multiplicando por $c$ y sustituyendo la energía que acabamos de obtener:\n\n$$\n\np\\,c=\\frac{v\\,E}{c}=\\frac{v}{c}\\,\\gamma\\,m\\,c^{2} \\qquad\\Longrightarrow\\qquad \\boxed{\\;p=\\gamma\\,m\\,v\\;}\n\n$$\n\nEs el momento de siempre, $mv$, multiplicado por $\\gamma$. Y, como $\\gamma\\ge1$, el momento relativista es **siempre mayor o igual** que el clásico; la diferencia es despreciable a velocidades normales y enorme cerca de $c$.\n\nTambién esta diverge: cuando $v\\to c$, $p\\to\\infty$. Las dos magnitudes que describen el movimiento de la partícula —su energía y su momento— se vuelven infinitas en la misma vertical.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-06-4",
+     "type": "caveat",
+     "title": "La masa no cambia",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-33"
+     ],
+     "objective_ids": [
+      "LO-06-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Primero el hecho, antes que cualquier fórmula: la masa de un cuerpo no cambia cuando se mueve.** Es la misma para todos los observadores, igual que en mecánica clásica.\n\nLo que cambia con la velocidad es su energía y su momento, y para eso están las dos fórmulas que acabamos de obtener.\n\nAhora la formulación frecuente. **Es habitual leer que «la masa aumenta con la velocidad»**, y escribir\n\n$$\n\nm_{rel}=\\gamma\\,m\n\n$$\n\n**lo cual este curso no usa**, por los motivos que siguen.\n\n**Qué tiene de cierto.** Algo tiene: hace falta cada vez más fuerza para conseguir el mismo incremento de velocidad, y eso se parece mucho a que el cuerpo «se vuelva más inerte».\n\nLa intuición no es disparatada.\n\n**Qué la hace insuficiente.** Que esa supuesta masa **sale distinta según la dirección en que se empuje**: un valor si se empuja en la dirección del movimiento y otro distinto si se empuja perpendicularmente.\n\nUna magnitud que depende de la dirección en que se la mide no es un escalar, y por tanto no es una masa. Es el motivo por el que el propio Einstein la rechazó:\n\n> *«No es conveniente introducir el concepto de masa relativista de un cuerpo en movimiento, porque no puede ser definida claramente. Es preferible no introducir un nuevo concepto de masa distinto al de la masa en reposo. En lugar de introducir esta nueva masa es mejor recurrir a la expresión del momento lineal o a la de la energía de un cuerpo en movimiento.»*\n\n**Prueba operativa, para decidirlo uno mismo.** En $E^{2}=(mc^{2})^{2}+(pc)^{2}$, calcula $E$ y $p$ de la misma partícula desde dos sistemas de referencia distintos y despeja $m$.\n\nSale el mismo número las dos veces. Eso es lo que significa que la masa sea un invariante, y es comprobable con lápiz y papel.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-5",
+     "type": "derivation",
+     "title": "Solo lo que no tiene masa va a $c$ — y no puede ir a otra cosa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-34"
+     ],
+     "objective_ids": [
+      "LO-06-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "¿Qué clase de partícula puede viajar a $c$? El camino correcto **no** es poner $v=c$ en $E=\\gamma mc^{2}$: ahí $\\gamma$ se hace infinito y, si además $m=0$, queda $0\\cdot\\infty$, que no significa nada.\n\n**El fotón no tiene $\\gamma$.** Hay que ir por la ecuación que no lo lleva.\n\nSi $v=c$, la segunda ecuación da\n\n$$\n\np=v\\frac{E}{c^{2}}=c\\,\\frac{E}{c^{2}}=\\frac{E}{c} \\qquad\\Longrightarrow\\qquad pc=E\n\n$$\n\ny sustituyendo en la relación fundamental:\n\n$$\n\nE^{2}=(mc^{2})^{2}+(pc)^{2}=(mc^{2})^{2}+E^{2} \\qquad\\Longrightarrow\\qquad (mc^{2})^{2}=0 \\qquad\\Longrightarrow\\qquad m=0\n\n$$\n\n> **Solo una partícula de masa nula puede viajar a la velocidad de la luz.**\n\n**Y el recíproco, que es más fuerte y casi nunca se dice.** Si $m=0$, la relación fundamental da $E=pc$; llevando esto a $p=vE/c^{2}$ se obtiene $v=c$.\n\nEs decir: **una partícula sin masa no puede ir a ninguna otra velocidad.**\n\nPor eso conviene cuidar el lenguaje. El fotón **no «alcanza»** la velocidad de la luz: alcanzar supone acelerar desde menos, y eso no ocurre.\n\n**Nace a $c$ y no puede frenar.** No hay ningún sistema de referencia desde el cual un fotón esté quieto.\n\n> Y de aquí sale, de propina, el puente con la física del fotón: de $E=pc$, con $E=hf$ y $p=h/\\lambda$, se obtiene $hf=(h/\\lambda)c$, es decir, $c=\\lambda f$. La relación entre longitud de onda y frecuencia de la luz cae por sí sola.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-6",
+     "type": "connection",
+     "title": "$c$ no se negocia: cede todo lo demás",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-23",
+      "C-REL-34"
+     ],
+     "objective_ids": [
+      "LO-06-4",
+      "LO-06-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Conviene detenerse aquí, porque vuelve a ocurrir lo mismo que en las lecciones anteriores.\n\n**Nada con masa llega a $c$ no porque se lo prohíban, sino porque haría falta energía infinita. Y lo que sí va a $c$ no puede ir a otra velocidad.**\n\nEs otra vez el mismo gesto de toda la unidad: se exige que $c$ valga lo mismo para todos los observadores y se pregunta qué tiene que ceder para que esa exigencia se cumpla.\n\n| Aplicado a… | Lo que cede | Resultado |\n|---|---|---|\n| el **orden** de dos sucesos | la simultaneidad absoluta | dos sucesos simultáneos para uno no lo son para otro |\n| un **intervalo de tiempo** | el tiempo absoluto | $\\Delta t=\\gamma\\,\\Delta t_{0}$ |\n| una **longitud** | el espacio absoluto | $L=L_{0}/\\gamma$ |\n| la **energía** de un cuerpo quieto | que un cuerpo parado no tenga energía | $E_{0}=mc^{2}$ |\n| la **velocidad máxima** | la segunda ley de Newton tal cual | $v<c$ para toda masa |\n| la **energía** de un cuerpo rápido | $E_{c}=\\frac{1}{2}mv^{2}$ | $E=\\gamma mc^{2}$ |\n| el **momento lineal** | $p=mv$ | $p=\\gamma mv$ |\n\nSiete filas, el mismo $\\gamma$ en cuatro de ellas, y una sola exigencia detrás. No son siete consecuencias sueltas: **es la misma operación contada siete veces.**",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-7",
+     "type": "formalisation",
+     "title": "Newton está contenido",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-35"
+     ],
+     "objective_ids": [
+      "LO-06-7",
+      "LO-06-8"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Queda la comprobación que cierra la unidad. Las fórmulas nuevas tienen que devolver las viejas en el terreno donde las viejas funcionaban, porque las viejas funcionaban de verdad: con ellas se calculan trayectorias de cohetes.\n\nSi $x=v^2/c^2\\ll1$, el binomio da $(1-x)^{-1/2}\\approx1+\\frac12x+\\frac38x^2$, luego \n\n$$(\\gamma-1)mc^2\\approx\\frac12mv^2\\left(1+\\frac34\\frac{v^2}{c^2}\\right)$$\n\n y $\\gamma mv\\approx mv$.\n\nAsí queda justificada la aproximación $\\gamma-1\\approx\\frac12(v/c)^2$ y la corrección relativa $\\frac34(v/c)^2$ que usan los ejercicios.\n\n**La comprobación numérica, que es la que vale para todos.** Tomemos $v=10^{-3}c$, es decir, 300 km/s, que es diez veces la velocidad de la Tierra en su órbita:\n\n| | valor |\n|---|---|\n| $\\gamma-1$ (exacto) | $5{,}00000375\\cdot10^{-7}$ |\n| $\\frac{1}{2}v^{2}/c^{2}$ (clásico) | $5{,}00000000\\cdot10^{-7}$ |\n\n**Coinciden en seis cifras significativas.** No es que se parezcan: es que ningún instrumento podría distinguirlos.\n\nY la comparación completa, que conviene tener a mano:\n\n| $v/c$ | $\\frac{1}{2}mv^{2}$ como % de $(\\gamma-1)mc^{2}$ |\n|---|---|\n| 0,01 | 99,99 % |\n| 0,10 | 99,2 % |\n| **0,115** | **99,0 %** |\n| 0,20 | 97,0 % |\n| 0,50 | 80,8 % |\n| 0,90 | 31,3 % |\n\n**Para un error del 1 %, la frontera está en torno a $0{,}11$–$0{,}12\\,c$** (unos 35 000 km/s); a $0{,}14\\,c$ el error ya es del 1,5 %.\n\nPor debajo de la frontera, la fórmula clásica es prácticamente indistinguible de la correcta; a partir de $0{,}2c$ el error deja de ser tolerable, y a $0{,}9c$ la clásica da menos de un tercio del valor verdadero.\n\n> **La mecánica de Newton no está equivocada: está contenida.** Es el caso $v\\ll c$ de la relativista, igual que la geometría del plano es el caso de curvatura nula de una geometría más general. Una teoría nueva no borra la anterior: le pone fronteras y dice qué hay al otro lado.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-06-8",
+     "type": "self_explanation",
+     "title": "Antes de seguir: tres preguntas de control",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-30",
+      "C-REL-34"
+     ],
+     "objective_ids": [
+      "LO-06-2",
+      "LO-06-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Conviene responderlas sin mirar atrás; cada una tapa un agujero distinto.\n\n1. **Un cuerpo está quieto. ¿Cuánto valen $\\gamma$, $E$, $E_{c}$ y $p$?** Si alguna de las cuatro respuestas no sale sola, la fórmula correspondiente está memorizada y no entendida.\n\n*(Deben salir $1$, $mc^{2}$, $0$ y $0$.)*\n\n2. **¿Por qué no se puede calcular $\\gamma$ para un fotón?** *(Porque $v=c$ hace que el denominador se anule.\n\nEl fotón no tiene $\\gamma$, y por eso su energía y su momento se obtienen por otro camino: $E=pc$.)*\n\n3. **¿Qué pasaría si se duplicase la energía invertida en acelerar un protón ya muy rápido? ¿Se acercaría el doble a $c$?** *(No.\n\nDuplicar la energía duplica $\\gamma$, y la distancia que falta hasta $c$ se divide por cuatro, no por dos. El reto de la lección lo calcula.)*\n\n4. **Para $\\gamma\\gg1$, ¿cómo se estima lo que falta hasta $c$?** *(De $1-\\beta^2=1/\\gamma^2$ y $1-\\beta^2=(1-\\beta)(1+\\beta)\\approx2(1-\\beta)$ para $\\beta\\approx1$, se obtiene $1-v/c\\approx1/(2\\gamma^2)$.\n\nAsí, duplicar $\\gamma$ divide por cuatro la distancia que falta hasta $c$.)*",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__mas.json",
+   "lesson_key": "03_Velocidad_aceleración_y_la_relación_que_define_el_MAS.json",
+   "title": "Velocidad, aceleración y la relación que define el MAS",
+   "course_label": "Física 2.º Bachillerato · Vibraciones y ondas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→derivation) densidad 0.02→0.41"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 2 'derivation' 2155 car, densidad 0.41"
+    }
+   ],
+   "prioridad": 11.2,
+   "objectives": [
+    {
+     "id": "LO-03-1",
+     "statement": "Obtener $v(t)=A\\omega\\cos(\\omega t+\\varphi_0)$ y $a(t)=-A\\omega^{2}\\operatorname{sen}(\\omega t+\\varphi_0)$ derivando la ecuación de la posición.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MAS-13",
+      "C-MAS-14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-2",
+     "statement": "Deducir $a=-\\omega^{2}x$ y explicar por qué esta relación es la **definición dinámica** del movimiento armónico simple: permite reconocerlo sin resolver nada.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MAS-15"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-3",
+     "statement": "Identificar $\\omega$ a partir de un dato del tipo $a=-(\\text{constante})\\,x$ y obtener de ahí el periodo y la frecuencia.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MAS-15"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-4",
+     "statement": "Obtener y aplicar $v=\\pm\\,\\omega\\sqrt{A^{2}-x^{2}}$ para calcular la velocidad en una posición dada sin pasar por el tiempo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MAS-16"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-5",
+     "statement": "Determinar los valores de $x$, $v$ y $a$ en las posiciones de equilibrio y de máxima elongación, y justificar por qué la velocidad y la aceleración nunca son máximas a la vez.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MAS-17"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-6",
+     "statement": "Enunciar y usar la idea de que derivar, en un movimiento armónico simple, es **adelantar un cuarto de periodo y multiplicar por $\\omega$**; y explicar por qué de ahí sale el signo menos de $a=-\\omega^{2}x$.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MAS-18"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MAS-04",
+     "statement": "Derivar $\\operatorname{sen}(ax+b)$ y $\\cos(ax+b)$ respecto de la variable, sin olvidar el factor $a$ de la regla de la cadena.",
+     "blocking": true,
+     "why_it_matters": "Las dos ecuaciones de esta lección se obtienen derivando. Olvidar el factor $a$ hace perder la $\\omega$ en la velocidad y la $\\omega^{2}$ en la aceleración, con lo que todas las magnitudes máximas salen mal."
+    },
+    {
+     "id": "P-MAS-03",
+     "statement": "Manejar la relación $\\operatorname{sen}^{2}\\alpha+\\cos^{2}\\alpha=1$ y los valores notables de seno y coseno.",
+     "blocking": true,
+     "why_it_matters": "Es el único ingrediente de la deducción de $v=\\pm\\omega\\sqrt{A^{2}-x^{2}}$, que es la herramienta más rentable del tema."
+    },
+    {
+     "id": "C-MAS-08",
+     "statement": "Manejar la ecuación $x=A\\operatorname{sen}(\\omega t+\\varphi_0)$ y el significado de la fase, de la lección anterior.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección consiste en derivar esa ecuación dos veces. Si no está entendida, lo que se obtiene son tres fórmulas sueltas en lugar de una sola idea."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Velocidad instantánea",
+     "definition": "Derivada de la elongación respecto del tiempo. En un movimiento armónico simple vale $v=A\\omega\\cos(\\omega t+\\varphi_0)$, y su valor máximo es $A\\omega$.",
+     "concept_id": "C-MAS-13"
+    },
+    {
+     "term": "Aceleración instantánea",
+     "definition": "Derivada de la velocidad respecto del tiempo. Vale $a=-A\\omega^{2}\\operatorname{sen}(\\omega t+\\varphi_0)$, y su valor máximo en valor absoluto es $A\\omega^{2}$.",
+     "concept_id": "C-MAS-14"
+    },
+    {
+     "term": "Definición dinámica del movimiento armónico simple",
+     "definition": "La relación $a=-\\omega^{2}x$: aceleración proporcional a la elongación y de signo opuesto. Sirve para reconocer un movimiento armónico simple sin resolver ninguna ecuación.",
+     "concept_id": "C-MAS-15"
+    },
+    {
+     "term": "Velocidad máxima",
+     "definition": "$v_{\\max}=A\\omega$; se alcanza al pasar por la posición de equilibrio, en los dos sentidos.",
+     "concept_id": "C-MAS-17"
+    },
+    {
+     "term": "Aceleración máxima",
+     "definition": "$a_{\\max}=A\\omega^{2}$ en valor absoluto; se alcanza en los puntos de máxima elongación, siempre dirigida hacia el equilibrio.",
+     "concept_id": "C-MAS-17"
+    },
+    {
+     "term": "Desfase",
+     "definition": "Diferencia entre las fases de dos magnitudes que oscilan con el mismo periodo. Entre la elongación y la velocidad, y entre la velocidad y la aceleración, vale $\\pi/2$ rad, lo que equivale a un adelanto de un cuarto de periodo ($T/4$) en el tiempo; entre la elongación y la aceleración el desfase es $\\pi$ rad (oposición de fase).",
+     "concept_id": "C-MAS-18"
+    },
+    {
+     "term": "Regla de la cadena",
+     "definition": "Al derivar $\\operatorname{sen}(\\omega t+\\varphi_0)$ aparece el factor $\\omega$, derivada del argumento. Es el origen de las potencias de $\\omega$ en la velocidad y en la aceleración.",
+     "concept_id": "C-MAS-13"
+    }
+   ],
+   "summary": {
+    "big_idea": "La velocidad y la aceleración de un movimiento armónico simple no son dos fórmulas nuevas: son la misma curva de la posición, adelantada un cuarto de periodo cada vez y multiplicada por $\\omega$. Y al adelantarla dos veces se obtiene media vuelta, de donde sale $a=-\\omega^{2}x$, la relación que define el movimiento.",
+    "key_points": [
+     "**Derivando:** $v=A\\omega\\cos(\\omega t+\\varphi_0)$ y $a=-A\\omega^{2}\\operatorname{sen}(\\omega t+\\varphi_0)$. Cada derivada cambia seno por coseno y multiplica por $\\omega$.",
+     "**Valores máximos:** $A$, $A\\omega$ y $A\\omega^{2}$. Las unidades cuadran solas.",
+     "**$a=-\\omega^{2}x$ es el criterio de reconocimiento:** si la aceleración de un sistema es menos una constante positiva por el desplazamiento, el movimiento es armónico simple y esa constante es $\\omega^{2}$. Sirve para muelles, péndulos (solo para pequeñas oscilaciones) y cualquier otro oscilador.",
+     "**El signo de $a$ es siempre el opuesto al de $x$.** No es opcional ni depende del caso.",
+     "**$v=\\pm\\omega\\sqrt{A^{2}-x^{2}}$:** la velocidad depende de **dónde** está la partícula, no de **cuándo**. El $\\pm$ indica el sentido.",
+     "**En el equilibrio:** $|v|$ máxima y $a=0$. **En los extremos:** $v=0$ y $|a|$ máxima. Nunca son máximas a la vez.",
+     "**La aceleración no es constante:** ninguna ecuación del movimiento uniformemente acelerado es aplicable."
+    ],
+    "formulas": [
+     "v=A\\omega\\cos(\\omega t+\\varphi_0)",
+     "a=-A\\omega^{2}\\operatorname{sen}(\\omega t+\\varphi_0)=-\\omega^{2}x",
+     "v=\\pm\\,\\omega\\sqrt{A^{2}-x^{2}}",
+     "A=\\sqrt{\\frac{v^{2}}{\\omega^{2}}+x^{2}}",
+     "v_{\\max}=A\\omega,\\qquad a_{\\max}=A\\omega^{2}"
+    ],
+    "what_to_remember_if_nothing_else": "$x$, $v$ y $a$ son la misma onda a un cuarto de periodo una de otra; de ahí sale $a=-\\omega^{2}x$, que permite reconocer un movimiento armónico simple y leer su periodo sin resolver nada."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-03-0",
+     "type": "intuition",
+     "title": "Derivar un giro es girar",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-18",
+      "C-MAS-15"
+     ],
+     "objective_ids": [
+      "LO-03-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Tenemos la posición. Para la velocidad y la aceleración hay que derivar, y eso es lo que vamos a hacer.\n\nPero antes conviene adelantar **qué va a salir**, porque si se anticipa, los dos resultados dejan de ser dos fórmulas nuevas y pasan a ser una sola idea.\n\nEn la lección anterior quedó establecido que seno y coseno son el mismo movimiento desfasado un cuarto de periodo. Y la derivada de un seno es un coseno. Luego:\n\n> **La velocidad va a ser la misma curva que la posición, adelantada un cuarto de periodo.** Y la aceleración, otro cuarto más.\n\nNo es una coincidencia del cálculo: es la circunferencia otra vez.\n\nUn cuarto de periodo es un cuarto de vuelta, de modo que **derivar, en un movimiento armónico simple, consiste geométricamente en girar el fasor 90°** (y multiplicar su longitud por $\\omega$).\n\nY eso tiene una consecuencia que vale toda la lección. Si derivar dos veces es girar **media vuelta**, y girar media vuelta es apuntar al lado contrario, entonces la aceleración tiene que ser proporcional a la posición **y con el signo cambiado**:\n\n$$\n\na=-\\omega^{2}x\n\n$$\n\nEsta relación no es una fórmula más. Es, como veremos, la que permite **reconocer** un movimiento armónico simple en un sistema cualquiera sin resolver ninguna ecuación, y de ella viven las cuatro lecciones restantes.\n\nUna última advertencia antes de empezar: en toda esta lección **no aparece la masa ni una sola vez**.\n\nNo hace falta. Estamos haciendo cinemática: describimos cómo se mueve, no por qué. El porqué —la fuerza que produce este movimiento— llega en la lección 5 (La dinámica del m.a.s.).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-1",
+     "type": "derivation",
+     "title": "Las dos derivadas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-13",
+      "C-MAS-14"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Partimos de la ecuación de la lección anterior:\n\n$$\n\nx=A\\operatorname{sen}(\\omega t+\\varphi_0)\n\n$$\n\n**Recordatorio de las dos derivadas que hacen falta**, con el factor de la regla de la cadena que todo el mundo olvida la primera vez:\n\n$$\n\n\\text{si } y=\\operatorname{sen}(at),\\quad \\frac{dy}{dt}=a\\cos(at); \\qquad \\text{si } y=\\cos(at),\\quad \\frac{dy}{dt}=-a\\operatorname{sen}(at)\n\n$$\n\n**Velocidad.** Es la derivada de la posición respecto del tiempo. $A$ y $\\varphi_0$ son constantes; lo único que depende de $t$ es el argumento del seno, y su derivada es $\\omega$:\n\n$$\n\nv=\\frac{dx}{dt} \\quad\\Longrightarrow\\quad \\boxed{\\,v=A\\omega\\cos(\\omega t+\\varphi_0)\\,}\n\n$$\n\n**Aceleración.** Es la derivada de la velocidad. Ahora derivamos un coseno, y aparece el signo menos:\n\n$$\n\na=\\frac{dv}{dt} \\quad\\Longrightarrow\\quad \\boxed{\\,a=-A\\omega^{2}\\operatorname{sen}(\\omega t+\\varphi_0)\\,}\n\n$$\n\nMira las tres expresiones juntas antes de seguir:\n\n| | expresión | valor máximo |\n|---|---|---|\n| posición | $x=A\\operatorname{sen}(\\omega t+\\varphi_0)$ | $A$ |\n| velocidad | $v=A\\omega\\cos(\\omega t+\\varphi_0)$ | $A\\omega$ |\n| aceleración | $a=-A\\omega^{2}\\operatorname{sen}(\\omega t+\\varphi_0)$ | $A\\omega^{2}$ |\n\nCada derivada ha hecho exactamente dos cosas: **cambiar el seno por un coseno** —que es el desfase de un cuarto de periodo anunciado antes— y **multiplicar por $\\omega$**.\n\nNada más. Por eso los valores máximos forman una progresión tan limpia: $A$, $A\\omega$, $A\\omega^{2}$.\n\nY conviene fijarse en las unidades, que cuadran solas: si $A$ va en metros y $\\omega$ en rad/s, entonces $A\\omega$ va en m/s y $A\\omega^{2}$ en m/s².\n\nEl radián no estorba porque es adimensional.\n\n**Y si la ecuación viene en coseno** (muy frecuente en PAU), se deriva exactamente igual, con las mismas dos reglas:\n\n$$\n\nx=A\\cos(\\omega t+\\varphi_0) \\quad\\Longrightarrow\\quad v=-A\\omega\\operatorname{sen}(\\omega t+\\varphi_0) \\quad\\Longrightarrow\\quad a=-A\\omega^{2}\\cos(\\omega t+\\varphi_0)=-\\omega^{2}x\n\n$$\n\nLos valores máximos de $v$ y $a$ no cambian ($A\\omega$ y $A\\omega^2$), y la relación $a=-\\omega^2x$ tampoco: solo cambia qué función (seno o coseno) aparece en cada magnitud.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-2",
+     "type": "formalisation",
+     "title": "★ La relación que define el movimiento armónico simple",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-15"
+     ],
+     "objective_ids": [
+      "LO-03-2",
+      "LO-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Compara la primera fila de la tabla con la tercera:\n\n$$\n\nx=A\\operatorname{sen}(\\omega t+\\varphi_0) \\qquad\\qquad a=-A\\omega^{2}\\operatorname{sen}(\\omega t+\\varphi_0)\n\n$$\n\nLa parte que depende del tiempo es **la misma** en las dos. Sustituyéndola:\n\n$$\n\n\\boxed{\\,a=-\\omega^{2}x\\,}\n\n$$\n\nLéela despacio, porque esta relación es el corazón de toda la unidad.\n\n> **No describe el movimiento: lo RECONOCE.**\n\nHasta ahora hemos ido en un sentido: dado un movimiento armónico simple, calcular su aceleración. La relación se puede leer también **al revés**, y ahí está su valor:\n\n> Si en un sistema cualquiera —un muelle, un péndulo (para pequeñas oscilaciones), una boya en el mar, un átomo vibrando en un cristal— se consigue escribir la aceleración en la forma **«menos una constante positiva por el desplazamiento»**, entonces ya está todo resuelto **sin resolver nada**: el movimiento es armónico simple, esa constante **es** $\\omega^{2}$, y de ahí salen el periodo, la frecuencia, la velocidad máxima y la aceleración máxima.\n\nEl método completo cabe en tres líneas:\n\n1. Se obtiene la aceleración del sistema y se intenta escribirla como $a=-(\\text{cte})\\,x$.\n\n2. Si se consigue, el movimiento es armónico simple y $\\omega=\\sqrt{\\text{cte}}$.\n\n3. De $\\omega$ salen $T=2\\pi/\\omega$ y $f=\\omega/2\\pi$ inmediatamente.\n\n**Dos observaciones que conviene no saltarse.**\n\n**La constante tiene que ser positiva** para que $\\omega$ sea un número real.\n\nSi saliera $a=+kx$ con $k>0$, el movimiento no sería oscilatorio: la aceleración apuntaría **alejando** al cuerpo del origen y este se escaparía.\n\nEl signo menos es lo que hace que el movimiento sea de vaivén.\n\n**El signo de la aceleración es siempre el opuesto al de la posición.** No es algo que haya que elegir según el caso: está escrito en la relación.\n\nSi la partícula está a la derecha del equilibrio, se la acelera hacia la izquierda; si está a la izquierda, hacia la derecha.\n\nY en el equilibrio, $x=0$, la aceleración es exactamente cero.\n\nEs frecuente ver escrito que la aceleración máxima vale «$\\pm\\omega^{2}A$», como si el signo fuese libre; no lo es: en $x=+A$ vale $-\\omega^{2}A$ y en $x=-A$ vale $+\\omega^{2}A$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-3",
+     "type": "formalisation",
+     "title": "★ x, v y a son la misma onda, desplazada",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-18"
+     ],
+     "objective_ids": [
+      "LO-03-5",
+      "LO-03-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Aquí está el hilo que recorre toda la unidad, y conviene nombrarlo de una vez:\n\n> **$x$, $v$ y $a$ son la misma onda desplazada un cuarto de periodo cada vez.**\n\n> Derivar, en un movimiento armónico simple, es **adelantar $T/4$ y multiplicar por $\\omega$**.\n\n$$\n\nx \\ \\xrightarrow{\\ +T/4,\\ \\times\\omega\\ }\\ v \\ \\xrightarrow{\\ +T/4,\\ \\times\\omega\\ }\\ a\n\n$$\n\nY ahora la consecuencia, que cierra el círculo: **dos cuartos de periodo son media vuelta**, y media vuelta sobre la circunferencia es apuntar al lado contrario.\n\nPor eso la aceleración sale con el signo cambiado respecto de la posición.\n\n$$\n\na=-\\omega^{2}x \\quad\\text{no es una fórmula aparte: es este hilo cerrándose sobre sí mismo.}\n\n$$\n\n**Cómo se usa esto en la práctica.** Mira la figura: las tres gráficas están dibujadas sobre **el mismo eje de tiempos**.\n\nTraza con el dedo una vertical cualquiera y lee los tres valores a la vez. Dos verticales bastan para resolver la mitad de las preguntas cualitativas del tema:\n\n- Vertical por un **máximo de $x$**: la curva de $v$ está cortando el eje, luego $v=0$; y la de $a$ está en su mínimo, luego $|a|$ es **máxima**. **Parado y máximamente acelerado a la vez.**\n\n- Vertical por un **cero de $x$** (el equilibrio): la curva de $v$ está en su máximo y la de $a$ corta el eje. **Máxima rapidez y aceleración nula.**\n\nDe aquí sale, sin ninguna cuenta, el resultado que más se pregunta: **la velocidad y la aceleración nunca son máximas a la vez.** Están siempre a un cuarto de periodo una de otra.\n\n> **Una advertencia sobre la figura:** las tres curvas están dibujadas normalizadas, con la misma altura en el papel. No es un descuido: son tres magnitudes con **tres unidades distintas** —metros, metros por segundo y metros por segundo al cuadrado— y dibujarlas a una escala común no significaría nada. Lo que hay que comparar en esta figura no es el tamaño, es **la fase**: dónde está cada curva respecto de las otras dos.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-4",
+     "type": "worked_rule",
+     "title": "La tabla de los cuatro cuartos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-17"
+     ],
+     "objective_ids": [
+      "LO-03-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Lo que se lee en la figura, escrito en una tabla. Tomamos $\\varphi_0=0$ para simplificar; con otra fase inicial cambia **cuándo** ocurre cada cosa, no **qué** ocurre.\n\n| Fase $\\omega t$ | Elongación $x$ | Velocidad $v$ | Aceleración $a$ |\n|---|---|---|---|\n| $0$ | equilibrio, $x=0$ | $\\|v\\|$ **máxima**, $v=+A\\omega$ | $a=0$ |\n| $\\pi/2$ | $x=+A$ | $v=0$ | $\\|a\\|$ **máxima**, $a=-A\\omega^{2}$ |\n| $\\pi$ | equilibrio, $x=0$ | $\\|v\\|$ **máxima**, $v=-A\\omega$ | $a=0$ |\n| $3\\pi/2$ | $x=-A$ | $v=0$ | $\\|a\\|$ **máxima**, $a=+A\\omega^{2}$ |\n\nLas **dos conclusiones** que hay que poder decir de memoria:\n\n> **En la posición de equilibrio ($x=0$): la velocidad es máxima y la aceleración es cero.**\n\n> **En los puntos de máxima elongación ($x=\\pm A$): la velocidad es cero y la aceleración es máxima.**\n\nSobre el **signo de la velocidad** en el equilibrio: el $\\pm$ no es una ambigüedad, indica el **sentido** del movimiento.\n\nPor el equilibrio se pasa dos veces en cada ciclo, una en cada sentido.\n\nCon el eje orientado como siempre, signo positivo significa que se dirige hacia la derecha, y negativo, hacia la izquierda.\n\nSobre el **signo de la aceleración**: ya se dijo y conviene repetirlo porque es donde más se falla.\n\nEs **siempre** el opuesto al de la posición, sin excepciones, porque $a=-\\omega^{2}x$.\n\nEn $x=+A$ la aceleración es negativa; en $x=-A$, positiva. Nunca son del mismo signo salvo cuando las dos son cero.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-5",
+     "type": "derivation",
+     "title": "La velocidad sin pasar por el tiempo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-16"
+     ],
+     "objective_ids": [
+      "LO-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hay una pregunta que aparece constantemente: *¿qué velocidad lleva la partícula cuando está en la posición $x$?* Resolverla con lo que tenemos obliga a un rodeo incómodo: despejar $t$ de la ecuación de la posición y sustituirlo en la de la velocidad.\n\nHay un camino directo, y merece la pena dedicarle cinco líneas porque es la herramienta más rentable del tema. Partimos de las dos ecuaciones y de la identidad fundamental:\n\n$$\n\nx=A\\operatorname{sen}(\\omega t+\\varphi_0) \\qquad v=A\\omega\\cos(\\omega t+\\varphi_0) \\qquad \\operatorname{sen}^{2}\\alpha+\\cos^{2}\\alpha=1\n\n$$\n\nDespejamos el coseno de la identidad y lo llevamos a la velocidad:\n\n$$\n\nv=\\pm A\\omega\\sqrt{1-\\operatorname{sen}^{2}(\\omega t+\\varphi_0)}=\\pm\\,\\omega\\sqrt{A^{2}-A^{2}\\operatorname{sen}^{2}(\\omega t+\\varphi_0)}\n\n$$\n\nY lo que hay dentro de la raíz, $A\\operatorname{sen}(\\omega t+\\varphi_0)$, es la propia elongación:\n\n$$\n\n\\boxed{\\,v=\\pm\\,\\omega\\sqrt{A^{2}-x^{2}}\\,}\n\n$$\n\n**El tiempo ha desaparecido.** La velocidad no depende de *cuándo*, sino de *dónde*: en una posición dada, la partícula lleva siempre la misma rapidez, pase por ella cuando pase.\n\n**Sobre el signo $\\pm$.** No es una ambigüedad ni un defecto de la fórmula: es información física.\n\nPor cada posición intermedia la partícula pasa **dos veces** en cada ciclo, una de ida y otra de vuelta, con la misma rapidez y sentidos opuestos.\n\nLa fórmula da las dos. Si el problema pregunta por la rapidez, se toma el valor absoluto; si pregunta por la velocidad en un instante concreto, el sentido lo decide el enunciado.\n\n**Dos comprobaciones inmediatas**, que además sirven para recordar la fórmula si se olvida:\n\n- En $x=0$: $v=\\pm\\omega A$, la velocidad máxima. Correcto.\n\n- En $x=\\pm A$: la raíz se anula y $v=0$. Correcto.\n\nY despejando la amplitud se obtiene una relación que será imprescindible en la lección siguiente:\n\n$$\n\nA=\\sqrt{\\frac{v^{2}}{\\omega^{2}}+x^{2}}\n\n$$",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-6",
+     "type": "caveat",
+     "title": "Lo que esta lección no dice",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-15",
+      "C-MAS-17"
+     ],
+     "objective_ids": [
+      "LO-03-2",
+      "LO-03-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Tres avisos, los tres sobre errores que se cometen justo a partir de aquí.\n\n**La aceleración no es constante, así que las ecuaciones del movimiento uniformemente acelerado no sirven.** Ninguna.\n\nNi $v=v_0+at$, ni $x=x_0+v_0t+\\tfrac12at^{2}$, ni $v^{2}=v_0^{2}+2a\\Delta x$.\n\nTodas ellas suponen $a$ constante, y aquí $a$ cambia en cada punto: vale cero en el equilibrio y $A\\omega^{2}$ en los extremos.\n\nEs una tentación comprensible —es el único movimiento acelerado que se ha manejado antes— y da resultados completamente falsos.\n\n**Velocidad nula no implica aceleración nula.** Son magnitudes independientes.\n\nEn el extremo, la partícula está parada **en ese instante** y, a la vez, es el punto en que más fuertemente se la empuja de vuelta.\n\nSi la aceleración fuese cero allí, el cuerpo se quedaría parado para siempre y no habría oscilación.\n\n**$\\omega$ no es la velocidad, y $a=-\\omega^{2}x$ vale para cualquier fase inicial.** Lo primero merece una frase: $\\omega$ es la pulsación (rad/s), una constante que mide el ritmo de la oscilación; la velocidad $v(t)$ cambia en cada instante y su valor máximo es $A\\omega$, no $\\omega$.\n\nConfundirlas lleva a escribir $v_{\\max}=\\omega$. Lo segundo merece un comentario porque a veces se duda: la deducción no ha usado en ningún momento el valor de $\\varphi_0$.\n\nLa relación se cumple exactamente, en todo instante y para cualquier movimiento armónico simple, sea cual sea el punto de partida.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-7",
+     "type": "connection",
+     "title": "Qué se lleva esta lección a la siguiente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-15",
+      "C-MAS-16"
+     ],
+     "objective_ids": [
+      "LO-03-2",
+      "LO-03-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Con estas tres ecuaciones y las dos relaciones auxiliares, la cinemática del movimiento armónico simple está completa. Lo que queda por hacer con ella son dos cosas distintas.\n\n**La lección siguiente las usa al revés.** Hasta ahora nos han dado la ecuación y hemos calculado; a partir de ahora nos darán el movimiento —dos datos de un mismo instante— y habrá que **determinar las constantes**.\n\nAhí es donde $A=\\sqrt{v^{2}/\\omega^{2}+x^{2}}$ se vuelve imprescindible, y donde está el punto de mayor fallo real del tema: elegir correctamente la fase inicial.\n\nY el hilo de esta lección se cobra allí sin calcular nada. Si un enunciado dice que en $t=0$ la partícula está en el extremo, entonces ya sabemos, **sin escribir una sola ecuación**, que $v_0=0$ y que $|a_0|$ es máxima.\n\nBasta mirar la vertical correspondiente en las tres gráficas.\n\n**Y a partir de la lección 5, $a=-\\omega^{2}x$ cambia de papel.** Deja de ser un resultado y pasa a ser un **criterio**.\n\nDado un muelle, se escribirá la fuerza, se obtendrá la aceleración, se comprobará que tiene esa forma y se leerá $\\omega$ directamente.\n\nLo mismo con el péndulo (solo válido para pequeñas oscilaciones). Por eso un muelle y un péndulo, que no se parecen en nada, acabarán siendo dos aplicaciones del mismo cálculo.\n\nOtro recurso muy frecuente en PAU: si se representa $a$ frente a $x$, el resultado es una recta que pasa por el origen con pendiente $-\\omega^{2}$ (porque $a=-\\omega^{2}x$); de su pendiente se lee directamente $\\omega$.\n\nY si solo se dan los dos valores máximos, $v_{\\max}$ y $a_{\\max}$, se puede obtener todo sin más datos: \n\n$$\\omega=\\dfrac{a_{\\max}}{v_{\\max}}$$\n\n y \n\n$$A=\\dfrac{v_{\\max}^{2}}{a_{\\max}}$$\n\n.\n\nPor ejemplo, con $v_{\\max}=0{,}40$ m/s y $a_{\\max}=8{,}0$ m/s²: $\\omega=8{,}0/0{,}40=20$ rad/s y $A=0{,}40^{2}/8{,}0=0{,}020$ m.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__ondas.json",
+   "lesson_key": "10_Superposición_interferencia_de_dos_focos.json",
+   "title": "Superposición: interferencia de dos focos",
+   "course_label": "Física 2.º Bachillerato · Vibraciones y ondas",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 3→4 (formalisation→derivation) densidad 0.00→0.40"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 4 'derivation' 1683 car, densidad 0.40"
+    }
+   ],
+   "prioridad": 11.2,
+   "objectives": [
+    {
+     "id": "LO-10-1",
+     "statement": "Enunciar el **principio de superposición** y aplicarlo sumando dos funciones de onda en un mismo punto y en un mismo instante.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-50"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-2",
+     "statement": "Explicar qué son **ondas coherentes** y por qué la coherencia es imprescindible para observar un patrón de interferencia estable.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OND-51"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-3",
+     "statement": "Deducir $A_r=2A\\cos\\left[\\dfrac{k(x_2-x_1)}{2}\\right]$ aplicando la identidad de suma a producto a dos ondas coherentes de igual amplitud.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-52"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-4",
+     "statement": "Deducir y aplicar las condiciones de interferencia **constructiva** ($\\Delta x=n\\lambda$) y **destructiva** ($\\Delta x=(2n+1)\\lambda/2$).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-53",
+      "C-OND-54"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-5",
+     "statement": "Relacionar cada condición con su diferencia de fase ($2n\\pi$ y $(2n+1)\\pi$) y reconocer que es la **misma** $\\Delta\\phi=k\\,\\Delta x$ que compara dos puntos de una sola onda.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-56"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-6",
+     "statement": "Clasificar un punto del medio como **máximo**, **mínimo** o **ninguna de las dos cosas** a partir de sus distancias a los dos focos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-53",
+      "C-OND-54"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-7",
+     "statement": "Describir el **experimento de Young** y explicar por qué el centro de la pantalla es un máximo aunque no esté frente a ninguna de las dos rendijas.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OND-55"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-OND-08",
+     "statement": "Identidades de suma a producto: $\\mathrm{sen}\\,a+\\mathrm{sen}\\,b=2\\,\\mathrm{sen}\\dfrac{a+b}{2}\\cos\\dfrac{a-b}{2}$.",
+     "blocking": true,
+     "why_it_matters": "La deducción central de la lección **es** esa identidad. Sin ella no hay manera de sumar dos ondas y el resultado habría que aceptarlo de memoria."
+    },
+    {
+     "id": "C-OND-26",
+     "statement": "Diferencia de fase entre dos puntos: $\\Delta\\phi=k\\,\\Delta x$, con $k=2\\pi/\\lambda$ (lección 5).",
+     "blocking": true,
+     "why_it_matters": "Es literalmente la misma fórmula que aquí decide si la interferencia es constructiva o destructiva. Quien no la traiga aprenderá dos veces lo mismo sin notarlo."
+    },
+    {
+     "id": "P-OND-06",
+     "statement": "Trigonometría en radianes: valor de $\\mathrm{sen}$ y $\\cos$ para ángulos mayores que $2\\pi$, y periodicidad.",
+     "blocking": true,
+     "why_it_matters": "Las fases de estos problemas salen de cientos de radianes; hay que saber reducirlas a una vuelta sin calculadora."
+    },
+    {
+     "id": "C-OND-49",
+     "statement": "Difracción: una abertura del orden de $\\lambda$ convierte un frente plano en un foco emisor (lección 9).",
+     "blocking": false,
+     "why_it_matters": "Es lo que explica el montaje de Young: las dos rendijas no son dos fuentes independientes, son dos trozos del mismo frente, y por eso son coherentes."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Principio de superposición",
+     "definition": "La perturbación resultante en un punto es la suma de las funciones de onda que llegan a él.",
+     "concept_id": "C-OND-50"
+    },
+    {
+     "term": "Ondas coherentes",
+     "definition": "Ondas cuya diferencia de fase se mantiene constante en el tiempo. Condición para que el patrón de interferencia sea estable.",
+     "concept_id": "C-OND-51"
+    },
+    {
+     "term": "Diferencia de caminos",
+     "definition": "$\\Delta x=|x_2-x_1|$, la diferencia entre las distancias de un punto a los dos focos. Es la magnitud que decide el tipo de interferencia.",
+     "concept_id": "C-OND-52"
+    },
+    {
+     "term": "Amplitud resultante",
+     "definition": "$A_r=2A\\cos[k(x_2-x_1)/2]$: la amplitud con que vibra un punto donde se superponen dos ondas coherentes de igual amplitud.",
+     "concept_id": "C-OND-52"
+    },
+    {
+     "term": "Interferencia constructiva",
+     "definition": "Superposición en la que las ondas llegan en concordancia de fase y la amplitud resultante es máxima, $|A_r|=2A$.",
+     "concept_id": "C-OND-53"
+    },
+    {
+     "term": "Interferencia destructiva",
+     "definition": "Superposición en la que las ondas llegan en oposición de fase y la amplitud resultante es mínima (nula si las amplitudes son iguales).",
+     "concept_id": "C-OND-54"
+    },
+    {
+     "term": "Máximo de interferencia",
+     "definition": "Punto del medio donde se cumple $\\Delta x=n\\lambda$. En un patrón de dos focos forman líneas hiperbólicas.",
+     "concept_id": "C-OND-53"
+    },
+    {
+     "term": "Mínimo de interferencia",
+     "definition": "Punto del medio donde se cumple $\\Delta x=(2n+1)\\lambda/2$.",
+     "concept_id": "C-OND-54"
+    },
+    {
+     "term": "Experimento de Young",
+     "definition": "Montaje de doble rendija (1801) que produce franjas claras y oscuras y estableció el carácter ondulatorio de la luz.",
+     "concept_id": "C-OND-55"
+    },
+    {
+     "term": "Orden de interferencia",
+     "definition": "El número entero $n$ que numera los máximos (y, con $2n+1$, los mínimos). Está limitado por la geometría: $n\\le d/\\lambda$.",
+     "concept_id": "C-OND-53"
+    }
+   ],
+   "summary": {
+    "big_idea": "Cuando dos ondas coherentes coinciden en un punto, lo que decide cuánto vibra ese punto no es la distancia a los focos, sino **cuánto más largo es un camino que el otro**.",
+    "key_points": [
+     "**Principio de superposición:** las funciones de onda se suman, $y=y_1+y_2$. Se suman elongaciones, no energías, y por eso dos ondas pueden dar cero.",
+     "**Amplitud resultante:** $A_r=2A\\cos\\!\\left(\\dfrac{\\Delta\\phi}{2}\\right)$ con $\\Delta\\phi=k\\,\\Delta x$. Toda la lección es leer este coseno.",
+     "**Máximo:** $\\Delta x=n\\lambda$, $\\Delta\\phi=2n\\pi$, $|A_r|=2A$. **Mínimo:** $\\Delta x=(2n+1)\\lambda/2$, $\\Delta\\phi=(2n+1)\\pi$, $A_r=0$.",
+     "**La condición es la misma $\\Delta\\phi=k\\,\\Delta x$ de siempre**; lo único nuevo es que $\\Delta x$ es ahora una diferencia de caminos.",
+     "**Ni todo punto es máximo o mínimo**, ni la interferencia destruye energía: la redistribuye, con $4I_0$ en los máximos y $0$ en los mínimos.",
+     "Aquí se dice **máximos y mínimos**. *Nodo* y *vientre* describen otra cosa y se reservan para la lección siguiente."
+    ],
+    "formulas": [
+     "y=y_1+y_2",
+     "A_r=2A\\cos\\!\\left[\\frac{k(x_2-x_1)}{2}\\right]",
+     "\\Delta\\phi=k(x_2-x_1)=\\frac{2\\pi}{\\lambda}\\,\\Delta x",
+     "\\Delta x=n\\lambda\\;\\text{(máximo)}",
+     "\\Delta x=(2n+1)\\frac{\\lambda}{2}\\;\\text{(mínimo)}"
+    ],
+    "what_to_remember_if_nothing_else": "Calcula $\\lambda$, calcula $\\Delta x$ y divide: entero, máximo; impar de medias longitudes de onda, mínimo; ninguna de las dos, amplitud intermedia."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-10-0",
+     "type": "intuition",
+     "title": "¿Qué hace el medio cuando llegan dos ondas a la vez?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-50"
+     ],
+     "objective_ids": [
+      "LO-10-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hasta aquí siempre había **una** onda. Toda la unidad describe una perturbación que sale de un foco, viaja y llega.\n\nPero en el mundo real rara vez hay una sola: dos altavoces, dos piedras en un estanque, la luz que atraviesa dos rendijas.\n\nEl experimento que contesta la pregunta es sencillo. Se lanzan por una misma cuerda **dos pulsos iguales y opuestos**, uno desde cada extremo.\n\nMientras no se tocan, cada uno viaja como si el otro no existiera.\n\nCuando se cruzan, en un instante preciso **la cuerda está perfectamente recta**: no se ve nada. Y un instante después los dos pulsos reaparecen intactos y siguen su camino.\n\nDe ahí salen dos conclusiones, y la segunda vale la lección entera:\n\n- Lo que hace el medio es **sumar**: en cada punto, la elongación total es la suma de las elongaciones que produciría cada onda por separado.\n\n- En el instante en que la cuerda está recta **no ha desaparecido ninguna energía**. La elongación es cero en todas partes, sí, pero **la velocidad de vibración de cada partícula es máxima**: toda la energía es cinética. Si se hubiera destruido, los pulsos no podrían reaparecer, y reaparecen.\n\n> Ojo: esto explica el cruce de dos pulsos (un instante), no un mínimo de interferencia estable. En un mínimo de dos focos el punto no vibra nunca (ni elongación ni velocidad): allí no hay energía. La energía que falta en los mínimos está de más en los máximos ($4I_0$ frente a $0$, con promedio $2I_0$): la interferencia la redistribuye, no la destruye.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-1",
+     "type": "formalisation",
+     "title": "El principio de superposición",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-50"
+     ],
+     "objective_ids": [
+      "LO-10-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "> **Principio de superposición.** Cuando dos ondas se superponen en un punto, la perturbación resultante en ese punto es **la suma de las funciones de onda** de cada una.\n\nCon dos focos $F_1$ y $F_2$ y un punto $P$ situado a $x_1$ del primero y a $x_2$ del segundo:\n\n$$\n\ny = y_1(x_1,t) + y_2(x_2,t)\n\n$$\n\nDos detalles de lectura que deciden si la fórmula se usa bien:\n\n- **El tiempo es el mismo para las dos.** Las dos ondas llegan a $P$ en el mismo instante; lo que las diferencia no es *cuándo* se evalúan, sino *qué camino* han recorrido. Por eso el único argumento distinto es $x_1$ frente a $x_2$.\n\n- **Lo que se suma son elongaciones, no intensidades.** Esta es la razón física de que dos ondas puedan dar cero: dos números con signos opuestos se cancelan, dos energías nunca.\n\nEl principio vale para cualquier número de ondas y para cualquier tipo de onda.\n\nEs exacto mientras el medio responda de forma lineal, que es la hipótesis implícita de todo el temario: amplitudes pequeñas comparadas con la longitud de onda.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-10-2",
+     "type": "formalisation",
+     "title": "Ondas coherentes, y por qué hacen falta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-51"
+     ],
+     "objective_ids": [
+      "LO-10-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "> **Dos ondas son coherentes si su diferencia de fase se mantiene constante en el tiempo.** El caso más sencillo, y el que se usa aquí, es que emitan exactamente en fase.\n\nLa coherencia no es un tecnicismo: es la condición de que el patrón se pueda **ver**.\n\nSi la diferencia de fase entre los dos focos cambiara al azar, un punto sería máximo durante una millonésima de segundo y mínimo la siguiente, y el ojo (o el oído, o la placa) promediaría todo a una iluminación uniforme.\n\nEl patrón seguiría existiendo instante a instante; lo que no existiría es un patrón **estable**.\n\nPara simplificar el álgebra se añaden dos hipótesis más, que conviene tener declaradas porque después se levantará una de ellas:\n\n- misma **longitud de onda** y misma **frecuencia** en las dos ondas;\n\n- misma **amplitud** $A$.\n\nLa primera es esencial: con frecuencias distintas no hay diferencia de fase constante y no hay patrón fijo.\n\nLa segunda es solo comodidad algebraica, y al final de la lección se verá qué cambia sin ella.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-3",
+     "type": "derivation",
+     "title": "La amplitud resultante: de dónde sale todo lo demás",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-52"
+     ],
+     "objective_ids": [
+      "LO-10-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Las dos ondas que llegan a $P$, con la misma amplitud, la misma $\\omega$ y la misma $k$, y sin fase inicial:\n\n$$\n\ny_1=A\\,\\mathrm{sen}(\\omega t-kx_1)\\qquad y_2=A\\,\\mathrm{sen}(\\omega t-kx_2)\n\n$$\n\nSe suman:\n\n$$\n\ny=A\\left[\\mathrm{sen}(\\omega t-kx_1)+\\mathrm{sen}(\\omega t-kx_2)\\right]\n\n$$\n\ny se aplica \n\n$$\\;\\mathrm{sen}\\,a+\\mathrm{sen}\\,b=2\\,\\mathrm{sen}\\dfrac{a+b}{2}\\cos\\dfrac{a-b}{2}\\;$$\n\n con $a=\\omega t-kx_1$ y $b=\\omega t-kx_2$.\n\nLa semisuma vale $\\omega t-k\\dfrac{x_1+x_2}{2}$ y la semidiferencia, $\\dfrac{k(x_2-x_1)}{2}$:\n\n$$\n\ny=2A\\cos\\!\\left[\\frac{k(x_2-x_1)}{2}\\right]\\,\\mathrm{sen}\\!\\left(\\omega t-k\\frac{x_1+x_2}{2}\\right)\n\n$$\n\nLo que hay delante del seno no depende del tiempo. Es, por tanto, una amplitud:\n\n$$\n\n\\boxed{\\;y=A_r\\,\\mathrm{sen}\\!\\left(\\omega t-k\\frac{x_1+x_2}{2}\\right)\\qquad A_r=2A\\cos\\!\\left[\\frac{k(x_2-x_1)}{2}\\right]\\;}\n\n$$\n\n**Cómo leer este resultado.** El seno dice que en $P$ sigue habiendo una onda ordinaria, con la misma frecuencia que las dos de partida y una fase que corresponde al camino **medio**.\n\nLo nuevo está en el factor de delante: la amplitud con que vibra $P$ **no es $A$, ni $2A$ siempre**; depende de un coseno cuyo argumento solo contiene la **diferencia de caminos** $x_2-x_1$.\n\nDicho sin fórmulas: *lo que decide cuánto vibra un punto es cuánto más largo es un camino que el otro.* Todo lo que viene después es leer los valores que puede tomar ese coseno.\n\n> Si las dos ondas se escriben con coseno en vez de con seno, la deducción es idéntica usando \n\n$$\\cos a+\\cos b=2\\cos\\dfrac{a+b}{2}\\cos\\dfrac{a-b}{2}$$\n\n, y se obtiene **la misma** $A_r$. La condición de interferencia no depende de con qué función se haya escrito la onda.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-10-4",
+     "type": "connection",
+     "title": "La diferencia de fase es la misma de siempre",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-56",
+      "C-OND-26"
+     ],
+     "objective_ids": [
+      "LO-10-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Dentro del coseno hay un viejo conocido. La diferencia entre las fases de las dos ondas al llegar a $P$ es\n\n$$\n\n\\Delta\\phi=(\\omega t-kx_1)-(\\omega t-kx_2)=k(x_2-x_1)=\\frac{2\\pi}{\\lambda}\\,\\Delta x\n\n$$\n\ny es **exactamente** la fórmula con la que se comparaban dos puntos de una misma onda.\n\nNo es una magnitud nueva ni una fórmula parecida: es la misma, y conviene usar el mismo símbolo para las dos.\n\nLo único que ha cambiado es **qué resta $x_2-x_1$**:\n\n| | ¿qué es $\\Delta x$? | ¿qué se compara? |\n|---|---|---|\n| Una sola onda | la distancia entre **dos puntos** del medio | cómo vibran esos dos puntos |\n| Dos focos | la **diferencia de caminos** hasta un mismo punto | cómo llegan las dos ondas a ese punto |\n\nCon el factor $A_r$ escrito en función de $\\Delta\\phi$, la fórmula se lee de un golpe:\n\n$$\n\nA_r=2A\\cos\\!\\left(\\frac{\\Delta\\phi}{2}\\right)\n\n$$\n\nSi las dos ondas llegan con la misma fase, $\\Delta\\phi=0$ y $A_r=2A$. Si llegan en oposición, $\\Delta\\phi=\\pi$ y $A_r=0$.\n\n**No hay nada que memorizar: hay que saber dividir entre dos.**\n\n**Y si los focos no emiten en fase.** Si el foco 1 tiene fase inicial $\\varphi_{01}$ y el foco 2 tiene $\\varphi_{02}$, la diferencia de fase total en $P$ es $\\Delta\\phi=k(x_2-x_1)+(\\varphi_{01}-\\varphi_{02})$: al desfase por camino se le suma el desfase de origen.\n\nSi los focos emiten en oposición ($\\varphi_{01}-\\varphi_{02}=\\pi$), las condiciones se intercambian: hay máximo donde antes había mínimo ($\\Delta x=(2n+1)\\lambda/2$) y mínimo donde antes había máximo ($\\Delta x=n\\lambda$);\n\nel punto equidistante, que con focos en fase era siempre máximo, pasa a ser mínimo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-5",
+     "type": "formalisation",
+     "title": "Las dos condiciones de interferencia",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-53",
+      "C-OND-54"
+     ],
+     "objective_ids": [
+      "LO-10-4",
+      "LO-10-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El coseno de $A_r$ toma todos los valores entre $-1$ y $1$. Los dos extremos tienen nombre:\n\n| | **Constructiva** (máximo) | **Destructiva** (mínimo) |\n|---|---|---|\n| Condición sobre $A_r$ |<br><br>$\\left|\\cos\\dfrac{\\Delta\\phi}{2}\\right|=1$<br><br>, $\\;|A_r|=2A$ | $\\cos\\dfrac{\\Delta\\phi}{2}=0$, $\\;A_r=0$ |\n| Fase | $\\dfrac{k\\,\\Delta x}{2}=n\\pi$ |<br><br>$\\dfrac{k\\,\\Delta x}{2}=(2n+1)\\dfrac{\\pi}{2}$ |\n| **Diferencia de caminos** | $\\Delta x=n\\lambda$ |<br><br>$\\Delta x=(2n+1)\\dfrac{\\lambda}{2}$ |\n| **Diferencia de fase** | $\\Delta\\phi=2n\\pi$ (en concordancia) | $\\Delta\\phi=(2n+1)\\pi$ (en oposición) |\n| $n$ | $0,1,2,3,\\dots$ | $0,1,2,3,\\dots$ |\n\n**Dos precisiones que se escapan con facilidad.**\n\nLa primera es el valor absoluto. Es frecuente escribir la condición de máximo como $\\cos[\\cdot]=1$, pero $\\cos(n\\pi)$ vale $+1$ solo si $n$ es par; si $n$ es impar vale $-1$ y entonces $A_r=-2A$.\n\nEl resultado $\\Delta x=n\\lambda$ **es correcto igual**, porque lo que importa físicamente es $|A_r|$ (la intensidad es proporcional a $A_r^2$, insensible al signo), pero el razonamiento hay que escribirlo con el valor absoluto.\n\n¿Y qué significa una amplitud negativa? Que la onda resultante está **invertida** respecto de la referencia: donde habría cresta hay valle.\n\nSigue siendo un máximo de interferencia, porque el punto vibra con la mayor amplitud posible.\n\nLa segunda es que **$n$ empieza en cero**. El caso $n=0$ de la constructiva es $\\Delta x=0$: los puntos equidistantes de los dos focos.\n\nEl caso $n=0$ de la destructiva es $\\Delta x=\\lambda/2$, la primera franja oscura.\n\nEs frecuente ver escrita la condición de oposición como $(2n-1)\\lambda/2$ con $n=1,2,3\\dots$: **es el mismo conjunto de valores**, solo cambia dónde se empieza a contar.\n\nY lo que de verdad hay que retener: **las dos condiciones son afirmaciones sobre la geometría, no sobre el instante.** Un punto que es máximo lo es siempre.\n\nLo que cambia con el tiempo es su elongación, que oscila entre $+2A$ y $-2A$; lo que no cambia es que sea $2A$ y no otra cosa.\n\n**¿Y la energía?** La intensidad de una onda es proporcional al cuadrado de su amplitud, $I\\propto A_r^2$.\n\nEn un máximo, $A_r=2A$, así que $I=4I_0$ (cuatro veces la intensidad de un solo foco); en un mínimo, $I=0$.\n\nPromediando $\\cos^2(\\Delta\\phi/2)$ sobre todo el patrón sale $\\langle I\\rangle=2I_0$, que es exactamente lo que emiten los dos focos juntos: la interferencia **redistribuye** la energía entre máximos y mínimos, no la crea ni la destruye.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-6",
+     "type": "caveat",
+     "title": "Máximos y mínimos, no «nodos» ni «vientres»",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-53",
+      "C-OND-54"
+     ],
+     "objective_ids": [
+      "LO-10-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Una advertencia de vocabulario que ahorra un error muy caro en la lección siguiente.\n\nAlgunos textos llaman **nodos** a los mínimos y **vientres** a los máximos de un patrón de dos focos.\n\nEn este curso **no** se hará: esas dos palabras describen otra cosa, la onda estacionaria, y usarlas aquí fabrica la idea de que los dos fenómenos son el mismo. No lo son:\n\n| | Interferencia de **dos focos** | Onda **estacionaria** |\n|---|---|---|\n| Cuántas ondas | dos, de **focos distintos** | una sola, **ida y vuelta** |\n| Direcciones | distintas, se cruzan en un punto | **opuestas**, sobre la misma recta |\n| ¿Avanza el perfil? | sí: la resultante sigue viajando | **no**, en absoluto |\n| ¿Transporta energía? | **sí**, hacia fuera de los focos | no hay transporte neto |\n| Cómo se llaman los puntos | **máximos** y **mínimos** | vientres y nodos |\n\nLo que sí comparten es la **condición**: en los dos casos lo que decide es una diferencia de fase. Esa es la parte que se transfiere. El vocabulario, no.\n\n> Un patrón de dos focos está fijo en el espacio porque **la geometría** está fija: los focos no se mueven y las distancias tampoco. Eso no significa que las ondas estén quietas. Siguen saliendo, siguen llevando energía y siguen llegando a una pared que se calienta.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-7",
+     "type": "worked_rule",
+     "title": "Clasificar un punto en tres pasos (y una comprobación)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-52",
+      "C-OND-53",
+      "C-OND-54"
+     ],
+     "objective_ids": [
+      "LO-10-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Ante un enunciado del tipo «un punto dista $x_1$ de un foco y $x_2$ del otro, ¿qué se observa allí?»:\n\n1. **Calcula $\\lambda$.** Casi nunca te la dan directamente: sale de $\\lambda=v/f$, o de $k$ si te dan la ecuación ($\\lambda=2\\pi/k$), o de la forma $2\\pi(t/T-x/\\lambda)$ leyendo $1/\\lambda$ sin despejar nada.\n\n2. **Calcula $\\Delta x=|x_2-x_1|$.** El valor absoluto: la condición no distingue qué foco está más lejos.\n\n3. **Divide y mira si sale entero.**\n - $\\dfrac{\\Delta x}{\\lambda}$ entero $\\Rightarrow$ **máximo**, y ese entero es $n$.\n - $\\dfrac{\\Delta x}{\\lambda/2}$ **impar** $\\Rightarrow$ **mínimo**, y ese impar es $2n+1$.\n - Ninguna de las dos $\\Rightarrow$ **ni máximo ni mínimo**.\n\nEl punto vibra con una amplitud intermedia, $|A_r|=2A\\left|\\cos(\\Delta\\phi/2)\\right|$, entre $0$ y $2A$.\n\n**La comprobación que cuesta tres segundos y detecta casi todo.** Si en algún momento calculas \n\n$$\\Delta\\phi=\\dfrac{2\\pi}{\\lambda}\\Delta x$$\n\n, compáralo con $2\\pi\\approx6{,}28$: si la diferencia de caminos vale más de dos longitudes de onda, $\\Delta\\phi$ **tiene** que superar $4\\pi$, es decir, más de 12 rad.\n\nUn resultado de 4,6 rad con $\\Delta x=2{,}3\\lambda$ es imposible, y el error típico detrás de él es haber perdido un factor $\\pi$ por el camino.\n\n> El tercer caso del paso 3 es el que las figuras idealizadas hacen olvidar. **La mayoría de los puntos del medio no son ni máximos ni mínimos.** Los máximos y los mínimos son líneas finas en un plano lleno de puntos intermedios.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-10-8",
+     "type": "connection",
+     "title": "El experimento de Young, y por qué el centro es el más luminoso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-55",
+      "C-OND-53"
+     ],
+     "objective_ids": [
+      "LO-10-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A principios del siglo XIX (1801-1803) Thomas Young hizo pasar luz por una rendija y, detrás, por **dos** rendijas idénticas y muy juntas.\n\nEn una pantalla alejada no apareció lo que cabría esperar de dos chorros de luz —dos bandas brillantes frente a cada rendija— sino **una sucesión de bandas claras y oscuras**.\n\nFue uno de los argumentos clave a favor de la naturaleza ondulatoria de la luz, que acabó de imponerse con los trabajos de Fresnel: dos cosas que, sumadas, pueden dar oscuridad no pueden ser dos chorros de partículas.\n\nDos piezas del montaje merecen atención:\n\n- **La primera rendija está ahí para garantizar la coherencia.** Al difractarse en ella, la luz que llega a las dos rendijas siguientes procede del mismo frente, de modo que $S_1$ y $S_2$ emiten con una diferencia de fase fija. Dos bombillas independientes no servirían.\n\n- **Las dos rendijas se comportan como dos focos** precisamente porque son estrechas: una abertura del orden de $\\lambda$ difracta y reemite en todas direcciones.\n\nY la observación que da la clave: **el punto más luminoso es el central, aunque no esté frente a ninguna de las dos rendijas.** La razón es inmediata con la condición de máximo: el centro es el único punto equidistante de $S_1$ y $S_2$,\n\nluego $\\Delta x=0$, que es el caso $n=0$ de la interferencia constructiva.\n\nAllí las dos ondas llegan siempre en fase, hagan lo que hagan las demás.\n\nLas bandas siguientes corresponden a $\\Delta x=\\lambda$, $2\\lambda$, $3\\lambda$... y las oscuras, a $\\lambda/2$, $3\\lambda/2$...\n\nComo $\\Delta x$ no puede superar la separación entre las dos rendijas, **el número de bandas es finito**: el orden máximo cumple $n\\le d/\\lambda$.\n\n**Dónde caen las bandas en la pantalla.** Con las rendijas separadas $d$ y una pantalla a una distancia $D\\gg d$, la diferencia de caminos hasta un punto de la pantalla a una altura $y$ del centro es, aproximadamente, $\\Delta x\\approx d\\,y/D$.\n\nLos máximos caen en $y_n=n\\,\\lambda D/d$ y los mínimos en $y=(2n+1)\\,\\lambda D/(2d)$; la separación entre dos máximos consecutivos, la **interfranja**, es $\\Delta y=\\lambda D/d$: crece con $\\lambda$ y disminuye al separar más las rendijas.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-10-9",
+     "type": "caveat",
+     "title": "Si las amplitudes no son iguales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-78"
+     ],
+     "objective_ids": [
+      "LO-10-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La hipótesis de amplitudes iguales era comodidad algebraica. Conviene saber qué sobrevive sin ella y qué no:\n\n- **Las condiciones no cambian.** Los máximos siguen estando donde $\\Delta x=n\\lambda$ y los mínimos donde $\\Delta x=(2n+1)\\lambda/2$, porque esas condiciones salen de la fase, y la fase no sabe nada de las amplitudes.\n\n- **Lo que cambia es el valor en los mínimos.** Con amplitudes $A_1$ y $A_2$ distintas, en un mínimo la amplitud resultante vale $|A_1-A_2|$, que **no es cero**. El contraste del patrón empeora: las franjas oscuras dejan de ser negras.\n\nEs exactamente lo que ocurre con dos altavoces a distinto volumen: los puntos «silenciosos» no llegan a estar en silencio, solo suenan mucho más flojo.\n\nLa anulación total es un caso límite que exige que las dos ondas sean idénticas en todo salvo en el camino recorrido.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-10",
+     "type": "self_explanation",
+     "title": "Comprueba que lo tienes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-50",
+      "C-OND-53",
+      "C-OND-54",
+      "C-OND-56"
+     ],
+     "objective_ids": [
+      "LO-10-1",
+      "LO-10-4",
+      "LO-10-5",
+      "LO-10-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Responde en voz alta, sin mirar atrás. Si alguna te cuesta más de diez segundos, vuelve al bloque correspondiente.\n\n1. Dos focos coherentes y un punto equidistante de los dos. ¿Qué hay allí, y por qué no hace falta ningún dato más para contestarlo?\n\n2. ¿Por qué la condición de máximo se escribe con valor absoluto, y qué describe físicamente una amplitud resultante negativa?\n\n3. En un mínimo de interferencia no se oye nada. ¿Dónde está la energía que emiten los dos altavoces?\n\n4. ¿Qué tiene que ocurrir para que un punto **no** sea ni máximo ni mínimo? ¿Es raro o es lo habitual?\n\n5. La diferencia de fase de esta lección, ¿es nueva?\n\n**Respuestas:** 1) Un máximo, $A_r=2A$, sin más datos porque $\\Delta x=0$ siempre. 2) Porque $\\cos(n\\pi)$ es $-1$ cuando $n$ es impar; una amplitud negativa significa que la onda resultante está invertida, pero sigue siendo un máximo. 3) En los máximos ($4I_0$); el promedio sobre todo el patrón es $2I_0$, lo que emiten los dos focos. 4) Que $\\Delta x$ no sea ni un múltiplo entero de $\\lambda$ ni un múltiplo impar de $\\lambda/2$: es lo habitual, los puntos exactamente máximos o mínimos son casos particulares. 5) No: es la misma diferencia de fase $\\Delta\\phi=k\\Delta x$ de la lección 5, solo que aquí $\\Delta x$ es la diferencia de caminos de dos ondas, no la distancia entre dos puntos de una sola.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__electromagnetismo.json",
+   "lesson_key": "11_Fuerzas_magnéticas_sobre_corrientes.json",
+   "title": "Fuerzas magnéticas sobre corrientes",
+   "course_label": "Física 2.º Bachillerato · Campo eléctrico y campo magnético",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 4 'worked_rule' 1371 car, densidad 0.39"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "3 salto(s) sin enlace ni vocabulario comun: bloque 4→5 (coh 0.039), bloque 5→6 (coh 0.047), bloque 6→7 (coh 0.027)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-11-1",
+     "statement": "Enunciar $\\vec F = I(\\vec L\\times\\vec B)$, calcular su módulo $F = ILB\\operatorname{sen}\\alpha$ y determinar su sentido con la regla del sacacorchos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-EM-31"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-11-2",
+     "statement": "Justificar que $\\vec F = I(\\vec L\\times\\vec B)$ no es una ley nueva, sino la fuerza de Lorentz sumada sobre todos los portadores que recorren el conductor.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-EM-31"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-11-3",
+     "statement": "Calcular la fuerza por unidad de longitud entre dos conductores paralelos y **demostrar**, con dos aplicaciones de la regla de la mano derecha, que las corrientes del mismo sentido se atraen.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-EM-32"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-11-4",
+     "statement": "Reproducir la definición histórica del amperio a partir de ese resultado y situarla respecto de la definición vigente del SI.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-EM-32"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-11-5",
+     "statement": "Explicar por qué una espira recorrida por corriente dentro de un campo uniforme no se traslada pero sí gira: resultante nula y momento no nulo.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-EM-33"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-11-6",
+     "statement": "Contrastar que dos cargas del mismo signo se repelen mientras que dos corrientes del mismo sentido se atraen, y localizar exactamente dónde está la diferencia.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-EM-31",
+      "C-EM-32"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-EM-02",
+     "statement": "Calcular un producto vectorial $\\vec a\\times\\vec b$: módulo $ab\\operatorname{sen}\\alpha$, dirección perpendicular al plano de los dos vectores y sentido dado por la regla de la mano derecha.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección es un producto vectorial. Sin él se puede calcular el módulo de la fuerza, pero no decidir hacia dónde apunta, que es justo lo que se pregunta."
+    },
+    {
+     "id": "L07",
+     "statement": "Fuerza de Lorentz sobre una carga en movimiento, $\\vec F = q(\\vec v\\times\\vec B)$, con el convenio $\\otimes$ entrante y $\\odot$ saliente.",
+     "blocking": true,
+     "why_it_matters": "La fuerza sobre un conductor es esa misma fuerza sumada sobre millones de portadores. Si $\\vec F = q(\\vec v\\times\\vec B)$ no está asentada, aquí solo queda una fórmula más que memorizar."
+    },
+    {
+     "id": "L10",
+     "statement": "Campo creado por un hilo rectilíneo indefinido, $B = \\dfrac{\\mu I}{2\\pi r}$, y la forma circular de sus líneas.",
+     "blocking": true,
+     "why_it_matters": "La fuerza entre dos conductores se obtiene encadenando dos pasos: el campo que crea el primero y la fuerza que ese campo ejerce sobre el segundo. Sin el primero no hay segundo."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Vector longitud $\\vec L$",
+     "definition": "Vector cuyo módulo es la longitud del tramo de conductor y cuyo sentido es el de circulación de la corriente. Es donde se guarda el sentido de la corriente, que no se escribe como signo de $I$.",
+     "concept_id": "C-EM-31"
+    },
+    {
+     "term": "Fuerza por unidad de longitud",
+     "definition": "Fuerza dividida entre la longitud del tramo considerado, en N/m. Se usa con conductores indefinidos, para los que la fuerza total sería infinita.",
+     "concept_id": "C-EM-32"
+    },
+    {
+     "term": "Amperio",
+     "definition": "Unidad de intensidad de corriente del SI. Se definió hasta 2019 por la fuerza entre dos conductores paralelos; hoy se define fijando el valor exacto de la carga elemental.",
+     "concept_id": "C-EM-32"
+    },
+    {
+     "term": "Par de fuerzas",
+     "definition": "Conjunto de dos fuerzas iguales en módulo, de sentidos opuestos y aplicadas sobre rectas distintas. Su resultante es nula y su momento no: produce rotación sin traslación.",
+     "concept_id": "C-EM-33"
+    },
+    {
+     "term": "Momento de una fuerza",
+     "definition": "Magnitud que mide la capacidad de una fuerza para producir giro. Depende de la fuerza y de la distancia de su recta de acción al eje.",
+     "concept_id": "C-EM-33"
+    },
+    {
+     "term": "Momento magnético",
+     "definition": "$\\vec m = N\\,I\\,S\\,\\vec u$, vector que describe una espira (o bobina) con corriente: su módulo es $NIS$ y su dirección la de la normal a la espira, con el sentido del sacacorchos. El par sobre él es $\\vec M=\\vec m\\times\\vec B$.",
+     "concept_id": "C-EM-33"
+    },
+    {
+     "term": "Galvanómetro",
+     "definition": "Instrumento que mide intensidades aprovechando que el ángulo que gira una espira dentro de un campo magnético es proporcional a la corriente que la recorre.",
+     "concept_id": "C-EM-33"
+    },
+    {
+     "term": "Velocidad de arrastre",
+     "definition": "Velocidad media neta con que avanzan los portadores de carga dentro de un conductor con corriente. Aparece en $I = n\\,q\\,v_d\\,A$.",
+     "concept_id": "C-EM-31"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una corriente crea campo magnético y sufre campo magnético. Cuando hay dos corrientes, cada una hace las dos cosas a la vez, y de ahí salen el amperio, el motor eléctrico y el resultado más contraintuitivo del tema.",
+    "key_points": [
+     "$\\vec F = I(\\vec L\\times\\vec B)$: módulo $ILB\\operatorname{sen}\\alpha$, dirección perpendicular al conductor **y** al campo, sentido por la mano derecha.",
+     "No es una ley nueva: es $\\vec F = q(\\vec v\\times\\vec B)$ sumada sobre todos los portadores. Lo que cambia es la sonda, $q\\vec v\\to I\\vec L$.",
+     "Entre dos conductores paralelos, $\\dfrac{F}{L}=\\dfrac{\\mu}{2\\pi}\\dfrac{I_1I_2}{d}$, con dependencia $1/d$ y no $1/d^2$.",
+     "**Mismo sentido ⇒ se atraen; sentidos opuestos ⇒ se repelen.** Y eso se demuestra con dos aplicaciones de la mano derecha, no se afirma.",
+     "Con $I_1=I_2=1$ A y $d=1$ m sale $2\\cdot10^{-7}$ N/m: esa cifra definió el amperio hasta 2019.",
+     "Sobre una espira en un campo uniforme la resultante es nula pero el momento no: no se traslada, **gira**. Eso es un motor."
+    ],
+    "formulas": [
+     "\\vec F = I\\,(\\vec L\\times\\vec B)",
+     "F = I\\,L\\,B\\operatorname{sen}\\alpha",
+     "\\frac{F}{L}=\\frac{\\mu}{2\\pi}\\cdot\\frac{I_1 I_2}{d}",
+     "\\vec m = N\\,I\\,S\\,\\vec u,\\quad \\vec M=\\vec m\\times\\vec B"
+    ],
+    "what_to_remember_if_nothing_else": "Dos cargas del mismo signo se repelen; dos corrientes del mismo sentido se atraen. Y el sentido de cualquier fuerza magnética se obtiene en dos pasos: primero el campo, después la fuerza."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-11-0",
+     "type": "intuition",
+     "title": "Un hilo con corriente es un montón de cargas en movimiento",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-31"
+     ],
+     "objective_ids": [
+      "LO-11-1",
+      "LO-11-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una carga suelta que se mueve dentro de un campo magnético siente una fuerza.\n\nUn hilo conductor por el que circula corriente es, visto de cerca, exactamente eso: muchísimas cargas moviéndose a la vez, solo que guiadas por el metal en lugar de volar libres.\n\nAsí que la pregunta se contesta sola antes de hacer ningún cálculo: **sí, un hilo con corriente dentro de un campo magnético siente una fuerza**.\n\nY como las cargas no pueden escaparse del metal, esa fuerza se la llevan los iones de la red: la siente el hilo entero. Eso es lo que hace que un motor se mueva.\n\nLo único que falta es contar bien: cuántos portadores hay, a qué velocidad van, y qué fuerza le toca a cada uno.\n\nEl resultado tendrá la misma forma que $\\vec F = q(\\vec v\\times\\vec B)$, porque es esa misma fuerza sumada.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-11-1",
+     "type": "formalisation",
+     "title": "La fuerza sobre un conductor rectilíneo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-31"
+     ],
+     "objective_ids": [
+      "LO-11-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un tramo recto de conductor de longitud $L$, recorrido por una intensidad $I$ y situado en un campo uniforme $\\vec B$, sufre la fuerza\n\n$$\n\n\\vec F = I\\,(\\vec L\\times\\vec B)\n\n$$\n\nSímbolo a símbolo:\n\n- $I$ es la **intensidad**, un escalar positivo (culombios por segundo).\n\n- $\\vec L$ es el **vector longitud**: su módulo es la longitud del tramo y su sentido es **el de circulación de la corriente**. Ahí, y no en un signo, es donde se guarda el sentido de la corriente.\n\n- $\\vec B$ es el campo **externo**, el que crean otras fuentes. El campo que crea el propio hilo no ejerce fuerza sobre él.\n\nDe la definición de producto vectorial salen las tres consecuencias que hay que saber decir:\n\n$$\n\nF = I\\,L\\,B\\operatorname{sen}\\alpha\\qquad\\text{con }\\alpha\\text{ el ángulo entre }\\vec L\\text{ y }\\vec B\n\n$$\n\n- la fuerza es **perpendicular al plano** que forman el conductor y el campo: nunca a lo largo del hilo, nunca a lo largo de $\\vec B$;\n\n- es **máxima** cuando el conductor es perpendicular al campo, $F_{\\max}=ILB$;\n\n- es **nula** cuando el conductor es paralelo al campo, porque entonces $\\operatorname{sen}\\alpha = 0$.\n\n> **Aviso de notación.** Algunos textos escriben esta ley como $\\vec F = L(\\vec I\\times\\vec B)$, tratando la longitud como escalar y la intensidad como vector. Da el mismo resultado numérico, pero va contra el convenio universal y contra lo que la intensidad es: un escalar. En este curso se usa siempre $\\vec F = I(\\vec L\\times\\vec B)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-11-2",
+     "type": "derivation",
+     "title": "De dónde sale: es la fuerza de Lorentz sumada",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-31"
+     ],
+     "objective_ids": [
+      "LO-11-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Esta ley no es nueva. Se obtiene de $\\vec F = q(\\vec v\\times\\vec B)$ contando portadores.\n\nSea un tramo de conductor de longitud $L$ y sección $A$, con $n$ portadores por unidad de volumen, cada uno de carga $q$, moviéndose con velocidad de arrastre $\\vec v_d$ en el sentido de la corriente.\n\nEntonces:\n\n1. En el tramo hay $N = n\\,A\\,L$ portadores.\n\n2. Cada uno siente $q(\\vec v_d\\times\\vec B)$, y todos la sienten a la vez porque todos llevan la misma $\\vec v_d$. La fuerza total es\n\n$$\n\n\\vec F = n\\,A\\,L\\;q\\,(\\vec v_d\\times\\vec B)\n\n$$\n\n3. Como $\\vec v_d$ tiene la dirección del hilo, se puede escribir $L\\,\\vec v_d = v_d\\,\\vec L$, y agrupar:\n\n$$\n\n\\vec F = \\big(n\\,q\\,v_d\\,A\\big)\\,(\\vec L\\times\\vec B)\n\n$$\n\n4. Y ese paréntesis es exactamente la intensidad: $I = n\\,q\\,v_d\\,A$ (carga por unidad de tiempo que atraviesa la sección). Luego\n\n$$\n\n\\vec F = I\\,(\\vec L\\times\\vec B)\n\n$$\n\n**Lo que hay que llevarse de aquí** no es la cadena de pasos, sino la idea: ha cambiado **la sonda**, no la ley.\n\nLa sonda del campo magnético era $q\\vec v$ para una carga suelta; para un hilo es $I\\vec L$, que es la suma de todas las $q\\vec v$ del tramo.\n\nEl campo es el mismo y la regla para multiplicarlo también.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-11-3",
+     "type": "worked_rule",
+     "title": "Protocolo para el sentido de la fuerza",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-31"
+     ],
+     "objective_ids": [
+      "LO-11-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Siempre en este orden, y nunca al revés:\n\n1. **Dibuja $\\vec L$**: una flecha sobre el hilo, en el sentido en que circula la corriente.\n\n2. **Dibuja $\\vec B$** en el punto donde está el hilo. Si es entrante se marca $\\otimes$; si es saliente, $\\odot$.\n\n3. **Mano derecha**: dedos extendidos sobre $\\vec L$, cúrvalos hacia $\\vec B$; el pulgar da el sentido de $\\vec F$.\n\n4. **Comprueba**: $\\vec F$ tiene que salir perpendicular a los dos. Si te sale a lo largo del hilo o a lo largo de $\\vec B$, has girado algo mal.\n\n5. **Después**, y solo después, calcula el módulo con $F = ILB\\operatorname{sen}\\alpha$ y números positivos.\n\nUn módulo negativo no significa «la fuerza va al revés»: significa que has metido un signo donde no iba.\n\n**Por componentes.** En la PAU es frecuente dar los vectores con $\\hat\\imath,\\hat\\jmath,\\hat k$.\n\nEjemplo: un conductor con $\\vec L = 0{,}30\\,\\hat\\jmath$ m, recorrido por $I=2{,}0$ A, dentro de $\\vec B = 0{,}50\\,\\hat\\imath$ T. Entonces\n\n$$\n\n\\vec F = I(\\vec L\\times\\vec B) = 2{,}0\\cdot0{,}30\\cdot0{,}50\\,(\\hat\\jmath\\times\\hat\\imath) = 0{,}30\\,(-\\hat k) = -0{,}30\\,\\hat k\\ \\mathrm N\n\n$$\n\nusando $\\hat\\jmath\\times\\hat\\imath=-\\hat k$ (o, por determinante, \n\n$$\\vec L\\times\\vec B=\\begin{vmatrix}\\hat\\imath&\\hat\\jmath&\\hat k\\\\0&0{,}30&0\\\\0{,}50&0&0\\end{vmatrix}=-0{,}15\\,\\hat k\\ \\mathrm{T\\!\\cdot\\! m}$$\n\n, y multiplicando por $I$ sale lo mismo).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-11-4",
+     "type": "derivation",
+     "title": "Dos conductores paralelos: cada uno crea y cada uno sufre",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-32"
+     ],
+     "objective_ids": [
+      "LO-11-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hasta ahora el campo venía de fuera. Pon ahora **dos** hilos paralelos, separados una distancia $d$, con intensidades $I_1$ e $I_2$.\n\nCada uno hace las dos cosas a la vez: crea campo y sufre el campo del otro. El cálculo es encadenar los dos pasos de siempre.\n\n**Paso 1 — el campo que crea el hilo 1 en la posición del hilo 2.** Es el campo de un hilo rectilíneo, a distancia $d$:\n\n$$\n\nB_1 = \\frac{\\mu\\,I_1}{2\\pi d}\n\n$$\n\nY como las líneas de $\\vec B_1$ son circunferencias concéntricas con el hilo 1, en la posición del hilo 2 ese campo es **perpendicular al hilo 2**: $\\alpha = 90^\\circ$.\n\n**Paso 2 — la fuerza que ese campo ejerce sobre el hilo 2.** Con $\\alpha=90^\\circ$, $F = I_2\\,L\\,B_1$. Sustituyendo:\n\n$$\n\nF = \\left(\\frac{\\mu\\,L}{2\\pi d}\\right)I_1 I_2\\qquad\\Longleftrightarrow\\qquad \\frac{F}{L}=\\frac{\\mu}{2\\pi}\\cdot\\frac{I_1 I_2}{d}\n\n$$\n\nSe escribe por unidad de longitud porque los hilos se suponen indefinidos: la fuerza total sería infinita, pero la fuerza **por metro** es finita y es lo que se mide.\n\nTres lecturas de la fórmula: la fuerza crece con las dos intensidades por igual (son intercambiables), decrece como $1/d$ — **no** como $1/d^2$,\n\nporque el campo de un hilo tampoco decrece así — y es la misma para los dos hilos, como exige el principio de acción y reacción aunque $I_1\\neq I_2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-11-5",
+     "type": "derivation",
+     "title": "Y ahora el sentido: por qué se atraen",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-32"
+     ],
+     "objective_ids": [
+      "LO-11-3",
+      "LO-11-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La fórmula anterior da el módulo y no dice nada del sentido.\n\nEl sentido hay que **demostrarlo**, y es el ejercicio que mejor consolida todo el bloque: son dos aplicaciones encadenadas de la mano derecha.\n\nSupón los dos hilos verticales, con **las dos corrientes hacia arriba**, y colócate mirando el plano que los contiene. El hilo 1 está a la izquierda y el 2 a la derecha.\n\n**Primera aplicación (campo).** Pulgar derecho hacia arriba, sobre $I_1$. Los dedos se cierran alrededor del hilo 1: por delante del papel a la izquierda y por detrás a la derecha.\n\nEn la posición del hilo 2, que está a la derecha, $\\vec B_1$ es **entrante** ($\\otimes$).\n\n**Segunda aplicación (fuerza).** Sobre el hilo 2: $\\vec L_2$ hacia arriba, $\\vec B_1$ entrante.\n\nMano derecha, dedos arriba, cúrvalos hacia dentro del papel: el pulgar apunta **hacia la izquierda**, es decir, **hacia el hilo 1**.\n\nY por simetría, exactamente lo mismo al revés: $\\vec F_1$ apunta hacia el hilo 2.\n\n> **Dos corrientes paralelas del mismo sentido se atraen. Si los sentidos son opuestos, se repelen.**\n\nComprueba tú el segundo caso cambiando solo $\\vec L_2$ por su opuesto: el campo $\\vec B_1$ es el mismo (no depende de lo que haga el hilo 2) y la fuerza se invierte.\n\n**Y aquí está el resultado más contraintuitivo del tema:** dos cargas del mismo signo **se repelen**; dos corrientes del mismo sentido **se atraen**.\n\nMismo signo, comportamiento contrario. Esa frase sola justifica la lección, y más adelante se verá dónde está exactamente la diferencia.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-11-6",
+     "type": "connection",
+     "title": "El amperio: una unidad eléctrica definida con una fuerza",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-32"
+     ],
+     "objective_ids": [
+      "LO-11-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Haz $I_1 = I_2 = 1$ A y $d = 1{,}0$ m en el aire (con $\\mu\\approx\\mu_0 = 4\\pi\\cdot10^{-7}$ T·m/A):\n\n$$\n\n\\frac{F}{L}=\\frac{4\\pi\\cdot10^{-7}}{2\\pi}\\cdot\\frac{(1\\ \\mathrm A)^2}{1{,}0\\ \\mathrm m}=2{,}00\\cdot10^{-7}\\ \\mathrm{N/m}\n\n$$\n\nDurante más de setenta años (1948-2019), esa cifra **fue** la definición del amperio: un amperio es la intensidad que, circulando por dos conductores rectilíneos, paralelos,\n\nindefinidos, de sección circular despreciable y situados en el vacío a 1 m de distancia, hace que se ejerza entre ellos una fuerza de $2\\cdot10^{-7}$ N por metro de longitud.\n\nMerece la pena detenerse en lo que eso significa: **la unidad eléctrica fundamental del SI se definía midiendo una fuerza mecánica**, con una balanza. No con nada eléctrico.\n\n> **Nota de actualidad.** Esta definición está derogada desde el 20 de mayo de 2019. Hoy el amperio se define fijando el valor exacto de la carga elemental, $e = 1{,}602176634\\cdot10^{-19}$ C. Una consecuencia curiosa: $\\mu_0$ dejó de valer exactamente $4\\pi\\cdot10^{-7}$ y pasó a ser una magnitud **medida**, $1{,}25663706212\\cdot10^{-6}$ T·m/A, que coincide con $4\\pi\\cdot10^{-7}$ hasta la novena cifra. A efectos de cálculo en este curso no cambia absolutamente nada; a efectos de enunciado, sí. Las definiciones de las unidades cambian, y los libros envejecen.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-11-9",
+     "type": "self_explanation",
+     "title": "La pregunta que cierra el bloque",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-32"
+     ],
+     "objective_ids": [
+      "LO-11-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Antes de pasar a los ejercicios, contéstate esto por escrito, en dos o tres líneas:\n\n**Dos cargas positivas en reposo se repelen. Dos hilos con corrientes del mismo sentido se atraen.\n\nPero una corriente son cargas moviéndose. ¿Cómo pueden ser las dos cosas verdad a la vez?**\n\nPista honesta: fíjate en cuánta carga **neta** tiene un hilo de cobre con corriente. Si lo tocas, ¿te da calambre por estar cargado, o no?\n\nLa respuesta está en el ejercicio de transferencia de esta lección. No la mires hasta haberlo intentado: el valor de esta pregunta está en el rato que pasas sin saber contestarla.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-11-7",
+     "type": "formalisation",
+     "title": "La espira rectangular: resultante nula, momento no nulo",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-EM-33"
+     ],
+     "objective_ids": [
+      "LO-11-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nColoca ahora una **espira rectangular** recorrida por corriente dentro de un campo uniforme, con el plano de la espira paralelo a $\\vec B$.\n\nMira los dos lados perpendiculares al campo. Por uno la corriente sube y por el otro baja: tienen $\\vec L$ opuestos y el mismo $\\vec B$, así que sufren **fuerzas iguales en módulo y de sentidos contrarios**.\n\nY ahora la pregunta importante: ¿qué le pasa a la espira?\n\n- La **resultante es cero**: la espira no se traslada.\n\n- Pero las dos fuerzas **no están aplicadas sobre la misma recta**: una empuja por un lado y otra tira por el otro, separadas por la anchura de la espira. El **momento no es cero**.\n\nResultante nula y momento no nulo es la definición de **par de fuerzas**. Un par no traslada: **gira**. La espira gira sobre su eje.\n\n**Y eso es un motor eléctrico.** También es un galvanómetro: como el ángulo que gira la espira depende de la intensidad que circula, el giro sirve para medirla, y de ahí salen los amperímetros y voltímetros de aguja.\n\nLos otros dos lados de la espira, paralelos al campo o con fuerzas dirigidas a lo largo del eje, no contribuyen al giro.\n\n> Es la misma espira que en la lección anterior **creaba** campo. Aquí **responde** a un campo. Guarda esta imagen: en la última lección de la unidad reaparece girada del revés.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-11-8",
+     "type": "connection",
+     "title": "Momento magnético de una espira",
+     "scope": "ENRICHMENT",
+     "concept_ids": [
+      "C-EM-33"
+     ],
+     "objective_ids": [
+      "LO-11-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El giro de la espira se cuantifica con una magnitud que la describe entera: el **momento magnético**\n\n$$\n\n\\vec m = N\\,I\\,S\\,\\vec u\n\n$$\n\ndonde $S$ es el área encerrada, $N$ el número de espiras y $\\vec u$ es el vector unitario perpendicular a esa superficie, con el sentido del sacacorchos que gira como circula la corriente.\n\n(Se usa $\\vec m$ y no $\\vec\\mu$ para no confundirlo con la permeabilidad $\\mu$ de esta misma lección.)\n\nCon él, el momento del par sobre la espira se escribe en forma vectorial como\n\n$$\n\n\\vec M = \\vec m\\times\\vec B,\\qquad M = N\\,I\\,S\\,B\\operatorname{sen}\\theta\n\n$$\n\ndonde $\\theta$ es el ángulo entre $\\vec m$ (es decir, la **normal** a la espira) y $\\vec B$. Dos lecturas inmediatas:\n\n- el momento es **máximo** cuando la normal es perpendicular a $\\vec B$, o sea cuando el plano de la espira **contiene** al campo: es la posición en que las dos fuerzas están más separadas;\n\n- el momento es **nulo** cuando la normal es paralela a $\\vec B$: la espira ha girado hasta ponerse «de cara» al campo y ya no gira más. Esa es la posición de equilibrio, y es por lo que una brújula se queda quieta apuntando al norte.\n\n> Fija el detalle del ángulo, porque reaparece en las tres lecciones siguientes y cambiado de sitio da el resultado contrario: $\\theta$ se mide sobre la **normal** a la espira, nunca sobre su plano.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__ondas.json",
+   "lesson_key": "07_El_sonido_y_sus_cualidades.json",
+   "title": "El sonido y sus cualidades",
+   "course_label": "Física 2.º Bachillerato · Ondas",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 7 'worked_rule' 1439 car, densidad 0.41"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "4 salto(s) sin enlace ni vocabulario comun: bloque 4→5 (coh 0.054), bloque 8→9 (coh 0.041), bloque 9→10 (coh 0.011), bloque 10→11 (coh 0.011)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-07-1",
+     "statement": "Describir cómo se genera y se propaga una onda sonora en el aire en términos de **condensaciones** y **rarefacciones**, y justificar que es una onda mecánica **longitudinal**.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OND-36"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-2",
+     "statement": "Explicar por qué una misma onda sonora admite **dos descripciones** —de presión y de desplazamiento— y por qué están desfasadas $\\pi/2$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OND-37"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-3",
+     "statement": "Relacionar cada cualidad del sonido (intensidad, tono y timbre) con la magnitud física de la onda que la determina (amplitud, frecuencia y forma de la onda).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-38",
+      "C-OND-39",
+      "C-OND-40"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-4",
+     "statement": "Calcular el nivel de intensidad sonora $\\beta=10\\log(I/I_0)$ y, al revés, la intensidad a partir de $\\beta$, manejando los umbrales de audición y de dolor.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-38"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-5",
+     "statement": "Razonar sin calculadora que $+10$ dB equivale a multiplicar la intensidad por 10, y combinar $\\beta$ con $I\\,r^{2}=\\mathrm{cte}$ para predecir cómo cae el nivel con la distancia.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-38"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-6",
+     "statement": "Situar un sonido en la banda audible, calcular su longitud de onda en el aire y distinguir ultrasonidos de infrasonidos con ejemplos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-39"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-OND-11",
+     "statement": "Manejar el logaritmo decimal: saber que $\\log(10^{n})=n$ y que $\\log(ab)=\\log a+\\log b$.",
+     "blocking": true,
+     "why_it_matters": "El nivel de intensidad sonora es un logaritmo. Sin esta herramienta, la mitad de la lección se reduce a teclear en la calculadora sin entender por qué sumar 10 dB multiplica la intensidad por diez."
+    },
+    {
+     "id": "C-OND-06",
+     "statement": "Distinguir una onda transversal de una longitudinal por la dirección de vibración respecto de la de propagación.",
+     "blocking": false,
+     "why_it_matters": "El sonido es el ejemplo de onda longitudinal más importante del curso y cierra la clasificación que se abrió al empezar la unidad."
+    },
+    {
+     "id": "C-OND-35",
+     "statement": "Intensidad de una onda $I=P/S$ y la ley del inverso del cuadrado $I\\,r^{2}=\\mathrm{cte}$ para un foco puntual.",
+     "blocking": true,
+     "why_it_matters": "Media lección consiste en encadenar la intensidad en W·m⁻² con la escala en decibelios; sin la primera no hay nada que convertir."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Onda sonora",
+     "definition": "Onda mecánica longitudinal mediante la cual se propaga el sonido por un medio material elástico.",
+     "concept_id": "C-OND-36"
+    },
+    {
+     "term": "Condensación y rarefacción",
+     "definition": "Zonas de densidad y presión mayores (condensación) y menores (rarefacción) que las del medio en reposo, que avanzan con la onda sonora.",
+     "concept_id": "C-OND-36"
+    },
+    {
+     "term": "Presión sonora",
+     "definition": "Variación alterna de la presión en torno a la presión del medio en reposo, producida por el paso de una onda sonora.",
+     "concept_id": "C-OND-37"
+    },
+    {
+     "term": "Intensidad sonora",
+     "definition": "Potencia que atraviesa la unidad de superficie perpendicular a la propagación, en W·m⁻². Determina la cualidad llamada intensidad o volumen.",
+     "concept_id": "C-OND-38"
+    },
+    {
+     "term": "Nivel de intensidad sonora",
+     "definition": "Magnitud logarítmica $\\beta = 10\\log(I/I_0)$, medida en decibelios, que comprime en una escala manejable los doce órdenes de magnitud del oído.",
+     "concept_id": "C-OND-38"
+    },
+    {
+     "term": "Decibelio (dB)",
+     "definition": "Décima parte del belio, unidad del nivel de intensidad sonora. No es una unidad de intensidad: mide el logaritmo de un cociente.",
+     "concept_id": "C-OND-38"
+    },
+    {
+     "term": "Umbral de audición",
+     "definition": "Intensidad mínima perceptible, $I_0 = 1{,}0\\cdot10^{-12}$ W·m⁻², que corresponde a 0 dB y sirve de referencia de la escala.",
+     "concept_id": "C-OND-38"
+    },
+    {
+     "term": "Tono",
+     "definition": "Cualidad del sonido relacionada con la frecuencia: baja frecuencia, sonido grave; alta frecuencia, sonido agudo.",
+     "concept_id": "C-OND-39"
+    },
+    {
+     "term": "Timbre",
+     "definition": "Cualidad relacionada con la forma de la onda, que permite distinguir dos sonidos de la misma intensidad y el mismo tono emitidos por cuerpos distintos.",
+     "concept_id": "C-OND-40"
+    },
+    {
+     "term": "Ultrasonido e infrasonido",
+     "definition": "Sonidos de frecuencia superior a 20 000 Hz y inferior a 20 Hz respectivamente; no son percibidos por el oído humano.",
+     "concept_id": "C-OND-39"
+    }
+   ],
+   "summary": {
+    "big_idea": "El sonido es una onda mecánica longitudinal, y las tres cosas que el oído distingue en él —cuánto suena, cómo de grave es y a qué se parece— son tres características físicas de esa onda: su amplitud, su frecuencia y su forma.",
+    "key_points": [
+     "El sonido se propaga por **condensaciones y rarefacciones**: el aire oscila **en la dirección de avance**. Las sinusoides con que se dibuja son gráficas, no fotografías del movimiento.",
+     "Una misma onda sonora admite **dos descripciones**, de presión y de desplazamiento, desfasadas **$\\pi/2$**: donde una es máxima, la otra vale cero. En el espacio, $\\lambda/4$.",
+     "**Intensidad ↔ amplitud · Tono ↔ frecuencia · Timbre ↔ forma de la onda.** El timbre queda abierto: se explicará con los armónicos al final de la unidad.",
+     "$\\beta = 10\\log(I/I_0)$ con $I_0 = 10^{-12}$ W·m⁻². La escala es **logarítmica**: lo que se suma en decibelios se multiplica en intensidad.",
+     "$\\times2$ en intensidad son $+3$ dB; $\\times10$ son $+10$ dB; alejarse diez veces de un foco puntual son $-20$ dB. **Los decibelios no se suman entre sí**: se baja a W·m⁻², se opera y se vuelve a subir.",
+     "Banda audible de **20 Hz a 20 000 Hz**, es decir, de 17 m a 1,7 cm de longitud de onda en el aire."
+    ],
+    "formulas": [
+     "\\beta = 10\\log\\frac{I}{I_0}",
+     "I = I_0\\cdot 10^{\\beta/10}",
+     "I = \\frac{P}{4\\pi r^{2}}",
+     "\\lambda = \\frac{v}{f}"
+    ],
+    "what_to_remember_if_nothing_else": "El sonido es longitudinal; presión y desplazamiento son la misma onda desfasada $\\pi/2$; y en decibelios lo que se suma se multiplica en intensidad: $+10$ dB es $\\times10$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-07-0",
+     "type": "intuition",
+     "title": "Una onda que se puede oír",
+     "scope": "CORE",
+     "concept_ids": null,
+     "objective_ids": null,
+     "provenance": null,
+     "body": "Hasta ahora las ondas han sido una función con letras. El sonido es la misma función, pero se oye.\n\nUn cuerpo que oscila —la membrana de un tambor, el cono de un altavoz, una cuerda de guitarra— empuja el aire que tiene delante.\n\nEsas moléculas de aire empujan a sus vecinas, estas a las suyas, y así sucesivamente.\n\n**Ninguna molécula viaja desde el tambor hasta tu oído**: cada una oscila en torno a su sitio y pasa el empujón a la siguiente.\n\nLo que llega al tímpano es la perturbación, no el aire del tambor.\n\nEsto no es una idea nueva: es el concepto con el que se abrió la unidad, aplicado al caso más cotidiano que existe.\n\nY tiene una consecuencia inmediata: **sin medio material no hay sonido**. En el vacío no se oye nada, porque no hay nada que comprimir.\n\nEn esta lección aparece una magnitud nueva, el **nivel de intensidad sonora** en decibelios, y una fórmula nueva que la define.\n\nTodo lo demás es traducir a vocabulario de sonido lo que ya sabes de ondas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-1",
+     "type": "formalisation",
+     "title": "Qué es una onda sonora",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-36"
+     ],
+     "objective_ids": [
+      "LO-07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- El **sonido** es una vibración de un cuerpo que se propaga en forma de ondas por el medio material que lo rodea.\n\n- La onda con la que el sonido se propaga por un medio material elástico se llama **onda sonora**.\n\n- **Una onda sonora es una onda mecánica longitudinal.**\n\nEl adjetivo *longitudinal* es el que hay que retener: cada porción de aire oscila **en la misma dirección en que avanza la onda**.\n\nAl hacerlo, en unos sitios se amontona y en otros se separa:\n\n- **Condensación** (o compresión): zona donde la densidad de moléculas, y por tanto la presión, es **mayor** que la del aire en reposo.\n\n- **Rarefacción** (o dilatación): zona donde es **menor**.\n\nEsas zonas no se quedan quietas: avanzan con la onda, a 340 m·s⁻¹ en el aire.\n\nLo que tu tímpano recibe es una **variación alterna de presión** en torno a la presión atmosférica, y a eso se le llama **presión sonora**.\n\nLa velocidad del sonido la fija el medio: unos 340 m·s⁻¹ en el aire a 15 °C, unos 1500 m·s⁻¹ en el agua y entre 5000 y 6000 m·s⁻¹ en los metales.\n\nEs mayor cuanto más rígido es el medio (por eso es mayor en sólidos que en líquidos y gases), y en un gas aumenta con la temperatura.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-2",
+     "type": "caveat",
+     "title": "Por qué las sinusoides del sonido engañan",
+     "scope": "CORE",
+     "concept_ids": null,
+     "objective_ids": null,
+     "provenance": null,
+     "body": "A partir de aquí todas las figuras serán sinusoides, igual que en el resto de la unidad.\n\nConviene decir con todas las letras qué significan, porque es el punto donde se instala el error más común de este tema.\n\nUna sinusoide dibujada para el sonido **no es una fotografía del movimiento del aire**.\n\nEs la **gráfica** de una magnitud frente a la posición. El eje vertical no apunta «hacia arriba» en el espacio: mide presión, o mide desplazamiento a lo largo de la dirección de avance.\n\n> Dicho de otro modo: la curva sube y baja en el papel, pero el aire va y viene hacia delante y hacia atrás. Si se olvida esto, el sonido acaba archivado como onda transversal, que es justo lo contrario de lo que es.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-3",
+     "type": "formalisation",
+     "title": "La misma onda, dos descripciones: presión y desplazamiento",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-37"
+     ],
+     "objective_ids": [
+      "LO-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una onda sonora se puede describir de **dos maneras equivalentes**, y las dos aparecen en los enunciados:\n\n| | **Onda de presión** | **Onda de desplazamiento** |\n|---|---|---|\n| Qué mide | la variación de presión respecto del valor de reposo | la posición de cada porción de aire respecto de su sitio de equilibrio |\n| Función de onda | $\\Delta p(x,t)=\\Delta p_{\\max}\\,\\mathrm{sen}(\\omega t\\pm kx)$ |<br><br>$\\Delta x(x,t)=A\\,\\mathrm{sen}\\!\\left(\\omega t\\pm kx+\\dfrac{\\pi}{2}\\right)=A\\cos(\\omega t\\pm kx)$ |\n\nSon **la misma onda**: la misma $\\lambda$, la misma $f$, la misma $v$. Lo único que cambia es qué magnitud se representa. Y entre las dos hay un desfase fijo:\n\n$$\n\n\\boxed{\\;\\Delta\\varphi=\\frac{\\pi}{2}\\;=\\;90^\\circ\\;\\Longleftrightarrow\\;\\text{una separación de }\\lambda/4\\text{ en el espacio}\\;}\n\n$$\n\n**Por qué, sin fórmulas.** Imagina una fila de porciones de aire.\n\nEn el centro de una compresión, las de la izquierda han avanzado hacia la derecha y las de la derecha han retrocedido hacia la izquierda: se han juntado.\n\n¿Y la del centro? **No se ha movido.** Ahí la presión es máxima y el desplazamiento es exactamente **cero**.\n\nY al revés: donde el desplazamiento es máximo, todo el aire de esa zona se ha movido en bloque y en el mismo sentido, de modo que no se ha apretado ni se ha separado nada: **ahí la presión no cambia**.\n\n> Cuando leas que «los máximos de presión corresponden a mínimos de desplazamiento», *mínimo* significa **nulo**, no negativo. Con la lectura equivocada el desfase sale $\\pi$ en vez de $\\pi/2$, y entonces la imagen mecánica deja de funcionar.\n\n> Guarda esta pareja. En la lección 12 (Armónicos: cuerdas, tubos y el timbre), cuando estudiemos los tubos sonoros, el extremo abierto de un tubo será un **vientre de desplazamiento** y a la vez un **nodo de presión**. Esa aparente contradicción es solo este desfase de $\\pi/2$ visto otra vez.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-4",
+     "type": "formalisation",
+     "title": "Las tres cualidades del sonido",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-38",
+      "C-OND-39",
+      "C-OND-40"
+     ],
+     "objective_ids": [
+      "LO-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Somos capaces de distinguir dos sonidos **sin mirar quién los produce**.\n\nEso ocurre porque el oído separa tres cualidades, y cada una corresponde a una característica física distinta de la onda:\n\n| Cualidad (lo que se percibe) | Magnitud de la onda | Se mide con |\n|---|---|---|\n| **Intensidad** (volumen) | **amplitud** — y, a través de ella, la energía | $I$ en W·m⁻², y $\\beta$ en dB |\n| **Tono** (grave o agudo) | **frecuencia** | Hz |\n| **Timbre** (de quién es el sonido) | **forma de la onda** | — |\n\nNo son tres fórmulas: son tres **correspondencias**. La pregunta de examen casi nunca es «define el timbre», sino «dos sonidos tienen la misma intensidad y el mismo tono y se distinguen: ¿en qué se diferencian sus ondas?».",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-5",
+     "type": "formalisation",
+     "title": "Intensidad y nivel de intensidad sonora",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-38"
+     ],
+     "objective_ids": [
+      "LO-07-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La intensidad $I$ de una onda sonora es la de cualquier onda: potencia por unidad de superficie, en W·m⁻². El problema es el **rango**. El oído trabaja desde\n\n- **Umbral de audición:** $I_0=1{,}0\\cdot10^{-12}$ W·m⁻², el sonido más débil que se percibe;\n\n- hasta el **umbral del dolor**, en torno a $1$ W·m⁻²,\n\nes decir, un factor $10^{12}$ entre el extremo inferior y el superior.\n\nUna escala lineal con esos números es inmanejable, así que se usa una **escala logarítmica**. El **nivel de intensidad sonora** se define como\n\n$$\n\n\\boxed{\\;\\beta=10\\log\\frac{I}{I_0}\\qquad(\\mathrm{dB}),\\qquad I_0=1{,}0\\cdot10^{-12}\\ \\mathrm{W\\,m^{-2}}\\;}\n\n$$\n\nLa unidad natural es el **belio**, en honor de Alexander Graham Bell; en la práctica se usa su décima parte, el **decibelio (dB)**, y de ahí el 10 que multiplica.\n\nDos comprobaciones que conviene hacer una vez y recordar:\n\n- Si $I=I_0$: $\\;\\beta=10\\log 1=\\mathbf{0}$ **dB**. El cero de la escala es el umbral de audición, no la ausencia de sonido.\n\n- Si $I=1$ W·m⁻²: $\\;\\beta=10\\log(10^{12})=\\mathbf{120}$ **dB**: el umbral del dolor.\n\n> $\\beta$ **no es una intensidad**: es el logaritmo de un cociente de intensidades, y por eso no tiene unidades físicas propias. El decibelio es un nombre, no un metro ni un vatio.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-6",
+     "type": "worked_rule",
+     "title": "Las tres destrezas del decibelio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-38"
+     ],
+     "objective_ids": [
+      "LO-07-4",
+      "LO-07-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Con la definición basta para todo, pero conviene tener automatizados tres gestos.\n\n**1 · De $I$ a $\\beta$ y de $\\beta$ a $I$.** Ida: sustituir. Vuelta: despejar,\n\n$$\n\n\\frac{I}{I_0}=10^{\\beta/10}\\quad\\Longrightarrow\\quad I=I_0\\cdot 10^{\\beta/10}\n\n$$\n\n**2 · Lo que se suma en dB se multiplica en intensidad.** Los dos atajos que hay que saber de memoria:\n\n$$\n\nI\\times 10\\;\\Longrightarrow\\;\\beta+10\\ \\mathrm{dB}\\qquad\\qquad I\\times 2\\;\\Longrightarrow\\;\\beta+3{,}0\\ \\mathrm{dB}\n\n$$\n\nEl primero es exacto ($10\\log10=10$); el segundo es $10\\log 2=3{,}0$ dB. Con ellos se comprueba cualquier resultado de cabeza.\n\n**3 · Combinar con la distancia.** Para un foco puntual, $I\\,r^{2}=\\mathrm{cte}$. Multiplicar la distancia por 10 divide la intensidad por 100, es decir:\n\n$$\n\nr\\times 10\\;\\Longrightarrow\\;\\beta-20\\ \\mathrm{dB}\\qquad\\qquad r\\times 2\\;\\Longrightarrow\\;\\beta-6{,}0\\ \\mathrm{dB}\n\n$$\n\n**La fórmula general, por si los atajos no bastan:**\n\n$$\n\n\\beta_2-\\beta_1=10\\log\\frac{I_2}{I_1}\\qquad\\text{y, para un foco puntual,}\\qquad \\beta_2-\\beta_1=20\\log\\frac{r_1}{r_2}\n\n$$\n\n(la diferencia de niveles no depende de \n\n$$I_0$). Y al revés, $\\dfrac{r_2}{r_1}=10^{(\\beta_1-\\beta_2)/20}$$\n\n.\n\n> **Regla de oro para no equivocarse nunca:** los decibelios **no se suman entre sí**. Si hay que combinar dos fuentes, se baja a intensidades en W·m⁻², se suman **ahí**, y se vuelve a subir a decibelios. Sumar dB con dB es el error número uno de este tema.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-7",
+     "type": "formalisation",
+     "title": "Tono: la banda audible y sus longitudes de onda",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-39"
+     ],
+     "objective_ids": [
+      "LO-07-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El **tono** depende de la **frecuencia**: frecuencia baja, sonido **grave**; frecuencia alta, sonido **agudo**.\n\n**La banda audible del ser humano va de 20 Hz a 20 000 Hz.** Con $v=340$ m·s⁻¹ en el aire y $\\lambda=v/f$, los dos extremos son muy desiguales:\n\n| | $f$ | $\\lambda=v/f$ |\n|---|---|---|\n| Sonido muy **grave** | 20 Hz | **17 m** |\n| Sonido muy **agudo** | 20 000 Hz | **0,017 m** = 1,7 cm |\n\nMil veces de diferencia. Conviene fijarse en las cifras, porque explican muchas cosas: un sonido grave tiene una longitud de onda del tamaño de un edificio, y uno agudo, del tamaño de un dedo.\n\nFuera de la banda:\n\n- **Ultrasonidos**, $f>20\\,000$ Hz. No los oímos. Los murciélagos y los delfines los usan para ecolocalizar, como un sonar; las ecografías de abdomen trabajan entre 2 y 5 MHz.\n\n- **Infrasonidos**, $f<20$ Hz. Tampoco los oímos. Los elefantes se comunican con ellos a larga distancia, y los terremotos los generan.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-8",
+     "type": "connection",
+     "title": "Timbre: la cualidad que queda abierta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-40"
+     ],
+     "objective_ids": [
+      "LO-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El **timbre** es lo que permite distinguir un violín de un piano cuando los dos tocan **la misma nota** con **la misma intensidad**.\n\nSi no es la amplitud y no es la frecuencia, ¿qué queda? Queda **la forma de la onda**: el perfil de la curva, que en un violín no es el mismo que en un piano aunque se repita con el mismo periodo.\n\nDicho así, el timbre parece una definición que hay que aceptar. No lo es, y la pregunta que falta tiene respuesta:\n\n> **¿Y de qué depende la forma de la onda?** Una cuerda real no vibra solo del modo más simple: vibra a la vez de varias maneras superpuestas, y la mezcla de todas ellas es lo que da a cada instrumento su perfil característico. Esa mezcla tiene nombre —**armónicos**— y se estudia al final de esta unidad. Deja la pregunta abierta: se cierra allí, y cerrarla es uno de los mejores momentos del tema.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-9",
+     "type": "caveat",
+     "title": "Sobre las tablas de decibelios",
+     "scope": "CORE",
+     "concept_ids": null,
+     "objective_ids": null,
+     "provenance": null,
+     "body": "Circulan muchas tablas de niveles sonoros (una conversación, un tren, un concierto) y no todas dan los mismos números.\n\nLos umbrales de audición y de dolor son **valores convencionales**, promedios sobre personas distintas y frecuencias distintas, y según la tabla que se consulte el umbral del dolor aparece en 120 dB o en 140 dB.\n\n**En esta unidad se trabaja siempre con $1$ W·m⁻² $=120$ dB**, que es el valor coherente con $I_0=10^{-12}$ W·m⁻².\n\nUna tabla de ejemplos sirve para hacerse una idea del orden de magnitud; **nunca** para sacar de ella el dato de un problema.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_mejora_2026-10-26",
+     "body": "Tápate las respuestas y respóndelas de memoria: es la forma más rápida de saber si ya puedes con los ejercicios.\n\n**1. ¿Qué tipo de onda es el sonido y qué le ocurre a la intensidad cuando el nivel sube 10 dB?**\n\n> El sonido es longitudinal; presión y desplazamiento son la misma onda desfasada $\\pi/2$; y en decibelios lo que se suma se multiplica en intensidad: $+10$ dB es $\\times10$.\n\n**2. ¿Reconoces la trampa que más puntos cuesta?**\n\n> Sumar o restar niveles en decibelios como si fueran intensidades. Y, en la misma línea: Olvidar el factor 10 de la definición y dar el resultado en belios.\n\nSi las dos te salen solas, adelante con la práctica. Si alguna se resiste, relee la teoría de arriba antes de seguir.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__optica.json",
+   "lesson_key": "01_La_naturaleza_de_la_luz_se_decide_midiendo_c.json",
+   "title": "La naturaleza de la luz se decide midiendo $c$",
+   "course_label": "Física 2.º Bachillerato · Óptica",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 12 'derivation' 1138 car, densidad 0.43"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "4 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.05), bloque 5→6 (coh 0.046), bloque 8→9 (coh 0.014), bloque 9→10 (coh 0.048)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-01-1",
+     "statement": "Describir la teoría corpuscular (Newton) y la teoría ondulatoria (Huygens) de la luz, y decir qué explicaba bien cada una.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OPT-01",
+      "C-OPT-02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-01-2",
+     "statement": "Enunciar la **predicción opuesta** de las dos teorías —la corpuscular exige $v_\\text{agua}>v_\\text{aire}$ y la ondulatoria exige $v_\\text{agua}<v_\\text{aire}$— y reconocerla como una predicción **falsable**.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-01-3",
+     "statement": "Describir cualitativamente cómo midieron $c$ Roemer (1676), Fizeau (1849) y Foucault (1850), y calcular $c$ con los datos de la rueda dentada de Fizeau.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-04",
+      "C-OPT-S1"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-01-4",
+     "statement": "Explicar por qué la medida de la velocidad de la luz en el agua ($2{,}26\\cdot10^{8}$ m/s) decidió la polémica a favor de la teoría ondulatoria.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-05",
+      "C-OPT-03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-01-5",
+     "statement": "Dar el valor de $c=299\\,792\\,458$ m/s, saber que es la velocidad en el **vacío**, y enunciar la naturaleza dual de la luz.",
+     "bloom": "recordar",
+     "concept_ids": [
+      "C-OPT-06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-01-6",
+     "statement": "Seguir las dos deducciones de la ley de Snell: la de Newton por componentes de la velocidad y la de Huygens por frentes de onda, y ver dónde aparece en cada una la desigualdad que las separa.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-03"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-OPT-01",
+     "statement": "Saber qué es un **frente de onda** y qué es un **rayo**, y que el rayo es perpendicular al frente.",
+     "blocking": false,
+     "why_it_matters": "La teoría ondulatoria se cuenta entera con frentes y rayos; sin ese vocabulario, la construcción de Huygens es un dibujo sin significado."
+    },
+    {
+     "id": "P-OPT-02",
+     "statement": "Enunciar el **principio de Huygens**: todo punto de un frente de onda actúa como foco emisor, y el nuevo frente es la envolvente de las onditas.",
+     "blocking": false,
+     "why_it_matters": "Es el mecanismo con el que Huygens dedujo la ley de la refracción, y reaparecerá cuando se estudie la difracción."
+    },
+    {
+     "id": "P-OPT-12",
+     "statement": "Manejar notación científica: multiplicar, dividir y comparar números como $3{,}0\\cdot10^{8}$ y $2{,}26\\cdot10^{8}$.",
+     "blocking": false,
+     "why_it_matters": "Todas las velocidades de esta lección son potencias de diez, y el resultado central de la unidad siguiente sale de dividir dos de ellas."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Teoría corpuscular",
+     "definition": "Modelo histórico, defendido por Newton, según el cual la luz está formada por partículas que se propagan en línea recta.",
+     "concept_id": "C-OPT-01"
+    },
+    {
+     "term": "Teoría ondulatoria",
+     "definition": "Modelo histórico, defendido por Huygens, según el cual la luz es una onda que se propaga en un medio.",
+     "concept_id": "C-OPT-02"
+    },
+    {
+     "term": "Éter lumínico",
+     "definition": "Medio material hipotético, de elasticidad enorme y densidad muy baja, que la teoría ondulatoria necesitaba para que la luz tuviera algo en lo que vibrar. No existe.",
+     "concept_id": "C-OPT-02"
+    },
+    {
+     "term": "Predicción falsable",
+     "definition": "Consecuencia de una teoría que se puede comprobar con una medida y que, si sale al revés, obliga a abandonar la teoría.",
+     "concept_id": "C-OPT-03"
+    },
+    {
+     "term": "Frente de onda",
+     "definition": "Conjunto de puntos del medio que vibran en fase. El rayo es perpendicular al frente.",
+     "concept_id": "C-OPT-02"
+    },
+    {
+     "term": "Rueda dentada de Fizeau",
+     "definition": "Dispositivo que mide $c$ cronometrando la luz con los dientes de una rueda en rotación: $c=2NL\\omega/\\pi$.",
+     "concept_id": "C-OPT-S1"
+    },
+    {
+     "term": "Velocidad de la luz en el vacío",
+     "definition": "Constante universal $c=299\\,792\\,458$ m/s, valor exacto. Es la mayor velocidad de propagación posible.",
+     "concept_id": "C-OPT-06"
+    },
+    {
+     "term": "Naturaleza dual",
+     "definition": "Carácter simultáneamente ondulatorio y corpuscular de la luz, admitido desde la explicación del efecto fotoeléctrico (1905).",
+     "concept_id": "C-OPT-06"
+    },
+    {
+     "term": "Error relativo",
+     "definition": "Cociente entre la desviación de una medida y el valor de referencia, expresado habitualmente en porcentaje.",
+     "concept_id": "C-OPT-04"
+    }
+   ],
+   "summary": {
+    "big_idea": "Dos teorías explicaban la luz igual de bien y deducían la misma ley de la refracción, pero exigiendo desigualdades opuestas sobre la velocidad de la luz en el agua. Medir esa velocidad —algo que tardó ciento sesenta años en ser posible— decidió la cuestión.",
+    "key_points": [
+     "**Corpuscular (Newton):** la luz son partículas. Explica propagación rectilínea, reflexión, sombras nítidas y el cruce de haces; deduce la ley de refracción $v_1\\,\\mathrm{sen}\\,\\hat\\imath=v_2\\,\\mathrm{sen}\\,\\hat r$ y **exige $v_\\text{agua}>v_\\text{aire}$**.",
+     "**Ondulatoria (Huygens):** la luz es una onda en el éter. Deduce $v_2\\,\\mathrm{sen}\\,\\hat\\imath=v_1\\,\\mathrm{sen}\\,\\hat r$ y **exige $v_\\text{agua}<v_\\text{aire}$**.",
+     "**Roemer (1676):** la velocidad de la luz es **finita**. El valor de $c$ deducido de sus observaciones fallaba un 33 %, pero el salto cualitativo era el importante.",
+     "**Fizeau (1849):** rueda dentada, $c=2NL\\omega/\\pi=3{,}13\\cdot10^{8}$ m/s, un $+4{,}5\\ \\%$.",
+     "**Foucault (1850):** comprobó que $v_\\text{agua}<v_\\text{aire}$ (hoy sabemos que $v_\\text{agua}\\approx2{,}25\\cdot10^{8}$ m/s). **Gana la teoría ondulatoria.**",
+     "$c=299\\,792\\,458$ m/s **en el vacío** (en los problemas, $3{,}00\\cdot10^{8}$ m/s). La luz tiene naturaleza **dual**: onda y partícula.",
+     "Y de propina: $c/v_\\text{agua}=1{,}33$, un número adimensional que la lección siguiente llamará **índice de refracción**."
+    ],
+    "formulas": [
+     "v_1\\,\\mathrm{sen}\\,\\hat\\imath=v_2\\,\\mathrm{sen}\\,\\hat r\\quad\\text{(corpuscular)}",
+     "v_2\\,\\mathrm{sen}\\,\\hat\\imath=v_1\\,\\mathrm{sen}\\,\\hat r\\quad\\text{(ondulatoria)}",
+     "c=\\frac{2N\\,L\\,\\omega}{\\pi}=4NfL",
+     "c=299\\,792\\,458\\ \\mathrm{m/s}\\ \\text{(vacío)}"
+    ],
+    "what_to_remember_if_nothing_else": "Las dos teorías predecían lo contrario sobre la velocidad de la luz en el agua; Foucault comprobó que $v_\\text{agua}<c$ (hoy sabemos que $v_\\text{agua}\\approx2{,}25\\cdot10^{8}$ m/s), y ganó la ondulatoria."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-01-0",
+     "type": "intuition",
+     "title": "Una pregunta que tardó ciento sesenta años en contestarse",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-01",
+      "C-OPT-02",
+      "C-OPT-03"
+     ],
+     "objective_ids": [
+      "LO-01-1",
+      "LO-01-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "A finales del siglo XVII hay dos explicaciones de qué es la luz, y las dos funcionan.\n\n- **Newton** dice que la luz son **partículas** que viajan en línea recta.\n\n- **Huygens** dice que la luz es una **onda** que se propaga en un medio invisible.\n\nLo interesante no es que compitan: es **cómo** compiten. Las dos explican la reflexión, las dos explican la refracción y las dos **deducen correctamente la misma ley**,\n\nla que relaciona el ángulo con que la luz entra en el agua y el ángulo con que se propaga dentro.\n\nPero para deducirla, cada una necesita suponer algo distinto sobre la velocidad de la luz dentro del agua, y **lo que suponen es lo contrario**:\n\n$$\n\n\\text{Newton: } v_\\text{agua}>v_\\text{aire}\\qquad\\qquad\\text{Huygens: } v_\\text{agua}<v_\\text{aire}\n\n$$\n\nEso convierte una discusión filosófica en algo mucho mejor: **una predicción que se puede medir**. Basta cronometrar la luz dentro de un tubo de agua y una de las dos teorías cae.\n\nEl problema es que en 1690 nadie sabía medir la velocidad de la luz en un laboratorio, y menos dentro de un tubo de agua; hubo que esperar hasta **1850**.\n\n> Esta lección es ese arco: se abre con la polémica y se cierra con la medida que la resuelve. Y, de propina, el número que aparece al final vuelve en la lección siguiente con otro nombre.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-01-1",
+     "type": "formalisation",
+     "title": "La teoría corpuscular (Newton)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-01"
+     ],
+     "objective_ids": [
+      "LO-01-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**La luz está compuesta de pequeñas partículas emitidas por los focos luminosos**, que se propagan en línea recta y rebotan en los cuerpos.\n\nSu principal defensor fue **Isaac Newton (1642–1727)**.\n\nCon ese modelo se explican sin esfuerzo cuatro hechos cotidianos:\n\n- la **propagación rectilínea** — una partícula libre va recta;\n\n- la **reflexión** — un choque elástico contra una superficie;\n\n- las **sombras nítidas** — donde no llegan partículas, no hay luz;\n\n- que dos haces de luz **se cruzan sin estorbarse** — dos chorros de proyectiles muy finos casi no colisionan.\n\nConviene decirlo con claridad: **la teoría corpuscular no era un disparate.** Explicaba bien lo que entonces se podía observar y deducía correctamente la ley de la refracción.\n\nLo que falló, siglo y medio después, fue **una desigualdad**.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-01-2",
+     "type": "formalisation",
+     "title": "La teoría ondulatoria (Huygens)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-02"
+     ],
+     "objective_ids": [
+      "LO-01-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**La luz es una onda.** Según **Christiaan Huygens (1629–1695)**, para propagarse necesita un medio material, al que se llamó **éter lumínico**: tendría que llenar todo el espacio y penetrar en todos los cuerpos, y sus propiedades resultaban desconcertantes —elevadísima elasticidad junto a una densidad muy baja.\n\n> El éter **no es el vacío**. Es justo lo contrario: un medio material hipotético que se inventó porque, en 1690, no se concebía una onda sin algo que vibrase. Ese medio no existe, y hoy sabemos que la luz se propaga en el vacío sin necesidad de nada. Pero la teoría *de las ondas* sobrevivió a la desaparición del éter.\n\nCon frentes de onda y rayos (el rayo es perpendicular al frente) la propagación se describe bien, y la refracción sale de suponer que **la velocidad de la luz en el agua es inferior a la del aire**.\n\nAdmitido eso, en el propio dibujo se aprecia además una consecuencia: **la longitud de onda debe ser menor en el agua que en el aire**.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-01-5",
+     "type": "connection",
+     "title": "Dos teorías, la misma ley, predicciones opuestas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-03"
+     ],
+     "objective_ids": [
+      "LO-01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Puestas una al lado de la otra, la situación es la siguiente:\n\n| | Corpuscular (Newton) | Ondulatoria (Huygens) |\n|---|---|---|\n| Qué es la luz | partículas | una onda en el éter |\n| Ley de refracción que predice | $v_1\\,\\mathrm{sen}\\,\\hat\\imath=v_2\\,\\mathrm{sen}\\,\\hat r$ | $v_2\\,\\mathrm{sen}\\,\\hat\\imath=v_1\\,\\mathrm{sen}\\,\\hat r$ |\n| Para que el rayo se acerque a la normal en el agua, exige | $v_\\text{agua}>v_\\text{aire}$ | $v_\\text{agua}<v_\\text{aire}$ |\n\nEsto es exactamente lo que en ciencia se llama una **predicción falsable**: las dos teorías no discrepan en una opinión ni en un matiz, discrepan en el **signo de una desigualdad** entre dos cantidades medibles.\n\nUna sola medida las separa.\n\nY los protagonistas lo sabían. En su época se dejó escrito que *la prueba definitiva a favor de una u otra teoría sería la medida de la velocidad de la luz en el agua* — y que, por desgracia, en aquel momento eso no era posible.\n\n> Guarda esta tabla. Todo lo que queda de la lección es conseguir **un** número.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-01-6",
+     "type": "formalisation",
+     "title": "Roemer, 1676: lo importante es que es finita",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-04"
+     ],
+     "objective_ids": [
+      "LO-01-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Antes de Roemer, la opinión dominante era la de **Descartes**: la luz se propaga **de forma instantánea**.\n\n**Galileo** sospechó que la velocidad sería finita, pero no encontró un método fiable para medirla.\n\nLa primera determinación se atribuye al astrónomo danés **Ole Roemer (1644–1710)**.\n\nEn septiembre de 1676 predijo que el eclipse de **Ío**, una luna de Júpiter, previsto para el 9 de noviembre, ocurriría **diez minutos más tarde** de lo establecido. Y así fue.\n\n**El razonamiento:**\n\n1. El tiempo que Ío tarda en recorrer su órbita alrededor de Júpiter es **constante** ($1{,}769$ días).\n\n2. La Tierra, al girar alrededor del Sol, unas veces **se acerca** a Júpiter y otras **se aleja**.\n\n3. Si la luz tiene velocidad finita, el intervalo entre dos emersiones **medido desde la Tierra** debe salir más corto cuando nos acercamos y más largo cuando nos alejamos, porque la luz tiene que recorrer cada vez una distancia distinta.\n\nDe sus cálculos salió que **la luz tardaría unos 22 minutos en recorrer una distancia igual al diámetro de la órbita terrestre**.\n\nPoco después, Huygens combinó ese dato con la distancia Tierra–Sol estimada en la época y obtuvo\n\n$$\n\nc\\approx2\\cdot10^{8}\\ \\mathrm{m/s}\n\n$$\n\nEs un valor con un **33 % de error**. Y aun así la experiencia es un hito, por una razón que conviene retener: **demostró que la velocidad de la luz es finita.** En física,\n\nestablecer que una magnitud *tiene* un valor puede valer más que acertar con el valor.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-01-7",
+     "type": "derivation",
+     "title": "Fizeau, 1849: la rueda dentada",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-04",
+      "C-OPT-S1"
+     ],
+     "objective_ids": [
+      "LO-01-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Hippolyte Fizeau (1819–1896)** consiguió en 1849 una medida terrestre, sin astronomía.\n\n**El montaje.** Un haz intenso incide sobre un **espejo semiplateado** que lo desvía y lo hace pasar entre los dientes de una **rueda dentada** cuya velocidad de giro se puede variar.\n\nEl haz recorre una distancia $L$, se refleja en un **segundo espejo** y vuelve a pasar por la misma rueda. Según lo rápido que gire:\n\n- si a la vuelta encuentra un **hueco**, el observador **ve luz**;\n\n- si encuentra un **diente**, **no ve nada**.\n\n**El cálculo.** La extinción se produce la primera vez cuando, en el tiempo de ida y vuelta, la rueda ha girado la anchura de un hueco, de modo que donde había un hueco ahora hay un diente: con $N$ dientes hay $2N$ posiciones alternadas diente/hueco, y el ángulo girado es\n\n$$\n\n\\alpha=\\frac{2\\pi}{2N}\\ \\mathrm{rad}\n\n$$\n\nEl tiempo de ida y vuelta es $t=\\dfrac{2L}{c}$, y la velocidad angular de la rueda en ese instante vale\n\n$$\n\n\\omega=\\frac{\\alpha}{t}=\\frac{2\\pi/2N}{2L/c}=\\frac{\\pi c}{2NL}\\qquad\\Longrightarrow\\qquad\\boxed{\\;c=\\frac{2NL\\,\\omega}{\\pi}\\;}\n\n$$\n\nSi la rueda sigue acelerando, la luz reaparece cuando ha girado dos posiciones (hueco otra vez) y vuelve a extinguirse con 3, 5, 7… posiciones: $\\omega_k=(2k-1)\\,\\omega_1$.\n\n**Los datos.** Fizeau puso el primer espejo en la colina de **Suresnes** y el segundo en **Montmartre**, a $L=8633$ m.\n\nLa rueda tenía $N=720$ dientes y la luz se extinguía girando a $12{,}6$ rev/s, es decir $\\omega=79{,}2\\ \\mathrm{rad/s}$. Con $2N=1440$:\n\n$$\n\nc=\\frac{1440\\cdot8633\\ \\mathrm{m}\\cdot79{,}2\\ \\mathrm{s^{-1}}}{\\pi}=3{,}13\\cdot10^{8}\\ \\mathrm{m/s}\n\n$$\n\nUn $4{,}5\\ \\%$ por encima del valor verdadero, **en 1849 y con una rueda**.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-01-8",
+     "type": "formalisation",
+     "title": "Foucault: el espejo giratorio y la luz dentro del agua (1850)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-05",
+      "C-OPT-03"
+     ],
+     "objective_ids": [
+      "LO-01-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**León Foucault (1819–1868)** perfeccionó el método de Fizeau sustituyendo la rueda dentada por un **espejo giratorio**, que permitía trabajar con distancias de solo unos metros entre los dos espejos.\n\nEn **1850** aprovechó esa distancia corta para intercalar entre ellos un **tubo lleno de agua** y comparar: la luz tarda más en atravesar el tubo con agua que el mismo tramo con aire, es decir, **va más despacio en el agua**.\n\n$$\n\nv_\\text{agua}<v_\\text{aire}\n\n$$\n\nY con eso se cierra el arco abierto en 1690. La desigualdad que exigía Newton era $v_\\text{agua}>v_\\text{aire}$; la medida dice lo contrario.\n\n**Huygens tenía razón y Newton no.** La naturaleza ondulatoria de la luz acumuló además, en el primer cuarto del siglo XIX, las pruebas de las experiencias de interferencia y difracción.\n\nEn **1862**, con el mismo espejo giratorio ya perfeccionado, Foucault obtuvo además un valor numérico de $c$: $c\\approx2{,}98\\cdot10^{8}$ m/s, solo un $0{,}6\\ \\%$ por debajo del valor actual.\n\nFue una precisión notable para la época, pero lo verdaderamente decisivo había sido ya la comparación cualitativa de doce años antes.\n\nHoy sabemos, además, que $v_\\text{agua}\\approx2{,}25\\cdot10^{8}$ m/s.\n\n> Fíjate en la forma del argumento, porque es el método científico completo y es poco frecuente verlo tan limpio: dos teorías que explican lo mismo ⟹ una **discrepancia en una desigualdad medible** ⟹ **una medida** ⟹ una teoría cae. Ciento sesenta años entre el segundo paso y el tercero.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-01-9",
+     "type": "caveat",
+     "title": "$c$ es la velocidad de la luz en el VACÍO",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-06"
+     ],
+     "objective_ids": [
+      "LO-01-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Es frecuente encontrar, incluso en textos cuidadosos, expresiones como «la velocidad de la luz **en el aire o en el vacío**», como si fueran lo mismo.\n\n**No lo son**, y conviene fijarlo ahora porque la confusión reaparece —ya convertida en error— en cuanto se define el índice de refracción.\n\n- $c$ es, por definición, la velocidad de la luz **en el vacío**: $c=299\\,792\\,458$ m/s, un valor **exacto**.\n\n- En el aire la luz va un poco más despacio: unos $86\\,900$ m/s menos, un $0{,}03\\ \\%$.\n\nEsa diferencia es tan pequeña que **en todos los problemas de esta unidad se tomará el aire como si fuera el vacío**.\n\nPero es una **aproximación excelente**, no una identidad. La diferencia entre las dos cosas no es numérica, es conceptual: $c$ es una constante universal de la naturaleza, no una propiedad del aire.\n\n**Regla de cifras de la unidad:** salvo que un enunciado pida más precisión, se trabaja con $c=3{,}00\\cdot10^{8}$ m/s.\n\nCon el valor exacto, los resultados de esta unidad cambian en la cuarta cifra significativa como mucho.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-01-10",
+     "type": "connection",
+     "title": "El valor actual, la naturaleza dual, y un número que vuelve",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-06",
+      "C-OPT-05"
+     ],
+     "objective_ids": [
+      "LO-01-5",
+      "LO-01-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Cómo acaba la historia.** La teoría electromagnética de **Maxwell** (1865) y la producción de ondas electromagnéticas por **Hertz** (1887) llevaron al convencimiento de que la luz no es más que una **onda electromagnética** —aunque el propio Maxwell seguía pensando que necesitaba un medio, el éter.\n\nEl experimento de **Michelson y Morley** (1887) no encontró rastro de ese éter, y Einstein, con la relatividad especial (1905), demostró que una onda electromagnética no necesita ningún medio: el éter se abandonó, no se rebautizó.\n\nPero a comienzos del siglo XX, la teoría cuántica de Planck y la explicación del efecto fotoeléctrico por **Einstein** (1905) **devolvieron** a la luz una descripción corpuscular.\n\n> **Actualmente se considera que la luz tiene naturaleza dual: es a la vez onda y partícula.** Newton no estaba equivocado del todo; estaba equivocado en la desigualdad. Esta idea es el punto de partida de la física cuántica y aquí basta nombrarla.\n\n$$\n\n\\boxed{\\;c=299\\,792\\,458\\ \\mathrm{m/s}\\ \\text{(en el vacío)}\\;}\n\n$$\n\n**Y una última operación, que cuesta una división.** Tenemos dos velocidades medidas:\n\n$$\n\n\\frac{c}{v_\\text{agua}}=\\frac{3{,}00\\cdot10^{8}}{2{,}26\\cdot10^{8}}=1{,}33\n\n$$\n\nUn número **adimensional**, mayor que 1, que dice **cuántas veces más despacio va la luz en el agua**.\n\nGuárdalo: en la lección siguiente aparecerá con nombre propio, y será la magnitud central de todo el bloque.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_mejora_2026-10-26",
+     "body": "Tápate las respuestas y respóndelas de memoria: es la forma más rápida de saber si ya puedes con los ejercicios.\n\n**1. ¿Qué predecían las dos teorías sobre la velocidad de la luz en el agua y cuál ganó el experimento?**\n\n> Las dos teorías predecían lo contrario sobre la velocidad de la luz en el agua; Foucault comprobó que $v_\\text{agua}<c$ (hoy sabemos que $v_\\text{agua}\\approx2{,}25\\cdot10^{8}$ m/s), y ganó la ondulatoria.\n\n**2. ¿Reconoces la trampa que más puntos cuesta?**\n\n> Resumir la polémica diciendo que «la teoría corpuscular no explicaba la refracción». Y, en la misma línea: Identificar el éter lumínico con el vacío.\n\nSi las dos te salen solas, adelante con la práctica. Si alguna se resiste, relee la teoría de arriba antes de seguir.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-01-3",
+     "type": "derivation",
+     "title": "Cómo deducía Newton la ley de la refracción",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OPT-01",
+      "C-OPT-03"
+     ],
+     "objective_ids": [
+      "LO-01-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nAl llegar a la superficie del agua, las partículas de luz sufrirían una atracción ejercida por el medio.\n\nEsa atracción es **perpendicular a la superficie** (la superficie es horizontal y simétrica, así que no hay ninguna dirección horizontal privilegiada). Por tanto:\n\n$$\n\nv_{1x}=v_{2x}\\qquad\\text{mientras que}\\qquad v_{2y}>v_{1y}\n\n$$\n\nLa componente perpendicular **aumenta** y la paralela **se conserva**.\n\nMidiendo los ángulos con la normal, la componente paralela a la superficie de cada rayo es $v\\,\\mathrm{sen}\\,\\theta$:\n\n$$\n\nv_{1x}=v_1\\,\\mathrm{sen}\\,\\hat\\imath\\qquad v_{2x}=v_2\\,\\mathrm{sen}\\,\\hat r\n\n$$\n\ny como las dos son iguales:\n\n$$\n\n\\boxed{\\;v_1\\,\\mathrm{sen}\\,\\hat\\imath=v_2\\,\\mathrm{sen}\\,\\hat r\\;}\n\n$$\n\nEsto **es** la ley de la refracción: el cociente de los senos es constante para dos medios dados.\n\nPero fíjate en lo que exige. Como en el agua se observa que $\\hat r<\\hat\\imath$, y por tanto $\\mathrm{sen}\\,\\hat r<\\mathrm{sen}\\,\\hat\\imath$, la igualdad obliga a que $v_2>v_1$:\n\n> **la luz tendría que ir más deprisa en el agua que en el aire.**",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-01-4",
+     "type": "derivation",
+     "title": "Cómo la deducía Huygens",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OPT-02",
+      "C-OPT-03"
+     ],
+     "objective_ids": [
+      "LO-01-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El camino de Huygens es geométrico. Mientras un extremo del frente de onda recorre en el primer medio la distancia $\\lambda_1$, el otro extremo ya ha entrado y recorre $\\lambda_2$ en el segundo.\n\nSobre el mismo segmento $\\overline{AB}$ de la superficie se puede escribir:\n\n$$\n\n\\overline{AB}=\\frac{\\lambda_1}{\\mathrm{sen}\\,\\hat\\imath}\\qquad\\overline{AB}=\\frac{\\lambda_2}{\\mathrm{sen}\\,\\hat r}\\quad\\Longrightarrow\\quad\\frac{\\lambda_1}{\\mathrm{sen}\\,\\hat\\imath}=\\frac{\\lambda_2}{\\mathrm{sen}\\,\\hat r}\n\n$$\n\nY como $\\lambda=v\\,T$ con **el mismo $T$ en los dos medios** (el periodo lo impone el foco, no el medio):\n\n$$\n\n\\boxed{\\;\\frac{v_1}{\\mathrm{sen}\\,\\hat\\imath}=\\frac{v_2}{\\mathrm{sen}\\,\\hat r}\\quad\\Longleftrightarrow\\quad v_2\\,\\mathrm{sen}\\,\\hat\\imath=v_1\\,\\mathrm{sen}\\,\\hat r\\;}\n\n$$\n\nCompárala con la de Newton: **los subíndices están cambiados de sitio**.\n\nCon esta versión, para que el rayo se acerque a la normal en el agua ($\\hat r<\\hat\\imath$) hace falta $v_2<v_1$:\n\n> **la luz tendría que ir más despacio en el agua que en el aire.**\n\nLas dos deducciones son impecables. Las dos reproducen la observación. Y son **incompatibles**.",
+     "tiene_figura": true
+    }
+   ]
+  }
+ ]
+}

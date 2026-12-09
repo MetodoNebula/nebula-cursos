@@ -1,0 +1,1733 @@
+{
+ "paquete": "SEL_MAT_CCSS_01",
+ "area": "SEL_MAT_CCSS",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_derivadas.json",
+   "lesson_key": "05_La_regla_de_la_cadena_y_la_derivación_implícita.json",
+   "title": "La regla de la cadena",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Derivadas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.10→0.53"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 2 'formalisation' 993 car, densidad 0.53"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 764 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 19.6,
+   "objectives": [
+    {
+     "id": "LO-MD05-1",
+     "statement": "Enunciar la regla de la cadena para derivar una función compuesta $f(g(x))$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD05-2",
+     "statement": "Aplicar la regla de la cadena a composiciones simples (una sola función \"envolviendo\" a otra).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD05-3",
+     "statement": "Aplicar la regla de la cadena a composiciones anidadas, con varias funciones encadenadas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD05-4",
+     "statement": "Aplicar la derivación implícita para hallar $y'$ en ecuaciones donde $y$ no está despejada, y usarla para hallar la pendiente de la tangente a una curva implícita en un punto dado.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "scope": "EXTENSION"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD05-1",
+     "statement": "Aplicar las reglas básicas de derivación: potencia, producto, cociente y funciones elementales (lección 4).",
+     "blocking": true,
+     "why_it_matters": "La regla de la cadena se combina siempre con las reglas de la lección 4 para derivar cada \"capa\" de la composición."
+    },
+    {
+     "id": "P-MD05-2",
+     "statement": "Hallar la ecuación de la recta tangente a partir de un punto y una pendiente (lección 2).",
+     "blocking": false,
+     "why_it_matters": "Un uso típico de la derivación implícita es hallar la pendiente de la tangente a una curva no despejada, reutilizando exactamente esa fórmula."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Regla de la cadena",
+     "definition": "$[f(g(x))]'=f'(g(x))\\cdot g'(x)$, para derivar funciones compuestas.",
+     "concept_id": "C-MD05"
+    },
+    {
+     "term": "Función compuesta",
+     "definition": "Una función aplicada al resultado de otra, $f(g(x))$.",
+     "concept_id": "C-MD05"
+    },
+    {
+     "term": "Derivación implícita",
+     "definition": "Técnica para hallar $y'$ derivando toda una ecuación en $x$ e $y$, tratando $y$ como función de $x$.",
+     "concept_id": "C-MD05"
+    }
+   ],
+   "summary": {
+    "big_idea": "La regla de la cadena deriva una composición multiplicando la derivada de la función exterior (con el interior intacto) por la derivada de la función interior; la derivación implícita es esa misma regla aplicada sistemáticamente a cada término con $y$, tratándola como función de $x$.",
+    "key_points": [
+     "$[f(g(x))]'=f'(g(x))\\cdot g'(x)$: derivada de fuera, interior sin tocar, por derivada de dentro.",
+     "Con varias capas, se encadenan todos los factores, de fuera hacia dentro.",
+     "(Ampliación) En derivación implícita, cada término con $y$ lleva un factor $y'$ adicional, por la regla de la cadena.",
+     "(Ampliación) Para hallar $y'$: derivar toda la ecuación respecto de $x$, agrupar los términos con $y'$ y despejar."
+    ],
+    "formulas": [
+     "[f(g(x))]'=f'(g(x))\\cdot g'(x)"
+    ],
+    "what_to_remember_if_nothing_else": "Nunca derives una composición sin multiplicar por la derivada de la función interior; en derivación implícita, ese factor interior es siempre $y'$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD05-0",
+     "type": "intuition",
+     "title": "Funciones dentro de funciones",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Muchas funciones se construyen \"metiendo\" una función dentro de otra: $e^{x^2-3x}$ primero calcula $x^2-3x$ y luego le aplica la exponencial al resultado.\n\nSi $x$ cambia un poquito, ese cambio se \"propaga\" en dos etapas: primero afecta a $x^2-3x$ (con su propia rapidez de cambio, $2x-3$), y ese cambio afecta, a su vez, a la exponencial (con SU propia rapidez de cambio, $e^{x^2-3x}$).\n\nLa regla de la cadena dice que el efecto total es el **producto** de esos dos efectos sucesivos.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD05-1",
+     "type": "formalisation",
+     "title": "Regla de la cadena",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $h(x)=f(g(x))$ es una composición, entonces $$h'(x)=f'(g(x))\\cdot g'(x).$$ En palabras: se deriva la función de \"fuera\" ($f$), dejando la de \"dentro\" ($g(x)$) sin tocar dentro de esa derivada,\n\ny se multiplica por la derivada de la función de \"dentro\" ($g'(x)$).\n\nEjemplo: en $h(x)=\\ln(x^2+1)$, $f(u)=\\ln u$ (de fuera) y $g(x)=x^2+1$ (de dentro). $f'(u)=1/u$, así que $f'(g(x))=\\dfrac{1}{x^2+1}$, y $g'(x)=2x$. Por tanto, $h'(x)=\\dfrac{2x}{x^2+1}$.\n\n**Formas compuestas más usadas** (con $u=u(x)$ una función de $x$):\n\n| Forma | Derivada |\n|---|---|\n| $u^n$ | $nu^{n-1}u'$ |\n| $\\sqrt{u}$ | $\\dfrac{u'}{2\\sqrt{u}}$ |\n| $e^{u}$ | $u'e^{u}$ |\n| $a^{u}$ | $u'a^{u}\\ln a$ |\n| $\\ln u$ | $\\dfrac{u'}{u}$ |\n| $\\log_a u$ | $\\dfrac{u'}{u\\ln a}$ |\n\nEjemplos: $(e^{x^2-1})'=2xe^{x^2-1}$; $(\\ln(x^2+1))'=\\dfrac{2x}{x^2+1}$; $(\\sqrt{3x+1})'=\\dfrac{3}{2\\sqrt{3x+1}}$.\n\nCombinando cadena y cociente: $\\left(\\dfrac{e^x}{x^2+1}\\right)'=\\dfrac{e^x(x^2+1)-e^x\\cdot2x}{(x^2+1)^2}=\\dfrac{e^x(x-1)^2}{(x^2+1)^2}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD05-2",
+     "type": "worked_rule",
+     "title": "Composiciones anidadas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si hay más de dos \"capas\" (una función dentro de otra dentro de otra), se aplica la regla de la cadena repetidamente, de fuera hacia dentro, multiplicando todos los factores.\n\nEjemplo: $h(x)=\\ln\\sqrt{x^2+1}$ tiene tres capas: logaritmo (fuera), raíz (en medio), $x^2+1$ (dentro). $$h'(x)=\\dfrac{1}{\\sqrt{x^2+1}}\\cdot\\dfrac{1}{2\\sqrt{x^2+1}}\\cdot2x=\\dfrac{x}{x^2+1}.$$ Cada capa aporta su propio factor multiplicativo,\n\nen el mismo orden en que aparecen al leer la función de fuera hacia dentro.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD05-4",
+     "type": "caveat",
+     "title": "No olvides el factor interior",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-2",
+      "LO-MD05-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El error más frecuente de esta lección es derivar solo la función de fuera y olvidar multiplicar por la derivada de la de dentro.\n\nComprobación rápida: si la función interior fuera, simplemente, $x$ (la identidad), su derivada sería $1$ y el factor \"desaparecería\" sin cambiar nada;\n\nen cuanto la función interior es cualquier otra cosa, ese factor **nunca** puede omitirse. En derivación implícita, ese mismo factor es precisamente $y'$, que aparece multiplicando cada término donde interviene $y$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD05-3",
+     "type": "formalisation",
+     "title": "Derivación implícita (Ampliación, fuera del temario ordinario de Matemáticas CCSS)",
+     "scope": "EXTENSION",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nAlgunas curvas vienen dadas por una ecuación que relaciona $x$ e $y$ sin despejar $y$ explícitamente (por ejemplo, $x^2+y^2=25$, una circunferencia).\n\nPara hallar $y'$ sin despejar $y$, se deriva **toda la ecuación** respecto de $x$, tratando $y$ como una función de $x$ (así que cualquier término con $y$ necesita la regla de la cadena, con factor $y'$), y después se despeja $y'$ algebraicamente.\n\nEjemplo: $x^2+y^2=25$. Derivando ambos lados respecto de $x$: $2x+2y\\,y'=0$. Despejando: $y'=-\\dfrac{x}{y}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD05-SEL",
+     "type": "connection",
+     "title": "¿Qué regla de derivación uso?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-1",
+      "LO-MD05-2",
+      "LO-MD05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Derivar es casi siempre **reconocer la estructura** de la función y aplicar la regla que le toca. Lee la función de fuera hacia dentro y pregúntate:\n\n1. **¿Es una suma o una resta** (o una constante por una función)? Deriva **término a término**; la constante multiplicativa se conserva.\n2. **¿Es un producto de dos funciones** que dependen de $x$ (y ninguna es constante)? **Regla del producto**: $(u\\cdot v)'=u'v+uv'$.\n3. **¿Es un cociente?** **Regla del cociente**: $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$.\n4. **¿Hay una función dentro de otra** (una composición, como $(\\ \\cdot\\ )^{n}$, $e^{(\\cdot)}$, $\\ln(\\cdot)$ o $\\operatorname{sen}(\\cdot)$)? **Regla de la cadena**: deriva la de fuera **y multiplica** por la derivada de lo de dentro. Es la que más se olvida.\n5. Para las piezas básicas usa las **derivadas inmediatas** (potencia $x^{n}\\to nx^{n-1}$, $e^{x}$, $a^{x}$, $\\ln x$, seno, coseno…).\n\n[[blue:Clave]]: muchas funciones combinan varias reglas (un producto con una composición dentro). Identifica primero la operación **más externa** y aplica su regla; las de dentro se aplican después, en cadena.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: no olvides el factor interior",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es $e^{x^{2}}$ un producto?**\n\n> No: es una **composición** (metes $x^{2}$ dentro de la exponencial). Su derivada es $e^{x^{2}}\\cdot 2x$, no $e^{x}\\cdot 2x$. La función de fuera se evalúa en lo de dentro **sin tocarlo**.\n\n**2. ¿Basta con derivar la función de fuera?**\n\n> No: hay que **multiplicar por la derivada de dentro**. Quedarse en $e^{x^{2}}$ es el fallo más repetido de la regla de la cadena.\n\n**3. ¿Cómo identificas qué es «de dentro»?**\n\n> Pregúntate qué operación harías **última** si evaluaras la expresión con una calculadora: esa es la de fuera, y es la primera que derivas. En modelos de crecimiento del tipo $A\\,e^{kt}$ el factor interior es $k$, y olvidarlo cambia la tasa de crecimiento.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_limites.json",
+   "lesson_key": "05_Las_siete_indeterminaciones_y_cómo_se_rompen.json",
+   "title": "Las siete indeterminaciones y cómo se rompen",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Límites y continuidad",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "sev": "media",
+     "det": "primer bloque 'intuition' densidad 0.23"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 3 'worked_rule' 1257 car, densidad 0.47"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "4 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.02), bloque 4→5 (coh 0.0), bloque 7→8 (coh 0.043), bloque 8→9 (coh 0.054)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 828 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 17.8,
+   "objectives": [
+    {
+     "id": "LO-ML05-1",
+     "statement": "Identificar, al sustituir en un límite, cuál de las siete formas indeterminadas aparece: $\\frac{0}{0}$, $\\frac{\\infty}{\\infty}$, $\\infty-\\infty$, $0\\cdot\\infty$, $1^{\\infty}$, $0^0$ o $\\infty^0$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML05-2",
+     "statement": "Resolver indeterminaciones de tipo $\\frac{0}{0}$ y $\\frac{\\infty}{\\infty}$ mediante factorización, simplificación o comparación de los grados de numerador y denominador.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML05-3",
+     "statement": "Transformar algebraicamente indeterminaciones de tipo $\\infty-\\infty$ y $0\\cdot\\infty$ (racionalizando o reescribiendo como un cociente) hasta reducirlas a $\\frac{0}{0}$ o $\\frac{\\infty}{\\infty}$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML05-4",
+     "statement": "Resolver la indeterminación $1^{\\infty}$ con la fórmula del número $e$. (Ampliación, no exigida en la PAU de CCSS: resolver también $0^0$ e $\\infty^0$ mediante logaritmos y comparación de infinitos, sin usar la derivada.)",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ML05-1",
+     "statement": "Conocer el álgebra de límites (lección 3) y la clasificación de límites infinitos en el infinito por comparación de grados (lección 4).",
+     "blocking": true,
+     "why_it_matters": "Dos de las siete indeterminaciones ($\\frac{0}{0}$ y $\\frac{\\infty}{\\infty}$) se resuelven reutilizando directamente esas dos técnicas."
+    },
+    {
+     "id": "P-ML05-2",
+     "statement": "Racionalizar una expresión con raíces multiplicando por su conjugado (por ejemplo, $\\sqrt{a}-\\sqrt{b}$ por $\\sqrt{a}+\\sqrt{b}$).",
+     "blocking": true,
+     "why_it_matters": "Es la técnica estándar para romper indeterminaciones de tipo $\\infty-\\infty$ y $0\\cdot\\infty$ que involucran raíces."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Indeterminación",
+     "definition": "Forma que resulta de sustituir en un límite y que no basta, por sí sola, para decidir su valor.",
+     "concept_id": "C-ML06"
+    },
+    {
+     "term": "Racionalización",
+     "definition": "Técnica de multiplicar y dividir por el conjugado para eliminar raíces de una expresión.",
+     "concept_id": "C-ML06"
+    },
+    {
+     "term": "Número $e$",
+     "definition": "Constante matemática definida como $\\lim_{x\\to\\infty}(1+1/x)^x \\approx 2{,}71828$.",
+     "concept_id": "C-ML06"
+    },
+    {
+     "term": "Comparación de infinitos",
+     "definition": "Técnica para decidir un límite analizando qué término crece más deprisa que otro, sin calcular valores exactos.",
+     "concept_id": "C-ML06"
+    }
+   ],
+   "summary": {
+    "big_idea": "Las siete indeterminaciones no son casos sin solución: son formas que exigen transformar la expresión antes de sustituir, y cada una tiene su técnica.",
+    "key_points": [
+     "$0/0$ y $\\infty/\\infty$: factorizar/simplificar o comparar grados (lecciones 1 y 4).",
+     "$\\infty-\\infty$: racionalizar (multiplicar y dividir por el conjugado) o reducir a común denominador.",
+     "$0\\cdot\\infty$: reescribir como un cociente para reducirlo a $0/0$ o $\\infty/\\infty$.",
+     "$1^{\\infty}$: fórmula del número $e$, $\\lim f^g = e^{\\lim(f-1)g}$.",
+     "$0^0$ e $\\infty^0$: tomar logaritmos y usar que cualquier potencia de exponente positivo, $x^{p}$ con $p>0$, crece más deprisa que $\\ln x$."
+    ],
+    "formulas": [
+     "\\lim_{x\\to a} f(x)^{g(x)} = e^{\\lim_{x\\to a} (f(x)-1)g(x)} \\ \\ (f\\to1,\\ g\\to\\pm\\infty)",
+     "\\lim_{x\\to\\infty} \\frac{\\ln x}{x} = 0"
+    ],
+    "what_to_remember_if_nothing_else": "«Indeterminado» significa «transforma antes de sustituir», no «no existe»: cada una de las siete formas tiene su técnica algebraica propia."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ML05-0",
+     "type": "intuition",
+     "title": "Por qué estas siete formas son un problema",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando se sustituye directamente en un límite y aparece algo como $\\dfrac{0}{0}$ o $\\infty-\\infty$, la aritmética ordinaria no da ninguna respuesta: $0/0$ no es un número, y infinito menos infinito depende de **qué infinitos** sean.\n\nSon siete formas así, llamadas **indeterminaciones**, y aparecen una y otra vez en el cálculo de límites:\n\n$$\\dfrac{0}{0}, \\quad \\dfrac{\\infty}{\\infty}, \\quad \\infty-\\infty, \\quad 0\\cdot\\infty, \\quad 1^{\\infty}, \\quad 0^0, \\quad \\infty^0.$$\n\nQue una forma sea indeterminada no significa que el límite no exista: significa que hay que **transformar la expresión** antes de poder sustituir. Cada una de las siete tiene una o dos técnicas típicas, que son el contenido de esta lección.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ML05-1",
+     "type": "worked_rule",
+     "title": "$\\dfrac{0}{0}$ y $\\dfrac{\\infty}{\\infty}$: ya conocidas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Estas dos ya se han resuelto en lecciones anteriores, y aquí se recuerdan como parte de la lista completa:\n\n- **$\\dfrac{0}{0}$** (lección 1): se factorizan numerador y denominador y se cancela el factor común que se anula. $\\lim_{x\\to3} \\dfrac{x^2-9}{x^2-5x+6} = \\lim_{x\\to3} \\dfrac{(x-3)(x+3)}{(x-3)(x-2)} = \\dfrac{6}{1} = 6$.\n- **$\\dfrac{\\infty}{\\infty}$** (lección 4): se comparan los grados de numerador y denominador. $\\lim_{x\\to\\infty} \\dfrac{3x^3-2x}{5x^3+x^2-1} = \\dfrac{3}{5}$ (mismo grado, cociente de coeficientes líderes).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-2",
+     "type": "worked_rule",
+     "title": "$\\infty-\\infty$: racionalizar o reducir a común denominador",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuando la indeterminación aparece como resta de dos raíces o de dos fracciones, se multiplica y divide por la expresión que la convierte en una diferencia de cuadrados (el **conjugado**),\n\no se reduce a común denominador para dejar una única fracción, que después se resuelve como $\\dfrac{\\infty}{\\infty}$ o $\\dfrac{0}{0}$.\n\n$$\\lim_{x\\to\\infty} \\big(\\sqrt{x^2+3x}-x\\big) = \\lim_{x\\to\\infty} \\dfrac{\\big(\\sqrt{x^2+3x}-x\\big)\\big(\\sqrt{x^2+3x}+x\\big)}{\\sqrt{x^2+3x}+x} = \\lim_{x\\to\\infty} \\dfrac{3x}{\\sqrt{x^2+3x}+x} = \\dfrac{3}{2}.$$\n\n(En el último paso, numerador y denominador son de \"grado 1 efectivo\": se divide todo entre $x$, y $\\sqrt{x^2+3x}/x \\to 1$.)\n\nEl caso de $\\infty-\\infty$ más típico en la PAU de CCSS es una resta de fracciones en un punto **finito** donde los dos denominadores se anulan: se resuelve reduciendo a común denominador.\n\n$$\\lim_{x\\to1} \\Big(\\dfrac{1}{x-1}-\\dfrac{2}{x^2-1}\\Big) = \\lim_{x\\to1} \\dfrac{x+1-2}{(x-1)(x+1)} = \\lim_{x\\to1} \\dfrac{1}{x+1} = \\dfrac12.$$\n\nLa misma idea de multiplicar por el conjugado resuelve también un $\\dfrac00$ con una raíz en un punto finito:\n\n$$\\lim_{x\\to1} \\dfrac{\\sqrt{x+3}-2}{x-1} = \\lim_{x\\to1} \\dfrac{(x+3)-4}{(x-1)\\big(\\sqrt{x+3}+2\\big)} = \\lim_{x\\to1} \\dfrac{1}{\\sqrt{x+3}+2} = \\dfrac14.$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-3",
+     "type": "worked_rule",
+     "title": "$0\\cdot\\infty$: reescribir como un cociente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Un producto donde un factor tiende a $0$ y el otro a $\\infty$ se reescribe como un cociente (llevando uno de los factores al denominador como su inverso), convirtiéndolo en $\\dfrac{0}{0}$ o $\\dfrac{\\infty}{\\infty}$:\n\n$$\\lim_{x\\to\\infty} x\\Big(\\sqrt{1+\\tfrac{1}{x}}-1\\Big) = \\lim_{x\\to\\infty} \\dfrac{\\sqrt{1+\\tfrac{1}{x}}-1}{\\tfrac{1}{x}}.$$\n\nCon el cambio $u=1/x\\to0^+$, queda $\\lim_{u\\to0} \\dfrac{\\sqrt{1+u}-1}{u}$, que es $\\dfrac{0}{0}$; racionalizando: $\\dfrac{(1+u)-1}{u(\\sqrt{1+u}+1)}=\\dfrac{1}{\\sqrt{1+u}+1} \\to \\dfrac{1}{2}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-4",
+     "type": "formalisation",
+     "title": "$1^{\\infty}$: la fórmula del número $e$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $\\lim_{x\\to a} f(x) = 1$ y $\\lim_{x\\to a} g(x) = \\pm\\infty$, se cumple:\n\n$$\\lim_{x\\to a} f(x)^{g(x)} = e^{\\,\\lim_{x\\to a}\\, (f(x)-1)\\,g(x)}.$$\n\nEs la generalización del límite que define el número $e$: $\\lim_{n\\to\\infty} (1+\\tfrac1n)^n = e$.\n\nUn caso muy frecuente es $\\lim_{x\\to\\infty} (1+\\tfrac{k}{x})^{x} = e^{k}$, que se obtiene de la fórmula general con $f(x)-1=k/x$ y $g(x)=x$, ya que $(k/x)\\cdot x = k$ para todo $x$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-6",
+     "type": "caveat",
+     "title": "Indeterminado no es sinónimo de no existe",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Conviene fijar, para el resto del curso, qué significa exactamente indeterminación: es una **forma aparente** que no basta, por sí sola, para decidir el valor del límite.\n\nNo es una propiedad del límite en sí, sino de cómo se ve al sustituir sin pensar. Una vez transformada la expresión con la técnica adecuada, casi siempre aparece un resultado perfectamente determinado: un número, o un infinito con signo.\n\nLas siete indeterminaciones son las formas en las que la sustitución no permite decidir el límite; no hay que confundirlas con $\\dfrac{k}{0}$ ($k\\neq0$), que no es indeterminación: da $\\pm\\infty$ y se estudia por laterales.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-5",
+     "type": "worked_rule",
+     "title": "$0^0$ e $\\infty^0$: logaritmos y comparación de infinitos",
+     "scope": "EXTENSION",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\n**Ampliación** (no se exige en la PAU de Matemáticas Aplicadas a las CCSS II). Para una potencia $f(x)^{g(x)}$ con base y exponente tendiendo a formas que dan $0^0$ o $\\infty^0$, se toma logaritmo neperiano: $\\ln\\big(f(x)^{g(x)}\\big) = g(x)\\ln f(x)$, lo que convierte el problema en un $0\\cdot\\infty$ (ya conocido), y al final se deshace el logaritmo con la exponencial.\n\nLa pieza clave suele ser una **comparación de infinitos**: cualquier potencia positiva de $x$ crece más deprisa que $\\ln x$, de modo que\n\n$$\\lim_{x\\to0^+} x\\ln x = 0 \\qquad \\text{y} \\qquad \\lim_{x\\to\\infty} \\dfrac{\\ln x}{x} = 0.$$\n\nCon esto: $\\lim_{x\\to0^+} x^x = e^{\\lim_{x\\to0^+} x\\ln x} = e^0 = 1$ (tipo $0^0$), y $\\lim_{x\\to\\infty} x^{1/x} = e^{\\lim_{x\\to\\infty} \\frac{\\ln x}{x}} = e^0 = 1$ (tipo $\\infty^0$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-SEL",
+     "type": "connection",
+     "title": "Ante un límite: ¿qué indeterminación es y qué método le toca?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-1",
+      "LO-ML05-2",
+      "LO-ML05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ante un límite, lo primero es **sustituir** el valor. Si sale un número, ese es el límite. Si sale una de las **formas indeterminadas**, cada una pide su técnica:\n\n- $\\dfrac{0}{0}$ **con polinomios**: **factoriza** numerador y denominador y simplifica el factor común (será $(x-a)$).\n- $\\dfrac{0}{0}$ **con raíces**: **multiplica por el conjugado** para quitar la raíz.\n- $\\dfrac{\\infty}{\\infty}$ **con polinomios o potencias**: compara los **grados** — si son iguales, el límite es el cociente de los coeficientes de mayor grado; si gana el denominador, $0$; si gana el numerador, $\\pm\\infty$.\n- $\\infty-\\infty$: **opera** (común denominador) o **racionaliza** si hay raíces, hasta convertirlo en $\\tfrac{0}{0}$ o $\\tfrac{\\infty}{\\infty}$.\n- $0\\cdot\\infty$: **reescribe** el producto como un cociente ($\\tfrac{0}{0}$ o $\\tfrac{\\infty}{\\infty}$).\n- $1^{\\infty}$: usa el **número $e$**, con $\\lim f^{g}=e^{\\lim g\\,(f-1)}$.\n- $0^{0}$ e $\\infty^{0}$: toma **logaritmos** para bajar el exponente.\n\n[[blue:Regla de oro]]: **sustituye siempre primero**. Solo si aparece una indeterminación aplicas una técnica, y el objetivo de toda técnica es **transformar** la indeterminación en algo que sí se pueda sustituir.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: indeterminado no es inexistente",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Sale $\\frac00$. ¿El límite no existe?**\n\n> **Falso**, y es el error conceptual más extendido. $\\frac00$ significa que **ese cálculo no decide**: hay que transformar la expresión y volver a intentarlo. La mayoría de los límites de examen empiezan así y tienen resultado finito.\n\n**2. ¿Vale $1^{\\infty}=1$?**\n\n> No. La base **tiende** a 1 mientras el exponente crece, y esa carrera puede acabar en cualquier número: el caso estrella es $\\left(1+\\frac1n\\right)^{n}\\to e$, que es exactamente el límite del interés compuesto continuo.\n\n**3. Las siete.**\n\n> $\\frac00$, $\\frac{\\infty}{\\infty}$, $0\\cdot\\infty$, $\\infty-\\infty$, $1^{\\infty}$, $0^{0}$, $\\infty^{0}$. Reconocer cuál tienes decide el método.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_representacion.json",
+   "lesson_key": "02_Dominio_recorrido_y_puntos_de_corte.json",
+   "title": "Dominio, recorrido y puntos de corte",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Representación de funciones",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.02→0.43"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 2 'formalisation' 873 car, densidad 0.43"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.045)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "alta",
+     "det": "parrafo de 1343 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 17.8,
+   "objectives": [
+    {
+     "id": "LO-02-1",
+     "statement": "Calcular el dominio de funciones polinómicas, racionales, irracionales, exponenciales y logarítmicas aplicando la restricción propia de cada tipo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-2",
+     "statement": "Determinar el recorrido de una función a partir de su forma algebraica o de su gráfica en los casos sencillos (cuadráticas, raíces, exponenciales).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-3",
+     "statement": "Calcular los puntos de corte de una función con los ejes OX y OY.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP04"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-REP03",
+     "statement": "Resolver ecuaciones e inecuaciones polinómicas sencillas (factorización, fórmula de segundo grado).",
+     "blocking": true,
+     "why_it_matters": "El dominio de raíces y logaritmos se obtiene resolviendo una inecuación sobre el radicando o el argumento."
+    },
+    {
+     "id": "P-REP04",
+     "statement": "Saber que la raíz de índice par de un número negativo no es un número real, y que no se puede dividir entre cero.",
+     "blocking": true,
+     "why_it_matters": "Son las dos restricciones que generan casi todas las exclusiones de dominio de este bloque."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Dominio",
+     "definition": "Conjunto de valores de $x$ para los que existe $f(x)$ dentro de los números reales.",
+     "concept_id": "C-REP03"
+    },
+    {
+     "term": "Recorrido (o imagen)",
+     "definition": "Conjunto de valores que toma realmente la variable dependiente $y=f(x)$.",
+     "concept_id": "C-REP03"
+    },
+    {
+     "term": "Punto de corte con OX",
+     "definition": "Punto $(x_i,0)$ donde la gráfica cruza el eje de abscisas; se halla resolviendo $f(x)=0$.",
+     "concept_id": "C-REP04"
+    },
+    {
+     "term": "Punto de corte con OY",
+     "definition": "Punto $(0,f(0))$ donde la gráfica cruza el eje de ordenadas; como mucho hay uno.",
+     "concept_id": "C-REP04"
+    },
+    {
+     "term": "Radicando",
+     "definition": "Expresión que queda dentro del símbolo de raíz.",
+     "concept_id": "C-REP03"
+    }
+   ],
+   "summary": {
+    "big_idea": "El dominio se calcula mirando qué operaciones restringen la expresión de $f$ (dividir, raíz par, logaritmo) y combinando todas sus condiciones; el recorrido y los cortes con los ejes se obtienen con un razonamiento directo sobre esa misma expresión.",
+    "key_points": [
+     "Racional: se excluyen las raíces del denominador.",
+     "Raíz de índice par: el radicando debe ser $\\ge0$.",
+     "Logaritmo: el argumento debe ser $>0$ (estricto).",
+     "Corte OY: se sustituye $x=0$ (como mucho uno). Corte OX: se resuelve $f(x)=0$ (puede haber varios)."
+    ],
+    "formulas": [
+     "\\sqrt[n]{g(x)}: g(x)\\ge0 \\ (n \\text{ par})",
+     "\\log_a[g(x)]: g(x)>0"
+    ],
+    "what_to_remember_if_nothing_else": "Raíz par exige $\\ge0$, logaritmo exige $>0$; y el recorrido nunca se da por supuesto igual al dominio."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-02-0",
+     "type": "intuition",
+     "title": "¿Qué pregunta responde el dominio?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP03"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El **dominio** de $f$ responde a una única pregunta: ¿para qué valores de $x$ tiene sentido calcular $f(x)$ dentro de los números reales?\n\nNo es una propiedad misteriosa de la función: basta con mirar qué operaciones aparecen en su expresión y preguntarse cuáles de ellas tienen restricciones.\n\nSolo cuatro operaciones elementales restringen el dominio en el nivel de Selectividad: dividir (el denominador no puede ser cero), extraer una raíz de índice par (el radicando no puede ser negativo),\n\ntomar un logaritmo (el argumento tiene que ser positivo) y, mucho menos frecuente, una potencia de exponente no entero con base negativa.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-02-1",
+     "type": "formalisation",
+     "title": "Dominio según el tipo de función",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP03"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- **Polinómica** $f(x)=P(x)$: $\\operatorname{Dom} f = \\mathbb{R}$, sin excepción.\n- **Racional** $f(x)=\\dfrac{P(x)}{Q(x)}$: $\\operatorname{Dom} f = \\mathbb{R} - \\{x: Q(x)=0\\}$. Se calcula hallando las raíces del denominador.\n- **Irracional** $f(x)=\\sqrt[n]{g(x)}$: si $n$ es impar, $\\operatorname{Dom} f = \\operatorname{Dom} g$ (la raíz impar existe para cualquier signo); si $n$ es par, $\\operatorname{Dom} f = \\{x: g(x) \\ge 0\\}$.\n- **Exponencial** $f(x)=a^{g(x)}$ con $a>0$: $\\operatorname{Dom} f = \\operatorname{Dom} g$, porque una potencia de base positiva existe para cualquier exponente real.\n- **Logarítmica** $f(x)=\\log_a[g(x)]$ con $a>0$, $a\\ne 1$: $\\operatorname{Dom} f = \\{x: g(x) > 0\\}$, con desigualdad **estricta**.\n\nEn una función que combina varias de estas operaciones, el dominio final es la **intersección** de todas las condiciones que imponga cada una.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-2",
+     "type": "worked_rule",
+     "title": "Cómo estimar el recorrido",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP03"
+     ],
+     "objective_ids": [
+      "LO-02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "No existe una fórmula única para el recorrido: se razona caso por caso, apoyándose en lo que ya se sabe de cada familia.\n\n- En una **parábola** $f(x)=ax^2+bx+c$, el recorrido es $[f(x_v),+\\infty)$ si $a>0$ (el vértice es un mínimo) o $(-\\infty,f(x_v)]$ si $a<0$ (el vértice es un máximo), siendo $x_v=-b/(2a)$.\n- En una **raíz cuadrada** $f(x)=\\sqrt{g(x)}$, como toda raíz cuadrada es $\\ge 0$, el recorrido está contenido en $[0,+\\infty)$; el valor mínimo se alcanza donde $g(x)$ es mínimo dentro del dominio.\n- En una **exponencial** $f(x)=a^{x}$ con $a>0$, $a \\ne 1$, el recorrido es siempre $(0,+\\infty)$: una potencia de base positiva nunca es cero ni negativa.\n- En un **logaritmo** $f(x)=\\log_a g(x)$, el recorrido es siempre $\\mathbb R$: un logaritmo toma todos los valores reales cuando su argumento recorre $(0,+\\infty)$.\n- En una **racional sencilla** del tipo $f(x)=\\dfrac{ax+b}{cx+d}$, el recorrido es $\\mathbb R-\\{a/c\\}$: el cociente de los coeficientes principales es el único valor que $f$ no alcanza (su asíntota horizontal).\n- Conviene además estudiar el **signo de $f$** (en qué tramos la gráfica queda por encima o por debajo del eje OX), que se obtiene a partir de los ceros de $f$ y de los puntos excluidos del dominio: son los puntos donde el signo puede cambiar.\n- En general, el recorrido se termina de precisar con la información de monotonía y de asíntotas que darán las próximas lecciones; aquí basta con la estimación algebraica directa.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-3",
+     "type": "formalisation",
+     "title": "Puntos de corte con los ejes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP04"
+     ],
+     "objective_ids": [
+      "LO-02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- **Corte con OX**: se impone $f(x)=0$ y se resuelve la ecuación resultante. Cada solución $x_i$ da un punto de corte $(x_i,0)$. Puede haber ninguno, uno o varios.\n- **Corte con OY**: se sustituye $x=0$ en $f$, si $0$ pertenece al dominio. Como mucho hay **un** corte con OY, porque $f(0)$ es un único número (si existe).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: raíz y logaritmo",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. $\\sqrt{g(x)}$: ¿qué condición impone?**\n\n> $g(x)\\geq0$, con el **igual incluido**: la raíz de cero existe. La condición estricta $>0$ es la del **logaritmo**. Aplicar la estricta a la raíz recorta el dominio y pierde puntos de la gráfica.\n\n**2. ¿Coinciden dominio y recorrido?**\n\n> Casi nunca: el dominio son las $x$ admisibles; el recorrido, los valores de $y$ alcanzados. $f(x)=x^{2}$ tiene dominio $\\mathbb{R}$ y recorrido $[0,+\\infty)$.\n\n**3. Cuándo se deduce el recorrido.**\n\n> Al final, cuando ya tienes extremos y asíntotas: es una lectura de la gráfica, no un cálculo inicial.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_estadistica.json",
+   "lesson_key": "01_Correlacion_lineal_y_coeficiente_de_Pearson.json",
+   "title": "Correlación lineal y coeficiente de Pearson",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Estadística bidimensional",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalization) densidad 0.02→0.33"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "media",
+     "det": "3 formulas destacadas sin explicar sus simbolos"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "4 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.0), bloque 3→4 (coh 0.016), bloque 5→6 (coh 0.027), bloque 6→7 (coh 0.0)"
+    }
+   ],
+   "prioridad": 16.2,
+   "objectives": [
+    {
+     "id": "LO-ME01-1",
+     "statement": "Calcular la covarianza $S_{xy}$ de dos variables estadísticas e interpretar su signo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ME01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ME01-2",
+     "statement": "Calcular e interpretar el coeficiente de correlación lineal de Pearson $r$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ME02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ME01-3",
+     "statement": "Clasificar la correlación como positiva, negativa, fuerte, débil o nula según el valor de $r$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ME02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ME01-4",
+     "statement": "Distinguir correlación de causalidad.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-ME03"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ME-01",
+     "statement": "Calcular la media aritmética $\\bar{x}$ de un conjunto de datos.",
+     "blocking": true,
+     "why_it_matters": "La covarianza y $r$ se calculan a partir de las medias de $x$ e $y$."
+    },
+    {
+     "id": "P-ME-02",
+     "statement": "Calcular la varianza y la desviación típica de un conjunto de datos.",
+     "blocking": true,
+     "why_it_matters": "$r$ normaliza la covarianza dividiendo por el producto de las desviaciones típicas."
+    },
+    {
+     "id": "P-ME-03",
+     "statement": "Conocer la representación gráfica de puntos en el plano (diagrama de dispersión).",
+     "blocking": false,
+     "why_it_matters": "La correlación se visualiza mediante la nube de puntos."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Covarianza ($S_{xy}$)",
+     "definition": "Medida de la variación conjunta de dos variables: $S_{xy}=\\frac{\\sum x_iy_i}{n}-\\bar{x}\\bar{y}$. Su signo indica la dirección de la asociación.",
+     "concept_id": "C-ME01"
+    },
+    {
+     "term": "Coeficiente de Pearson ($r$)",
+     "definition": "Medida adimensional de la correlación lineal: $r=S_{xy}/(S_x S_y)$, con $-1\\leq r\\leq 1$.",
+     "concept_id": "C-ME02"
+    },
+    {
+     "term": "Correlación lineal",
+     "definition": "Grado de asociación lineal entre dos variables cuantitativas, medido por $r$.",
+     "concept_id": "C-ME02"
+    },
+    {
+     "term": "Diagrama de dispersión",
+     "definition": "Representación gráfica de los pares $(x_i,y_i)$ como puntos en el plano.",
+     "concept_id": "C-ME01"
+    }
+   ],
+   "summary": {
+    "big_idea": "El coeficiente de Pearson $r$ cuantifica la fuerza y dirección de la asociación lineal entre dos variables, con $-1\\leq r\\leq 1$.",
+    "key_points": [
+     "$S_{xy}=\\overline{xy}-\\bar{x}\\bar{y}$ mide la variación conjunta.",
+     "$r=S_{xy}/(S_xS_y)$ normaliza la covarianza.",
+     "$r>0$: positiva; $r<0$: negativa; $|r|$ mide la fuerza.",
+     "Correlación no implica causalidad.",
+     "En Selectividad: dividir por $n$ (no $n-1$)."
+    ],
+    "formulas": [
+     "S_{xy}=\\frac{\\sum x_iy_i}{n}-\\bar{x}\\bar{y}",
+     "r=\\frac{S_{xy}}{S_x\\cdot S_y}"
+    ],
+    "what_to_remember_if_nothing_else": "$r$ mide cuánto se ajustan los datos a una recta: cercano a $\\pm1$ es fuerte, cercano a $0$ es débil. Correlación no es causalidad."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ME01-0",
+     "type": "intuition",
+     "title": "¿Dos variables 'van juntas'?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME01",
+      "C-ME02"
+     ],
+     "objective_ids": [
+      "LO-ME01-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Imagina que tienes datos de horas de estudio y nota obtenida de 20 alumnos. Si los alumnos que estudian más tienden a sacar notas más altas, decimos que hay **correlación positiva**: cuando una variable sube, la otra también.\n\nSi ocurre lo contrario (más horas de televisión → peores notas), hablamos de **correlación negativa**.\n\nSi no hay patrón claro, la **correlación es nula**.\n\nLa pregunta clave es: ¿cuánto de fuerte es esa tendencia? El **coeficiente de Pearson** ($r$) la cuantifica con un número entre $-1$ y $1$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ME01-1",
+     "type": "formalization",
+     "title": "Covarianza y coeficiente de correlación de Pearson",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME01",
+      "C-ME02"
+     ],
+     "objective_ids": [
+      "LO-ME01-1",
+      "LO-ME01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dados $n$ pares de datos $(x_1,y_1),\\ldots,(x_n,y_n)$:\n\n**Covarianza**:\n$$S_{xy}=\\frac{\\sum_{i=1}^n x_i y_i}{n}-\\bar{x}\\,\\bar{y}$$\n\n[[blue:Fórmula alternativa]]: $S_{xy}=\\frac{\\sum_{i=1}^n(x_i-\\bar{x})(y_i-\\bar{y})}{n}$.\n\n**Coeficiente de correlación de Pearson**:\n$$r=\\frac{S_{xy}}{S_x\\cdot S_y}$$\n\ndonde $S_x$ y $S_y$ son las **desviaciones típicas** de $x$ e $y$.\n\n**Propiedades de $r$**:\n\n- $-1\\leq r\\leq 1$.\n- $r>0$: correlación positiva (ambas crecen juntas).\n- $r<0$: correlación negativa (una crece cuando la otra decrece).\n- $|r|$ cercano a $1$: correlación fuerte (los puntos se aproximan a una recta).\n- $|r|$ cercano a $0$: correlación débil o nula.\n- $r=\\pm1$: correlación perfecta (todos los puntos están exactamente sobre una recta).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ME01-2",
+     "type": "procedure",
+     "title": "Cómo calcular $r$ paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME01",
+      "C-ME02"
+     ],
+     "objective_ids": [
+      "LO-ME01-1",
+      "LO-ME01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Paso 1.** Calcular $\\bar{x}$ y $\\bar{y}$.\n\n**Paso 2.** Calcular $S_{xy}=\\frac{\\sum x_i y_i}{n}-\\bar{x}\\,\\bar{y}$.\n\n**Paso 3.** Calcular $S_x^2=\\frac{\\sum x_i^2}{n}-\\bar{x}^2$ y $S_y^2=\\frac{\\sum y_i^2}{n}-\\bar{y}^2$.\n\n**Paso 4.** $r=\\dfrac{S_{xy}}{\\sqrt{S_x^2}\\cdot\\sqrt{S_y^2}}=\\dfrac{S_{xy}}{S_x\\cdot S_y}$.\n\n[[orange:Truco para no equivocarse]]: organiza los cálculos en una tabla con columnas $x_i$, $y_i$, $x_i^2$, $y_i^2$, $x_iy_i$ y suma cada columna.\n\n[[red:Atención en Selectividad]]: se usa la varianza con $n$ en el denominador (no $n-1$). Si el enunciado no lo especifica, usar $n$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ME01-3",
+     "type": "caveat",
+     "title": "Correlación no implica causalidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME03"
+     ],
+     "objective_ids": [
+      "LO-ME01-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "[[red:Uno de los errores más comunes en estadística]]: confundir correlación con causalidad.\n\n**Ejemplo clásico**: el consumo de helados y los ahogamientos en la playa tienen una correlación positiva fuerte. ¿Los helados causan ahogamientos? No. Ambos aumentan en verano porque hace calor (variable oculta: la temperatura).\n\nEl coeficiente $r$ mide la **asociación lineal** entre dos variables, pero no dice nada sobre si una causa la otra. Para establecer causalidad se necesitan diseños experimentales controlados.\n\n**En Selectividad**: si te piden interpretar una correlación, nunca digas «$X$ causa $Y$». Di «existe una asociación lineal [fuerte/débil] [positiva/negativa] entre $X$ e $Y$».",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ME01-4",
+     "type": "worked_rule",
+     "title": "Interpretación del valor de $r$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME02"
+     ],
+     "objective_ids": [
+      "LO-ME01-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "| $\\lvert r\\rvert $ | Interpretación |\n|---|---|\n| $0{,}00$ – $0{,}25$ | Correlación muy débil o nula |\n| $0{,}25$ – $0{,}50$ | Correlación débil |\n| $0{,}50$ – $0{,}75$ | Correlación moderada |\n| $0{,}75$ – $0{,}90$ | Correlación fuerte |\n| $0{,}90$ – $1{,}00$ | Correlación muy fuerte |\n\n[[green:Regla rápida para el examen]]: $|r|>0{,}75$ → la recta de regresión es fiable para predecir. $|r|<0{,}5$ → la predicción con la recta es poco fiable.\n\nEl signo de $r$ coincide con el de la pendiente de la recta de regresión:\n\n- $r>0$ → recta con pendiente positiva (creciente).\n- $r<0$ → recta con pendiente negativa (decreciente).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ME01-5",
+     "type": "formalization",
+     "title": "Fórmulas compactas con sumatorios",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ME01",
+      "C-ME02"
+     ],
+     "objective_ids": [
+      "LO-ME01-1",
+      "LO-ME01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para cálculos rápidos en el examen, las fórmulas equivalentes más eficientes son:\n\n$$S_{xy}=\\frac{\\sum x_iy_i}{n}-\\bar{x}\\bar{y}$$\n\n$$S_x^2=\\frac{\\sum x_i^2}{n}-\\bar{x}^2, \\quad S_y^2=\\frac{\\sum y_i^2}{n}-\\bar{y}^2$$\n\n$$r=\\frac{S_{xy}}{S_x\\cdot S_y}=\\frac{n\\sum x_iy_i-\\sum x_i\\sum y_i}{\\sqrt{\\left(n\\sum x_i^2-(\\sum x_i)^2\\right)\\left(n\\sum y_i^2-(\\sum y_i)^2\\right)}}$$\n\nLa segunda forma evita calcular medias por separado y es útil cuando el enunciado da directamente $\\sum x_i$, $\\sum y_i$, $\\sum x_i^2$, $\\sum y_i^2$, $\\sum x_iy_i$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: correlación no es causa",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. $r=0{,}92$. ¿Causa una variable la otra?**\n\n> **No se sigue**, y es la cuestión conceptual más preguntada del bloque. Una correlación alta puede deberse a causalidad en cualquiera de los dos sentidos, a una **tercera variable** común o a pura coincidencia. El ejemplo clásico: venta de helados y ahogamientos correlacionan, y la causa común es el verano.\n\n**2. ¿Indica $r$ negativo mala correlación?**\n\n> No: indica correlación **inversa**, y puede ser fortísima. $r=-0{,}95$ es una relación muy intensa: cuando una variable sube, la otra baja con gran regularidad. Lo que mide la **fuerza** es el valor absoluto; el signo solo da el **sentido**.\n\n**3. Rango e interpretación.**\n\n> $-1\\leq r\\leq1$. Cerca de $\\pm1$, relación lineal fuerte; cerca de 0, ausencia de relación **lineal** (podría haber una curva perfecta y dar $r\\approx0$).",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_integrales.json",
+   "lesson_key": "05_La_integral_definida_y_la_función_área.json",
+   "title": "La integral definida y la función área",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 2→3 (formalisation→formalisation) densidad 0.15→0.99"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "media",
+     "det": "2 formulas destacadas sin explicar sus simbolos"
+    }
+   ],
+   "prioridad": 14.6,
+   "objectives": [
+    {
+     "id": "LO-07-1",
+     "statement": "Explicar la idea intuitiva de la integral definida como límite de sumas de áreas de rectángulos (sumas de Riemann), sin necesidad de calcular ese límite a mano.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-2",
+     "statement": "Aplicar las propiedades de la integral definida (linealidad, aditividad respecto al intervalo, cambio de signo al invertir los límites).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-3",
+     "statement": "Distinguir la integral definida (un número) de la integral indefinida (una familia de funciones).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT07",
+     "statement": "Integral indefinida y tabla de inmediatas (lecciones 01 y 02), y la noción de área de figuras elementales (rectángulo, triángulo).",
+     "blocking": true,
+     "why_it_matters": "La integral definida se presenta aquí apoyándose en la idea geométrica de área bajo una curva aproximada por rectángulos; sin saber calcular el área de un rectángulo o un triángulo, la idea intuitiva pierde su punto de apoyo."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Suma de Riemann",
+     "definition": "Aproximación del área bajo una curva mediante la suma de áreas de rectángulos construidos sobre una partición del intervalo.",
+     "concept_id": "C-INT07"
+    },
+    {
+     "term": "Integral definida",
+     "definition": "Límite de las sumas de Riemann cuando el número de rectángulos tiende a infinito; un número que representa el área con signo.",
+     "concept_id": "C-INT07"
+    }
+   ],
+   "summary": {
+    "big_idea": "La integral definida $\\int_a^bf(x)dx$ es el límite de una suma de áreas de rectángulos (suma de Riemann): un número concreto, interpretable como el área con signo entre la gráfica de $f$ y el eje OX, y muy distinto de la integral indefinida (una familia de funciones).",
+    "key_points": [
+     "La integral definida es un número, nunca lleva $+C$.",
+     "Representa el área con signo: positiva donde $f\\ge0$, negativa donde $f<0$.",
+     "Cumple linealidad, aditividad respecto al intervalo, y $\\int_b^af=-\\int_a^bf$."
+    ],
+    "formulas": [
+     "\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx",
+     "\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx"
+    ],
+    "what_to_remember_if_nothing_else": "La integral definida es un número (el área con signo bajo la curva), no una función; nunca lleva $+C$, y se puede combinar con sus propiedades (linealidad, aditividad, cambio de signo) sin necesidad de calcular ninguna primitiva."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-07-0",
+     "type": "intuition",
+     "title": "Aproximar un área con rectángulos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "objective_ids": [
+      "LO-07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para estimar el área entre la gráfica de una función $f$ (positiva) y el eje OX, entre $x=a$ y $x=b$, se puede dividir el intervalo $[a,b]$ en muchos trozos pequeños y aproximar el área de cada franja vertical por el área de un rectángulo (base el ancho del trozo, altura el valor de $f$ en algún punto de ese trozo).\n\nSumando las áreas de todos esos rectángulos se obtiene una aproximación del área total, llamada **suma de Riemann**. Cuantos más trozos (más estrechos) se usen, mejor es la aproximación.\n\nPor ejemplo, para $\\int_0^2x\\,dx$ con 4 rectángulos de ancho $0{,}5$ y altura tomada en el extremo derecho de cada uno: $0{,}5\\cdot(0{,}5+1+1{,}5+2)=2{,}5$;\n\ncon 8 rectángulos la aproximación mejora a $2{,}25$; el límite, cuando el número de rectángulos crece sin límite, es exactamente $2$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-1",
+     "type": "formalisation",
+     "title": "Definición de integral definida",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "objective_ids": [
+      "LO-07-1",
+      "LO-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La **integral definida** de $f$ entre $a$ y $b$, escrita $\\displaystyle\\int_a^b f(x)\\,dx$, se define como el **límite** de esas sumas de Riemann cuando el número de trozos tiende a infinito (y el ancho de cada uno tiende a $0$).\n\nEste límite, cuando existe, es un **número concreto** (no una función), y representa el área con signo entre la gráfica de $f$ y el eje OX en $[a,b]$: positiva donde $f\\ge0$, negativa donde $f<0$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-2",
+     "type": "formalisation",
+     "title": "Propiedades de la integral definida",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "objective_ids": [
+      "LO-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "$$\\int_a^b [f(x)+g(x)]\\,dx = \\int_a^b f(x)\\,dx + \\int_a^b g(x)\\,dx \\qquad \\int_a^b k\\,f(x)\\,dx = k\\int_a^b f(x)\\,dx$$\n$$\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx \\quad (\\text{aditividad, para cualquier } c \\text{ entre } a \\text{ y } b)$$\n$$\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx \\qquad \\int_a^a f(x)\\,dx = 0$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-3",
+     "type": "formalisation",
+     "title": "La función área",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "objective_ids": [
+      "LO-07-1",
+      "LO-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $f$ es continua en $[a,b]$, se puede definir, para cada $x$ de ese intervalo, la **función área** $A(x)=\\displaystyle\\int_a^x f(t)\\,dt$: el área con signo acumulada desde $a$ hasta $x$.\n\nPor ejemplo, con $f(t)=t$ en $[0,x]$, $A(x)$ es el área del triángulo de base y altura $x$, es decir $A(x)=\\dfrac{x^2}2$.\n\nEsta función área es la pieza clave que conecta la integral definida con la derivación: se puede demostrar que $A'(x)=f(x)$, resultado que se desarrolla en la lección 07 (teorema fundamental del cálculo).\n\nTambién puede interpretarse como **cambio neto**: si $m'(t)$ es una tasa de variación (por ejemplo, clientes/mes), entonces $\\displaystyle\\int_a^b m'(t)\\,dt=m(b)-m(a)$ es el cambio neto acumulado entre $a$ y $b$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: indefinida es función, definida es número",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Diferencia entre $\\int f\\,dx$ y $\\int_a^b f\\,dx$.**\n\n> La indefinida es una **familia de funciones** y lleva $+C$; la definida es un **número**. Consecuencia directa: a una integral definida **no** se le añade $+C$, porque al aplicar Barrow la constante se cancela.\n\n**2. Intercambias los límites. ¿Qué pasa?**\n\n> La integral **cambia de signo**: $\\int_a^b=-\\int_b^a$.\n\n**3. $\\int_a^b f=-40$. ¿Es el área 40?**\n\n> El área es $40$, sí, pero la integral cuenta como **negativo** lo que está bajo el eje. Integral y área coinciden solo si $f\\geq0$ en todo el intervalo.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_limites.json",
+   "lesson_key": "03_Operaciones_con_límites.json",
+   "title": "Operaciones con límites",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Límites y continuidad",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.11→0.70"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "media",
+     "det": "2 formulas destacadas sin explicar sus simbolos"
+    }
+   ],
+   "prioridad": 14.6,
+   "objectives": [
+    {
+     "id": "LO-ML03-1",
+     "statement": "Enunciar las propiedades algebraicas del límite (suma, diferencia, producto, cociente y potencia) para calcular el límite de una combinación de funciones a partir de los límites de cada una por separado.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML03-2",
+     "statement": "Calcular el límite de un cociente de funciones, identificando la condición adicional de que el límite del denominador no se anule.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML03-3",
+     "statement": "Calcular el límite de una raíz o de una composición sencilla aplicando la función exterior (raíz, exponencial...) al límite ya calculado de la función interior.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML03-4",
+     "statement": "Combinar estas propiedades para calcular, de forma ordenada y justificada, el límite de expresiones construidas a partir de varias funciones elementales.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ML03-1",
+     "statement": "Conocer el cálculo de límites por sustitución directa de funciones polinómicas y racionales (lección 1).",
+     "blocking": true,
+     "why_it_matters": "Las propiedades de esta lección se aplican sobre límites que ya se saben calcular por separado."
+    },
+    {
+     "id": "P-ML03-2",
+     "statement": "Operar con raíces, potencias y exponenciales de números reales.",
+     "blocking": false,
+     "why_it_matters": "Varias propiedades (raíz de un límite, potencia de un límite) exigen estas operaciones."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Álgebra de límites",
+     "definition": "Conjunto de propiedades que permiten calcular el límite de una combinación de funciones a partir de los límites de cada una.",
+     "concept_id": "C-ML04"
+    },
+    {
+     "term": "Composición de funciones",
+     "definition": "Aplicar una función al resultado de otra, $f(g(x))$.",
+     "concept_id": "C-ML04"
+    },
+    {
+     "term": "Condición de no anulación",
+     "definition": "Requisito de que el límite del denominador sea distinto de cero para poder aplicar la propiedad del cociente.",
+     "concept_id": "C-ML04"
+    }
+   ],
+   "summary": {
+    "big_idea": "Conocidos los límites de dos funciones, el límite de su suma, producto, cociente o composición se obtiene combinando esos dos números, sin volver a la definición.",
+    "key_points": [
+     "$\\lim(f\\pm g)=\\lim f\\pm\\lim g$ y $\\lim(f\\cdot g)=\\lim f\\cdot\\lim g$, siempre que $\\lim f$ y $\\lim g$ existan y sean finitos.",
+     "$\\lim(f/g)=\\lim f/\\lim g$ **solo si** $\\lim g \\neq 0$.",
+     "$\\lim\\sqrt[n]{f}=\\sqrt[n]{\\lim f}$ (si $n$ es par, con $\\lim f\\geq0$) y $\\lim f^n=(\\lim f)^n$.",
+     "Para una composición con una función habitual, se calcula primero el límite de la función interior y se aplica después la exterior.",
+     "Estas propiedades combinan límites ya conocidos: no sirven para deducir que un límite existe sin haberlo comprobado antes."
+    ],
+    "formulas": [
+     "\\lim_{x\\to a}\\frac{f(x)}{g(x)} = \\frac{\\lim_{x\\to a} f(x)}{\\lim_{x\\to a} g(x)}\\ \\ (\\text{si } \\lim g\\neq0)"
+    ],
+    "what_to_remember_if_nothing_else": "Si los límites de $f$ y $g$ son finitos, todas las propiedades valen; el cociente exige además que el límite del denominador no sea cero (y la raíz de índice par, que el límite sea $\\geq0$)."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ML03-0",
+     "type": "intuition",
+     "title": "No hace falta repetir la definición cada vez",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "objective_ids": [
+      "LO-ML03-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Para $\\lim_{x\\to3}(2x^{2}-x)$ nadie recurre a la definición: sustituyes y sale $15$. Esta lección es el permiso formal para hacer eso, y el aviso de cuándo deja de valer.\n\nDemostrar cada límite con la definición de entornos de la lección 1 sería muy incómodo para funciones complicadas.\n\nPor suerte, si ya se conocen los límites de dos funciones $f$ y $g$ en un punto $a$, el límite de cualquier combinación razonable de ellas (su suma, su producto, su cociente...) se obtiene combinando esos dos números, sin volver a la definición.\n\nA este conjunto de reglas se le llama **álgebra de límites**.\n\nLa palabra importante es *razonable*. En cuanto la combinación de los dos resultados da $\\tfrac00$, $\\tfrac{\\infty}{\\infty}$, $0\\cdot\\infty$, $\\infty-\\infty$ o $1^{\\infty}$, el álgebra de límites **no decide nada** y hay que transformar la expresión antes de volver a sustituir. Esas cinco formas se llaman indeterminadas precisamente por eso: no significan que no haya límite, significan que con esa información no se puede saber cuál es.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ML03-1",
+     "type": "formalisation",
+     "title": "Propiedades del álgebra de límites",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "objective_ids": [
+      "LO-ML03-1",
+      "LO-ML03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $\\lim_{x\\to a} f(x) = L$ y $\\lim_{x\\to a} g(x) = M$ (los dos finitos), entonces:\n\n$$\\lim_{x\\to a} \\big(f(x)\\pm g(x)\\big) = L \\pm M \\qquad \\lim_{x\\to a} \\big(f(x)\\cdot g(x)\\big) = L\\cdot M$$\n\n$$\\lim_{x\\to a} \\big(k\\cdot f(x)\\big) = k\\cdot L \\ \\ (k \\text{ constante}) \\qquad \\lim_{x\\to a} \\dfrac{f(x)}{g(x)} = \\dfrac{L}{M} \\ \\ \\text{si } M\\neq0$$\n\n$$\\lim_{x\\to a} f(x)^{n} = L^{n} \\qquad \\lim_{x\\to a} \\sqrt[n]{f(x)} = \\sqrt[n]{L} \\ \\ \\text{(si } L\\geq0 \\text{ cuando } n \\text{ es par)}$$\n\nTodas parten de lo mismo: **ya se conocen** $L$ y $M$ (porque se han calculado antes, por ejemplo por sustitución directa), y la propiedad dice cómo combinarlos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML03-2",
+     "type": "worked_rule",
+     "title": "Un ejemplo con números abstractos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "objective_ids": [
+      "LO-ML03-1"
+     ],
+     "provenance": "GENERATED_EXAMPLE",
+     "body": "Supón que $\\lim_{x\\to a} f(x) = 5$ y $\\lim_{x\\to a} g(x) = -2$. Entonces, directamente:\n\n$$\\lim_{x\\to a} \\big(3f(x)-2g(x)\\big) = 3(5)-2(-2) = 19 \\qquad \\lim_{x\\to a} \\big(f(x)\\cdot g(x)\\big) = 5\\cdot(-2) = -10$$\n\n$$\\lim_{x\\to a} \\dfrac{f(x)}{g(x)} = \\dfrac{5}{-2} = -\\dfrac{5}{2} \\qquad \\lim_{x\\to a} \\sqrt{f(x)} = \\sqrt{5} \\qquad \\lim_{x\\to a} g(x)^{3} = (-2)^{3}=-8$$\n\nNo ha hecho falta saber qué funciones son $f$ y $g$, ni cuál es el punto $a$: con los dos números $L$ y $M$ basta.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML03-3",
+     "type": "formalisation",
+     "title": "Composición con una función continua",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "objective_ids": [
+      "LO-ML03-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si $\\lim_{x\\to a} g(x) = M$ y $f$ es una función habitual definida en $M$ y sin saltos en $M$ (continua, idea que se precisará en la lección de continuidad), entonces:\n\n$$\\lim_{x\\to a} f\\big(g(x)\\big) = f(M).$$\n\nEs la misma idea que las propiedades anteriores, aplicada a una función exterior cualquiera, no solo a sumas o productos: primero se calcula el límite de \"lo de dentro\", y después se aplica la función de fuera a ese número.\n\nEn concreto: los **polinomios** siempre están bien comportados; $\\sqrt[n]{\\ }$ lo está con $M\\geq0$ si $n$ es par; $e^{x}$ y $a^x$ siempre; y $\\ln$ si $M>0$.\n\nEjemplo: $\\lim_{x\\to2}\\ln(x^2-3)=\\ln\\big(\\lim_{x\\to2}(x^2-3)\\big)=\\ln1=0$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML03-4",
+     "type": "caveat",
+     "title": "La condición del cociente no es un detalle menor",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "objective_ids": [
+      "LO-ML03-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La propiedad del cociente exige explícitamente $M=\\lim_{x\\to a} g(x) \\neq 0$. Cuando esa condición falla —el límite del denominador es cero—, la propiedad **no se aplica**: no es que dé un resultado raro, es que deja de ser válida como herramienta.\n\nEse caso no es un vacío en la teoría: se estudiará con detalle en las próximas lecciones, tanto si el numerador tiende a un número distinto de cero (el cociente tiende a infinito)\n\ncomo si también tiende a cero (aparece la indeterminación $0/0$, que ya se resolvió por factorización en la lección 1 y se sistematizará más adelante).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: la letra pequeña",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es el límite de un cociente el cociente de los límites?**\n\n> Solo si el límite del **denominador no es cero**. Y esa condición falla justo en los límites interesantes: cuando el denominador tiende a cero hay que operar (factorizar, dividir por la mayor potencia).\n\n**2. ¿Y para la suma?**\n\n> Requiere que **los dos límites existan** y sean finitos. Si ambos son infinitos puedes caer en $\\infty-\\infty$, que no es cero.\n\n**3. $\\lim(2f+5g)$ con $\\lim f=3$, $\\lim g=-1$.**\n\n> $2(3)+5(-1)=1$. Los coeficientes acompañan a su función; repartirlos mal es un descuido cuando la expresión es larga.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_muestreo_inferencia.json",
+   "lesson_key": "05_Intervalo_de_confianza_para_la_media_poblacional.json",
+   "title": "Intervalo de confianza para la media poblacional (desviación típica conocida)",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Muestreo e inferencia",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "sev": "media",
+     "det": "primer bloque 'intuition' densidad 0.24"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 2 'formalisation' 1013 car, densidad 0.46"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 5→6 (coh 0.053)"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-MU05-1",
+     "statement": "Construir e interpretar un intervalo de confianza para la media usando el valor crítico $z_{1-\\alpha/2}$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU05-IC"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MU05-2",
+     "statement": "Interpretar correctamente qué significa un **nivel de confianza** del $(1-\\alpha)100\\,\\%$, distinguiéndolo del enunciado incorrecto «$\\mu$ está en el intervalo con probabilidad $1-\\alpha$».",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MU05-CONF"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MU05-3",
+     "statement": "Relacionar el **error máximo admisible** $E$, el nivel de confianza y el tamaño de muestra $n$, y despejar $n$ cuando se fijan $E$ y el nivel de confianza.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU05-EN"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MU05-4",
+     "statement": "Despejar el nivel de confianza a partir de $n$, $E$ y $\\sigma$, evitando el error de confundir $\\Phi(z)$ con $1-\\alpha$.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MU05-EN"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MU05-1",
+     "statement": "La media muestral $\\bar X$ se distribuye $N(\\mu,\\sigma/\\sqrt{n})$ cuando la población es normal o $n$ es grande (teorema central del límite).",
+     "blocking": true,
+     "why_it_matters": "Toda la construcción del intervalo parte de tipificar $\\bar X$ con esta distribución exacta; sin ella la fórmula es un símbolo sin significado."
+    },
+    {
+     "id": "P-MU05-2",
+     "statement": "Manejar la tabla de la normal estándar: dado un área, encontrar el valor crítico $z$ que la deja a la izquierda (o a la derecha).",
+     "blocking": true,
+     "why_it_matters": "$z_{\\alpha/2}$ se busca exactamente así, y se reutiliza en todos los cálculos de la lección."
+    },
+    {
+     "id": "P-MU05-3",
+     "statement": "Despejar una incógnita que aparece bajo una raíz cuadrada o elevada al cuadrado.",
+     "blocking": false,
+     "why_it_matters": "Al despejar $n$ aparece $\\sqrt{n}$ en el denominador; hay que elevar al cuadrado sin invertir la desigualdad."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Intervalo de confianza",
+     "definition": "Rango de valores, construido a partir de una muestra, dentro del cual se espera que esté el parámetro poblacional con un nivel de confianza dado.",
+     "concept_id": "C-MU05-IC"
+    },
+    {
+     "term": "Nivel de confianza",
+     "definition": "Probabilidad $1-\\alpha$ de que el procedimiento de construcción del intervalo produzca uno que contenga al parámetro, antes de tomar la muestra.",
+     "concept_id": "C-MU05-CONF"
+    },
+    {
+     "term": "Valor crítico $z_{1-\\alpha/2}$",
+     "definition": "Valor de la distribución $N(0,1)$ que deja un área $\\alpha/2$ en cada cola, usado para construir intervalos bilaterales.",
+     "concept_id": "C-MU05-IC"
+    },
+    {
+     "term": "Error máximo admisible",
+     "definition": "Semiamplitud del intervalo de confianza, $E=z_{1-\\alpha/2}\\sigma/\\sqrt n$.",
+     "concept_id": "C-MU05-EN"
+    },
+    {
+     "term": "Tamaño de muestra",
+     "definition": "Número mínimo de observaciones necesario para garantizar un error admisible dado con un nivel de confianza fijado.",
+     "concept_id": "C-MU05-EN"
+    },
+    {
+     "term": "Amplitud del intervalo",
+     "definition": "Diferencia entre los extremos superior e inferior del intervalo, igual a $2E$.",
+     "concept_id": "C-MU05-EN"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un intervalo de confianza es la media muestral más y menos un margen que depende de cuánta seguridad se exige y de cuántos datos se tienen.",
+    "key_points": [
+     "**Fórmula:** $\\left(\\bar x - z_{1-\\alpha/2}\\sigma/\\sqrt n,\\ \\bar x + z_{1-\\alpha/2}\\sigma/\\sqrt n\\right)$, válida si la población es normal o $n\\ge 30$.",
+     "**Nivel de confianza:** describe la fiabilidad del método con muestras repetidas, no la probabilidad del intervalo ya calculado.",
+     "**Más confianza o más $\\sigma$** ⟹ intervalo más ancho. **Más $n$** ⟹ intervalo más estrecho.",
+     "**Tamaño de muestra:** $n=(z_{1-\\alpha/2}\\sigma/E)^2$, redondeando siempre hacia arriba.",
+     "**Problema inverso:** si se pide el nivel de confianza, el resultado es $2\\Phi(z)-1$, nunca $\\Phi(z)$ directamente."
+    ],
+    "formulas": [
+     "\\left(\\bar x - z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n},\\ \\bar x + z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\right)",
+     "E=z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}",
+     "n=\\left(\\dfrac{z_{1-\\alpha/2}\\,\\sigma}{E}\\right)^2"
+    ],
+    "what_to_remember_if_nothing_else": "El intervalo es $\\bar x\\pm E$; subir la confianza o $\\sigma$ lo ensancha, subir $n$ lo estrecha; y el nivel de confianza nunca es $\\Phi(z)$ sin más."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MU05-0",
+     "type": "intuition",
+     "title": "De la idea de intervalo a su fórmula",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05-IC"
+     ],
+     "objective_ids": [
+      "LO-MU05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En la lección anterior viste que un único número, $\\bar x$, no basta para estimar $\\mu$: toda muestra da una $\\bar x$ ligeramente distinta. La solución fue dar un **rango de valores plausibles** en vez de un único número.\n\nAhora toca construir ese rango de verdad. El punto de partida es algo que ya conoces: si la población es normal (o $n\\ge 30$), entonces\n$$\\bar X \\sim N\\!\\left(\\mu,\\ \\dfrac{\\sigma}{\\sqrt n}\\right).$$\n\nTipificando, $Z=\\dfrac{\\bar X-\\mu}{\\sigma/\\sqrt n}$ sigue una $N(0,1)$: una distribución que **no depende** de $\\mu$ ni de $\\sigma$. Esa es la pieza clave: si sabemos acotar $Z$ con una probabilidad alta, automáticamente sabemos acotar $\\mu$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MU05-1",
+     "type": "formalisation",
+     "title": "El valor crítico $z_{1-\\alpha/2}$ y la construcción del intervalo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05-IC"
+     ],
+     "objective_ids": [
+      "LO-MU05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La construcción se hace en tres pasos, siempre que la población sea normal o $n\\ge30$:\n\n**1. Buscar el valor crítico.** Para un nivel de confianza $1-\\alpha$, el valor crítico $z_{1-\\alpha/2}$ es el que cumple $\\Phi(z_{1-\\alpha/2})=1-\\alpha/2$ (deja probabilidad $\\alpha/2$ en cada cola). Ejemplo, 95\\,\\%: $\\alpha=0{,}05$, se busca $1-\\alpha/2=0{,}975$ en la tabla y sale $z_{1-\\alpha/2}=1{,}96$.\n\n**2. Partir del pivote.** Como $\\bar X\\sim N(\\mu,\\sigma/\\sqrt n)$, se tiene $P\\!\\left(-z_{1-\\alpha/2}<\\dfrac{\\bar X-\\mu}{\\sigma/\\sqrt n}<z_{1-\\alpha/2}\\right)=1-\\alpha$.\n\n**3. Despejar $\\mu$.** Al multiplicar por $\\sigma/\\sqrt n>0$ no cambia el sentido de las desigualdades, y al restar $\\bar X$ y cambiar de signo se obtiene $P\\!\\left(\\bar X-z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}<\\mu<\\bar X+z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\right)=1-\\alpha$. Sustituyendo la variable aleatoria $\\bar X$ por el dato concreto $\\bar x$ de la muestra se llega al intervalo de confianza: $\\bar x\\pm z_{1-\\alpha/2}\\,\\sigma/\\sqrt n$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MU05-2",
+     "type": "caveat",
+     "title": "Qué significa (y qué NO significa) el nivel de confianza",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05-CONF"
+     ],
+     "objective_ids": [
+      "LO-MU05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una vez tienes el intervalo numérico, por ejemplo $(3899{,}5,\\ 3976{,}3)$, la media poblacional $\\mu$ **ya es la que es**: un número fijo, aunque desconocido.\n\nNo tiene sentido decir que tiene un 95 % de probabilidad de estar en el intervalo, porque no es aleatoria.\n\nLo aleatorio es el **intervalo**, antes de calcularlo: sus extremos dependen de la muestra que te toque, y cambian de una muestra a otra.\n\nLo que afirma el 95 % es sobre el **procedimiento**: si repitieras el muestreo muchas veces y construyeras un intervalo con cada muestra, aproximadamente el 95 % de esos intervalos contendrían a $\\mu$ (y el 5 % restante, no).\n\nPor eso se usa la expresión **nivel de confianza**, y no «probabilidad de que $\\mu$ esté dentro»: expresa la fiabilidad del método, no una apuesta sobre un intervalo ya construido.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MU05-3",
+     "type": "formalisation",
+     "title": "Error máximo admisible: qué lo hace crecer y qué lo hace encoger",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05-EN"
+     ],
+     "objective_ids": [
+      "LO-MU05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Al margen del intervalo, $z_{1-\\alpha/2}\\,\\sigma/\\sqrt n$, se le llama **error máximo admisible**, $E$:\n$$E = z_{1-\\alpha/2}\\,\\dfrac{\\sigma}{\\sqrt n}.$$\n\n$E$ es media anchura del intervalo: cuanto menor es $E$, más preciso (más estrecho) es el intervalo. Dos palancas lo mueven en sentidos opuestos (una tercera, $\\sigma$, también influye, pero viene dada por la población y no se controla):\n\n- Si **aumenta $n$**, $E$ **disminuye** (más datos, más precisión, a cambio de más coste de muestreo).\n- Si **aumenta el nivel de confianza** $1-\\alpha$, $E$ **aumenta** (exigir más seguridad obliga a dar un rango más amplio).\n\nValores de $z_{1-\\alpha/2}$ para los niveles de confianza más usados:\n\n| Nivel de confianza $1-\\alpha$ | $90\\,\\%$ | $95\\,\\%$ | $98\\,\\%$ | $99\\,\\%$ |\n|---|---|---|---|---|\n| $z_{1-\\alpha/2}$ | $1{,}645$ | $1{,}96$ | $2{,}326$ | $2{,}576$ |",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MU05-4",
+     "type": "worked_rule",
+     "title": "Despejar el tamaño mínimo de muestra $n$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05-EN"
+     ],
+     "objective_ids": [
+      "LO-MU05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si en vez de $n$ lo que se fija es el error máximo admisible $E$ que se está dispuesto a aceptar (y el nivel de confianza), se despeja $n$ de la misma igualdad:\n$$E = z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n} \\ \\Longrightarrow\\ \\sqrt n = \\dfrac{z_{1-\\alpha/2}\\,\\sigma}{E} \\ \\Longrightarrow\\ n = \\left(\\dfrac{z_{1-\\alpha/2}\\,\\sigma}{E}\\right)^{2}.$$\n\nUn detalle que se olvida con facilidad: $n$ es un **número de individuos**, así que el resultado se redondea siempre **hacia arriba**, nunca al entero más cercano.\n\nSi la cuenta da $n=1536{,}64$, la muestra necesita $1537$ personas: con $1536$ el error sería un pelín mayor que el $E$ que se pedía.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MU05-5",
+     "type": "worked_rule",
+     "title": "Problemas inversos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05-EN"
+     ],
+     "objective_ids": [
+      "LO-MU05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A veces los datos que se dan no son los habituales ('$n$, $\\sigma$ y nivel de confianza, calcula el intervalo'), sino al revés. Dos variantes son muy frecuentes en la PAU:\n\n**(a) Conocidos $n$, $E$ y $\\sigma$, hallar el nivel de confianza.** Se despeja el valor crítico de $E=z\\,\\sigma/\\sqrt n$: $z=E\\sqrt n/\\sigma$, y el nivel de confianza es $1-\\alpha=2\\Phi(z)-1$.\n\n**(b) Dado el intervalo $(L,U)$, hallar $\\bar x$, $E$ y, a partir de ahí, $n$ o el nivel de confianza.** Se calcula $\\bar x=\\dfrac{L+U}{2}$ (el centro del intervalo) y $E=\\dfrac{U-L}{2}$ (la semiamplitud), y con esos dos valores se despeja lo que falte igual que en el apartado (a) o en el bloque anterior.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: qué significa el 95 %",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Has obtenido $(3899{,}5;\\ 3970{,}5)$ al 95 %. ¿Hay un 95 % de probabilidad de que $\\mu$ esté ahí?**\n\n> No, y es la cuestión de interpretación más preguntada. $\\mu$ es un número **fijo**: o está o no está en ese intervalo concreto. El 95 % se refiere al **método**: si repitieras el muestreo muchas veces, el 95 % de los intervalos construidos así contendrían a $\\mu$.\n\n**2. ¿Cuál es el valor crítico para el 95 %?**\n\n> $z=1{,}96$. El $1{,}645$ corresponde al **90 %** (o a un contraste unilateral al 5 %). Intercambiarlos invalida el resultado.\n\n**3. Comprobación de sentido.**\n\n> Más confianza exige intervalo **más ancho**. Si al subir del 95 % al 99 % tu intervalo se estrecha, has cambiado el $z$ al revés.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_muestreo_inferencia.json",
+   "lesson_key": "07_Contraste_de_hipótesis_la_idea_y_los_dos_tipos_de_error.json",
+   "title": "Contraste de hipótesis: la idea y los dos tipos de error",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Muestreo e inferencia",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 3 'worked_rule' 1701 car, densidad 0.38"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 4 'connection' 1153 car, densidad 0.42"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 4→5 (coh 0.042)"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-MU07-1",
+     "statement": "Formular la hipótesis nula $H_0$ y la alternativa $H_1$ a partir de un enunciado, distinguiendo un contraste bilateral (≠) de uno unilateral (>, <).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU07-HIP"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MU07-2",
+     "statement": "Aplicar el procedimiento de cuatro pasos (hipótesis, región de no rechazo, verificación, decisión) para contrastar una media o una proporción, calculando la región de no rechazo con el valor crítico que corresponda al tipo de contraste.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU07-HIP"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-MU07-3",
+     "statement": "Distinguir el error de tipo I (rechazar $H_0$ siendo cierta, con probabilidad $\\alpha$) del error de tipo II (no rechazar $H_0$ siendo falsa), y explicar por qué no pueden reducirse los dos a la vez sin aumentar el tamaño de muestra.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MU07-ERR"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-MU07-4",
+     "statement": "Relacionar el contraste de hipótesis con el intervalo de confianza: en un contraste bilateral para la media, rechazar $H_0$ al nivel $\\alpha$ equivale a que el valor hipotético quede fuera del intervalo de confianza al $(1-\\alpha)100\\,\\%$ (para proporciones, solo de forma aproximada).",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MU07-HIP"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MU07-1",
+     "statement": "Construir un intervalo de confianza para la media (σ conocida) y para una proporción, con su valor crítico $z_{1-\\alpha/2}$.",
+     "blocking": true,
+     "why_it_matters": "La 'región de no rechazo' de un contraste es, matemáticamente, el mismo cálculo que un intervalo de confianza, centrado en el valor hipotético en vez de en el estimador."
+    },
+    {
+     "id": "P-MU07-2",
+     "statement": "Distinguir $z_{1-\\alpha/2}$ (reparto en dos colas) de $z_{1-\\alpha}$ (una sola cola).",
+     "blocking": true,
+     "why_it_matters": "Un contraste unilateral usa $z_{1-\\alpha}$, no $z_{1-\\alpha/2}$; confundirlos cambia la decisión final, no solo el número."
+    },
+    {
+     "id": "P-MU07-3",
+     "statement": "Razonamiento condicional básico: 'si se supusiera cierta una afirmación, ¿cómo de raro sería observar este dato?'.",
+     "blocking": false,
+     "why_it_matters": "Es la lógica completa de un contraste de hipótesis, antes de cualquier fórmula."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Hipótesis nula ($H_0$)",
+     "definition": "Afirmación de partida sobre un parámetro, formulada como igualdad, que se somete a prueba.",
+     "concept_id": "C-MU07-HIP"
+    },
+    {
+     "term": "Hipótesis alternativa ($H_1$)",
+     "definition": "Lo que se concluye si se rechaza $H_0$; puede ser bilateral (≠) o unilateral (>, <).",
+     "concept_id": "C-MU07-HIP"
+    },
+    {
+     "term": "Nivel de significación ($\\alpha$)",
+     "definition": "Probabilidad de rechazar $H_0$ siendo cierta (error de tipo I); se fija antes de realizar el contraste.",
+     "concept_id": "C-MU07-ERR"
+    },
+    {
+     "term": "Zona de aceptación",
+     "definition": "Rango de valores del estadístico compatibles con $H_0$ al nivel de significación elegido.",
+     "concept_id": "C-MU07-HIP"
+    },
+    {
+     "term": "Error de tipo I",
+     "definition": "Rechazar $H_0$ siendo cierta; su probabilidad es $\\alpha$.",
+     "concept_id": "C-MU07-ERR"
+    },
+    {
+     "term": "Error de tipo II",
+     "definition": "No rechazar $H_0$ siendo falsa; su probabilidad se denota $\\beta$.",
+     "concept_id": "C-MU07-ERR"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un contraste de hipótesis supone de entrada que no hay cambio, y comprueba si los datos observados son demasiado raros para sostener esa suposición.",
+    "key_points": [
+     "**Cuatro pasos:** hipótesis ($H_0$/$H_1$), región de no rechazo, verificación con la muestra, decisión.",
+     "**Bilateral** usa $z_{1-\\alpha/2}$; **unilateral** usa $z_{1-\\alpha}$ — no son intercambiables.",
+     "**Error de tipo I** ($\\alpha$): rechazar $H_0$ siendo cierta. **Error de tipo II** ($\\beta$): no rechazarla siendo falsa. Bajar uno sube el otro si $n$ no cambia.",
+     "**No rechazar $H_0$ no es demostrarla**: solo dice que los datos son compatibles con ella.",
+     "**Equivalencia clave (contraste bilateral, media):** rechazar $H_0\\colon\\mu=\\mu_0$ al nivel $\\alpha$ ⟺ $\\mu_0$ queda fuera del intervalo de confianza al $(1-\\alpha)100\\,\\%$ (para proporciones, solo de forma aproximada)."
+    ],
+    "formulas": [
+     "\\left(\\mu_0-z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n},\\ \\mu_0+z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\right)\\ \\text{(bilateral, media)}",
+     "\\left(-\\infty,\\ \\mu_0+z_{1-\\alpha}\\dfrac{\\sigma}{\\sqrt n}\\right)\\ \\text{o}\\ \\left(\\mu_0-z_{1-\\alpha}\\dfrac{\\sigma}{\\sqrt n},\\ +\\infty\\right)\\ \\text{(unilateral, media)}",
+     "\\left(p_0-z_{1-\\alpha/2}\\sqrt{\\dfrac{p_0(1-p_0)}{n}},\\ p_0+z_{1-\\alpha/2}\\sqrt{\\dfrac{p_0(1-p_0)}{n}}\\right)\\ \\text{(bilateral, proporción)}",
+     "\\left(-\\infty,\\ p_0+z_{1-\\alpha}\\sqrt{\\dfrac{p_0(1-p_0)}{n}}\\right)\\ \\text{o}\\ \\left(p_0-z_{1-\\alpha}\\sqrt{\\dfrac{p_0(1-p_0)}{n}},\\ +\\infty\\right)\\ \\text{(unilateral, proporción)}"
+    ],
+    "what_to_remember_if_nothing_else": "Se supone $H_0$ cierta, se calcula la región de no rechazo con el valor crítico que corresponda (una o dos colas), y se rechaza $H_0$ si el dato observado queda fuera; no rechazar no es demostrar."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MU07-0",
+     "type": "intuition",
+     "title": "La lógica de un contraste: suponer y comprobar si extraña",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-MU07-HIP"
+     ],
+     "objective_ids": [
+      "LO-MU07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un laboratorio prueba un medicamento nuevo contra uno antiguo que cura al $68\\,\\%$ de los pacientes. Con el nuevo, se curan $150$ de $200$ pacientes tratados ($75\\,\\%$). ¿Es realmente mejor, o puede ser casualidad de la muestra?\n\nLa lógica de un contraste de hipótesis es: **suponer, de entrada, que no hay ninguna mejora** (los dos medicamentos curan igual, un $68\\,\\%$), y preguntarse cómo de raro sería observar un $75\\,\\%$ de curaciones en una muestra de $200$ si esa suposición fuera cierta.\n\nSi resulta muy raro (poco probable), se concluye que la suposición inicial no se sostiene, y se rechaza.\n\nEsta lógica —suponer lo contrario de lo que se quiere probar, y ver si los datos la hacen insostenible— es la misma que usarás en toda la lección,\n\ncambiando solo el parámetro (media o proporción) y el tipo de pregunta (¿es exactamente igual? ¿es mayor? ¿es menor?).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MU07-1",
+     "type": "formalisation",
+     "title": "Hipótesis nula, hipótesis alternativa y tipos de contraste",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-MU07-HIP"
+     ],
+     "objective_ids": [
+      "LO-MU07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La **hipótesis nula**, $H_0$, es la afirmación de partida: 'no hay cambio', 'el parámetro vale exactamente esto'. Se formula con una igualdad: $H_0\\colon \\theta=\\theta_0$ (para un parámetro $\\theta$, que puede ser $\\mu$ o $p$).\n\nEn contrastes unilaterales también es habitual (y correcto) escribir $H_0\\colon\\mu\\le\\mu_0$ frente a $H_1\\colon\\mu>\\mu_0$ (o $H_0\\colon\\mu\\ge\\mu_0$ frente a $H_1\\colon\\mu<\\mu_0$), como aparece en muchas soluciones oficiales de PAU;\n\nel cálculo se hace igualmente con $\\mu_0$, y el signo igual siempre forma parte de $H_0$.\n\nLa **hipótesis alternativa**, $H_1$, es lo que se concluiría si se rechaza $H_0$. Según lo que se pregunte, $H_1$ toma una de tres formas:\n\n- $H_1\\colon \\theta\\neq\\theta_0$ — **contraste bilateral** (¿ha cambiado, en cualquier sentido?).\n- $H_1\\colon \\theta>\\theta_0$ — **contraste unilateral** por la derecha (¿ha aumentado?).\n- $H_1\\colon \\theta<\\theta_0$ — **contraste unilateral** por la izquierda (¿ha disminuido?).\n\nLa elección no es libre: la decide el enunciado. 'Comprobar si una moneda está trucada' es bilateral (podría salir sesgada hacia cara o hacia cruz); 'comprobar si un medicamento **mejora** la curación' es unilateral por la derecha.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MU07-2",
+     "type": "worked_rule",
+     "title": "El procedimiento de cuatro pasos",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-MU07-HIP"
+     ],
+     "objective_ids": [
+      "LO-MU07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para contrastar una media con $\\sigma$ conocida se siguen siempre los mismos cuatro pasos:\n\n1. **Hipótesis:** $H_0\\colon \\mu=\\mu_0$, y $H_1$ según el tipo de contraste.\n2. **Zona de aceptación:** el rango de valores de $\\bar X$ compatibles con $H_0$, usando que $\\bar X\\sim N(\\mu_0,\\sigma/\\sqrt n)$:\n - Bilateral ($H_1\\colon \\mu\\neq\\mu_0$): $\\left(\\mu_0-z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n},\\ \\mu_0+z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\right)$.\n - Unilateral por la izquierda ($H_1\\colon \\mu<\\mu_0$): $\\left(\\mu_0-z_{1-\\alpha}\\dfrac{\\sigma}{\\sqrt n},\\ +\\infty\\right)$.\n - Unilateral por la derecha ($H_1\\colon \\mu>\\mu_0$): $\\left(-\\infty,\\ \\mu_0+z_{1-\\alpha}\\dfrac{\\sigma}{\\sqrt n}\\right)$.\n\n| $\\alpha$ | $z_{1-\\alpha/2}$ (bilateral) | $z_{1-\\alpha}$ (unilateral) |\n|---|---|---|\n| $0{,}05$ | $1{,}96$ | $1{,}645$ |\n| $0{,}01$ | $2{,}576$ | $2{,}33$ |\n\n3. **Verificación:** se extrae la muestra y se calcula $\\bar x$.\n4. **Decisión:** si $\\bar x$ cae dentro de la región de no rechazo, no se rechaza $H_0$; si cae fuera, se rechaza.\n\n**Forma equivalente, con el estadístico tipificado:** se calcula $z=\\dfrac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$ y se rechaza $H_0$ si $|z|>z_{1-\\alpha/2}$ (bilateral), $z>z_{1-\\alpha}$ (unilateral derecha) o $z<-z_{1-\\alpha}$ (unilateral izquierda). Ejemplo (móvil): $z=(1{,}8-2)/0{,}04=-5$.\n\nFíjate en que la región de no rechazo tiene la misma forma y la misma anchura que un intervalo de confianza,\n\npero centrada en el valor hipotético $\\mu_0$ en lugar de en la media muestral $\\bar x$: es el intervalo donde cae $\\bar X$ con probabilidad $1-\\alpha$ si $H_0$ es cierta\n\n(se retoma esta conexión en el último bloque, «Contraste de hipótesis e intervalo de confianza»).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MU07-3",
+     "type": "connection",
+     "title": "El mismo procedimiento para una proporción",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-MU07-HIP"
+     ],
+     "objective_ids": [
+      "LO-MU07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para contrastar una proporción, los cuatro pasos son idénticos; solo cambia qué distribución se usa para la región de no rechazo,\n\nreemplazando $\\sigma/\\sqrt n$ por $\\sqrt{p_0(1-p_0)/n}$ (con el valor **hipotético** $p_0$, no $\\hat p$, porque aquí sí se conoce el valor que se está poniendo a prueba):\n$$\\text{Zona de aceptación bilateral:}\\quad \\left(p_0-z_{1-\\alpha/2}\\sqrt{\\dfrac{p_0(1-p_0)}{n}},\\ \\ p_0+z_{1-\\alpha/2}\\sqrt{\\dfrac{p_0(1-p_0)}{n}}\\right).$$\n\nUnilateral por la izquierda ($H_1\\colon p<p_0$): $\\left(p_0-z_{1-\\alpha}\\sqrt{\\dfrac{p_0(1-p_0)}{n}},\\ +\\infty\\right)$. Unilateral por la derecha ($H_1\\colon p>p_0$): $\\left(-\\infty,\\ p_0+z_{1-\\alpha}\\sqrt{\\dfrac{p_0(1-p_0)}{n}}\\right)$.\n\nEsta aproximación normal requiere $n$ grande (habitualmente $n\\ge 30$ con $np_0\\ge 5$ y $n(1-p_0)\\ge 5$), para que $\\hat p\\approx N\\left(p_0,\\sqrt{p_0(1-p_0)/n}\\right)$.\n\nEsta es la única diferencia con la lección 6: allí, al construir un intervalo, no se conocía $p$ y había que aproximarla por $\\hat p$;\n\naquí, al contrastar una hipótesis, $p_0$ es un dato del problema (el valor que se pone a prueba), así que se usa directamente, sin aproximar nada.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MU07-4",
+     "type": "formalisation",
+     "title": "Error de tipo I y error de tipo II",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-MU07-ERR"
+     ],
+     "objective_ids": [
+      "LO-MU07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Al decidir rechazar o no $H_0$ a partir de una sola muestra, pueden cometerse dos errores distintos, y solo uno de los dos a la vez:\n\n| | $H_0$ es verdadera | $H_0$ es falsa |\n|---|---|---|\n| **Se rechaza $H_0$** | Error de tipo I (prob. $\\alpha$) | Decisión correcta |\n| **No se rechaza $H_0$** | Decisión correcta | Error de tipo II (prob. $\\beta$) |\n\nEl **nivel de significación** $\\alpha$ que se fija al principio **es**, por definición, la probabilidad del error de tipo I. El error de tipo II, $\\beta$, depende además de cuál sea el valor real del parámetro si $H_0$ fuera falsa, y de $n$.\n\nLo importante, y lo que más se olvida: **reducir $\\alpha$ no reduce los dos errores a la vez**.\n\nAl exigir más evidencia para rechazar $H_0$ (bajar $\\alpha$), la región de no rechazo se ensancha, y con ella crece la probabilidad de no rechazar $H_0$ cuando en realidad es falsa, es decir, crece $\\beta$.\n\nLa única forma de bajar los dos a la vez es aumentar el tamaño de muestra $n$. Y un matiz de lenguaje importante: **no rechazar $H_0$ no es lo mismo que probar que $H_0$ es verdadera**;\n\nsolo significa que los datos no aportan evidencia suficiente en su contra (por eso se prefiere decir «región de no rechazo» y no «aceptar $H_0$»).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MU07-5",
+     "type": "connection",
+     "title": "Contraste de hipótesis e intervalo de confianza: la misma idea, dos nombres",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-MU07-HIP"
+     ],
+     "objective_ids": [
+      "LO-MU07-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un contraste bilateral de nivel $\\alpha$ para la media (con $\\sigma$ conocida) y el intervalo de confianza de nivel $C=1-\\alpha$ asociado conducen a la misma decisión, porque ambas bandas tienen exactamente la misma semianchura $E=z_{1-\\alpha/2}\\sigma/\\sqrt n$: $\\bar x$ cae fuera de $(\\mu_0-E,\\ \\mu_0+E)$ exactamente cuando $|\\bar x-\\mu_0|>E$, y esto ocurre exactamente cuando $\\mu_0$ cae fuera de $(\\bar x-E,\\ \\bar x+E)$ (el intervalo de confianza).\n\nPor eso se rechaza $H_0$ exactamente cuando el valor propuesto por $H_0$ queda fuera del intervalo de confianza.\n\n**Ejemplo:** con $\\bar x=1{,}8$, $\\sigma=0{,}4$ y $n=100$ ($\\alpha=0{,}05$, $E=0{,}0784$): el intervalo de confianza es $(1{,}7216;\\ 1{,}8784)$, que no contiene $\\mu_0=2$ → se rechaza $H_0\\colon\\mu=2$; equivalentemente, la región de no rechazo es $(1{,}9216;\\ 2{,}0784)$, que no contiene $\\bar x=1{,}8$ → también se rechaza.\n\n**Aviso importante:** esta equivalencia solo es exacta en el contraste **bilateral**; en un contraste unilateral la región crítica se concentra en una sola cola y no se usa el mismo intervalo bilateral. Y para una proporción, la equivalencia es solo **aproximada**, porque la región de no rechazo del contraste usa el valor hipotético $p_0$ en el error típico, mientras que el intervalo de confianza usa $\\hat p$ (pueden no coincidir exactamente).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MU07-6",
+     "type": "connection",
+     "title": "¿Qué me piden: estimar o contrastar? ¿media o proporción?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU07-HIP"
+     ],
+     "objective_ids": [
+      "LO-MU07-1",
+      "LO-MU07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Casi todos los problemas de inferencia se resuelven ubicándolos primero con dos preguntas.\n\n**Pregunta 1: ¿qué quiere el enunciado?**\n\n- Si pide **dar un valor o un rango para un parámetro desconocido** («estima», «intervalo de confianza», «entre qué valores»), es **estimación**: se construye un intervalo de confianza.\n- Si pide **decidir si una afirmación es creíble** («¿se puede aceptar que…?», «¿hay evidencia de que…?», «contrasta»), es **contraste de hipótesis**.\n\n**Pregunta 2: ¿sobre qué parámetro?**\n\n- Si los datos son **medias o cantidades** (tiempos, pesos, euros…), el parámetro es la **media** $\\mu$ y el error típico es $\\dfrac{\\sigma}{\\sqrt{n}}$.\n- Si los datos son **proporciones o porcentajes** («cuántos de cada…», «qué porcentaje…»), el parámetro es la **proporción** $p$ y el error típico es $\\sqrt{\\dfrac{\\hat p\\,(1-\\hat p)}{n}}$.\n\nCon esas dos respuestas ya sabes qué fórmula usar antes de tocar la calculadora. [[blue:Aviso]]: estimar y contrastar son dos caras de lo mismo; en un contraste bilateral para la media, rechazar $H_0$ equivale a que el valor hipotético quede fuera del intervalo de confianza.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: qué se concluye y qué no",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Se usa el mismo valor crítico en un contraste unilateral que en uno bilateral?**\n\n> No: en el **bilateral** $\\alpha$ se reparte entre las dos colas ($z=1{,}96$ para $\\alpha=0{,}05$); en el **unilateral** va toda en una ($z=1{,}645$). Usar el del bilateral en un unilateral cambia la decisión en los casos límite.\n\n**2. No se rechaza $H_0$. ¿Queda demostrada?**\n\n> **No**, y es el error de interpretación más grave del bloque. Significa que **no hay evidencia suficiente** para rechazarla, lo que no es lo mismo que probarla. Un contraste puede rechazar, pero nunca demostrar $H_0$.\n\n**3. Los dos errores.**\n\n> **Tipo I**: rechazar $H_0$ siendo cierta (probabilidad $\\alpha$). **Tipo II**: no rechazarla siendo falsa. Reducir uno aumenta el otro con la misma muestra.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

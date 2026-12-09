@@ -1,0 +1,156 @@
+{
+ "paquete": "SEL_MAT_II_03",
+ "patches": [
+  {
+   "bundle": "selectividad_matematicas__mat_integrales.json",
+   "lesson_key": "07_La_integral_definida_y_la_función_área.json",
+   "diagnostico_propio": "La escalera está bien pensada (rectángulos, límite, propiedades), pero el primer bloque entra ya midiendo con notación y el de propiedades es un único párrafo de 842 caracteres con cuatro fórmulas destacadas seguidas. Falta el anclaje sin símbolos al principio y un respiro entre propiedad y propiedad.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-07-0",
+     "body": "Un terreno con un lado curvo no se mide de un tirón: no hay fórmula para una región de borde irregular. Para un rectángulo sí la hay, y con eso basta. La estrategia de toda la lección es cubrir la región con rectángulos estrechos, sumar sus áreas y después estrechar los rectángulos todo lo que haga falta.\n\nPara estimar el área entre la gráfica de una función $f$ (positiva) y el eje OX, entre $x=a$ y $x=b$, se puede dividir el intervalo $[a,b]$ en $n$ trozos iguales de anchura $\\Delta x=\\dfrac{b-a}n$ y aproximar el área de cada franja vertical por el área de un rectángulo (base $\\Delta x$, altura el valor $f(x_i)$ en algún punto $x_i$ de ese trozo).\n\nSumando las áreas de todos esos rectángulos se obtiene una aproximación del área total, llamada **suma de Riemann**:\n$$S_n=\\sum_{i=1}^n f(x_i)\\,\\Delta x$$\nCuantos más trozos (más estrechos) se usen, mejor es la aproximación; con $n=4$ y $n=8$ rectángulos bajo, por ejemplo, $y=x^2$ en $[0,1]$, se observa cómo la suma de las áreas se acerca cada vez más al área real.\n\nTomando el valor más pequeño de $f$ en cada trozo se obtiene la **suma inferior** (siempre $\\le$ el área real); tomando el mayor, la **suma superior** (siempre $\\ge$); ambas se acercan al mismo valor cuando $n\\to\\infty$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-07-2",
+     "body": "Ese número, una vez definido, se maneja sin volver a las sumas de rectángulos: unas pocas propiedades permiten partirlo, sacar constantes o compararlo, y todas se leen en el dibujo del área. En lo que sigue, $f$ y $g$ son funciones integrables en $[a,b]$, $k$ es un número real y $c$ es un punto cualquiera del intervalo; el resultado de cada integral es un número, no una función.\n\n**Linealidad** (la integral de una combinación de funciones es la combinación de sus integrales):\n$$\\int_a^b [f(x)+g(x)]\\,dx = \\int_a^b f(x)\\,dx + \\int_a^b g(x)\\,dx \\qquad \\int_a^b k\\,f(x)\\,dx = k\\int_a^b f(x)\\,dx$$\n\n**Aditividad respecto al intervalo** (el área total es la suma de las áreas de los tramos, para cualquier $c$ entre $a$ y $b$):\n$$\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx$$\n\n**Inversión de límites y degenerado** (recorrer el intervalo al revés cambia el signo; un intervalo de longitud 0 no encierra área):\n$$\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx \\qquad \\int_a^a f(x)\\,dx = 0$$\n\n**Monotonía** (si una curva está siempre por debajo de otra, su área con signo también lo está): si $f(x)\\le g(x)$ en $[a,b]$, entonces $\\int_a^bf(x)dx\\le\\int_a^bg(x)dx$; en particular, si $f\\ge0$ en $[a,b]$, la integral es $\\ge0$.\n\n**Integrabilidad**: toda función continua en $[a,b]$ (o acotada con un número finito de discontinuidades) es integrable en $[a,b]$, es decir, el límite de las sumas de Riemann existe.\n\n**Simetría**: si $f$ es **par** ($f(-x)=f(x)$), $\\displaystyle\\int_{-a}^af(x)dx=2\\int_0^af(x)dx$ (las dos mitades del área, idénticas, se duplican); si $f$ es **impar** ($f(-x)=-f(x)$), $\\displaystyle\\int_{-a}^af(x)dx=0$ (las dos mitades se cancelan por tener signos opuestos)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_matrices.json",
+   "lesson_key": "06_El_rango_de_una_matriz_por_Gauss.json",
+   "diagnostico_propio": "La lección está bien construida y el hilo no se corta en ningún punto; lo único que estorba de verdad es el procedimiento, cinco pasos apelotonados en un párrafo de 1001 caracteres. Se reparte en dos bloques de lectura manteniendo el número de paso visible, sin tocar ni una palabra.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MM06-3",
+     "body": "- **Paso 1. Acotar antes de empezar.** Escribir $\\mathrm{rg}(A) \\le \\min(m,n)$. Si al final sale un número mayor, hay un error seguro.\n- **Paso 2. Elegir el primer pivote.** Se busca un elemento no nulo en la primera columna y, si conviene, se intercambia su fila con la primera. Es preferible llevar arriba una fila que empiece por 1, para no manejar fracciones.\n\n- **Paso 3. Anular el resto de la primera columna**, restando a cada fila el múltiplo adecuado de la primera. Para evitar fracciones se puede usar $F_i \\to \\alpha F_i + \\beta F_j$ con $\\alpha \\neq 0$ (multiplicar $F_i$ por $\\alpha$ y después sumarle $\\beta F_j$); si $\\alpha$ depende del parámetro, hay que abrir un caso para el valor que lo anula.\n- **Paso 4. Repetir con la submatriz que queda** (de la fila 2 hacia abajo, de la columna 2 hacia la derecha). Si toda una columna está ya a cero, se pasa a la siguiente: el pivote se corre a la derecha, y eso es normal.\n- **Paso 5. Terminar cuando no queden filas por tratar** y contar las filas no nulas. Ese es el rango.\n\nDos consejos que ahorran trabajo real:\n\n- **No hace falta llegar a la identidad.** Esto no es el cálculo de una inversa: basta la forma escalonada, con lo que hay por encima de los pivotes sin tocar.\n- **No hace falta que los pivotes valgan 1.** Para contar filas no nulas da igual que el pivote sea un 7. Dividir solo introduce fracciones.\n\n**Y el aviso que decide los ejercicios de examen:** si en algún paso hay que **dividir por una expresión que contiene un parámetro**, o multiplicar una fila por ella, hay que **abrir un caso** para el valor que la anula. Ahí es donde el rango baja, y ahí está casi siempre la pregunta."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_representacion.json",
+   "lesson_key": "03_Asíntotas_verticales_horizontales_y_oblicuas.json",
+   "diagnostico_propio": "El contenido es completo y el orden de comprobación está bien fijado, pero los tres bloques de definición entran directamente por el límite, sin recoger la pregunta que cada tipo de asíntota responde, y las fórmulas de horizontal y oblicua no dicen qué es $y_0$, $m$ ni $n$. Además el bloque de apertura tiene una frase cortada por una línea en blanco, que el visor convierte en dos párrafos sueltos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-0",
+     "body": "Cuando $x$ toma valores muy grandes (tiende a $+\\infty$ o a $-\\infty$) o se acerca a un punto donde la función «explota», la gráfica de $f$ puede comportarse de una forma muy concreta: acercarse cada vez más a una recta fija, aunque la gráfica puede llegar a cortarla.\n\nEsa recta es una **asíntota**.\n\nHay tres tipos, según la recta sea vertical, horizontal u oblicua, y cada uno responde a una pregunta distinta: ¿se dispara la función cerca de un punto concreto? (vertical); ¿se estabiliza en un valor fijo cuando $x\\to\\pm\\infty$? (horizontal); ¿crece sin estabilizarse, pero siguiendo una recta inclinada? (oblicua)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-1",
+     "body": "De las tres preguntas anteriores, la primera —¿se dispara la función cerca de un punto concreto?— es la que da las asíntotas verticales: la recta a la que se arrima la gráfica es entonces una vertical, y para que exista basta con que la función se escape por uno de los dos lados del punto.\n\nLa recta $x=x_0$ es una asíntota vertical de $f$ si se cumple alguna de estas condiciones:\n$$\\lim_{x\\to x_0^-} f(x) = \\pm\\infty \\qquad \\text{o} \\qquad \\lim_{x\\to x_0^+} f(x) = \\pm\\infty$$\n\ndonde $x_0$ es el punto conflictivo que se está examinando, y los signos $x_0^{-}$ y $x_0^{+}$ indican que a ese punto se llega por la izquierda o por la derecha.\n\nEs decir, basta con que **uno solo** de los dos límites laterales sea infinito. Los candidatos naturales a asíntota vertical son los puntos que quedan **fuera del dominio** de $f$ (raíces del denominador en una racional, extremos donde el logaritmo se dispara, etc.).\n\nPara una racional: si $Q(x_0)=0$ y $P(x_0)\\ne0$, el límite es $\\frac{k}{0}=\\pm\\infty$ y hay asíntota vertical; el signo de cada lado se obtiene con el signo del denominador ($\\frac{k}{0^{+}}$, $\\frac{k}{0^{-}}$).\n\nSi $P(x_0)=Q(x_0)=0$ hay que simplificar: si el límite resulta finito, no hay asíntota sino un \"agujero\" (discontinuidad evitable), p. ej. $\\frac{x^2-1}{x-1}\\to2$ en $x=1$.\n\nUna función puede no tener ninguna asíntota vertical (las polinómicas, por ejemplo) o tener varias."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-2",
+     "body": "La segunda pregunta no mira a un punto, sino a lo lejos: ¿se estabiliza la función cuando $x$ se va al infinito? Cuando la respuesta es que sí, la recta que la acompaña es horizontal.\n\nLa recta $y=y_0$ es una asíntota horizontal de $f$ si existe (como número real finito) alguno de estos dos límites:\n$$\\lim_{x\\to+\\infty} f(x) = y_0 \\qquad \\text{o} \\qquad \\lim_{x\\to-\\infty} f(x) = y_0$$\n\ndonde $y_0$ es el número real al que se estabiliza la función en ese sentido del infinito, de modo que la asíntota es la recta $y=y_0$; cada sentido ($+\\infty$ y $-\\infty$) se estudia por separado.\n\nUna función puede tener como máximo **dos** asíntotas horizontales: una para cada sentido del infinito (pueden coincidir o ser distintas).\n\nSi en un sentido el límite es $y_0$ finito, en ese mismo sentido **no** puede haber además asíntota oblicua: son excluyentes."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-3",
+     "body": "Solo se busca asíntota oblicua en un sentido del infinito **después** de comprobar que no hay asíntota horizontal en ese mismo sentido. La asíntota oblicua, si existe, es la recta $y=mx+n$ con:\n$$m = \\lim_{x\\to\\pm\\infty} \\frac{f(x)}{x} \\qquad\\qquad n = \\lim_{x\\to\\pm\\infty} \\big[f(x) - mx\\big]$$\n\ndonde $m$ es la pendiente de esa recta y $n$ su ordenada en el origen; el orden de cálculo importa, porque el límite que da $n$ necesita el valor de $m$ ya obtenido.\n\npero **solo** si $m$ resulta ser un número real distinto de cero y $n$ resulta ser un número real. Si $m=0$ (con $\\lim f=\\pm\\infty$), no hay oblicua: rama parabólica en la dirección de OX (como $\\sqrt x$).\n\nSi $m=\\pm\\infty$, rama parabólica en la dirección de OY (como $x^2$). Si $m$ es finito y no nulo pero $n$ no es finito, tampoco hay oblicua: rama parabólica en la dirección de $y=mx$ (como $x+\\ln x$).\n\nUna función puede tener como máximo dos asíntotas oblicuas, una por cada sentido del infinito en que no haya horizontal."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-5",
+     "body": "Las verticales de una función racional ya salían de mirar los puntos fuera del dominio; para las horizontales y las oblicuas hay un atajo que ahorra todos los límites del orden de comprobación anterior.\n\nPara una función racional $f(x)=\\dfrac{P(x)}{Q(x)}$, el grado de $P$ y de $Q$ determinan directamente las asíntotas horizontales/oblicuas, sin calcular límites:\n\n- Si $\\operatorname{grado}P < \\operatorname{grado}Q$: asíntota horizontal $y=0$.\n- Si $\\operatorname{grado}P = \\operatorname{grado}Q$: asíntota horizontal $y=\\dfrac{a}{b}$, el cociente de los coeficientes principales de $P$ y $Q$.\n- Si $\\operatorname{grado}P = \\operatorname{grado}Q+1$: asíntota oblicua (no horizontal).\n- Si $\\operatorname{grado}P \\ge \\operatorname{grado}Q+2$: no hay horizontal ni oblicua; rama parabólica.\n\nLa forma más rápida de obtener la asíntota oblicua es la **división polinómica**: si $\\dfrac{P(x)}{Q(x)}=C(x)+\\dfrac{R(x)}{Q(x)}$ con $C$ de grado 1, entonces la oblicua es $y=C(x)$ (no hace falta calcular $m$ y $n$ por separado).\n\nEjemplo: $\\dfrac{x^2+2}{x-2}=x+2+\\dfrac{6}{x-2}$, así que $y=x+2$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_geometria_metrica.json",
+   "lesson_key": "02_Paralelismo_y_perpendicularidad_en_el_espacio.json",
+   "diagnostico_propio": "Las tres tablas de casos son buenas como material de consulta, pero cada una empieza con la tabla misma y deja sin responder justo la pregunta que el primer bloque declara difícil: cuáles son los vectores que hay que comparar en cada contexto. El bloque de método (rango frente a vectores) entra además sin recoger nada de lo anterior, y el de dos planos tiene una frase cortada por una línea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MG02-1",
+     "body": "La primera de las tres situaciones es la de dos rectas, y aquí los datos son del mismo tipo en los dos lados: cada recta aporta un punto y un vector director. Las direcciones que hay que comparar son, por tanto, los dos directores $\\vec u$ y $\\vec v$; el vector $\\overrightarrow{AB}$ que une los dos puntos es lo que decide después si las rectas comparten algún punto.\n\n| Caso | Condición |\n|---|---|\n| **Paralelismo amplio** | $\\vec u\\times\\vec v=\\vec 0$ |\n| — Coincidentes | además, $\\vec u\\times\\overrightarrow{AB}=\\vec 0$ |\n| — Paralelas distintas | $\\vec u\\times\\overrightarrow{AB}\\neq\\vec 0$ |\n| **No paralelas** (si $\\vec u\\times\\vec v\\neq\\vec 0$) | |\n| — Secantes | $[\\overrightarrow{AB},\\vec u,\\vec v]=0$ |\n| — Se cruzan | $[\\overrightarrow{AB},\\vec u,\\vec v]\\neq0$ |\n| **Perpendiculares** (aparte; compatible solo con secantes o se cruzan) | $\\vec u\\cdot\\vec v=0$ |\n\nEs exactamente la misma clasificación que en la unidad anterior (posiciones relativas de dos rectas), solo que allí se usaba el rango de matrices y aquí los productos vectorial y mixto."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MG02-2",
+     "body": "En el segundo caso los datos ya no son del mismo tipo. La recta sigue aportando su director $\\vec u$, pero un plano no se describe por una dirección suya, sino por su vector normal $\\vec n$, que es perpendicular a él. Esa asimetría es la que hace que la tabla parezca decir lo contrario de la anterior.\n\n| Caso | Condición |\n|---|---|\n| **Paralelismo amplio** | $\\vec u\\cdot\\vec n=0$ |\n| — Contenida | además, $\\vec n\\cdot\\overrightarrow{AP}=0$ |\n| — Paralela distinta | $\\vec n\\cdot\\overrightarrow{AP}\\neq0$ |\n| **Secante** (si $\\vec u\\cdot\\vec n\\neq0$) | único punto |\n| **Perpendicular** (aparte; compatible solo con secante) | $\\vec u\\times\\vec n=\\vec 0$ ($\\vec u\\parallel\\vec n$) |\n\nAquí los papeles están INVERTIDOS respecto al caso anterior (recta-recta): el producto ESCALAR decide el paralelismo (porque $\\vec n$ es perpendicular al plano, así que $\\vec u\\perp\\vec n$ significa $\\vec u$ 'tumbado' dentro del plano); el VECTORIAL decide la perpendicularidad (porque $\\vec u\\parallel\\vec n$ significa que la recta apunta exactamente en la dirección perpendicular al plano)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MG02-3",
+     "body": "Con dos planos se vuelve a comparar objetos del mismo tipo, pero ahora los representantes son las dos normales $\\vec n$ y $\\vec n'$: comparar planos es comparar sus direcciones perpendiculares, no direcciones contenidas en ellos.\n\n| Caso | Condición |\n|---|---|\n| **Paralelismo amplio** | $\\vec n\\times\\vec n'=\\vec 0$ |\n| — Coincidentes | además, $\\vec n\\cdot\\overrightarrow{PQ}=0$ |\n| — Paralelos distintos | $\\vec n\\cdot\\overrightarrow{PQ}\\neq0$ |\n| **Secantes** (si $\\vec n\\times\\vec n'\\neq\\vec 0$) | recta común |\n| **Perpendiculares** (aparte; compatible solo con secantes) | $\\vec n\\cdot\\vec n'=0$ |\n\nNótese que aquí la comprobación de 'coincidentes vs. paralelos distintos' usa el producto ESCALAR ($\\vec n\\cdot\\overrightarrow{PQ}$), igual que en recta-plano (comprobar si $Q$ está en el plano), y NO el vectorial: es la misma lógica de 'test de pertenencia a un plano' en ambos casos.\n\nSi los planos vienen en ecuación general, $\\pi:Ax+By+Cz+D=0$ y $\\pi':A'x+B'y+C'z+D'=0$, el mismo criterio se reformula sin vectores: son paralelos si $\\dfrac{A}{A'}=\\dfrac{B}{B'}=\\dfrac{C}{C'}\\neq\\dfrac{D}{D'}$, y coincidentes si además $\\dfrac{A}{A'}=\\dfrac{B}{B'}=\\dfrac{C}{C'}=\\dfrac{D}{D'}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MG02-5",
+     "body": "Separadas ya la posición relativa y la perpendicularidad, queda una cuestión de método: qué pasa con el camino de los rangos, que es con el que se clasificaban estas mismas posiciones en la unidad anterior.\n\nEsta lección no introduce ninguna posición relativa nueva: es, deliberadamente, una RELECTURA de las lecciones 4, 5 y 6 de la unidad anterior con otras herramientas.\n\nNada impide seguir usando el rango de matrices cuando resulte más cómodo (por ejemplo, con rectas en implícitas, donde montar el sistema es casi inmediato); el enfoque vectorial suele ser más rápido cuando los datos ya vienen como punto+director o punto+normal, que es el formato habitual en problemas de ángulos y distancias, el tema de las próximas lecciones."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_integrales.json",
+   "lesson_key": "09_El_teorema_fundamental_del_cálculo_y_la_regla_de_Barrow.json",
+   "diagnostico_propio": "El bloque de intuición es excelente, pero el enunciado del teorema lo recibe todo de golpe: un solo párrafo de 805 caracteres con tres fórmulas destacadas (teorema, regla de la cadena y los dos límites variables) y sin decir en ningún momento qué papel juegan $t$, $x$ y $g$. Se reparte en pasos y se le añade la glosa de símbolos justo detrás de la fórmula principal.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-09-1",
+     "body": "Lo que el bloque anterior dijo con palabras —definir una función como la integral acumulada hasta $x$ y comprobar que al derivarla reaparece la función de partida— se enuncia así.\n\nSi $f$ es continua en $[a,b]$ y se define $\\displaystyle F(x)=\\int_a^x f(t)\\,dt$ para $x\\in[a,b]$, entonces $F$ es derivable y\n$$F'(x) = f(x)$$\n\ndonde $f$ es la función que se acumula, $t$ es la variable de integración (un nombre interno: recorre el intervalo y desaparece al terminar) y $x$ es el extremo que se mueve, de manera que $F(x)$ es el área acumulada desde $a$ hasta $x$. La igualdad dice que la derivada de esa área acumulada es el valor de la función en el extremo.\n\nEs decir, $F$ es una primitiva de $f$. Si el límite superior es, en vez de $x$, una función derivable $g(x)$ (con valores en un intervalo donde $f$ es continua), se aplica además la regla de la cadena:\n$$\\frac{d}{dx}\\int_a^{g(x)}f(t)\\,dt = f(g(x))\\cdot g'(x)$$\n\nSi además el límite **inferior** también es variable, $h(x)$ (derivable, con las mismas condiciones), se deriva cada límite por separado y se restan los resultados:\n$$\\frac{d}{dx}\\int_{h(x)}^{g(x)}f(t)\\,dt = f(g(x))\\,g'(x)-f(h(x))\\,h'(x)$$\n\nEn particular, si solo el límite inferior es variable y el superior es constante, $\\displaystyle\\int_x^bf(t)dt=-\\int_b^xf(t)dt$, así que su derivada es $-f(x)$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_matrices.json",
+   "lesson_key": "01_Qué_es_una_matriz_dimensión_igualdad_y_tipos.json",
+   "diagnostico_propio": "La lección está muy bien escalonada (tabla con rótulos, matriz, notación, tipos) y casi todas las marcas del diagnóstico son artefactos de densidad de notación en bloques que son listas o tablas de consulta. El único salto real es el del bloque de igualdad, que arranca con la definición en negrita sin recoger los convenios recién fijados.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM01-2",
+     "body": "Con la dimensión y los nombres $a_{ij}$ ya fijados se puede responder con precisión a una pregunta que parece trivial y no lo es: cuándo dos matrices son la misma. La respuesta no es «cuando llevan los mismos números», porque la colocación también forma parte del dato.\n\n**Dos matrices $A = (a_{ij})$ y $B = (b_{ij})$ son iguales cuando tienen la misma dimensión y coinciden elemento a elemento:**\n\n$$A = B \\iff \\begin{cases} A \\text{ y } B \\text{ son ambas } m \\times n \\\\ a_{ij} = b_{ij} \\quad \\text{para todo } i, j \\end{cases}$$\n\nSon dos condiciones, y la primera no es un formalismo: si las dimensiones no coinciden, no hay nada que comparar y las matrices son distintas sin mirar ni un número. Solo cuando la forma es la misma tiene sentido ir casilla por casilla.\n\nLa consecuencia práctica es que **una igualdad de matrices $m \\times n$ equivale a $m \\cdot n$ ecuaciones numéricas**, una por posición, y todas se cumplen a la vez.\n\nDe ahí sale el tipo de ejercicio más frecuente de esta lección: se da una igualdad con letras dentro y se pide el valor de las letras. Cada posición aporta su ecuación y ninguna se puede ignorar."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_matrices.json",
+   "lesson_key": "02_Suma_de_matrices_y_producto_por_un_escalar.json",
+   "diagnostico_propio": "La intuición de la recogida de juguetes es muy buena, pero las dos definiciones la abandonan: entran por la definición en negrita sin recuperar ni la tabla ni el «casilla por casilla», y la fórmula de la suma no glosa sus subíndices. Además la tabla de ocho propiedades y la lista de cuatro pasos son dos muros de unos 800 caracteres que se pueden partir sin perder nada.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM02-1",
+     "body": "La cuenta de las dos semanas de la recogida —casilla con casilla, sin mezclar posiciones— es la que ahora se escribe en general.\n\n**Dadas dos matrices $A = (a_{ij})$ y $B = (b_{ij})$ de la misma dimensión $m \\times n$, su suma es la matriz $C = A + B$, también $m \\times n$, cuyos elementos son**\n\n$$c_{ij} = a_{ij} + b_{ij}$$\n\ndonde $c_{ij}$ es el elemento de la fila $i$ y la columna $j$ del resultado, y $a_{ij}$ y $b_{ij}$ son los que ocupan esa misma posición en los datos de partida. La fórmula se aplica a cada una de las $m \\cdot n$ posiciones, y en ninguna interviene otra casilla.\n\nTres lecturas de esa línea que no conviene saltarse:\n\n- **La condición de dimensión no es un requisito añadido, es parte de la definición.** La fórmula pide el elemento $(i,j)$ de las dos matrices; si en una de ellas esa posición no existe, no hay nada que calcular. Por eso una matriz $2 \\times 3$ y una $3 \\times 2$ **no se suman**: no es que la suma dé un resultado raro, es que la suma no existe.\n- **El resultado conserva la dimensión.** Sumar no agranda la tabla ni la encoge.\n- **La resta no es una operación nueva.** Se define como $A - B = A + (-B)$, donde $-B$ es la matriz de los opuestos, y en la práctica se resta casilla por casilla."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM02-2",
+     "body": "La otra operación de la recogida era duplicar los premios: la tabla no cambia de forma ni de significado, solo de escala. Escrita en general, con un número cualquiera en lugar del 2:\n\n**Dado un número real $k$ y una matriz $A = (a_{ij})$ de dimensión $m \\times n$, el producto $kA$ es la matriz $m \\times n$ de elementos**\n\n$$k A = (k \\, a_{ij})$$\n\nEl número $k$ se llama **escalar** —es un número suelto, no una matriz— y multiplica a **todos** los elementos sin excepción, ceros incluidos. Si $A$ es $3 \\times 4$, calcular $kA$ son doce multiplicaciones.\n\nDos casos particulares que se usarán constantemente:\n\n- $(-1)A = -A$ es la **matriz opuesta** de $A$, la que tiene los elementos opuestos.\n- $0 \\cdot A$ es la **matriz nula** de dimensión $m \\times n$.\n\nCon la suma y el producto por un escalar ya se pueden formar **combinaciones lineales** de matrices, que es como aparecerán casi siempre en los ejercicios:\n\n$$\\alpha A + \\beta B \\quad \\text{con } \\alpha, \\beta \\in \\mathbb{R}, \\ A \\text{ y } B \\text{ de la misma dimensión}$$"
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MM02-3",
+     "body": "Como la suma de matrices se reduce a sumar números casilla por casilla, **hereda las propiedades de la suma de números reales**. Esto no es una coincidencia: es la consecuencia directa de que la definición no mezcle posiciones.\n\nPara $A$, $B$, $C$ de la misma dimensión $m \\times n$ y $k$, $l$ reales:\n\n| Propiedad | Enunciado | Para qué sirve |\n|---|---|---|\n| Asociativa | $(A+B)+C = A+(B+C)$ | Sumar varias matrices sin preocuparse por los paréntesis |\n| Conmutativa | $A+B = B+A$ | Reordenar sumandos libremente |\n| Elemento neutro | $A + 0 = A$, con $0$ la matriz nula $m \\times n$ | Añadir o quitar una matriz nula sin alterar nada |\n| Elemento opuesto | $A + (-A) = 0$ | Cancelar una matriz pasándola al otro miembro |\n\nY las cuatro en las que interviene un escalar:\n\n| Propiedad | Enunciado | Para qué sirve |\n|---|---|---|\n| Distributiva respecto de la suma de matrices | $k(A+B) = kA + kB$ | Sacar o meter un factor común |\n| Distributiva respecto de la suma de escalares | $(k+l)A = kA + lA$ | Agrupar coeficientes de la misma matriz |\n| Asociativa mixta | $k(lA) = (kl)A$ | Multiplicar dos escalares antes de tocar la matriz |\n| Unidad | $1 \\cdot A = A$ | Justifica escribir $A$ en lugar de $1A$ |\n\nLa consecuencia práctica es grande y conviene enunciarla aparte: **con estas ocho propiedades se puede operar con matrices como con números, siempre que solo intervengan sumas y productos por escalares.** De ahí que una ecuación como $3X - A = B$ se despeje con los pasos de siempre.\n\n> Un conjunto con una suma y un producto por escalares que cumple estas propiedades se llama **espacio vectorial**. El conjunto $M_{m \\times n}$ de las matrices de una dimensión fija lo es, y por eso las matrices se comportan en este punto igual que los vectores. Es un nombre, pero no es solo un nombre: dice que todo lo que se deduzca solo de la suma y del producto por escalares (combinaciones lineales, dependencia lineal…) vale también para las matrices."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MM02-4",
+     "body": "Cuando la incógnita es una matriz $X$ y en la ecuación solo hay sumas y productos por escalares, se procede en este orden:\n\n- **Paso 1. Despejar $X$ simbólicamente, sin tocar números.** Se opera con $A$, $B$ y $X$ como si fueran números: agrupar los términos con $X$, pasar el resto al otro miembro, dividir por el coeficiente. Es aquí donde se usa que la suma tiene opuesto y que el producto por escalares es distributivo.\n- **Paso 2. Comprobar la dimensión de la expresión obtenida.** Todas las matrices que aparezcan sumadas deben tener la misma dimensión, y esa será la dimensión de $X$.\n\n- **Paso 3. Sustituir y calcular, casilla por casilla.** Primero la suma o resta de matrices, después el producto por el escalar; o al revés, que da lo mismo por la distributiva.\n- **Paso 4. Verificar.** Sustituir la $X$ obtenida en la ecuación original. Es una comprobación barata, y en una ecuación con doce casillas detecta cualquier error de signo.\n\nEl paso 1 es el que ahorra trabajo de verdad: despejar antes y sustituir después evita hacer dos veces las mismas cuentas.\n\nQuien sustituye primero acaba resolviendo $m \\cdot n$ ecuaciones numéricas en paralelo, que es el mismo problema pero escrito muchas veces.\n\n**Sistemas de dos ecuaciones matriciales.** Si hay dos incógnitas $X$, $Y$ y dos ecuaciones con solo sumas y escalares, se resuelven por reducción o sustitución exactamente como un sistema numérico 2×2 (siempre que el determinante de los coeficientes, $ad-bc$, no sea 0), despejando simbólicamente $X$ e $Y$ y sustituyendo al final. Ejemplo: $X+Y=P$, $X-Y=Q \\Rightarrow X=\\tfrac12(P+Q)$, $Y=\\tfrac12(P-Q)$."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "01_El_determinante_de_orden_2_y_de_orden_3_regla_de_Sarrus.json: no se toca nada. Las cuatro marcas ENTRADA_SECA (TH-MD01-1 a TH-MD01-4) son densidad de notacion, no entradas secas: TH-MD01-1 abre con prosa antes de la matriz, TH-MD01-2 abre con 'La formula parece arbitraria. No lo es: mide un area', TH-MD01-3 encadena con el volumen anunciado al final del bloque anterior y TH-MD01-4 es una lista numerada de trampas cuyo titulo ya la anuncia. La leccion sube bien tal como esta.",
+  "06_El_rango_de_una_matriz_por_Gauss.json / TH-MM06-0: ENTRADA_SECA no se sostiene. El bloque abre con 'Considerese esta tabla de tres filas:' y la matriz es el ancla concreta de la que sale toda la leccion; anadir prosa delante solo alejaria el ejemplo.",
+  "02_Paralelismo_y_perpendicularidad_en_el_espacio.json / TH-MG02-6: SALTO_SIN_ENLACE no se sostiene. El bloque abre con 'Ademas de clasificar posiciones...', que es exactamente el enlace con lo anterior; el indice de cohesion baja porque cambia de tarea (construir en vez de clasificar), no porque falte el hilo.",
+  "01_Qué_es_una_matriz_dimensión_igualdad_y_tipos.json: TH-MM01-5 y TH-AUTOTEST marcados SALTO_SIN_ENLACE sin motivo. TH-MM01-5 abre con 'Ordenar datos en una tabla es util; ordenarlos en una matriz...', que recoge el ancla de la leccion, y el autotest tiene formato fijo. TH-MM01-4 (ENTRADA_SECA) es una lista de confusiones anunciada por su propio titulo.",
+  "09_El_teorema_fundamental_del_cálculo_y_la_regla_de_Barrow.json / TH-09-2: ENTRADA_SECA no se sostiene; el bloque abre con 'Como consecuencia directa del teorema fundamental...', que es el enlace explicito con el bloque anterior.",
+  "09_El_teorema_fundamental_del_cálculo_y_la_regla_de_Barrow.json / TH-09-3: FORMULA_SIN_GLOSA es falso positivo. La formula destacada no es un resultado con simbolos que glosar, es el final de un calculo de limite (L'Hopital) cuyos elementos se han ido nombrando en el propio parrafo.",
+  "Parrafos originales de mas de 750 caracteres que se dejan intactos porque son tablas de consulta y partirlas romperia su funcion: 01_Qué_es_una_matriz... / TH-MM01-3 (tabla de tipos, 762 caracteres; sus filas van en orden de encaje triangular > diagonal > escalar > unidad y separarlas deshace esa progresion).",
+  "06_El_rango_de_una_matriz_por_Gauss.json / TH-MM06-1: el parrafo que empieza por '- **Cota superior:**' es una unica linea que empieza por guion, y el visor solo convierte en lista los parrafos con dos o mas lineas: ahi el guion se vera literal. Mismo patron, sin tocar, en ese bloque. No lo he modificado porque arreglarlo exige fusionar parrafos alrededor de una formula destacada.",
+  "Las listas numeradas que he partido (TH-MM06-3 y TH-MM02-4) se han convertido a vinetas con el numero de paso dentro del texto ('- **Paso 3. ...**'). Es deliberado: el visor renumera cada <ol> desde 1, asi que un segundo parrafo que empezara por '4.' se veria como '1.'. El contenido de cada paso queda literal.",
+  "No se ha corregido ningun contenido. No he encontrado erratas numericas ni de unidades en las ocho lecciones; los convenios de signo (integral con signo, orientacion del determinante, inversion de limites) son coherentes entre bloques y con los resumenes."
+ ]
+}

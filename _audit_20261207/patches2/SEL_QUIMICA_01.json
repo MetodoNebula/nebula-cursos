@@ -1,0 +1,217 @@
+{
+ "paquete": "SEL_QUIMICA_01",
+ "patches": [
+  {
+   "bundle": "selectividad_quimica__U05_Equilibrio.json",
+   "lesson_key": "16_Producto_de_solubilidad_y_solubilidad_molar.json",
+   "diagnostico_propio": "La escalera conceptual está bien ordenada, pero los tres bloques centrales entran directamente por la fórmula y ninguno dice qué es cada símbolo ni en qué unidades va, así que el alumno ve tres expresiones parecidas sin saber cuál es el caso general y cuál el particular. Además, la relación general $K_{sp}=x^xy^ys^{x+y}$ que anuncia el resumen de la lección no estaba desarrollada en ningún bloque.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-16-2",
+     "body": "La disolución saturada del bloque anterior es un equilibrio como cualquier otro y, por tanto, tiene su propia constante de equilibrio. Esa constante es el **producto de solubilidad**, y saber escribirla es el primer paso de todos los problemas de la lección.\n\nPara el equilibrio de disociación de una sal poco soluble, $A_xB_y(s)\\rightleftharpoons x\\,A^{n+}(ac)+y\\,B^{m-}(ac)$, el producto de solubilidad es\n\n$$K_{sp}=[A^{n+}]^x\\,[B^{m-}]^y$$\n\ndonde $[A^{n+}]$ y $[B^{m-}]$ son las concentraciones de los dos iones en la disolución saturada, en mol/L; $x$ e $y$ son los coeficientes estequiométricos con que cada ion aparece en la ecuación de disociación, y entran en la expresión como exponentes; y $K_{sp}$ es el producto resultante, constante a cada temperatura, con unidades $(\\text{mol/L})^{x+y}$ si se le asignan.\n\nEn la expresión no aparece el sólido, porque, como en cualquier equilibrio heterogéneo, su concentración (una constante física) no se incluye."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-16-3",
+     "body": "El caso más sencillo de esa expresión general es el de una sal que se parte en un solo catión y un solo anión: entonces $x=y=1$ y la relación entre $K_{sp}$ y la solubilidad molar cabe en dos líneas.\n\nPara una sal 1:1 como $AgCl(s)\\rightleftharpoons Ag^+(ac)+Cl^-(ac)$, si se disuelven $s$ mol/L de sal, se producen $s$ mol/L de cada ion. Entonces:\n\n$$K_{sp}=[Ag^+][Cl^-]=s\\cdot s=s^2 \\quad\\Rightarrow\\quad s=\\sqrt{K_{sp}}$$\n\ndonde $s$ es la solubilidad molar de la sal (mol/L), la misma $s$ definida en el primer bloque, y $K_{sp}$ su producto de solubilidad a la temperatura de trabajo. En este tipo de sal, y solo en este, la solubilidad es la raíz cuadrada del $K_{sp}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-16-4",
+     "body": "En cuanto la sal libera dos iones de la misma clase, la cuenta anterior deja de valer: la concentración de ese ion ya no es la solubilidad molar, sino el doble, y además va elevada al cuadrado. Esas dos cosas juntas son el origen del factor 4 que aparece a continuación.\n\nPara una sal como $PbI_2(s)\\rightleftharpoons Pb^{2+}(ac)+2\\,I^-(ac)$, si se disuelven $s$ mol/L de sal, se producen $s$ mol/L de $Pb^{2+}$ pero $2s$ mol/L de $I^-$ (el doble, por el coeficiente 2). Entonces:\n\n$$K_{sp}=[Pb^{2+}][I^-]^2=s\\cdot(2s)^2=4s^3 \\quad\\Rightarrow\\quad s=\\sqrt[3]{\\dfrac{K_{sp}}{4}}$$\n\ndonde $s$ sigue siendo la solubilidad molar de la sal (mol/L) y el 4 no es un dato experimental: sale de $(2s)^2=4s^2$, es decir, del coeficiente estequiométrico del yoduro.\n\nUna sal tipo A2B (como $Ag_2CO_3$) sigue el mismo patrón intercambiando los papeles: $K_{sp}=(2s)^2\\cdot s=4s^3$ también."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-Q05-16-4",
+     "block": {
+      "id": "TH-Q05-16-4B",
+      "type": "formalisation",
+      "title": "La relación general para una sal AxBy",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-Q05-16-2"
+      ],
+      "objective_ids": [
+       "LO-Q05-16-3"
+      ],
+      "tiene_figura": false,
+      "body": "Los dos casos anteriores —$s^2$ para una sal 1:1 y $4s^3$ para una sal con un ion doble— son la misma cuenta hecha dos veces. Conviene verla hecha una sola vez en general: así no hay que memorizar una fórmula por estequiometría.\n\nSi una sal $A_xB_y$ se disuelve con solubilidad molar $s$, cada litro de disolución saturada contiene $x\\,s$ mol de $A^{n+}$ y $y\\,s$ mol de $B^{m-}$. Sustituyendo esas dos concentraciones en la definición de $K_{sp}$:\n\n$$K_{sp}=(x\\,s)^x\\,(y\\,s)^y=x^x\\,y^y\\,s^{x+y}$$\n\ndonde $s$ es la solubilidad molar (mol/L) y $x$ e $y$ son los coeficientes de los dos iones en la ecuación de disociación; despejando, $s=\\sqrt[x+y]{K_{sp}/(x^x\\,y^y)}$.\n\nMerece la pena comprobar que los casos ya vistos están dentro: para una sal $AB$ ($x=y=1$) queda $K_{sp}=s^2$; para $AB_2$ ($x=1$, $y=2$), $K_{sp}=1\\cdot4\\cdot s^3=4s^3$; y para $A_2B$ ($x=2$, $y=1$), $K_{sp}=4\\cdot1\\cdot s^3=4s^3$. Es exactamente lo que dicen los dos bloques anteriores, no una regla nueva."
+     }
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U07_Electroquimica.json",
+   "lesson_key": "08_Notación_de_pilas.json",
+   "diagnostico_propio": "La lección explica bien el convenio, pero los dos bloques formales entran por la fórmula: la plantilla de la notación aparece sin decir qué va en cada hueco y los electrodos inertes aparecen de golpe, sin que nadie haya dicho antes que hace falta un sólido conductor del que salgan los cables. Hay además una frase de ejemplos partida en dos párrafos por una línea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q07-08-2",
+     "body": "El convenio que el bloque anterior resume en una frase —ánodo a la izquierda, cátodo a la derecha— se concreta en una plantilla fija, con un hueco reservado para cada pieza del montaje.\n\nUna pila se escribe con la estructura:\n\n$$\\text{ánodo}\\mid\\text{disolución del ánodo}\\;\\|\\;\\text{disolución del cátodo}\\mid\\text{cátodo}$$\n\ndonde los dos extremos son los electrodos (el ánodo a la izquierda, el cátodo a la derecha), las dos posiciones centrales son las disoluciones de cada semicelda, la barra simple separa fases dentro de una misma semicelda y la barra doble marca el puente salino. Las reglas de detalle de cada hueco son las que siguen.\n\n- Cada especie lleva su **estado de agregación** entre paréntesis: (s) sólido, (l) líquido, (g) gas, (aq) o (ac) disolución acuosa.\n- Si en una misma disolución hay varias especies, se separan por comas. Los iones espectadores (los que no participan en el proceso redox, como un SO$_4^{2-}$ o un NO$_3^-$) normalmente se omiten, o se escribe directamente la sal completa en vez de separarla en sus iones; incluirlos es opcional y, si se hace, se separan con una coma.\n- La **barra simple**, $\\mid$, representa una interfase (un cambio de fase, por ejemplo entre el electrodo sólido y la disolución que lo rodea).\n- La **barra doble**, $\\|$, representa el **puente salino** que conecta las dos semiceldas.\n\nPara la pila Daniell, incluyendo el ion sulfato de cada disolución:\n\n$$\\text{Zn(s)}\\mid\\text{Zn}^{2+}\\text{(aq)},\\text{SO}_4^{2-}\\text{(aq)}\\;\\|\\;\\text{SO}_4^{2-}\\text{(aq)},\\text{Cu}^{2+}\\text{(aq)}\\mid\\text{Cu(s)}$$\n\nEl orden de lectura, de izquierda a derecha, es siempre el mismo: ánodo (oxidación) primero, cátodo (reducción) al final. Con la notación, $E^\\circ_{\\text{pila}}=E^\\circ_{\\text{derecha}}-E^\\circ_{\\text{izquierda}}$ (cátodo − ánodo); para $\\text{Zn(s)}\\mid\\text{Zn}^{2+}\\text{(aq, 1 M)}\\;\\|\\;\\text{Cu}^{2+}\\text{(aq, 1 M)}\\mid\\text{Cu(s)}$, $E^\\circ_{\\text{pila}}=0{,}34-(-0{,}76)=1{,}10$ V. Si diera negativo, la notación describe el proceso tal como está escrito pero en sentido no espontáneo.\n\nLas concentraciones, cuando se dan, se indican entre paréntesis junto al estado de agregación, como en el ejemplo."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q07-08-6",
+     "body": "El montaje que esta notación describe necesita siempre dos electrodos sólidos de los que salgan los cables, y hasta aquí ese papel lo hacía el propio metal que se oxida o se reduce. Queda el caso en que en el par no hay ningún metal sólido: entonces el electrodo hay que ponerlo aparte.\n\nSi ninguna especie del par es un metal sólido, se usa un **electrodo inerte** (platino o grafito) que solo conduce los electrones y se escribe en el extremo correspondiente, sin participar en la reacción:\n\n$$\\text{Pt(s)}\\mid\\text{H}_2\\text{(g)},\\text{H}^+\\text{(aq)}\\qquad\\text{Pt(s)}\\mid\\text{Fe}^{2+}\\text{(aq)},\\text{Fe}^{3+}\\text{(aq)}\\qquad\\text{Cl}^-\\text{(aq)},\\text{Cl}_2\\text{(g)}\\mid\\text{Pt(s)}$$\n\ndonde el Pt(s) de los extremos es solo el contacto eléctrico: conduce los electrones, no se oxida ni se reduce, y por eso aparece a la izquierda o a la derecha según el par al que acompañe, mientras las dos especies del par (separadas por una coma) comparten la misma disolución o el mismo compartimento.\n\nEjemplos completos: $\\text{Zn(s)}\\mid\\text{Zn}^{2+}\\text{(aq)}\\;\\|\\;\\text{H}^+\\text{(aq)}\\mid\\text{H}_2\\text{(g)}\\mid\\text{Pt(s)}$ ($E^\\circ=0{,}76$ V); o $\\text{Cu(s)}\\mid\\text{Cu}^{2+}\\text{(aq)}\\;\\|\\;\\text{Fe}^{3+}\\text{(aq)},\\text{Fe}^{2+}\\text{(aq)}\\mid\\text{Pt(s)}$.\n\nEstas notaciones con electrodo inerte son muy frecuentes en la PAU, sobre todo con pares de oxoaniones (MnO$_4^-$/Mn$^{2+}$, Cr$_2$O$_7^{2-}$/Cr$^{3+}$)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U05_Equilibrio.json",
+   "lesson_key": "09_Equilibrio_químico_dinámico.json",
+   "diagnostico_propio": "El contenido es correcto y el orden también, pero la lección entra en notación desde la primera frase y los tres bloques centrales arrancan con símbolos o con un «Despejando de...» sin decir qué representa cada letra ni en qué unidades. Falta el anclaje concreto inicial y falta la glosa de símbolos detrás de las dos fórmulas destacadas.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-09-1",
+     "body": "Piensa en una sala con dos puertas y gente pasando de un lado a otro. Si por cada persona que entra sale otra, el número de personas de cada lado se queda clavado, y sin embargo nadie ha dejado de moverse. El equilibrio químico es esto, y no «la reacción se ha terminado»: por eso se le llama **dinámico**.\n\nEn una reacción reversible $\\text{A}\\rightleftharpoons\\text{B}$, al principio solo hay A, así que la reacción directa (A→B) predomina. Pero a medida que se forma B, empieza también la reacción inversa (B→A).\n\nCon el tiempo, la reacción directa se va frenando (porque [A] disminuye) y la inversa se va acelerando (porque [B] aumenta), hasta que llega un momento en que **ambas velocidades se igualan**.\n\nA partir de ahí, las concentraciones ya no cambian, aunque las dos reacciones —directa e inversa— sigan produciéndose sin parar."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-09-2",
+     "body": "Las características del bloque anterior describen el equilibrio por fuera, por lo que se observa. Ahora se escribe por dentro, con las dos leyes de velocidad que ya se conocen de cinética: una para la reacción directa y otra para la inversa.\n\nPara una reacción reversible sencilla $\\text{A}\\rightleftharpoons\\text{B}$, con ley de velocidad directa $v_+=k_+[\\text{A}]$ y ley de velocidad inversa $v_-=k_-[\\text{B}]$, el **equilibrio químico** se alcanza cuando:\n\n$$v_+=v_- \\quad\\Longleftrightarrow\\quad k_+[\\text{A}]_{\\text{eq}}=k_-[\\text{B}]_{\\text{eq}}$$\n\ndonde $v_+$ y $v_-$ son las velocidades de la reacción directa e inversa (mol·L$^{-1}$·s$^{-1}$), $k_+$ y $k_-$ las constantes de velocidad de cada sentido (dependen solo de la temperatura) y $[\\text{A}]_{\\text{eq}}$ y $[\\text{B}]_{\\text{eq}}$ las concentraciones de A y de B una vez alcanzado el equilibrio (mol/L).\n\nA partir de ese instante, aunque A sigue transformándose en B y B en A continuamente, ambos procesos ocurren a la misma velocidad, y las concentraciones $[\\text{A}]_{\\text{eq}}$ y $[\\text{B}]_{\\text{eq}}$ permanecen constantes mientras no cambien las condiciones externas (temperatura, por ejemplo)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-09-3",
+     "body": "La condición $v_+=v_-$ del bloque anterior no se queda en una igualdad de velocidades: si se reordena, dice también algo sobre las concentraciones de equilibrio.\n\nDespejando de $k_+[\\text{A}]_{\\text{eq}}=k_-[\\text{B}]_{\\text{eq}}$:\n\n$$\\frac{[\\text{B}]_{\\text{eq}}}{[\\text{A}]_{\\text{eq}}}=\\frac{k_+}{k_-}$$\n\ndonde el miembro de la izquierda es el cociente entre las concentraciones de equilibrio de B y de A (adimensional, porque las dos van en mol/L) y el de la derecha, el cociente entre las dos constantes de velocidad.\n\nEste cociente $k_+/k_-$ es, precisamente, un valor constante para una reacción dada a una temperatura dada (porque $k_+$ y $k_-$ lo son): es el germen de la **constante de equilibrio Kc**, que se estudiará formalmente en la lección siguiente para reacciones más generales."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-09-4",
+     "body": "Ese cociente $k_+/k_-$ que acabamos de obtener basta para desactivar el malentendido más repetido del tema, porque nada obliga a que valga 1.\n\nEs un error común pensar que, en el equilibrio, $[\\text{A}]_{\\text{eq}}=[\\text{B}]_{\\text{eq}}$. Lo que se igualan son las **velocidades**, no las concentraciones.\n\nSi $k_+\\neq k_-$, las concentraciones de equilibrio serán distintas entre sí, aunque las velocidades directa e inversa sean exactamente iguales."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U03_Enlace.json",
+   "lesson_key": "13_Cadena_completa_estructura_propiedad.json",
+   "diagnostico_propio": "La cadena de razonamiento está muy bien planteada, pero cada apartado la desarrolla en una única lista de cuatro viñetas larguísimas (hasta 1525 caracteres) que el visor pinta como un muro sin respiro. Además, el bloque de dureza abre con un «Ambos son duros y frágiles» cuyo antecedente está en el bloque anterior, de modo que leído de corrido no se sabe de qué dos tipos habla.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-Q03-13-2",
+     "body": "Fundir un sólido significa romper —o debilitar lo suficiente— la fuerza que mantiene unidas sus partículas en la red. El Tf depende, por tanto, de QUÉ TAN FUERTE ES ESA FUERZA:\n\n- **Iónico**: se rompen enlaces iónicos (atracción electrostática catión-anión) extendidos por todo el cristal. Tf alto, y tanto más alto cuanto mayor es la carga de los iones y menor su tamaño (mayor energía reticular). Ejemplo: NaCl funde a 801 °C y MgO, con iones de doble carga y menor distancia entre ellos, funde a 2852 °C, unos 2050 °C más (en kelvin, 3125 K frente a 1074 K, casi el triple).\n- **Covalente molecular**: para fundir NO se rompen los enlaces covalentes internos de la molécula, solo las fuerzas intermoleculares (Van der Waals o puente de hidrógeno) entre una molécula y la siguiente. Como esas fuerzas son mucho más débiles que un enlace, Tf bajo: el CO₂ sólido sublima a -78 °C y el yodo funde a 114 °C.\n\n- **Covalente reticular**: no hay moléculas que separar; toda la red es un único entramado de enlaces covalentes, y fundir exige romper esos enlaces uno a uno. Tf altísimo: el SiO₂ funde a 1713 °C y el diamante no funde a presión normal, sino que se transforma en grafito y el carbono sublima por encima de unos 3600 °C.\n- **Metálico**: se debilita la atracción catión-mar de electrones. Varía mucho según el catión: desde el mercurio, líquido a temperatura ambiente (-39 °C), hasta el hierro (1538 °C) o el wolframio (muy superior).\n\nObsérvese algo importante: **iónico y covalente reticular comparten Tf alto**, aunque por mecanismos distintos (enlace entre iones frente a enlace covalente extendido). El Tf por sí solo NO BASTA para distinguirlos."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q03-13-3",
+     "body": "La segunda pregunta de la cadena —cuánta energía hace falta— no se contesta solo calentando. Rayar, golpear o doblar un sólido también exige vencer la fuerza que mantiene sus partículas en su sitio, así que la dureza se deduce de la misma primera pieza que el punto de fusión.\n\nEso permite separar por fin los dos tipos que comparten punto de fusión alto, el iónico y el covalente reticular. Ambos son duros y frágiles; los reticulares suelen ser más duros (diamante), pero la dureza no basta para separarlos: el criterio decisivo es la conductividad en fundido.\n\n- **Iónico**: duro, pero FRÁGIL. Un golpe desplaza una capa de iones media posición; entonces cationes quedan frente a cationes (y aniones frente a aniones), aparece una repulsión brusca y el cristal se rompe por ese plano. Dureza alta, pero se parte limpio, no se dobla.\n- **Covalente reticular**: extremadamente duro (el diamante es la sustancia natural más dura conocida, 10 en la escala de Mohs), porque desplazar cualquier átomo exigiría romper varios enlaces covalentes direccionales a la vez. También frágil frente a un golpe muy fuerte, pero mucho más resistente a la deformación que un iónico.\n\n- **Covalente molecular**: blando. Un golpe o una simple fricción separan moléculas vecinas sin tocar ningún enlace covalente, porque lo único que se vence son fuerzas intermoleculares débiles.\n\n- **Metálico**: duro en distinto grado (de blando como el sodio a muy duro como el wolframio). La fuerza del enlace metálico (y con ella la dureza y la Tf) aumenta con el número de electrones de valencia que cada átomo cede al mar electrónico y disminuye con el radio atómico: Na (1 e⁻, grande) blando, Tf 98 °C; Mg (2 e⁻) Tf 650 °C; Fe, W (más electrones, más pequeños) duros, Tf 1538 y 3422 °C. Además, los metales son sobre todo DÚCTILES Y MALEABLES: al desplazar una capa de cationes, el mar de electrones se reorganiza y sigue rodeándolos y apantallando su repulsión, así que la red se deforma sin romperse. Es la diferencia mecánica más característica frente al sólido iónico, que ante el mismo desplazamiento se fractura."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-Q03-13-4",
+     "body": "La regla práctica 'lo semejante disuelve a lo semejante' se entiende mejor si se pregunta qué tiene que vencer el disolvente:\n\n- **Iónico en agua**: las moléculas de agua, polares, rodean cada ion (hidratación) y compensan con esa atracción la energía reticular que se rompe. Por eso muchos iónicos son solubles en agua, aunque no todos: si la energía reticular es muy alta o la hidratación poco favorable (CaCO₃, AgCl), el sólido queda prácticamente insoluble. Es una tendencia general, no una ley sin excepciones.\n- **Covalente molecular**: disuelve en disolventes de polaridad parecida a la suya. Una molécula apolar (I₂, grasas) disuelve en disolventes apolares; una polar con capacidad de puente de hidrógeno (como muchos azúcares) disuelve en agua. Ninguno necesita romper un enlace covalente para disolverse, solo vencer fuerzas intermoleculares.\n\n- **Covalente reticular**: prácticamente insoluble en cualquier disolvente común, porque disolverlo exigiría romper enlaces covalentes de toda la red, y ningún disolvente ordinario aporta esa energía.\n- **Metálico**: no solubles en el sentido habitual; un metal no se disgrega en iones o moléculas independientes al sumergirlo en un líquido (reaccionar químicamente, por ejemplo con un ácido, es un proceso distinto de disolverse)."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-Q03-13-5",
+     "body": "Conducir la electricidad exige CARGAS QUE PUEDAN MOVERSE bajo un campo eléctrico. La pregunta clave es siempre la misma: ¿hay cargas libres, y en qué condiciones?\n\n- **Iónico**: en estado sólido, los iones están fijos en la red y NO CONDUCE. Fundido o disuelto, los iones quedan libres para desplazarse y SÍ CONDUCE.\n- **Covalente molecular**: no tiene iones ni electrones libres en ninguna fase (sólido, líquido o disuelto sin reaccionar); NO CONDUCE NUNCA, salvo que al disolverse reaccione formando iones (eso ya no es 'disolver la sustancia', es una reacción química aparte).\n- **Covalente reticular**: en general no conduce en ninguna fase, porque todos los electrones están compartidos en enlaces localizados. El grafito es la excepción: conduce en el plano de sus capas gracias a electrones deslocalizados (se retoma con el modelo de bandas en la lección siguiente).\n\n- **Metálico**: conduce SIEMPRE, en sólido y en fundido, porque el mar de electrones es móvil en ambos estados; es la única familia que conduce ya en estado sólido sin necesidad de fundir ni disolver.\n\nEsta fila es la que más veces se pregunta en formato 'identifica la sustancia', porque con un solo dato —conduce o no conduce en sólido— ya se descarta la mitad de las posibilidades."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-Q03-13-8",
+     "body": "El modelo de los cuatro tipos es muy útil pero tiene bordes conocidos; conviene tenerlos presentes para no sorprenderse:\n\n- **Grafito**: covalente reticular dentro de cada capa, pero conduce en el plano de las capas por electrones deslocalizados (ya mencionado en la fila de conductividad). No es un error de clasificación, es una red covalente con un mecanismo de conducción añadido.\n- **Mercurio**: metálico, pero líquido a temperatura ambiente (-39 °C de Tf); recuerda que 'sólido a temperatura ambiente' es una tendencia de los metales, no una condición de su enlace.\n- **Sólidos iónicos poco solubles** (CaCO₃, AgCl): la regla 'iónico disuelve en agua' es una tendencia mayoritaria, no absoluta; depende del balance entre energía reticular y energía de hidratación, no solo del tipo de enlace.\n\n- **Diamante frente a grafito**: mismo elemento (carbono), mismo tipo de enlace covalente, y propiedades muy distintas (uno aislante y durísimo, el otro conductor en el plano y blando entre capas) porque la ESTRUCTURA —no solo el tipo de enlace— también importa. Dos sustancias con el mismo tipo de enlace no tienen por qué compartir todas sus propiedades si su red está organizada de forma distinta.\n\nNinguno de estos casos contradice la cadena de razonamiento; todos se explican volviendo a ella y mirando con más detalle qué partícula hay y qué fuerza actúa."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U05_Equilibrio.json",
+   "lesson_key": "10_Constante_Kc.json",
+   "diagnostico_propio": "La lección abre directamente con la notación de la lección anterior ($[\\text{B}]_{\\text{eq}}/[\\text{A}]_{\\text{eq}}=k_+/k_-$), de modo que quien no la recuerde de memoria se queda fuera en la primera línea; y la fórmula central de la ley de acción de masas se glosa solo en sus exponentes, sin decir qué son los corchetes ni en qué unidades van. El resto de bloques está bien construido.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-10-1",
+     "body": "La lección anterior dejó una pregunta a medio contestar. Allí se vio que, en el equilibrio, la proporción entre producto y reactivo es fija, y que ese número fijo salía de dividir las dos constantes de velocidad. Pero aquella reacción tenía un solo reactivo, un solo producto y coeficientes 1, y casi ninguna reacción real es así: hace falta un cociente que valga para cualquier ecuación ajustada.\n\nEn la lección anterior se vio que, para $\\text{A}\\rightleftharpoons\\text{B}$ **elemental**, en el equilibrio $[\\text{B}]_{\\text{eq}}/[\\text{A}]_{\\text{eq}}=k_+/k_-$, un cociente constante a una temperatura dada.\n\nPara una reacción general con varios reactivos y productos, y con coeficientes estequiométricos distintos de 1, existe un cociente análogo, llamado **constante de equilibrio Kc**, que generaliza esa misma idea: para una reacción cualquiera (elemental o no), Kc se escribe siempre con los coeficientes de la ecuación ajustada, aunque su justificación general ya no es la igualdad de velocidades elementales, sino un argumento termodinámico.\n\n> **Alcance de la derivación $k_+/k_-$.** El argumento cinético $K_c=k_+/k_-$ solo es válido para una **etapa elemental** con las leyes de velocidad mostradas. Para una reacción global (varias etapas) $K_c$ **no se deduce** de ese cociente: se establece por la **ley de acción de masas** (termodinámica) con los coeficientes estequiométricos de la ecuación ajustada. El $k_+/k_-$ es la motivación, no una derivación general."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-10-2",
+     "body": "Ese cociente general tiene nombre propio y una forma precisa, y la forma es lo que hay que saber escribir sin dudar: productos en el numerador, reactivos en el denominador y cada concentración elevada a su coeficiente.\n\nPara una reacción general en equilibrio $aA+bB\\rightleftharpoons cC+dD$, la **ley de acción de masas** establece que:\n\n$$K_c=\\frac{[\\text{C}]_{\\text{eq}}^{c}[\\text{D}]_{\\text{eq}}^{d}}{[\\text{A}]_{\\text{eq}}^{a}[\\text{B}]_{\\text{eq}}^{b}}$$\n\ndonde cada corchete es la concentración de esa especie una vez alcanzado el equilibrio, en mol/L; $a$, $b$, $c$ y $d$ son los coeficientes de la ecuación ajustada, y $K_c$ es el valor del cociente, cuyas unidades se tratan más adelante en la lección.\n\ndonde los exponentes son los **coeficientes estequiométricos** de la ecuación ajustada (a diferencia de los órdenes de la ley de velocidad, que son experimentales). $K_c$ es constante a una temperatura dada, independientemente de las concentraciones iniciales de partida."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U00_Fundamentos.json",
+   "lesson_key": "F01_Formulaci_n_y_nomenclatura_esencial.json",
+   "diagnostico_propio": "La lección arranca muy bien, con un caso concreto y sin notación, pero después los bloques se suceden sin recoger nada de lo anterior: el de cargas no recuerda que son los «iones frecuentes» prometidos en la apertura y el de la regla de neutralidad no dice que esas cargas son justo las que se van a cruzar. Además, la enumeración de cargas por grupo está partida en dos párrafos a mitad de frase.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-QF01-1",
+     "body": "El bloque anterior prometía que con unos pocos iones frecuentes se deduce casi todo. Estos son esos iones, y la mitad no hay ni que memorizarla: la carga sale de la posición del elemento en la tabla periódica.\n\nPara los elementos representativos, la carga más habitual del ion se lee casi del **grupo**: grupo 1 → $+1$ (Na$^+$, K$^+$), grupo 2 → $+2$ (Ca$^{2+}$, Mg$^{2+}$), grupo 13 → $+3$ (Al$^{3+}$), grupo 17 → $-1$ (Cl$^-$, F$^-$), grupo 16 → $-2$ (O$^{2-}$, S$^{2-}$).\n\nY un puñado de **iones poliatómicos** que conviene tener de memoria porque aparecen una y otra vez:\n\n| Ion | Fórmula | Ion | Fórmula |\n|---|---|---|---|\n| hidróxido | OH$^-$ | nitrato | NO$_3^-$ |\n| carbonato | CO$_3^{2-}$ | sulfato | SO$_4^{2-}$ |\n| amonio | NH$_4^+$ | fosfato | PO$_4^{3-}$ |\n| hidrógeno­carbonato | HCO$_3^-$ | hidronio | H$_3$O$^+$ |"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-QF01-2",
+     "body": "Con las cargas del apartado anterior ya está medio camino hecho: falta decidir cuántos iones de cada clase entran en la fórmula, y eso lo decide una sola condición.\n\nUn compuesto iónico **no tiene carga neta**: las cargas positivas y negativas se compensan exactamente. El truco práctico es **cruzar las cargas** como subíndices y simplificar.\n\nPor ejemplo, Al$^{3+}$ con O$^{2-}$: la carga de uno baja como subíndice del otro → Al$_2$O$_3$ (dos Al aportan $+6$, tres O aportan $-6$, total $0$). Con Ca$^{2+}$ y Cl$^-$: CaCl$_2$.\n\nCon NH$_4^+$ y SO$_4^{2-}$: (NH$_4$)$_2$SO$_4$ (el paréntesis agrupa el ion poliatómico antes de poner el subíndice)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U07_Electroquimica.json",
+   "lesson_key": "07_Potenciales_estándar_y_espontaneidad.json",
+   "diagnostico_propio": "Las dos fórmulas centrales de la lección (la definición de E° como semirreacción de reducción y E°pila = E°cátodo − E°ánodo) aparecen destacadas sin que se diga qué es n, qué es E° ni que va en voltios, y el bloque del potencial de la pila entra por la fórmula sin recoger la escala que acaba de construirse. Hay además dos enumeraciones de valores tabulados partidas a mitad de frase por una línea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q07-07-2",
+     "body": "El **potencial estándar (o normal) de reducción**, $E^\\circ$, de un par redox es el potencial medido en condiciones estándar (25 °C, especies disueltas 1 M, gases a 1 atm —o 1 bar— y sólidos y líquidos puros) frente al electrodo estándar de hidrógeno, escribiendo siempre la semirreacción **como reducción**:\n\n$$\\text{Especie oxidada} + ne^- \\rightarrow \\text{Especie reducida} \\qquad E^\\circ$$\n\ndonde la especie oxidada y la reducida son las dos formas del mismo par redox, $n$ es el número de moles de electrones que capta el par en esa reducción, $e^-$ representa el electrón y $E^\\circ$ es el potencial estándar de ese par, medido en voltios (V) frente al electrodo de hidrógeno del bloque anterior.\n\nAlgunos valores de referencia (en V): Li$^+$+e$^-\\rightarrow$Li: $-3{,}04$. Zn$^{2+}$+2e$^-\\rightarrow$Zn: $-0{,}76$. Fe$^{2+}$+2e$^-\\rightarrow$Fe: $-0{,}44$. 2H$^+$+2e$^-\\rightarrow$H$_2$: $0{,}00$ (referencia). Cu$^{2+}$+2e$^-\\rightarrow$Cu: $+0{,}34$. Ag$^+$+e$^-\\rightarrow$Ag: $+0{,}80$. F$_2$+2e$^-\\rightarrow$2F$^-$: $+2{,}87$.\n\nEl electrodo de hidrógeno puede actuar como ánodo o como cátodo según frente a qué otro electrodo se enfrente: es solo la referencia de la escala, no tiene un papel fijo."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q07-07-4",
+     "body": "La escala del bloque anterior ordena los pares por su tendencia a reducirse, pero todavía no da un número para la pila completa. Ese número es la diferencia entre los potenciales de los dos pares, y lo único que hay que fijar es el orden de la resta.\n\nEl potencial estándar de una pila se obtiene combinando los potenciales estándar de reducción (los tabulados) de sus dos electrodos:\n\n$$E^\\circ_{\\text{pila}} = E^\\circ_{\\text{cátodo}} - E^\\circ_{\\text{ánodo}}$$\n\ndonde $E^\\circ_{\\text{cátodo}}$ y $E^\\circ_{\\text{ánodo}}$ son los potenciales estándar de reducción tabulados de cada uno de los dos pares, en voltios (V), y $E^\\circ_{\\text{pila}}$ es el potencial estándar de la pila completa, también en voltios.\n\ndonde **ambos** valores son los de reducción tal como aparecen en la tabla —no hay que cambiarle el signo a ninguno de los dos antes de restar. En una pila, el ánodo es siempre el electrodo de **menor** $E^\\circ$.\n\nPara la pila Daniell: cátodo Cu$^{2+}$/Cu ($E^\\circ=+0{,}34$ V), ánodo Zn$^{2+}$/Zn ($E^\\circ=-0{,}76$ V): $E^\\circ_{\\text{pila}}=0{,}34-(-0{,}76)=1{,}10$ V.\n\nUn detalle importante: el potencial de cada electrodo es una magnitud **intensiva**. Si para ajustar la reacción global hay que multiplicar una semirreacción por un número (para igualar electrones), el potencial **no** se multiplica por ese número: $E^\\circ_{\\text{pila}}$ se calcula siempre con los valores de la tabla tal cual, independientemente de los coeficientes que haga falta usar para ajustar la ecuación global."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q07-07-7",
+     "body": "Con el convenio ya fijado —los dos valores de reducción tal como vienen en la tabla y una resta—, la escala sirve para mucho más que para enfrentar dos metales.\n\nLa PAU usa la escala de potenciales constantemente con pares no metálicos y oxoaniones, no solo con metales. Algunos valores de referencia adicionales (en V): MnO$_4^-$/Mn$^{2+}$: $+1{,}51$. Cr$_2$O$_7^{2-}$/Cr$^{3+}$: $+1{,}33$. Cl$_2$/Cl$^-$: $+1{,}36$. Br$_2$/Br$^-$: $+1{,}07$. Fe$^{3+}$/Fe$^{2+}$: $+0{,}77$. I$_2$/I$^-$: $+0{,}54$.\n\n**Predicciones con la escala:**\n\n- **Metal + ácido**: ¿se disuelve un metal en HCl 1 M desprendiendo H$_2$? Se compara con $E^\\circ(\\text{H}^+/\\text{H}_2)=0$. Zn: $0-(-0{,}76)=0{,}76$ V $>0$, sí se disuelve. Cu: $0-0{,}34=-0{,}34$ V $<0$, no se disuelve en HCl.\n- **Metal + sal**: ¿se puede guardar una disolución de CuSO$_4$ en un recipiente de hierro? Fe tiene $E^\\circ$ menor que Cu, así que el Fe reduciría al Cu$^{2+}$: no se puede.\n- **Oxidante + reductor no metálicos**: ¿oxida el Cl$_2$ al Br$^-$? $E^\\circ_{\\text{pila}}=1{,}36-1{,}07=0{,}29$ V $>0$, sí lo oxida."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U05_Equilibrio.json",
+   "lesson_key": "19_Equilibrios_heterogéneos_y_construcción_correcta.json",
+   "diagnostico_propio": "La regla de la lección es sencilla y está bien explicada, pero los bloques se encadenan sin recoger el paso anterior: la receta de tres pasos llega sin conectarla con la razón física que acaba de darse, el caso del agua aparece de golpe y el bloque de consecuencias arranca con la ecuación de la caliza en la primera línea. Hay también una frase de la esterificación partida en dos párrafos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-19-2",
+     "body": "Si la «concentración» de un sólido o de un líquido puro es fija y acaba absorbida dentro del valor de $K$, construir una constante se reduce a decidir qué especies sobreviven a ese filtro. De ahí sale una receta de tres pasos que vale para todos los equilibrios del curso.\n\nPara cualquier equilibrio, sea homogéneo o heterogéneo:\n\n1. Escribir la ecuación ajustada con el estado físico de cada especie.\n2. Tachar mentalmente todos los sólidos puros (s) y líquidos puros (l).\n3. Escribir $K_c$ con las concentraciones de las especies gaseosas (g) y disueltas (ac) que queden; $K_p$ solo con las presiones parciales de las especies gaseosas (nunca con especies (ac), que no tienen presión parcial), cada una elevada a su coeficiente estequiométrico.\n\nEsta regla es completamente general: los equilibrios homogéneos de las lecciones anteriores son simplemente el caso en que no hay nada que tachar."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-19-6",
+     "body": "El filtro de fase que venimos aplicando tiene una sustancia que lo pone a prueba, porque puede desempeñar los tres papeles posibles según la reacción: el agua líquida.\n\nHay que distinguir tres papeles posibles del agua líquida:\n\n1. Como disolvente de una disolución acuosa diluida, el agua NO aparece en K (su concentración, igual que la de un líquido puro, se considera constante y queda englobada en K).\n2. Como líquido puro reactivo o producto de la propia reacción (por ejemplo en una descomposición), tampoco aparece en K: se tacha igual que cualquier líquido puro.\n3. Como vapor de agua, $H_2O(g)$, SÍ aparece en K, como cualquier otra especie gaseosa.\n\nLa única excepción a (1) y (2) es una reacción en fase líquida homogénea en la que ninguna especie actúa como disolvente mayoritario: todas las sustancias, incluida el agua, forman una única mezcla líquida y todas entran en $K_c$.\n\nEl ejemplo clásico es la esterificación: $CH_3COOH(l)+C_2H_5OH(l)\\rightleftharpoons CH_3COOC_2H_5(l)+H_2O(l)$, donde $K_c=\\dfrac{[CH_3COOC_2H_5][H_2O]}{[CH_3COOH][C_2H_5OH]}$, con las cuatro especies presentes, porque ninguna de ellas es un disolvente en gran exceso frente a las demás."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-19-7",
+     "body": "Vale la pena volver una última vez a la descomposición del carbonato de calcio, el ejemplo con el que se han calculado $\\Delta n$ y $K_p$ en los dos bloques anteriores. Cuando el filtro de fase deja una sola especie dentro de la constante, aparecen consecuencias que la PAU pregunta con insistencia.\n\nPara $CaCO_3(s)\\rightleftharpoons CaO(s)+CO_2(g)$, el hecho de que $K_c=[CO_2]$ (o $K_p=p_{\\mathrm{CO_2}}$) dependa de una sola especie tiene consecuencias importantes que se preguntan a menudo en PAU:\n\n- A una $T$ dada, la concentración (o presión) de $CO_2$ en el equilibrio es un valor FIJO, que no depende de cuánto $CaCO_3$ o $CaO$ sólido haya presente, siempre que quede algo de los dos sólidos.\n- Por lo mismo, añadir o retirar sólido ($CaCO_3$ o $CaO$) no desplaza el equilibrio: no cambia ni $[CO_2]$ ni $Q$, porque los sólidos no aparecen en $Q$.\n- Si se comprime el recipiente, $[CO_2]$ sube momentáneamente por encima del valor de $K_c$ ($Q>K_c$): el $CO_2$ reacciona con el $CaO$ formando más $CaCO_3(s)$ hasta que $[CO_2]$ vuelve a valer exactamente $K_c$ a esa $T$ (nunca se queda «a medio camino» mientras quede sólido suficiente en ambos lados).\n\nEste mismo razonamiento se aplica a cualquier descomposición de un sólido en dos gases, como $NH_4HS(s)\\rightleftharpoons NH_3(g)+H_2S(g)$: a una $T$ dada, con suficiente sólido presente, la presión total en el equilibrio es siempre la misma, sea cual sea la masa de $NH_4HS$ inicial."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "SEL_QUIMICA_01 / 16_Producto_de_solubilidad: la marca ENTRADA_SECA y SALTO_SIN_ENLACE sobre TH-AUTOTEST no se sostiene: es un bloque de autoevaluación con formato fijo (pregunta en negrita + respuesta en cita) y su primera línea es forzosamente una pregunta con notación. Sin tocar.",
+  "SEL_QUIMICA_01 / 16_Producto_de_solubilidad: la marca SALTO_SIN_ENLACE sobre TH-Q05-16-6 es un falso positivo: el bloque abre con «Una vez obtenida la solubilidad molar $s$ (mol/L)», que es exactamente lo que el bloque anterior pide calcular en su última frase. El enlace existe aunque el solape de vocabulario sea bajo.",
+  "SEL_QUIMICA_01 / 16_Producto_de_solubilidad / TH-Q05-16-2: el párrafo original terminaba con la frase suelta «Sin el sólido, porque, como en cualquier equilibrio heterogéneo, su concentración (una constante física) no se incluye.», que colgaba de la fórmula destacada y el visor dejaba como fragmento. La he recompuesto como «En la expresión no aparece el sólido, porque, ...»: solo cambian las cuatro primeras palabras del fragmento, el resto es literal.",
+  "SEL_QUIMICA_01 / 16_Producto_de_solubilidad / TH-Q05-16-2 tiene tiene_figura: true y el texto nunca menciona la figura. No he añadido referencia porque no sé qué representa.",
+  "SEL_QUIMICA_01 / 08_Notación_de_pilas: la marca ARRANQUE_FRIO sobre TH-Q07-08-1 no se sostiene: la lección abre con «Describir una pila con palabras completas ocupa tres líneas y deja dudas sobre qué electrodo es cuál», que es lenguaje llano; el 21% de notación lo aporta el ejemplo del final de la frase. Sin tocar.",
+  "SEL_QUIMICA_01 / 08_Notación_de_pilas / TH-Q07-08-1: los párrafos 1 y 2 repiten casi literalmente lo que ya dice el párrafo 0 («Describir una pila con palabras completas...»), probablemente por un arreglo anterior. No lo he fusionado porque tendría que borrar texto existente; queda avisado.",
+  "SEL_QUIMICA_01 / 13_Cadena_completa: la marca PARRAFO_LARGO sobre TH-Q03-13-6 (889 caracteres) es la tabla panorámica de los cuatro tipos de sólido. No la he partido: es deliberadamente una tabla de consulta y el visor exige que todas las líneas del párrafo (cabecera, separador y filas) vayan juntas; partirla obligaría a duplicar la cabecera y destruiría el «en una sola vista» que es el objetivo del bloque.",
+  "SEL_QUIMICA_01 / 13_Cadena_completa: las listas largas se han repartido en varios párrafos manteniendo cada viñeta intacta y sin reordenarlas; una viñeta (la de «Metálico» en TH-Q03-13-3, 728 caracteres) queda sola en su párrafo porque partirla por dentro rompería la lista.",
+  "SEL_QUIMICA_01 / 10_Constante_Kc: la marca SALTO_SIN_ENLACE sobre TH-Q05-10-5 no la he atendido. Es el bloque de cierre «Errores habituales sobre Kc», de formato fijo (dos viñetas de error + corrección); cualquier frase de enlace añadida ahí sería de relleno y el enlace real es temático: los dos errores que lista son exactamente los dos puntos tratados en los bloques de exponentes y de unidades.",
+  "SEL_QUIMICA_01 / F01_Formulación: la marca ARRANQUE_FRIO sobre TH-QF01-0 es un falso positivo claro: la lección abre con un alumno escribiendo CaOH en lugar de Ca(OH)2, que es justo el anclaje concreto que pide la escalera. El 10% de notación son las dos fórmulas del ejemplo.",
+  "SEL_QUIMICA_01 / F01_Formulación: las marcas SALTO_SIN_ENLACE sobre TH-QF01-USE y TH-AUTOTEST no se sostienen. El primero es un bloque de conexión titulado «¿Dónde se usa esto más adelante?» que se enlaza por su propio título y abre diciendo que formular es la condición de entrada de todo el curso; el segundo es la autoevaluación de formato fijo. Sin tocar.",
+  "SEL_QUIMICA_01 / 07_Potenciales_estándar: la marca SALTO_SIN_ENLACE sobre TH-AUTOTEST no se sostiene (bloque de autoevaluación de formato fijo). Sin tocar.",
+  "SEL_QUIMICA_01 / 07_Potenciales_estándar / TH-Q07-07-7: el párrafo de «Predicciones con la escala» tenía la línea de título y las tres viñetas en el mismo párrafo, y el visor solo pinta lista si TODAS las líneas del párrafo empiezan por «- »; tal cual se habría renderizado con los guiones a palo seco. He separado el título de la lista en dos párrafos, sin cambiar ni una palabra.",
+  "SEL_QUIMICA_01 / 19_Equilibrios_heterogéneos: la marca ENTRADA_SECA sobre TH-AUTOTEST no se sostiene: su primera línea es la pregunta «escribe Kc para CaCO3(s) ⇌ CaO(s) + CO2(g)», y la ecuación es inevitable en el enunciado. Sin tocar.",
+  "SEL_QUIMICA_01 / 19_Equilibrios_heterogéneos / TH-Q05-19-2 tiene tiene_figura: true y el texto no menciona la figura; no he añadido referencia porque no sé qué representa.",
+  "SEL_QUIMICA_01: en todo el paquete los bloques existentes usan scope \"CORE\" en mayúsculas y llevan concept_ids, objective_ids y tiene_figura; el único bloque nuevo (TH-Q05-16-4B) replica ese convenio."
+ ]
+}

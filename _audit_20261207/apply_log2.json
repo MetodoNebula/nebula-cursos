@@ -1,0 +1,419 @@
+[
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "estado": "ok",
+  "ops": 8,
+  "reemplazos": 7,
+  "inserciones": 1,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "POSIBLE ERRATA DE CONTENIDO, no corregida: GCSE_CHEM_01 / 02_Relative_masses_and_direct_proportions.json / TH-C03-02-4, parrafo del escalado. Con factor de escala 2 y masa estequiometrica 32, el oxigeno necesario son 64 g, pero el texto dice 'so $32\\mathrm{\\ g}$ of $\\mathrm{O_{2}}$ is needed'; el cierre del mismo bloque ya usa 64 ('Always check: $8+64=72$'). El parrafo se ha conservado literal.",
+   "FALSO POSITIVO: ARRANQUE_FRIO en TH-C03-02-1. La leccion abre con 'Individual atoms are far too light to weigh directly...', sin un solo simbolo; el 11% de notacion que mide el auditor viene de los $\\tfrac{1}{12}$ de los parrafos siguientes, que son justamente la definicion. No tocado.",
+   "FALSO POSITIVO PARCIAL: SALTO_SIN_ENLACE en TH-C04-02-7. Ese bloque ya enlazaba de verdad ('the same two-ion logic as lead(II) bromide'). No se ha anadido ninguna frase de enlace: la unica intervencion ha sido recomponer una frase que una linea en blanco partia en dos ('...$\\mathrm{2Cl^- \\rightarrow Cl_{2} + 2e^-}$),' + 'by exactly the same reasoning...'), sin cambiar ninguna palabra, y separar el ejemplo del enunciado del patron.",
+   "Los dos bloques ADVANCED de cada leccion aparecen al final del orden, de modo que su 'bloque anterior' es un bloque CORE de otra seccion; parte de las marcas SALTO_SIN_ENLACE (TH-C04-02-2) y de la sensacion de entrada en frio nacen de ese orden, no del texto. Se ha anadido un enlace explicito en TH-C04-02-2 porque ahi si ayudaba.",
+   "FORMULA_SIN_GLOSA en TH-C04-02-2: la marca se sostiene a medias (son semiecuaciones, sin unidades que glosar), pero no se decia en ninguna parte que $\\mathrm{e^-}$ es un electron ni que el lado de la flecha distingue reduccion de oxidacion. Se ha anadido esa glosa, dejando claro que no llevan unidades.",
+   "No tocado por decision: TH-C04-02-3 es un unico parrafo de 512 caracteres (no marcado). Es una sola idea seguida y partirlo no mejoraba la subida.",
+   "Bloques con tiene_figura: true cuyo texto no menciona la figura: TH-C03-02-4, TH-C04-02-5 y TH-C04-02-2. No se han inventado referencias a figuras que no se pueden ver. TH-C04-02-8 tambien la tiene, pero ahi el contenido visual es la tabla de observaciones.",
+   "El bloque nuevo TH-C03-02-3B copia el convenio del paquete (scope en mayusculas, 'CORE') y usa el tipo 'connection'. No lleva concept_ids ni objective_ids, siguiendo el ejemplo del briefing."
+  ]
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "estado": "ok",
+  "ops": 29,
+  "reemplazos": 28,
+  "inserciones": 1,
+  "errores": [],
+  "avisos_validacion": [
+   "gcse_mates__U02_Algebra_and_Graphs.json/10_Quadratic_Equations.json#TH-ALG-10-2: 4 numeros del original no aparecen"
+  ],
+  "avisos_agente": [
+   "Leccion «Indices I» (05_Indices_I.json): la dejo INTACTA a proposito. Las ocho marcas no se sostienen: TH-NUM-05-0 abre con el papel doblado y 1024 capas (anclaje concreto sin notacion), TH-NUM-05-1 empieza glosando base e indice antes de la tabla de leyes, TH-NUM-05-4 y TH-NUM-05-9 son listas de reglas y un aviso deliberadamente breves, TH-NUM-05-7 abre con una pregunta («What should $9^{1/2}$ mean?») que es justo la entrada que pide el briefing, y TH-NUM-05-5 es un autotest de formato fijo. Las cohesiones bajas de TH-NUM-05-3, -7 y -8 son conceptuales reales (base, indice, reciproco): meter frases de enlace ahi solo habria estorbado.",
+   "Falsos positivos de ENTRADA_SECA que he dejado tal cual en las lecciones que si he tocado, porque el bloque es deliberadamente una tabla, una lista de reglas, un autotest o un ejemplo resuelto: TH-FND-01-5 y TH-FND-01-6 (Arithmetic Fluency), TH-NUM-11-2, TH-NUM-11-6 y TH-NUM-11-11 (Percentages), TH-ALG-10-6 y TH-ALG-10-9 (Quadratic Equations), TH-ALG20-5 y TH-ALG20-6 (Functions), TH-TRIG-05-6 (Trigonometric Functions), TH-NUM-02-5 (Powers and Roots, autotest), TH-ALG-02-2 y TH-ALG-02-6 (Simplifying). El porcentaje de notacion lo dispara el cuerpo de la lista, no la entrada.",
+   "ARRANQUE_FRIO marcado en TH-NUM-11-0 (15%), TH-TRIG-05-0 (18%) y TH-NUM-02-0 (13%): los dos primeros son falsos positivos claros (abren con la chaqueta rebajada y con «Ask your calculator for $\\sin200^{\\circ}$», ambos sin una sola formula en la primera frase). Solo en TH-NUM-02-0 la marca tenia fondo, y ahi si he anadido el anclaje del patio de baldosas delante.",
+   "SALTO_SIN_ENLACE que he dejado sin tocar porque el enlace existe y es conceptual, no lexico: TH-NUM-11-1 (el bloque anterior cierra con «everything else is scaling that quantity up or down» y este empieza escalando), TH-NUM-11-9 (comprobar el tamano de la respuesta), TH-NUM-02-7 y TH-NUM-02-9, TH-ALG-10-1, -3, -5, -8, -10, -11 y -12 (la leccion de cuadraticas enlaza por metodo: factorizar, completar cuadrados, formula), TH-TRIG-05-5 y TH-TRIG-05-9, y TH-ALG20-4 (el bloque anterior ya nombra $\\mathrm f^{-1}$ en su ultima frase). Anadir un «Por tanto» en cualquiera de ellos habria empeorado el texto.",
+   "TH-HIST (Arithmetic Fluency) viene marcado con cohesion 0.010 y lo dejo tal cual: es un bloque de enriquecimiento historico, su enlace con la leccion es explicito en la ultima frase («The rule you are about to practise...») y esta correctamente escrito. Lo que si chirria es su POSICION: va detras del bloque de resumen, y su contenido (las reglas de signos de Brahmagupta) ayudaria mucho mas antes de TH-FND-01-4. No puedo reordenar bloques con las ops disponibles, asi que lo dejo anotado; por eso he insertado TH-FND-01-3B, que cubre el escalon sin duplicar la parte historica.",
+   "Caracter de vineta «• » (no admitido por el visor) en tres bloques de «Arithmetic Fluency»: TH-FND-01-3, TH-FND-01-9 y TH-FND-01-12. Los he pasado a «- » sin tocar una palabra ni un numero. En TH-FND-01-12 el efecto es grande: era un unico parrafo de 386 caracteres con cinco lineas que no se renderizaban como lista.",
+   "Formula destacada $$...$$ incrustada en medio de un parrafo, separada del texto solo por un salto de linea simple (el visor lo convierte en <br>): la he aislado en su propio parrafo en los bloques que ya estaba tocando (TH-NUM-11-3, TH-NUM-11-5, TH-ALG-10-7, TH-ALG-02-5). Quedan dos casos iguales que NO he tocado porque el bloque no necesitaba nada mas: TH-NUM-11-10 (Percentages) y TH-ALG-02-0 (Simplifying). Conviene pasarles el arreglo de sintaxis por script.",
+   "Frases cortadas por la mitad por una linea en blanco, recompuestas uniendo las dos mitades con un espacio y sin cambiar ni una palabra: TH-ALG20-1 (Functions, «...gives $\\mathrm f(-2)=\\mathrm f(2)=4$,» + «but one input must never...»), TH-ALG-02-4 («...$=x^2+5x+6$;» + «the two middle terms...»), TH-ALG-02-7 («...give terms in $ab$;» + «with three brackets...») y TH-ALG-02-10 («...$4(2)-7=1$.» + «The results agree. ✓»). Es el mismo patron que ya se reporto en la primera tanda (corte justo tras una coma o un punto y coma), asi que sigue habiendo paquetes sin barrer.",
+   "POSIBLE ERRATA NO CORREGIDA (Trigonometric Functions, TH-TRIG-05-10): el bloque dice «That list is the CAST diagram of the next block» pero en el orden real del bundle el diagrama CAST es TH-TRIG-05-5, cinco bloques mas adelante (el orden es -0, -10, -1, -2, -3, -4, -5...). He cambiado solo la referencia por «that appears later in this lesson»; no he tocado nada mas del bloque. Si lo que estaba mal era el ORDEN y no la frase, deshacedlo y reordenad.",
+   "POSICION ANOMALA NO CORREGIDA: en el bundle de trigonometria TH-TRIG-05-10 aparece en segundo lugar, entre TH-TRIG-05-0 y TH-TRIG-05-1, pese a su numero. Pedagogicamente ahi esta bien (es el circulo unidad y justifica las graficas), pero si algun proceso reordena por id, el bloque se ira al final y la leccion se queda sin su fundamento. Mismo aviso para TH-ALG-02-7 (Simplifying), que es el ultimo bloque pese a llevar el numero 7.",
+   "Contenido que me ha chirriado y NO he tocado: en «Powers and Roots», TH-NUM-02-4 afirma que $\\sqrt{50}$ esta mas cerca de $7$ porque $7.5^2=56.25$; el razonamiento y el numero son correctos, pero el parentesis siguiente sobre raices cubicas es denso y puede confundir a quien va justo. No es un error, asi que lo dejo como esta. En «Percentages», TH-NUM-11-7 usa $\\tfrac{240}{150}\\times100=160$ sin el simbolo de porcentaje en el resultado de la fraccion aunque la frase ya dice «$160\\%$»: correcto, pero es el tipo de detalle que un auditor de formulas puede marcar."
+  ]
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "estado": "ok",
+  "ops": 31,
+  "reemplazos": 30,
+  "inserciones": 1,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "GCSE_MATES_02: 8 lecciones revisadas y 8 tocadas, con 31 ops (30 reescrituras y 1 bloque nuevo). En todas ellas quedan marcas del diagnóstico sin tocar por considerarlas falsos positivos; se detallan abajo una por una.",
+   "ARRANQUE_FRIO descartado en las tres lecciones donde aparece: TH-FND-04-0 abre con la imagen del plano de calles, TH-NUM-04-0 con la pregunta '¿qué es más, tres octavos o el 37%?' y TH-MEN-03-0 con la porción de pizza. Las tres primeras frases son anclajes concretos sin un solo símbolo; la densidad medida (11-14%) viene de la notación que llega después. Retocarlas sólo habría diluido una buena entrada.",
+   "SALTO_SIN_ENLACE descartado en los cierres y en los apartes deliberados: TH-FND-04-10 (checklist final de la lección, formato de consulta), TH-STA-03-16 y los dos TH-HIST (de 01_Pythagoras_Theorem y de 01_Introduction_to_Algebra), los tres auto-rotulados como material no evaluable o histórico. Un enlace de continuidad ahí sería falso: el bloque no continúa el hilo, se sale de él a propósito.",
+   "SALTO_SIN_ENLACE descartado también en TH-TRIG-01-6 (triples pitagóricos) y TH-TRIG-01-9 (Pitágoras en contexto): los dos abren con una frase en prosa que enlaza conceptualmente ('Three whole numbers that satisfy...', 'Many problems hide a right-angled triangle...') y su cohesión léxica baja (0.053) es efecto de ser bloques cortos con vocabulario propio. Lo único que cabría añadir ahí es relleno.",
+   "ENTRADA_SECA descartada en los tres bloques que son procedimiento de consulta colocado justo detrás del bloque que glosa sus símbolos: TH-STA-03-6 y TH-STA-03-13 (métodos numerados para tabla de frecuencias y para media agrupada; $f$, $x$ y los puntos medios quedan definidos en TH-STA-03-5 y TH-STA-03-12) y TH-MEN-03-8, que abre con prosa sobre Core y Extended y mide 27% por los ángulos entre paréntesis. Poner una frase de entrada a una lista de pasos la empeora.",
+   "POSIBLE ERRATA, no corregida: en TH-STA-03-16 (03_Averages_and_Measures_of_Spread) el último porcentaje se escribe '(99.7%)' en texto plano, sin $...$ y sin escapar el signo, mientras que tres líneas antes el mismo número va como $99.7\\%$. No rompe el render, pero es inconsistente dentro del bloque.",
+   "CONTENIDO AÑADIDO que conviene mirar por si se considera fuera de alcance (las dos cosas son correctas y caben en una frase): en TH-MEN-04-7 he añadido que al duplicar el radio de una esfera la superficie se multiplica por 4 y el volumen por 8, que engancha con los factores de escala de la unidad y sirve de comprobación; y en TH-TRIG-01-10 he hecho explícito que el orden de la resta no importa porque ambas diferencias van al cuadrado.",
+   "Tres frases partidas por una línea en blanco (el visor las convierte en dos párrafos sueltos) recompuestas sin cambiar una palabra: TH-NUM-04-1 ('...($\\tfrac{11}4$);' + 'a mixed number...'), TH-STA-03-7 ('...is $2$,' + 'but the data is almost never...') y TH-ALG-03-6 ('...(that of $b$);' + 'if $c<0$...').",
+   "Convenios del paquete respetados: scope en mayúsculas (CORE / ADVANCED), viñetas con el carácter unicode de punto en 04_Coordinates_and_Graphs (el resto del corpus usa '- ') y todo el texto en inglés. No he tocado ningún id, type, scope, concept_ids ni objective_ids existente, ni ninguna fórmula, valor numérico o convenio de signo. El único bloque nuevo (TH-FND-04-5B, type connection, scope CORE) cubre el escalón que faltaba entre plotear puntos sueltos y dibujar la gráfica de una ecuación.",
+   "Las glosas de símbolos nuevas van justo detrás de la fórmula destacada y empiezan por 'Here' en lugar de 'where' porque varias fórmulas del paquete terminan con punto dentro de los $$...$$, y un 'where' en minúscula detrás de un punto se lee mal en pantalla."
+  ]
+ },
+ {
+  "paquete": "GCSE_MATES_03.json",
+  "estado": "ok",
+  "ops": 38,
+  "reemplazos": 38,
+  "inserciones": 0,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "U09_Statistics / 02_Statistical_Charts_and_Diagrams: las marcas SALTO_SIN_ENLACE de TH-STA-02-8 y TH-STA-02-12 no se sostienen. TH-STA-02-8 arranca con \"The sector angles must add to exactly 360\" justo detras del bloque de la tarta, y TH-STA-02-12 arranca con \"Because the leaves are ordered\", que es literalmente el paso 3 del bloque anterior. Sin tocar.",
+   "U09_Statistics / 02_Statistical_Charts_and_Diagrams: TH-HIST (enrichment sobre Playfair y Nightingale) tambien sale marcado. Es un aside historico deliberadamente autonomo y su primera frase ya funciona como apertura; forzarle un enlace con el bloque de eleccion de grafico lo empeoraria. Sin tocar.",
+   "U09_Statistics / 04_Interpreting_and_Comparing_Data: el orden de bloques es 0-5, 9-13 y luego 6-8 (ADVANCED). La marca de TH-STA-04-6 mide su cohesion contra TH-STA-04-13, que es el bloque de consejos de examen que cierra la parte CORE: el salto es un artefacto del reordenado por scope, no un defecto del texto. Mismo caso en TH-PROB-03-6 (08_Probability/03) y TH-COORD-02-5 (03_Coordinate_Geometry/02). Sin tocar por ese motivo.",
+   "Bloques de formato fijo marcados y no tocados: TH-STA-04-12 y TH-STA-04-13 (04_Interpreting), TH-NUM-09-4 (09_Ratio) y TH-STA-05-10 (05_Scatter). Son self_explanation de pregunta/respuesta y cierres de consejo de examen; su primera linea en negrita es el formato, no una entrada seca.",
+   "U01_Number / 12_Money: en TH-NUM-12-7 la frase de la comparacion simple/compuesto venia cortada por una linea en blanco (acababa en \"...=\\$300,\" y seguia en \"and the compound interest...\"), asi que el visor la pintaba como dos parrafos sueltos. Recompuesta sin cambiar una palabra ni una cifra.",
+   "U01_Number / 12_Money: en TH-NUM-12-10 el resaltado [[green:...]] del contraejemplo de 1.1025 abria en un parrafo y cerraba en el siguiente. No es solo estetico: el visor procesa los resaltados por parrafo, asi que probablemente salian las marcas en crudo. Recompuesto en un solo parrafo, texto literal.",
+   "U01_Number / 09_Ratio_and_Proportion: en TH-NUM-09-9 el parentesis \"(inverse: find the total amount of work first)\" estaba separado de su pregunta por una linea en blanco, de modo que el contraste directo/inverso se leia roto. Recompuesto y partido en dos parrafos con una idea cada uno, texto literal.",
+   "U08_Probability / 03_Probability_of_Combined_Events: en TH-PROB-03-10 las dos ramas de \"sin reemplazamiento\" (despues de sacar roja / despues de sacar azul) estaban separadas por una linea en blanco en mitad de la frase. Recompuestas, fracciones intactas.",
+   "U04_Geometry / 02_Constructions_and_Nets: TH-GEO-02-10 sale marcado pero ya empieza con \"For a solid with a curved surface the same idea applies\", que es un enlace explicito. Sin tocar.",
+   "SINTAXIS HEREDADA (no tocada, conviene pasada global): por todo el bundle aparece el espacio fino de LaTeX fuera de modo matematico, del tipo \"$6.4$\\,cm\", \"$5$\\,cm\", \"$6,5,4$\\,cm\" (02_Constructions_and_Nets, TH-GEO-02-1/5/6). Dentro de $...$ seria correcto; en texto plano es probable que el visor pinte \"\\,cm\" literal. Tambien hay comillas tipograficas rizadas en TH-PROB-03-4 y TH-PROB-03-5.",
+   "U03_Coordinate_Geometry / 02_Gradient_of_a_Straight_Line: la marca ENTRADA_SECA de TH-COORD-02-4 no se sostiene; el bloque abre con \"Three errors are common when reading a gradient from a grid:\" y la notacion viene despues, dentro de la lista. Sin tocar.",
+   "U09_Statistics / 05_Scatter_Diagrams_and_Correlation: TH-STA-05-12 (hallar la ecuacion de la recta de mejor ajuste) va DESPUES del bloque de consejos de examen TH-STA-05-11, que funciona como cierre de leccion. El orden cojea, pero reordenar bloques no entra en las ops disponibles, asi que queda como aviso.",
+   "No he encontrado ningun error de contenido, formula, unidad o convenio de signo en las ocho lecciones. Todas las cifras, fracciones y resultados estan reutilizados literalmente del original; el texto nuevo es solo andamiaje y glosa de simbolos."
+  ]
+ },
+ {
+  "paquete": "GCSE_MATES_04.json",
+  "estado": "ok",
+  "ops": 17,
+  "reemplazos": 16,
+  "inserciones": 1,
+  "errores": [],
+  "avisos_validacion": [
+   "gcse_mates__U02_Algebra_and_Graphs.json/07_Constructing_and_Solving_Linear_Equations.json#TH-ALG-07-3: 4 numeros del original no aparecen",
+   "gcse_mates__U02_Algebra_and_Graphs.json/07_Constructing_and_Solving_Linear_Equations.json#TH-ALG-07-5: 4 numeros del original no aparecen"
+  ],
+  "avisos_agente": [
+   "03_Equations_of_Straight-Line_Graphs / TH-COORD-03-0: la marca ARRANQUE_FRIO no se sostiene. El detalle dice \"la leccion abre al 10% de notacion\", y ese 10% es justo lo deseable: el bloque abre con la imagen del mensaje de texto, sin simbolos. No se ha tocado.",
+   "18_Sketching_Curves / TH-ALG18-2: SALTO_SIN_ENLACE no se sostiene. Su primera frase ya reutiliza INTERCEPTS, que es la palabra clave de la lista del bloque anterior. No se ha tocado.",
+   "18_Sketching_Curves / TH-ALG18-7: SALTO_SIN_ENLACE marcado sobre el original. No se ha reescrito el bloque: el escalon que faltaba era el anuncio de las tres familias Extended, y eso lo cubre el bloque nuevo TH-ALG18-5B (que menciona ya reciprocas, exponenciales y asintotas).",
+   "15_Using_a_Calculator_Efficiently / TH-NUM-15-7: ENTRADA_SECA no se sostiene. El bloque abre con una frase entera en palabras (\"After every calculator answer do a QUICK ESTIMATE with rounded values\"); la notacion que levanta el porcentaje es la estimacion resuelta, que es justo lo que hay que ver. No se ha tocado.",
+   "03_Ordering_and_the_Four_Operations / TH-NUM-03-7: ENTRADA_SECA no se sostiene. Es una lista deliberada de fallos tipicos de BIDMAS, y cada linea necesita su ejemplo numerico para significar algo. No se ha tocado.",
+   "03_Ordering_and_the_Four_Operations / TH-NUM-03-9: el bloque de autoevaluacion (self_explanation, pregunta en negrita y respuesta en cita) tiene formato fijo y funciona. No se ha tocado.",
+   "18_Sketching_Curves / TH-ALG18-6: posible descuido de contenido, NO corregido. El primer parrafo escribe la cubica como $y=ax^3+bx^2+cx$ (sin termino constante) y el segundo habla del corte en $(0,d)$ \"for $y=ax^3+bx^2+cx+d$\". Los dos enunciados son correctos por separado, pero la forma general de la cubica deberia llevar el $+d$ desde el principio.",
+   "15_Using_a_Calculator_Efficiently / TH-NUM-15-6: la tabla usa $\\$4.80$ con el dolar escapado. Es correcto y el visor lo protege; cuidado con los contadores de $ que no descuentan \\$, que lo marcan como desbalanceado (en este paquete es el unico caso).",
+   "07_Constructing_and_Solving_Linear_Equations / TH-ALG-07-4: el SALTO_SIN_ENLACE marcado aqui es en realidad la frontera CORE -> ADVANCED del array de bloques (viene detras de TH-ALG-07-9, \"Exam command words\"). No se ha puesto ninguna frase de relleno: el enlace que se ha anadido retoma el paso 1 del metodo de la balanza, que es de lo que trata el bloque.",
+   "07_Constructing_and_Solving_Linear_Equations / TH-ALG-07-3: el bloque remite a \"see *Sign care when clearing fractions (Extended)* below\" y ese bloque esta mas abajo en el array, detras de los CORE. La referencia funciona; se deja como esta.",
+   "07_Constructing_and_Solving_Linear_Equations / TH-ALG-07-3 y TH-ALG-07-5: los pasos iban como prosa corrida con marcas \"(1) (2) (3) (4)\" dentro del parrafo y ahora van como lista numerada \"1. 2. 3. 4.\", que es el estilo del resto del curso. Un contador de numeros fuera de $...$ dira que faltan el 1, 2, 3 y 4 del original: estan, pero ahora como marcador de lista (el visor los sustituye por su propia numeracion).",
+   "Frases partidas por una linea en blanco recompuestas sin cambiar ni una palabra: TH-ALG-07-1, TH-ALG-07-7, TH-COORD-03-5 y TH-ALG18-3 (esta ademas tenia la cita del syllabus repartida en dos parrafos y un salto de linea simple dentro de \"stop at step 4\", que el visor convertia en un <br> a mitad de frase)."
+  ]
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "estado": "ok",
+  "ops": 4,
+  "reemplazos": 4,
+  "inserciones": 0,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "FALSO POSITIVO: ARRANQUE_FRIO en TH-P02-02-1. El bloque abre con 'Imagine two cubes made of the same plastic material...', que es exactamente el anclaje concreto que pide la escalera; el 25% de notacion que mide el auditor es la aritmetica del propio ejemplo ($2^3=8$, $16\\div8=2.0$). No tocado.",
+   "FALSO POSITIVO: SALTO_SIN_ENLACE en TH-AUTOTEST de 02_Measuring_density.json. Es el bloque de autotest, de formato fijo (pregunta en negrita + respuesta en cita), y esta bien como esta. No tocado.",
+   "MARCA DEBIL, intervencion minima: ENTRADA_SECA en TH-MOTION-03-3. Es un worked_rule que lee datos de la tabla y la figura del bloque anterior, asi que arrancar con numeros no es un defecto en si; se ha anadido solo una linea de encuadre que dice que se van a leer tres tramos y que preguntas hacerle a cada uno, sin tocar ninguna de las lecturas.",
+   "ENTRADA_SECA en TH-P02-02-2: la marca se sostiene (tres palabras y la formula), pero conviene registrar que la glosa de simbolos y unidades ya estaba perfectamente puesta justo debajo de $\\rho=m/V$; lo unico que se ha anadido es el puente desde los dos cubos del bloque anterior.",
+   "Inconsistencia de estilo no tocada: en TH-P02-02-5 y en las keywords de 02_Measuring_density.json las unidades se escriben en texto plano ('cm3', 'g/cm3' con exponente unicode), mientras el resto de la leccion usa $\\mathrm{cm^3}$ y $\\mathrm{g/cm^3}$ en matematicas. No afecta al renderizado, pero se ve distinto.",
+   "TH-P02-02-3 tiene tiene_figura: true y su texto no se refiere a la figura. No se ha inventado ninguna referencia.",
+   "En 03_Distancetime_graphs_as_stories_of_motion.json no se ha insertado ningun bloque nuevo: la escalera intuicion -> formalizacion -> lectura -> avisos -> autotest ya estaba completa y solo le faltaban las dos costuras arregladas."
+  ]
+ },
+ {
+  "paquete": "SEL_FISICA_01.json",
+  "estado": "ok",
+  "ops": 19,
+  "reemplazos": 18,
+  "inserciones": 1,
+  "errores": [],
+  "avisos_validacion": [
+   "selectividad_fisica__campo_gravitatorio.json/06_Potencial_gravitatorio_y_superficies_equipotenciales.json#TH-06-3: faltan 1 formulas del original (p.ej. -\\dfrac{d}{dr}\\!\\left(-\\dfrac{GM}{r}\\right)=\\dfrac) [el original tenia los $ mal emparejados: la comparacion no es fiable]"
+  ],
+  "avisos_agente": [
+   "13_El_espectro_electromagnético_completo.json / TH-EM16-2: la marca PARRAFO_LARGO (766 caracteres) corresponde a la tabla del mapa del espectro, que es un párrafo único por la sintaxis del visor. Falso positivo: partirla la destruiría. No se ha tocado.",
+   "13_El_espectro_electromagnético_completo.json / TH-EM16-3: las marcas MURO y ENTRADA_SECA no se sostienen. El bloque es un procedimiento resuelto paso a paso que abre con un enunciado concreto («Calcula la frecuencia y la energía de un fotón de luz verde»), y la densidad de notación es la propia de ese formato. Solo se ha añadido de dónde sale el 1240 del atajo.",
+   "02_El_índice_de_refracción_y_la_ley_de_Snell.json / TH-AUTOTEST: la marca SALTO_SIN_ENLACE es un falso positivo. Es un bloque de autoevaluación de formato fijo, y enlazar su primera frase con el bloque anterior lo empeoraría. Intacto.",
+   "02_El_índice_de_refracción_y_la_ley_de_Snell.json / TH-02-0, TH-02-4, TH-02-5, TH-02-9: las marcas ENTRADA_SECA y ARRANQUE_FRIO de estos cuatro bloques no se sostienen. Los cuatro abren con una frase de prosa sin notación («La lección anterior terminó con dos velocidades medidas y una división», «De la refracción de ondas ya se conoce esta igualdad», «Despejando el ángulo de refracción de la ley de Snell queda», «En esta lección se ha despejado el ángulo de refracción muchas veces»); el porcentaje alto viene de la fórmula que llega justo después. Intactos.",
+   "02_El_índice_de_refracción_y_la_ley_de_Snell.json / TH-02-5: la marca FORMULA_SIN_GLOSA tampoco se sostiene: $\\mathrm{sen}\\,\\hat r=(n_1/n_2)\\mathrm{sen}\\,\\hat\\imath$ es el despeje de la ley de Snell, cuyos símbolos se acaban de glosar literalmente en el bloque inmediatamente anterior («donde $n_1$ es el índice del primer medio, el del rayo incidente, y $n_2$...»). Intacto.",
+   "05_La_energía_de_una_desintegración_masas_atómicas.json: de las cinco marcas, cuatro son falsos positivos y no se han tocado. TH-05-2 abre con «Un átomo neutro de $^A_Z\\mathrm{X}$ tiene un núcleo y $Z$ electrones alrededor», que es prosa llana; TH-05-3 y TH-05-5 abren explicando en palabras lo que van a hacer; y las tres fórmulas de TH-05-3 son pasos de un desarrollo cuyos símbolos quedan definidos en el propio texto. Solo se ha enlazado TH-05-1.",
+   "05_Dualidad_onda-corpúsculo_Compton_y_de_Broglie.json / TH-05-2: la marca FORMULA_SIN_GLOSA señala $p = m\\,v = h/\\lambda$, que el bloque muestra precisamente como ejemplo de lo que NO hay que escribir. Glosarla sería contraproducente. Intacto.",
+   "05_Dualidad_onda-corpúsculo_Compton_y_de_Broglie.json / TH-05-6: la marca SALTO_SIN_ENLACE no se sostiene. El bloque abre con «Una hipótesis de simetría, por elegante que sea, no es física hasta que alguien la pone a prueba», que enlaza conceptualmente con la hipótesis de de Broglie del bloque anterior aunque no repita vocabulario. Intacto.",
+   "05_Dualidad_onda-corpúsculo_Compton_y_de_Broglie.json / TH-05-4: la marca ENTRADA_SECA no se sostiene; abre con «Este es el punto culminante del hilo que recorre toda la unidad. Conviene escribir las dos expresiones una debajo de la otra». Intacto.",
+   "09_Satélites_II_energía_tipos_de_órbita_escape_y_cambio.json: de las cuatro marcas SALTO_SIN_ENLACE, tres son falsos positivos y no se han tocado. TH-09-3 abre con «...a esta $E_m$ (negativa)», que es un enlace explícito; TH-09-7 abre planteando un caso concreto (llevar un satélite de $r_i$ a $r_f$) y recoge $E_m$ en su segundo párrafo; TH-09-9 abre con «El criterio que acabas de aprender». Las tres marcas ENTRADA_SECA de esta lección tampoco se sostienen: los tres bloques abren con prosa.",
+   "03_El_concepto_de_campo_Intensidad_del_campo_gravitatorio.json / TH-03-3: la marca FORMULA_SIN_GLOSA (2 fórmulas) no se sostiene. El bloque ya trae un apartado «Símbolo por símbolo» para $\\vec g$, deduce las unidades a continuación, y $\\vec F = m\\vec g$ viene glosada en prosa inmediatamente después. Intacto.",
+   "06_Potencial_gravitatorio_y_superficies_equipotenciales.json / TH-06-3: el párrafo original decía «saltos iguales de potencial ——por ejemplo, cada $10^{7}$...» con dos guiones largos seguidos. Se ha dejado uno. Es el único cambio de puntuación de todo el parche.",
+   "POSIBLE INCOHERENCIA DE CONTENIDO, NO CORREGIDA. 13_El_espectro_electromagnético_completo.json: TH-EM16-1 declara $c = 2{,}998\\times10^8$ m/s, mientras TH-EM16-3 calcula con $3\\times10^8$ y el resumen de la lección también da $3\\times10^8$. A tres cifras significativas no cambia ningún resultado, pero conviene unificar el valor declarado.",
+   "POSIBLE INCOHERENCIA DE CONTENIDO, NO CORREGIDA. 13_El_espectro_electromagnético_completo.json: la tabla de TH-EM16-2 sitúa las ondas de radio en $\\lambda > 1$ mm y TH-EM16-4 las encabeza con $\\lambda > 1$ m. El propio bloque advierte de que los límites son convencionales, pero los dos bloques se contradicen a la vista del alumno.",
+   "OBSERVACIÓN DE MONTAJE, NO MODIFICADA. 04_El_átomo_de_Bohr_cuantitativo_niveles_Rydberg_y_series.json: el bloque TH-04-2 (scope ADVANCED), que contiene la deducción de $r_n$ y de $E_n$, aparece en último lugar en theory_blocks, mientras TH-04-3 y TH-04-4 lo necesitan para que sus primeras frases tengan referente. No se ha reordenado nada: se ha insertado un bloque puente (TH-04-1B) con los dos resultados, su glosa de símbolos y un reenvío explícito al bloque final. Si el orden de TH-04-2 es intencionado, el parche es coherente; si fuera un error de montaje, conviene revisarlo aparte.",
+   "No se han tocado los bloques self_explanation / TH-AUTOTEST de ninguna lección, ni las tablas de consulta (índices y velocidades, mapa del espectro, velocidades de escape, series espectrales, contraste $g$ frente a $V$), ni ningún valor numérico, fórmula o convenio de signo."
+  ]
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "estado": "ok",
+  "ops": 28,
+  "reemplazos": 28,
+  "inserciones": 0,
+  "errores": [],
+  "avisos_validacion": [
+   "selectividad_fisica__ondas.json/12_Armónicos_cuerdas_tubos_y_el_timbre.json#TH-12-3: faltan 1 formulas del original (p.ej. f=5f_1$»esimposible,porquesuproductodaría$\\dfrac{5) [el original tenia los $ mal emparejados: la comparacion no es fiable]"
+  ],
+  "avisos_agente": [
+   "TH-02-3 (02_El_efecto_fotoeléctrico): la marca PARRAFO_LARGO de 958 caracteres corresponde a la TABLA de los cuatro hechos experimentales, no a un muro de prosa. Partirla rompería la comparación fila a fila (H1-H4 frente a la predicción clásica), que es su razón de ser. No la toco a propósito.",
+   "TH-AUTOTEST (02_El_efecto_fotoeléctrico, 10_Combinar_lentes y 03_Dilatación_del_tiempo) y TH-06-9 (06b_La_nueva_mecánica_cuántica): las marcas SALTO_SIN_ENLACE sobre bloques de autocomprobación son falsos positivos. Tienen formato fijo («Tápate las respuestas...»), repasan la lección entera y no deben enlazar con el bloque inmediatamente anterior.",
+   "TH-10-7 (10_Combinar_lentes): SALTO_SIN_ENLACE es un artefacto del orden de los bloques: TH-10-7 va detrás de TH-AUTOTEST, de modo que el «bloque anterior» con el que se mide la cohesión es el autotest. Su primera frase sí enlaza, y con toda la óptica geométrica. No lo toco.",
+   "TH-10-7 (10_Combinar_lentes): FORMULA_SIN_GLOSA sobre las aproximaciones paraxiales no se sostiene: el párrafo inmediatamente anterior ya dice que los ángulos son pequeños y que se miden en radianes, y añadir una glosa de $\\theta$ sería repetirlo. No lo toco.",
+   "TH-03-5 (03_Dilatación_del_tiempo): FORMULA_SIN_GLOSA sobre la deducción de Pitágoras es falso positivo. $L$, $v$, $c$, $\\Delta t$ y $\\Delta t_0$ quedan definidos en la prosa de las líneas inmediatamente anteriores a cada fórmula («Sea $L$ la altura del laboratorio...», «de catetos $L$ y $v\\,\\Delta t/2$»). No lo toco.",
+   "TH-05-0 (05_La_dinámica_del_mas): ARRANQUE_FRIO al 17 % no se sostiene. El bloque abre con una pregunta en palabras («la pregunta era cómo se mueve... a partir de aquí la pregunta es por qué»), la notación es el recuerdo literal de la lección anterior y el anclaje concreto (masa, muelle, mesa sin rozamiento) llega tres párrafos después, dentro del mismo bloque. Añadir otro anclaje delante sería duplicarlo. No lo toco.",
+   "TH-F04-0 (F04_Notación_científica): ENTRADA_SECA al 26 % es un falso positivo del contador: lo que ocupa los primeros 220 caracteres es la masa del electrón escrita con sus treinta ceros, que es precisamente el anclaje concreto sin notación que el bloque necesita. Su SALTO_SIN_ENLACE mide la cohesión contra TH-ANTES, un bloque de bienvenida de formato fijo. No toco ninguna de las dos.",
+   "TH-02-6 y TH-02-8 (02_El_efecto_fotoeléctrico): sus marcas SALTO_SIN_ENLACE son falsos positivos. TH-02-6 abre con «Con la luz convertida en fotones...», que es literalmente el vocabulario del bloque anterior, y TH-02-8 recoge la promesa que TH-02-7 hace en su primera línea («Antes de escribir la ecuación conviene una unidad práctica»). En estos dos bloques solo he recompuesto frases partidas.",
+   "POSIBLE ERRATA DE SINTAXIS, NO CORREGIDA EN CUANTO AL CONTENIDO: en el paquete original, TH-12-3 (12_Armónicos) escribía «junto a $$f=5f_1$»» y «$\\dfrac{5}{3}v$$ en lugar de $v$», con dólares dobles desemparejados a los dos lados de una frase cortada en tres párrafos. He recompuesto la frase y dejado los delimitadores en línea ($...$), sin tocar ni una palabra ni la fórmula. Lo mismo en TH-02-8 (ejemplo del láser de 633 nm) y en TH-10-8 (ecuación del constructor dentro de un párrafo de cita): en los tres casos el $$ estaba a mitad de frase, donde no puede ir.",
+   "TH-05-2 (05_La_dinámica_del_mas): el original contiene la secuencia literal \\n\\n (barra invertida y ene, no un salto de línea) entre «...otras constantes.» y «**Muelle vertical.**». Se habría visto escrita tal cual en el visor. La he convertido en separación real de párrafos; no he cambiado ninguna palabra.",
+   "No he insertado ningún bloque nuevo en ninguna lección de este paquete. Tras revisar los ocho temarios no he encontrado un escalón entero que falte entre dos bloques: lo que fallaba eran entradas, glosas, enlaces y frases partidas. Preferí no inflar el número de bloques.",
+   "Nota de contenido que NO he corregido: en TH-02-7 (02_El_efecto_fotoeléctrico) el atajo se da como $E(\\mathrm{eV})\\approx 1240/\\lambda(\\mathrm{nm})$ y el propio texto avisa de que con $h=6{,}63\\cdot10^{-34}$ sale 1243; el valor habitual del atajo es 1240 con $h=6{,}626\\cdot10^{-34}$. El texto ya explica la discrepancia, así que lo dejo como está, pero conviene que alguien lo confirme.",
+   "Nota de contenido que NO he corregido: en TH-07-4 (07_La_fuerza_de_Lorentz) el resultado intermedio $\\vec v\\times\\vec B=(0,\\,-1{,}0,\\,0)\\cdot10^{5}$ lleva unidades V/m. Es dimensionalmente correcto (m/s por T da V/m), pero puede desconcertar en un paso que el alumno lee como puramente vectorial. No lo toco por ser un convenio del original."
+  ]
+ },
+ {
+  "paquete": "SEL_FISICA_03.json",
+  "estado": "ok",
+  "ops": 22,
+  "reemplazos": 22,
+  "inserciones": 0,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "selectividad_fisica__nuclear.json / 06_La_ley_de_desintegración_periodo_y_vida_media.json #TH-AUTOTEST: marcado SALTO_SIN_ENLACE. No lo toco: es el bloque de autotest de formato fijo (pregunta, respuesta en cita, cierre), cuya primera frase es deliberadamente una instrucción al alumno y no un enlace con la teoría anterior. Añadirle una transición lo empeoraría.",
+   "selectividad_fisica__nuclear.json / 07_Aplicaciones_de_la_ley_actividad_datación_y_series.json #TH-07-7: marcado SALTO_SIN_ENLACE. Mismo caso: es el autotest de la lección («Dos preguntas antes de seguir»), con formato fijo de pregunta y respuesta. Lo dejo intacto.",
+   "selectividad_fisica__optica.json / 05_El_prisma_y_la_lámina_de_caras_paralelas.json #TH-05-3: marcado ENTRADA_SECA al 35 %. Falso positivo: el bloque abre con una invitación en prosa («Prueba el caso más sencillo posible: el rayo entra perpendicular a la primera cara»), que es exactamente un anclaje concreto; la notación del segundo párrafo es la cuenta que resuelve ese caso. No lo toco.",
+   "selectividad_fisica__ondas.json / 08_Huygens_reflexión_y_refracción.json #TH-08-4: marcado SALTO_SIN_ENLACE. Falso positivo: su primera frase enlaza explícitamente con el bloque anterior («la onda reflejada se diferencia de la incidente en algo más que la dirección», frente al «lo único que cambia es hacia dónde va» de TH-08-3). El enlace está, solo que es conceptual.",
+   "selectividad_fisica__ondas.json / 08_Huygens_reflexión_y_refracción.json #TH-08-9: la marca FORMULA_SIN_GLOSA apuntaba a $BC=v_1t$, $AE=v_2t$, que sí está glosada en la frase anterior; lo que pasa es que $BC$ y $AE$ son símbolos de dos letras y el detector no los reconoce. Como de todos modos había que recomponer dos frases partidas en ese bloque, he puesto una glosa explícita de los dos caminos detrás de la fórmula y otra de los ángulos y las velocidades detrás del resultado final. No cambia nada del contenido.",
+   "selectividad_fisica__nuclear.json / 06_La_ley_de_desintegración_periodo_y_vida_media.json #TH-06-8: bloque NO marcado en el diagnóstico, pero lo he tocado. Dos motivos: entraba sin ninguna frase de encuadre (el alumno abre el bloque y lo primero que lee es «1 · $\\lambda$ no cambia»), y su cohesión con TH-06-7 estaba al límite (0,061), de modo que al reescribir TH-06-7 se habría quedado por debajo. La frase añadida recoge el método del bloque anterior y anuncia los tres avisos del título.",
+   "selectividad_fisica__optica.json / 07_Imagen_real_y_virtual_dónde_se_cortan_los_rayos.json #TH-07-2: marcado PARRAFO_LARGO (865 caracteres). Falso positivo: el párrafo es una tabla de cuatro preguntas y respuestas, deliberadamente de consulta. Partirla rompería la tabla y no se puede acortar sin perder contenido. Queda como está.",
+   "Dos frases partidas por una línea en blanco con la negrita abierta en un párrafo y cerrada en el siguiente (el visor las rompe en dos y deja los asteriscos a la vista): ondas/08 #TH-08-5 (definición de refracción) y #TH-08-9 (el camino $AE=v_2t$), y óptica/07 #TH-07-1 (quinta hipótesis). Recompuestas sin cambiar ni una palabra; en la hipótesis 5 se han unido en una sola línea para que siga siendo un elemento de lista.",
+   "Tres frases terminaban en una fórmula destacada $$...$$ seguida de un párrafo que solo contenía un punto: cuantica/03 #TH-03-7 (dos veces) y nuclear/07 #TH-07-0 (una). Las he recompuesto pasando esa fórmula a línea ($...$) dentro de la propia frase, con el texto y la fórmula literalmente iguales; desaparece así el párrafo huérfano con el punto.",
+   "No he insertado ningún bloque nuevo en ninguna de las siete lecciones: las cinco etapas de la escalera están presentes en todas ellas y lo que faltaba eran enlaces, glosas y acabados. Añadir bloques habría sido rellenar.",
+   "Posible errata de contenido, NO corregida: selectividad_fisica__optica.json / 05_El_prisma_y_la_lámina_de_caras_paralelas.json usa dos valores distintos del ángulo límite del vidrio sin decir que son vidrios distintos: «unos $40^\\circ$» en #TH-05-3 y #TH-05-10, y «ronda los $42^\\circ$» en #TH-05-9. Los dos son plausibles (dependen de $n$), pero en la misma lección descolocan.",
+   "Observación de estilo, no tocada: en varias citas destacadas se usa «> ###» o «> ##» (título interno dentro de una cita): óptica/07 #TH-07-2 y #TH-07-5. Se renderiza, pero no es una combinación que el briefing recoja; lo dejo como estaba por no alterar el aspecto de bloques que no me correspondía tocar."
+  ]
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_01.json",
+  "estado": "ok",
+  "ops": 25,
+  "reemplazos": 24,
+  "inserciones": 1,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "TH-04-5 (Estimación puntual, «Lo que SÍ y lo que NO significa el nivel de confianza»): el texto escribe 95\\,\\% fuera de modo matemático, tres veces. Sin los $...$ el visor muestra literalmente la barra invertida y la coma. No lo he tocado porque el bloque no necesitaba nada pedagógicamente y esto es un arreglo de sintaxis, no de andamiaje: queda señalado para la pasada de fix_sintaxis.",
+   "TH-MU06-2 (Intervalo para una proporción, «Comparación con el intervalo para la media»): marcado como ENTRADA_SECA, pero el bloque abre con una frase llana («Conviene tener las dos fórmulas una junto a otra…») y lo que dispara la marca son las dos viñetas de comparación, que son justamente el contenido del bloque. Falso positivo: no lo he tocado.",
+   "TH-MU06-4 (Intervalo para una proporción, «Tamaño de muestra sin estimación previa»): marcado como FORMULA_SIN_GLOSA. Los símbolos $z_{1-\\alpha/2}$ y $E$ se glosan en el bloque inmediatamente anterior, al que sí he añadido esa glosa. Repetirla a dos párrafos de distancia no mejora nada: no lo he tocado.",
+   "TH-AUTOTEST de las ocho lecciones: cinco vienen marcados como SALTO_SIN_ENLACE o ENTRADA_SECA. Son bloques de formato fijo (pregunta en negrita, respuesta en cita) que cierran la lección y que por diseño no encadenan con el bloque anterior. No he tocado ninguno.",
+   "TH-ME02-3 (Regresión, «Fiabilidad de la predicción y extrapolación»), TH-03-4 y TH-03-5 (Proporción muestral): marcados como SALTO_SIN_ENLACE. Los tres enlazan de verdad: el primero recoge la palabra «predicción» del paso 5 del bloque anterior, y los otros dos abren con «Como con $\\bar x$ y $\\mu$» y con «Con la distribución de $\\bar X$ y la de $\\hat p$ ya establecidas». No he añadido frases de enlace vacías.",
+   "Inconsistencia de metadatos, no de contenido: en la lección de regresión, TH-ME02-1 usa type \"formalization\" (grafía inglesa) y TH-ME02-2 usa \"procedure\", mientras el resto del paquete usa \"formalisation\" y \"worked_rule\". No he tocado ningún type existente.",
+   "Contenido que me ha chirriado y NO he corregido: la condición de validez de la aproximación normal se escribe con el parámetro en la lección 03 ($np\\ge5$, $n(1-p)\\ge5$) y con el estimador en la lección 06 ($n\\hat p\\ge5$, $n(1-\\hat p)\\ge5$). Las dos versiones son defendibles, pero el alumno ve dos condiciones distintas y la lección 06 las presenta como «la misma condición de la lección 3».",
+   "TH-04-2 (Estimación puntual, «Qué hace bueno a un estimador»): el propio bloque advierte al final de que llamar «eficiencia» a $n/\\sigma^2$ no es la definición general. La advertencia ya estaba y la he conservado tal cual; solo he recompuesto la frase que estaba partida en dos párrafos.",
+   "TH-PL01-3 (Inecuaciones, «Un atajo: mirar los signos»): 1346 caracteres, y su párrafo final («Del dibujo a la inecuación») mete tres pasos numerados dentro de un párrafo de prosa en lugar de una lista. Queda por debajo del umbral de párrafo largo y el contenido es correcto, así que no lo he tocado; sería la siguiente mejora de esa lección si hay otra pasada.",
+   "Las ocho lecciones del paquete llevan al menos un cambio, pero en siete de ellas son retoques de entrada, glosa de símbolos o recomposición de frases partidas. El único bloque nuevo es TH-MD01-3B (derivadas): es el único sitio donde faltaba un escalón entero, entre «el límite sale» y «el límite puede no existir»."
+  ]
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_02.json",
+  "estado": "ok",
+  "ops": 28,
+  "reemplazos": 27,
+  "inserciones": 1,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "SEL_MAT_CCSS_02 / mat_sistemas 04 #TH-MS04-2: la marca FORMULA_SIN_GLOSA es casi un falso positivo, porque $A$, $X$ y $B$ se glosan en el bloque anterior; aun así se ha añadido una glosa breve que dice qué es $I$ y recuerda las tres matrices, que es lo que de verdad faltaba.",
+   "SEL_MAT_CCSS_02 / mat_limites 01 #TH-ML01-1: única reescritura de texto original del paquete. La viñeta remitía a «el bloque siguiente» para la definición con $\\varepsilon$ y $\\delta$, pero ese bloque (TH-ML01-2, entornos) está colocado al final como EXTENSION, de modo que el bloque siguiente real es TH-ML01-3 (sustitución directa). Se ha cambiado solo ese puntero por «en el bloque de ampliación, al final de la lección». Ni una palabra más del original se ha tocado.",
+   "SEL_MAT_CCSS_02 / mat_limites 01 #TH-ML01-3B: posible imprecisión de contenido, NO corregida. Dice que si el numerador no se anula (caso $k/0$) «el límite no es finito»; en rigor puede ser $+\\infty$, $-\\infty$ o no existir, según el signo por cada lado. El texto lo deriva a la lección de límites infinitos, así que se deja tal cual.",
+   "Marcas SALTO_SIN_ENLACE sobre bloques TH-AUTOTEST (mat_limites 01) y ENTRADA_SECA sobre TH-AUTOTEST (mat_derivadas 04) dejadas intactas: son bloques de formato fijo (pregunta en negrita y respuesta en cita) y cualquier frase de enlace los estropearía.",
+   "SEL_MAT_CCSS_02 / mat_matrices 02 #TH-MM02-3: marca SALTO_SIN_ENLACE no sostenida. El bloque ya abre enlazando de verdad («Como la suma de matrices se reduce a sumar números casilla por casilla, hereda las propiedades...»), reutilizando el vocabulario del bloque anterior. No se ha añadido ninguna frase de enlace; solo se ha partido en dos la tabla de ocho propiedades, que pasaba de 750 caracteres.",
+   "SEL_MAT_CCSS_02 / mat_representacion 06 #TH-06-2 y mat_derivadas 04 #TH-MD04-3: las marcas ENTRADA_SECA vienen de que los primeros 220 caracteres incluyen la cabecera de una tabla de consulta (comportamiento en el infinito; derivadas elementales). Las tablas se han dejado exactamente como estaban; solo se ha puesto delante una frase que enlaza y motiva.",
+   "SEL_MAT_CCSS_02 / mat_representacion 06 #TH-06-1: la enumeración «(1) ... (5)» se ha convertido en lista numerada del visor, con el texto de cada apartado literal. El motivo es que (3) y (4) estaban separados por una línea en blanco y el visor los mostraba como dos párrafos sueltos, con la frase cortada.",
+   "SEL_MAT_CCSS_02 / mat_matrices 04 #TH-MM04-3: la lista de seis pasos (1296 caracteres) se ha repartido en dos listas con viñetas que llevan la etiqueta «Paso N» dentro del texto. Es deliberado: el visor construye cada lista numerada como una lista HTML sin atributo start, así que una segunda lista numerada volvería a empezar en 1 y los pasos 5 y 6 se verían como 1 y 2.",
+   "SEL_MAT_CCSS_02: ninguna lección del paquete se ha quedado sin tocar, pero las intervenciones son de entrada y de respiro; no se ha añadido ni quitado ningún resultado, fórmula, valor numérico ni convenio, y los párrafos originales siguen íntegros salvo el puntero de TH-ML01-1 ya citado."
+  ]
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_03.json",
+  "estado": "ok",
+  "ops": 24,
+  "reemplazos": 23,
+  "inserciones": 1,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "12_Teorema_del_Valor_Medio.json / TH-AUTOTEST: usa la sigla «TVM» con el significado de «tasa de variación media» («porque entonces la TVM vale cero», «$f'(c)$ igual a la TVM del intervalo»), mientras que el resto de la lección y el propio título usan TVM = teorema del valor medio. Colisión de siglas confusa, pero el bloque es de formato fijo y no es un error de contenido: no se ha tocado.",
+   "12_Teorema_del_Valor_Medio.json / TH-MD12-3: la marca ENTRADA_SECA no se sostiene (la primera frase es prosa, «Una aplicación potente del TVM es acotar…»). Solo se ha añadido el enlace con el procedimiento anterior y la glosa de $m$, $M$, que esa sí faltaba.",
+   "06_El_teorema_del_valor_medio_integral.json / TH-08-2: lista numerada de 4 pasos de 452 caracteres; entra bien y no se ha tocado.",
+   "CF04_Combinatoria_basica.json / TH-CF04-3: la marca ENTRADA_SECA (29%) se debe a la fórmula destacada que cae dentro de los primeros 220 caracteres, no a la primera frase, que es prosa. Se ha añadido el enlace con las variaciones y la glosa, no una entrada postiza.",
+   "CF04_Combinatoria_basica.json / TH-AUTOTEST y CF01_Ecuaciones_y_sistemas_2x2.json / TH-AUTOTEST y 05_El_teorema_de_Rouché-Frobenius.json / TH-AUTOTEST: marcas ENTRADA_SECA en bloques de autotest, de formato fijo (pregunta en negrita + respuesta en cita). Falsos positivos: no tocados.",
+   "CF01_Ecuaciones_y_sistemas_2x2.json / TH-CF01-3 y 01_Qué_es_una_matriz…json / TH-MM01-2: el contenido usa $\\begin{cases}$ y $\\begin{pmatrix}$ dentro de $...$ y $$...$$. No figuran en la lista de sintaxis admitida del briefing, aunque MathJax los renderiza sin problema y son uso establecido en todo el paquete. No se han tocado ni se han introducido nuevos.",
+   "07_Matrices_como_modelo…json / TH-MM07-1: el párrafo de entrada a las viñetas dice «Tres lecturas que conviene fijar:» y a continuación hay CUATRO viñetas (filas/columnas, unicidad grafo-matriz, diagonal y bucles, suma de filas y columnas). Posible errata de recuento; no se ha corregido el texto original.",
+   "07_Matrices_como_modelo…json / TH-MM07-3: la marca PARRAFO_LARGO (1143 caracteres) es real pero el párrafo es una lista numerada de 6 pasos, y no se puede partir: el visor (index.html, línea 558) genera `<ol>` sin atributo `start`, de modo que una segunda mitad que empezara en «4.» se renumeraría desde 1 y los pasos quedarían mal. El lector ya recibe seis ítems separados, así que se ha dejado intacto. Mismo criterio aplicable a cualquier otra lista numerada larga del paquete.",
+   "01_Qué_es_una_matriz_dimensión_igualdad_y_tipos.json / TH-MM01-3: la marca PARRAFO_LARGO (782 caracteres) corresponde a la tabla de tipos de matriz (6 filas con ejemplos en LaTeX). Partirla exigiría duplicar la cabecera y rompería la comparación visual: se deja como está.",
+   "01_Qué_es_una_matriz_dimensión_igualdad_y_tipos.json / TH-MM01-5: la marca SALTO_SIN_ENLACE no se sostiene; el bloque abre con «Ordenar datos en una tabla es útil; ordenarlos en una matriz es el primer paso de algo más grande», que recoge el hilo tabla/matriz de la apertura de la lección. No tocado.",
+   "05_El_teorema_de_Rouché-Frobenius.json: la matriz ampliada aparece con tres notaciones distintas en la misma lección: $A^{*}$ en TH-MS05-0, $(A\\mid B)$ en TH-MS05-1 a TH-MS05-4 y $M^{*}$ en TH-AUTOTEST. No se ha cambiado ninguna (es convenio de notación); en TH-MS05-1 se ha añadido una glosa que dice explícitamente que las tres nombran lo mismo.",
+   "05_El_teorema_de_Rouché-Frobenius.json / TH-MS05-5: la marca SALTO_SIN_ENLACE era débil (el bloque es un cierre temático). Se ha añadido un enlace con contenido real —que ni en el caso homogéneo el teorema da la solución— en vez de una frase de transición vacía.",
+   "03_Asíntotas…json / TH-03-0 y TH-03-4, y 05_El_teorema_de_Rouché-Frobenius.json / TH-MS05-2: tenían frases y enumeraciones cortadas por una línea en blanco, que el visor convierte en párrafos sueltos («…? (vertical);» + «¿se estabiliza…»). Recompuestas sin cambiar ni una palabra."
+  ]
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "estado": "ok",
+  "ops": 30,
+  "reemplazos": 30,
+  "inserciones": 0,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "Trigonométricas (TH-10-0): escribe $T=\\tfrac{2\\pi}{k}$ y $T=\\tfrac{\\pi}{k}$ sin valor absoluto, mientras TH-10-1 y TH-10-3 escriben $T=2\\pi/|k|$. Con $k<0$ la versión sin valor absoluto daría un periodo negativo. Posible errata de contenido: NO la he corregido.",
+   "Trigonométricas: alternan las grafías «periodo» (TH-10-0, TH-10-1, TH-10-2, TH-AUTOTEST) y «período» (TH-10-3, TH-10-5, TH-10-6). Las dos son correctas en español, así que no he unificado nada para no reescribir texto original; si se quiere homogeneizar, es una decisión de estilo del curso.",
+   "TH-AUTOTEST aparece marcado (ENTRADA_SECA y/o SALTO_SIN_ENLACE) en trigonométricas, ángulos y Bayes. No he tocado ninguno: formato fijo de autotest, el enlace con el bloque anterior es la propia pregunta y el texto está bien escrito.",
+   "Ángulos (TH-MG01-1, TH-MG01-2, TH-MG01-3): las tres marcas de ENTRADA_SECA no se sostienen. Los tres bloques abren con prosa («El ángulo entre dos rectas…», «El ángulo entre una recta…», «El ángulo entre dos planos…») y presentan los vectores antes de la fórmula destacada; el porcentaje de notación viene de la fórmula, no de la entrada. Sin cambios.",
+   "Ángulos (TH-MG01-5): SALTO_SIN_ENLACE no se sostiene. El bloque abre con «Ninguna de las tres fórmulas se puede aplicar directamente si antes no se tiene…», que es precisamente el enlace con los tres bloques de fórmula anteriores. Sin cambios.",
+   "Derivada en un punto (TH-MD01-2 y TH-MD01-2B): ENTRADA_SECA y SALTO_SIN_ENLACE descartados. TH-MD01-2 abre nombrando la TVM del bloque anterior, y TH-MD01-2B abre con «también se llama», que remite al $f'(a)$ recién definido. Añadir ahí una frase de enlace solo habría repetido lo que ya dicen. Sin cambios.",
+   "Límites laterales: el último párrafo de TH-ML02-2 y los dos últimos de TH-ML02-3 dicen casi lo mismo (funciones definidas solo a un lado del punto, con el ejemplo $f(x)=\\sqrt{x}$ en $a=0$). No he borrado nada, pero es contenido duplicado y sería candidato a consolidación editorial, con criterio de contenido y no pedagógico.",
+   "Bayes: los campos summary, objectives y keywords de esa lección van sin acentos («por que», «diagnostico», «Fenomeno») y la definición de «Paradoja del falso positivo» dice «si está es rara» donde debería decir «si esta es rara». Quedan fuera del alcance de las ops de bloque; no los he tocado.",
+   "Bayes: TH-MP06-0 y TH-MP06-1 tienen objective_ids a null, mientras los demás bloques del paquete los llevan poblados. Es un campo que no puedo tocar; lo dejo anotado.",
+   "Distancias (TH-MG05-1): el texto escribe la distancia como $|PQ|$ y el autotest de la misma lección como $|\\overrightarrow{PQ}|$. Inconsistencia de notación menor, no corregida.",
+   "Idea de límite (TH-ML01-3B): el párrafo de los dos casos mide 725 caracteres, justo por debajo del límite de 750. No lo he partido porque es una lista de dos ítems que contrapone la forma $k/0$ con la forma $0/0$, y separarlos rompería la comparación; queda avisado como párrafo al borde.",
+   "Bloques no listados en las ops (entre otros TH-MG05-2, TH-ML02-3, TH-ML02-4, TH-ML02-5, TH-MD01-0, TH-MV01-0, TH-MV01-5, TH-ML01-3, TH-ML01-4, TH-ML01-5): se quedan como estaban porque abren con prosa, enlazan de verdad con el bloque anterior y definen sus símbolos en el propio texto. Tocarlos habría sido rellenar."
+  ]
+ },
+ {
+  "paquete": "SEL_MAT_II_02.json",
+  "estado": "ok",
+  "ops": 24,
+  "reemplazos": 24,
+  "inserciones": 0,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "TH-ML06-0 (continuidad, ARRANQUE_FRIO al 11%): falso positivo. El bloque abre con «Sin levantar el lápiz» y usa $f(x)=\\tfrac{x^{2}-1}{x-1}$ como contraejemplo concreto para justificar que hace falta algo comprobable; es un anclaje, no notación fría. Sin tocar.",
+   "TH-ML06-2 (continuidad, ENTRADA_SECA al 27%): la notación venía de la lista numerada de pasos, no de la entrada, que ya era texto llano. Solo se le ha añadido la frase de enlace con las tres condiciones del bloque anterior; la lista se ha dejado intacta.",
+   "TH-MD05-0 (regla de la cadena, ARRANQUE_FRIO al 14%): falso positivo. Abre con «metiendo una función dentro de otra» y $\\operatorname{sen}(x^2)$ como caso concreto; es exactamente el anclaje que pide la escalera. Sin tocar.",
+   "TH-MD05-1B (regla de la cadena, ENTRADA_SECA al 35%): es deliberadamente una tabla de consulta de derivadas compuestas, y su primera frase ya enlaza con la regla del bloque anterior. La notación es el contenido del bloque. Sin tocar.",
+   "TH-MD05-SEL: el párrafo de 764 caracteres se ha partido en dos listas con una frase de bisagra en medio; la segunda lista conserva los números 4 y 5 del original. Si el visor renumera las listas que no empiezan en 1, esos dos puntos se verán como 1 y 2, lo que no rompe el texto pero conviene saberlo.",
+   "TH-MV03-2 (producto escalar): había una frase cortada por una línea en blanco («...el módulo de $u$;» / «por eso codifica...»). Se ha recompuesto sin cambiar ninguna palabra y se ha separado aparte el procedimiento para hallar el ángulo.",
+   "TH-MN04-1 (v.a. continuas): el enunciado numera las dos condiciones como «(1)» y «(2)» dentro del texto corrido. No se ha convertido en lista para no alterar la frase original; solo se ha separado la fórmula de la probabilidad en su propio párrafo con su glosa.",
+   "TH-MR07-1B (haces de planos): su campo type es «procedure», que no está en la lista de tipos permitidos del briefing. No se ha tocado (es un bloque existente), pero conviene revisar si el visor lo renderiza bien.",
+   "TH-AUTOTEST de la lección de haces de planos (SALTO_SIN_ENLACE, cohesión 0.056): falso positivo por formato. Es un bloque de autoevaluación con estructura fija pregunta/respuesta y su contenido sí retoma el haz y el vector director. Sin tocar.",
+   "TH-MV06-0b (coordenadas, ENTRADA_SECA al 30%): la entrada es la definición formal de sistema de referencia, pero el bloque de intuición inmediatamente anterior ya la anuncia con palabras («un sistema de referencia con origen y tres ejes»). El peldaño existe y está en su sitio; añadir otra entrada solo repetiría. Sin tocar.",
+   "TH-MN01-4 (v.a. discreta, FORMULA_SIN_GLOSA): falso positivo. La frase inmediatamente anterior a la fórmula ya dice «si $a$ y $b$ son constantes», y el párrafo siguiente explica el papel de cada una. Sin tocar.",
+   "TH-MD06-1 (derivabilidad, ENTRADA_SECA al 28%): la entrada es el enunciado del teorema, y el bloque de intuición anterior ya lo anuncia con palabras y explica por qué importa el orden. Se ha recompuesto únicamente la frase de la demostración intuitiva, que estaba partida en dos párrafos a media frase; la entrada se deja como está.",
+   "TH-MD06-4 (derivabilidad): el párrafo de 864 caracteres se ha partido dejando los tres pasos en la lista y la justificación del atajo en un párrafo aparte. Como ese párrafo queda ahora después del paso 3, su arranque «Este atajo funciona» pasa a ser «El atajo del paso 2 funciona»: es el único cambio de palabras del parche, y es puramente de enlace.",
+   "POSIBLE INCOHERENCIA DE CONTENIDO (no corregida): en la lección de derivabilidad, TH-MD06-0 y TH-MD06-3 dan como tercer motivo de no derivabilidad la **oscilación**, mientras que la respuesta 3 de TH-AUTOTEST dice «punto de retroceso o cúspide». Son tres motivos distintos según el bloque; habría que unificarlo en origen.",
+   "POSIBLE REDUNDANCIA (no corregida): en la lección de v.a. discreta, TH-MN01-3 y TH-MN01-4 enuncian las mismas dos fórmulas de transformación lineal, $E(aX+b)=aE(X)+b$ y $Var(aX+b)=a^2Var(X)$, con explicaciones casi idénticas. No se ha borrado nada, pero el alumno lee lo mismo dos veces en dos bloques seguidos.",
+   "POSIBLE ERRATA DE REFERENCIA (no corregida): TH-MD06-4 (derivabilidad) remite a «WE-MD06-4» en medio del texto; es un identificador interno de ejercicio y queda visible para el alumno."
+  ]
+ },
+ {
+  "paquete": "SEL_MAT_II_03.json",
+  "estado": "ok",
+  "ops": 18,
+  "reemplazos": 18,
+  "inserciones": 0,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "01_El_determinante_de_orden_2_y_de_orden_3_regla_de_Sarrus.json: no se toca nada. Las cuatro marcas ENTRADA_SECA (TH-MD01-1 a TH-MD01-4) son densidad de notacion, no entradas secas: TH-MD01-1 abre con prosa antes de la matriz, TH-MD01-2 abre con 'La formula parece arbitraria. No lo es: mide un area', TH-MD01-3 encadena con el volumen anunciado al final del bloque anterior y TH-MD01-4 es una lista numerada de trampas cuyo titulo ya la anuncia. La leccion sube bien tal como esta.",
+   "06_El_rango_de_una_matriz_por_Gauss.json / TH-MM06-0: ENTRADA_SECA no se sostiene. El bloque abre con 'Considerese esta tabla de tres filas:' y la matriz es el ancla concreta de la que sale toda la leccion; anadir prosa delante solo alejaria el ejemplo.",
+   "02_Paralelismo_y_perpendicularidad_en_el_espacio.json / TH-MG02-6: SALTO_SIN_ENLACE no se sostiene. El bloque abre con 'Ademas de clasificar posiciones...', que es exactamente el enlace con lo anterior; el indice de cohesion baja porque cambia de tarea (construir en vez de clasificar), no porque falte el hilo.",
+   "01_Qué_es_una_matriz_dimensión_igualdad_y_tipos.json: TH-MM01-5 y TH-AUTOTEST marcados SALTO_SIN_ENLACE sin motivo. TH-MM01-5 abre con 'Ordenar datos en una tabla es util; ordenarlos en una matriz...', que recoge el ancla de la leccion, y el autotest tiene formato fijo. TH-MM01-4 (ENTRADA_SECA) es una lista de confusiones anunciada por su propio titulo.",
+   "09_El_teorema_fundamental_del_cálculo_y_la_regla_de_Barrow.json / TH-09-2: ENTRADA_SECA no se sostiene; el bloque abre con 'Como consecuencia directa del teorema fundamental...', que es el enlace explicito con el bloque anterior.",
+   "09_El_teorema_fundamental_del_cálculo_y_la_regla_de_Barrow.json / TH-09-3: FORMULA_SIN_GLOSA es falso positivo. La formula destacada no es un resultado con simbolos que glosar, es el final de un calculo de limite (L'Hopital) cuyos elementos se han ido nombrando en el propio parrafo.",
+   "Parrafos originales de mas de 750 caracteres que se dejan intactos porque son tablas de consulta y partirlas romperia su funcion: 01_Qué_es_una_matriz... / TH-MM01-3 (tabla de tipos, 762 caracteres; sus filas van en orden de encaje triangular > diagonal > escalar > unidad y separarlas deshace esa progresion).",
+   "06_El_rango_de_una_matriz_por_Gauss.json / TH-MM06-1: el parrafo que empieza por '- **Cota superior:**' es una unica linea que empieza por guion, y el visor solo convierte en lista los parrafos con dos o mas lineas: ahi el guion se vera literal. Mismo patron, sin tocar, en ese bloque. No lo he modificado porque arreglarlo exige fusionar parrafos alrededor de una formula destacada.",
+   "Las listas numeradas que he partido (TH-MM06-3 y TH-MM02-4) se han convertido a vinetas con el numero de paso dentro del texto ('- **Paso 3. ...**'). Es deliberado: el visor renumera cada <ol> desde 1, asi que un segundo parrafo que empezara por '4.' se veria como '1.'. El contenido de cada paso queda literal.",
+   "No se ha corregido ningun contenido. No he encontrado erratas numericas ni de unidades en las ocho lecciones; los convenios de signo (integral con signo, orientacion del determinante, inversion de limites) son coherentes entre bloques y con los resumenes."
+  ]
+ },
+ {
+  "paquete": "SEL_MAT_II_04.json",
+  "estado": "ok",
+  "ops": 17,
+  "reemplazos": 17,
+  "inserciones": 0,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "FALSO POSITIVO (no tocado): MF06_Probabilidad.json, TH-MF06-3 marcado SALTO_SIN_ENLACE. Es el bloque de ampliación y su primera línea es el marcador fijo «— Con Laplace y el árbol resuelves lo esencial. Lo que sigue amplía. —»; además enlaza conceptualmente con el árbol en la segunda frase. Meterle una frase de transición rompería el marcador.",
+   "FALSO POSITIVO (no tocado): los bloques TH-AUTOTEST marcados SALTO_SIN_ENLACE en MF06_Probabilidad.json y en 02_Dependencia_e_independencia_lineal.json. Tienen formato fijo de autotest (pregunta en negrita + respuesta en cita) y están correctos; el enlace con el bloque anterior es por definición una ruptura buscada.",
+   "FALSO POSITIVO PARCIAL: 04_El_producto_vectorial..., TH-MV04-3 marcado ENTRADA_SECA al 35%. El bloque ya abría con prosa; el porcentaje lo provoca la fórmula destacada que viene justo después. Solo se le ha añadido una frase de anclaje y la glosa de símbolos que faltaba, sin reescribir el cuerpo.",
+   "FALSO POSITIVO PARCIAL: 07_Representar_funciones_racionales.json, TH-07-1 marcado ENTRADA_SECA al 62%. El cuerpo es deliberadamente un formulario de consulta (cuatro casos de grados), así que la lista se ha dejado intacta palabra por palabra y solo se ha añadido la entrada que la enlaza con el atajo anunciado en TH-07-0.",
+   "POSIBLE REDUNDANCIA DE CONTENIDO (no tocada): 06_Aproximación_de_la_binomial_por_la_normal.json. TH-MN06-2 («La corrección de continuidad») y TH-MN06-3 («La corrección por continuidad: cuándo y por qué») explican lo mismo y repiten las cinco traducciones, una en fórmulas y otra en tabla. No se ha borrado nada; solo se ha añadido en TH-MN06-3 una frase que avisa de que es el porqué de la regla ya enunciada, para que el alumno no crea que se ha perdido. Decidir si se fusionan es cosa de contenido, no de redacción.",
+   "POSIBLE ERRATA DE NOTACIÓN (no corregida): 06_Aproximación_de_la_binomial_por_la_normal.json, TH-MN06-3, primer párrafo: usa $Y\\sim N(np,\\sqrt{npq})$ con una $q$ que no se define en ninguna parte de la lección (el resto del material escribe siempre $1-p$). Conviene unificar.",
+   "POSIBLE INCOHERENCIA DE UMBRAL (no corregida): 06_Aproximación_de_la_binomial_por_la_normal.json. TH-MN06-1 y los objetivos piden $np\\geq5$ y $n(1-p)\\geq5$, mientras el TH-AUTOTEST dice «ambos mayores que 5». Con $np=5$ exacto, las dos formulaciones dan respuestas distintas.",
+   "TÍTULO INCOHERENTE CON EL CUERPO (no corregible con las ops permitidas): 05_La_distribución_normal_y_la_tipificación.json, TH-MN05-2 se titula «Las tres reglas prácticas con la tabla» pero el cuerpo enuncia cinco, y así se ha mantenido (la lista nueva tiene los cinco casos originales). Haría falta cambiar el título a «Las cinco reglas prácticas con la tabla».",
+   "CONVENIO DE SCOPE DESIGUAL EN EL PAQUETE (no tocado): los bloques de ampliación usan tres etiquetas distintas según la lección: ADVANCED en TH-MF06-3 y AMPLIATION en TH-MN05-4, mientras todo lo demás es CORE. No se han creado bloques nuevos, así que no he tenido que elegir ninguna.",
+   "NO TOCADOS por no mejorar nada: TH-MV04-0, TH-MV04-4, TH-MF06-0, TH-MN05-0, TH-MN05-1, TH-MN05-3, TH-07-0, TH-07-4, TH-MV02-0, TH-MV02-2, TH-MV02-4 y los cinco TH-AUTOTEST. Entran con prosa, enlazan con lo anterior y ningún párrafo llega a 750 caracteres (el más largo del paquete es el de rangos de TH-MV02-2, con 630).",
+   "FRASES PARTIDAS RECOMPUESTAS sin cambiar ni una palabra (el visor las mostraba como dos párrafos sueltos): TH-MV04-2, el ejemplo de los puntos alineados («...$\\vec{AC}=2\\vec{AB}$),» + «se obtiene...»), y TH-07-2, la explicación de las paridades («...«par con par da par»,» + ««impar con impar da par»...»)."
+  ]
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "estado": "ok",
+  "ops": 25,
+  "reemplazos": 24,
+  "inserciones": 1,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "SEL_QUIMICA_01 / 16_Producto_de_solubilidad: la marca ENTRADA_SECA y SALTO_SIN_ENLACE sobre TH-AUTOTEST no se sostiene: es un bloque de autoevaluación con formato fijo (pregunta en negrita + respuesta en cita) y su primera línea es forzosamente una pregunta con notación. Sin tocar.",
+   "SEL_QUIMICA_01 / 16_Producto_de_solubilidad: la marca SALTO_SIN_ENLACE sobre TH-Q05-16-6 es un falso positivo: el bloque abre con «Una vez obtenida la solubilidad molar $s$ (mol/L)», que es exactamente lo que el bloque anterior pide calcular en su última frase. El enlace existe aunque el solape de vocabulario sea bajo.",
+   "SEL_QUIMICA_01 / 16_Producto_de_solubilidad / TH-Q05-16-2: el párrafo original terminaba con la frase suelta «Sin el sólido, porque, como en cualquier equilibrio heterogéneo, su concentración (una constante física) no se incluye.», que colgaba de la fórmula destacada y el visor dejaba como fragmento. La he recompuesto como «En la expresión no aparece el sólido, porque, ...»: solo cambian las cuatro primeras palabras del fragmento, el resto es literal.",
+   "SEL_QUIMICA_01 / 16_Producto_de_solubilidad / TH-Q05-16-2 tiene tiene_figura: true y el texto nunca menciona la figura. No he añadido referencia porque no sé qué representa.",
+   "SEL_QUIMICA_01 / 08_Notación_de_pilas: la marca ARRANQUE_FRIO sobre TH-Q07-08-1 no se sostiene: la lección abre con «Describir una pila con palabras completas ocupa tres líneas y deja dudas sobre qué electrodo es cuál», que es lenguaje llano; el 21% de notación lo aporta el ejemplo del final de la frase. Sin tocar.",
+   "SEL_QUIMICA_01 / 08_Notación_de_pilas / TH-Q07-08-1: los párrafos 1 y 2 repiten casi literalmente lo que ya dice el párrafo 0 («Describir una pila con palabras completas...»), probablemente por un arreglo anterior. No lo he fusionado porque tendría que borrar texto existente; queda avisado.",
+   "SEL_QUIMICA_01 / 13_Cadena_completa: la marca PARRAFO_LARGO sobre TH-Q03-13-6 (889 caracteres) es la tabla panorámica de los cuatro tipos de sólido. No la he partido: es deliberadamente una tabla de consulta y el visor exige que todas las líneas del párrafo (cabecera, separador y filas) vayan juntas; partirla obligaría a duplicar la cabecera y destruiría el «en una sola vista» que es el objetivo del bloque.",
+   "SEL_QUIMICA_01 / 13_Cadena_completa: las listas largas se han repartido en varios párrafos manteniendo cada viñeta intacta y sin reordenarlas; una viñeta (la de «Metálico» en TH-Q03-13-3, 728 caracteres) queda sola en su párrafo porque partirla por dentro rompería la lista.",
+   "SEL_QUIMICA_01 / 10_Constante_Kc: la marca SALTO_SIN_ENLACE sobre TH-Q05-10-5 no la he atendido. Es el bloque de cierre «Errores habituales sobre Kc», de formato fijo (dos viñetas de error + corrección); cualquier frase de enlace añadida ahí sería de relleno y el enlace real es temático: los dos errores que lista son exactamente los dos puntos tratados en los bloques de exponentes y de unidades.",
+   "SEL_QUIMICA_01 / F01_Formulación: la marca ARRANQUE_FRIO sobre TH-QF01-0 es un falso positivo claro: la lección abre con un alumno escribiendo CaOH en lugar de Ca(OH)2, que es justo el anclaje concreto que pide la escalera. El 10% de notación son las dos fórmulas del ejemplo.",
+   "SEL_QUIMICA_01 / F01_Formulación: las marcas SALTO_SIN_ENLACE sobre TH-QF01-USE y TH-AUTOTEST no se sostienen. El primero es un bloque de conexión titulado «¿Dónde se usa esto más adelante?» que se enlaza por su propio título y abre diciendo que formular es la condición de entrada de todo el curso; el segundo es la autoevaluación de formato fijo. Sin tocar.",
+   "SEL_QUIMICA_01 / 07_Potenciales_estándar: la marca SALTO_SIN_ENLACE sobre TH-AUTOTEST no se sostiene (bloque de autoevaluación de formato fijo). Sin tocar.",
+   "SEL_QUIMICA_01 / 07_Potenciales_estándar / TH-Q07-07-7: el párrafo de «Predicciones con la escala» tenía la línea de título y las tres viñetas en el mismo párrafo, y el visor solo pinta lista si TODAS las líneas del párrafo empiezan por «- »; tal cual se habría renderizado con los guiones a palo seco. He separado el título de la lista en dos párrafos, sin cambiar ni una palabra.",
+   "SEL_QUIMICA_01 / 19_Equilibrios_heterogéneos: la marca ENTRADA_SECA sobre TH-AUTOTEST no se sostiene: su primera línea es la pregunta «escribe Kc para CaCO3(s) ⇌ CaO(s) + CO2(g)», y la ecuación es inevitable en el enunciado. Sin tocar.",
+   "SEL_QUIMICA_01 / 19_Equilibrios_heterogéneos / TH-Q05-19-2 tiene tiene_figura: true y el texto no menciona la figura; no he añadido referencia porque no sé qué representa.",
+   "SEL_QUIMICA_01: en todo el paquete los bloques existentes usan scope \"CORE\" en mayúsculas y llevan concept_ids, objective_ids y tiene_figura; el único bloque nuevo (TH-Q05-16-4B) replica ese convenio."
+  ]
+ },
+ {
+  "paquete": "SEL_QUIMICA_02.json",
+  "estado": "ok",
+  "ops": 14,
+  "reemplazos": 13,
+  "inserciones": 1,
+  "errores": [],
+  "avisos_validacion": [],
+  "avisos_agente": [
+   "lección 08 (Arrhenius), TH-AUTOTEST: usa $R=8{,}31$ mientras el resto de la lección y los prerrequisitos usan $8{,}314$ J·mol⁻¹·K⁻¹. Posible inconsistencia de redondeo; no la he tocado.",
+   "lección 08 (Arrhenius), TH-Q05-08-1: «dos reacciones con energías de activación parecidas pueden diferir en órdenes de magnitud» se lee como que energías Ea semejantes dan velocidades muy distintas; probablemente quiere decir «moderadamente distintas». Lo he dejado literal.",
+   "lección 02 (redox), TH-Q07-02-7 y TH-Q07-02-8: marcas ENTRADA_SECA que no se sostienen. Los dos bloques abren con una frase de prosa limpia; el 30% de notación viene de las ecuaciones químicas del medio del cuerpo (HCl+NaOH, Cl$_2$+H$_2$O), que a este nivel son vocabulario, no notación. No tocados.",
+   "lección 01 (enlace), TH-AUTOTEST: marca SALTO_SIN_ENLACE no sostenida. Es el autotest de formato fijo y su cohesión baja es normal (pregunta-respuesta sobre toda la lección). No tocado.",
+   "lección 01 (enlace), TH-Q03-01-2: el párrafo de 896 caracteres era una lista deliberada de tres ítems. Lo he partido en tres párrafos con la misma etiqueta en negrita, palabra por palabra, quitando solo el guion de lista, para que ninguno pase de 750 sin perder la estructura de tres casos.",
+   "lección 01 (enlace), TH-Q03-01-3: en la glosa de $|\\Delta EN|$ he nombrado la escala de Pauling, que el bloque no nombraba, para poder decir que la magnitud es adimensional. Si el curso usa otra tabla de electronegatividades, cámbiese esa mención.",
+   "lección 01 (enlace), TH-Q03-01-3: el HF ($|\\Delta EN|=1{,}78$) queda dentro del tramo que el propio bloque llama «predominantemente iónico» y a la vez se clasifica como covalente muy polar. El texto lo explica como caso límite, así que no es errata, pero es el punto donde el alumno se va a pelear con el umbral.",
+   "lección 01 (enlace), TH-Q03-01-1: 2240 caracteres en 11 párrafos, ninguno por encima de 322. Es largo pero sube bien escalón a escalón; no lo he tocado.",
+   "lección 06 (pilas), TH-Q07-06-1: la marca ARRANQUE_FRIO (14%) es flojísima, porque la «notación» son fórmulas químicas (Zn, Cu$^{2+}$). He añadido delante un párrafo de anclaje sin notación y he dejado intacto el experimento original.",
+   "lección 06 (pilas): he insertado un bloque nuevo (TH-Q07-06-5B) porque el objetivo LO-Q07-06-4 (masas consumidas o depositadas en cada electrodo) no tenía ningún bloque que lo desarrollara. Es solo el procedimiento, sin datos numéricos inventados.",
+   "lección 06 (pilas), TH-Q07-06-3: el párrafo «En la pila con puente salino, los iones de la sal inerte solo compensan la carga…» adelanta lo que el bloque TH-Q07-06-5 desarrolla entero. No es un error y el bloque no estaba marcado, así que lo he dejado."
+  ]
+ }
+]

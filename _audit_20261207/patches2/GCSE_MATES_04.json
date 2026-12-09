@@ -1,0 +1,145 @@
+{
+ "paquete": "GCSE_MATES_04",
+ "patches": [
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "07_Constructing_and_Solving_Linear_Equations.json",
+   "diagnostico_propio": "El contenido y el orden son buenos, pero las dos recetas de la leccion (los cuatro pasos de la balanza y los cuatro de la construccion) van escritas como prosa corrida con \"(1) (2) (3) (4)\" dentro del parrafo, asi que el alumno no ve los pasos como pasos. Ademas dos bloques Extended arrancan en notacion pelada y traen una frase cortada por una linea en blanco (TH-ALG-07-1 y TH-ALG-07-7).",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-07-1",
+     "body": "Describing a balance starts in words, so the first skill of the lesson is turning each phrase of the problem into algebra. Choose a letter for the unknown quantity (stating what it stands for), then translate each phrase: '$2$ more than $n$' is $n+2$; '$5$ less than $2p$' is $2p-5$; 'the sum of $x$ and $y$, times $6$' is $6(x+y)$; 'an even number' is $2n$; 'an odd number' is $2n+1$.\n\nAn **expression** has no equals sign ($3n+2$). An **equation** states two expressions are equal and can be solved ($3n+2=11$). A **formula** connects two or more variables in a general rule (e.g. $C=4+2.5h$)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-07-3",
+     "body": "With the letter defined and the brackets in the right place, the equation itself can be solved. Every linear equation, however it is dressed up, gives way to the same four steps:\n\n1. Expand brackets and clear fractions (multiply EVERY term by the LCM of the denominators).\n2. Collect the $x$-terms on one side and the numbers on the other; keep the $x$-coefficient positive if possible.\n3. Divide by the coefficient of $x$.\n4. Check by substituting into the original equation.\n\nA linear equation has the unknown only to the first power; building it up from $x$ (e.g. $x\\to3x\\to3x+4$) and then undoing each step in reverse order (subtract $4$, divide by $3$) solves $3x+4=10$ to give $x=2$.\n\nClearing a single denominator, as in $\\tfrac x3+2=7$, is Core; an equation with two or more numerical denominators is Extended only (0580 E2.5.3) — see *Sign care when clearing fractions (Extended)* below."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-07-5",
+     "body": "Those four steps solve an equation that is already written down. A word problem hands you no equation at all, so the work starts one step earlier:\n\n1. Read the problem and decide what is unknown; write 'let $x=\\ldots$' with units.\n2. Express every other quantity in terms of $x$.\n3. Find the fact that gives two equal quantities (a total, a perimeter, an angle sum) and write the equation.\n4. Solve, then **answer the question asked** (often not the bare value of $x$ itself) and check it makes sense."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-07-4",
+     "body": "**Extended only (0580 E2.5.3).** Equations with two or more numerical denominators are examined on the Extended papers. Step 1 of the balance method said to clear fractions by multiplying every term by the LCM of the denominators; that multiplication is where signs are most often lost.\n\nWhen clearing fractions, the multiplying number must multiply EVERYTHING inside each numerator, and a minus sign in front of a fraction changes the signs of ALL terms in that numerator: $-\\tfrac{x-1}3\\times6=-2(x-1)=$[[green:$-2x+2$]], not [[red:$-2x-2$]]."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-07-7",
+     "body": "Some problems never name a single unknown; they describe a run of numbers instead, such as three consecutive integers that add up to $48$, or two consecutive even numbers with a given product. The way in is always the same: give a letter to the first number of the run, then build every other number of the run from it.\n\nConsecutive integers: $n,\\ n+1,\\ n+2,\\ldots$ (each $1$ more than the last). Consecutive even integers: $2n,\\ 2n+2,\\ 2n+4,\\ldots$; consecutive odd integers: $2n+1,\\ 2n+3,\\ldots$ (each $2$ more than the last, since skipping every other integer preserves parity).\n\nIn each of those lists $n$ stands for any whole number, with no units attached, so one line of algebra covers the whole family at once: choose $n$ and the rest of the run follows.\n\nThe product of two consecutive even integers: $2n(2n+2)=4n^2+4n=4n(n+1)$. Written in that factorised form the product is visibly a multiple of $4$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-07-8",
+     "body": "Runs of consecutive integers are one family of Extended problems that look harder than they are; equal-area problems are another, and they collapse just as neatly.\n\nSetting two quadratic expressions (such as two rectangle areas, each a product of two linear expressions in $x$) equal to each other produces an equation with an $x^2$ term on BOTH sides, which cancels, leaving an ordinary LINEAR equation.\n\nThis is why these 'Extended' problems, despite looking harder, are solved with exactly the same balance method as any other linear equation — the only new skill is expanding two brackets correctly first."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "18_Sketching_Curves.json",
+   "diagnostico_propio": "La leccion esta bien construida hasta la parabola y luego desfila por cuatro familias nuevas sin ningun escalon entre ellas: el bloque de completar el cuadrado abre con dos formulas seguidas y los de cubicas, reciprocas y exponenciales llegan sin anunciar que se leen igual que la parabola. Ademas TH-ALG18-3 tiene la cita del syllabus partida en dos parrafos y un salto de linea en medio de \"stop at step 4\".",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG18-3",
+     "body": "The graph of $y=ax^2+bx+c$ is a PARABOLA. Read the equation in this order:\n\n1. SHAPE: $a>0$ gives a U-shape (smiling); $a<0$ gives a cap (frowning).\n2. $y$-INTERCEPT: put $x=0$: the curve crosses the $y$-axis at $(0,c)$.\n3. ROOTS: put $y=0$ and solve, usually by factorising. Roots are the $x$-intercepts. If there are none, the curve does not touch the $x$-axis.\n4. SYMMETRY: the axis of symmetry is the vertical line halfway between the roots, $x=\\tfrac{x_1+x_2}2$.\n5. TURNING POINT: lies on the axis of symmetry (find its $y$-value by substitution, or by completing the square).\n\nThe basic shapes $y=x^2$ (U), $y=-x^2$ (cap), $y=x^3$ (rising S) and $y=-x^3$ (falling S) are worth memorising: changing the coefficient only stretches, flips or moves them.\n\nWHAT CORE NEEDS: the Core syllabus (C2.11) asks you to recognise, sketch and interpret LINEAR and QUADRATIC graphs only, and for those, \"knowledge of symmetry and roots is required. Knowledge of turning points is not required\".\n\nSo Core students can stop at step 4. Step 5, completing the square, and the cubic, reciprocal and exponential curves later in this lesson all belong to Extended (E2.11), where turning points, asymptotes and completing the square ARE required."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG18-5",
+     "body": "The quadratic routine stopped one step short. It placed the shape, the intercepts and the axis of symmetry, but it reached the turning point only through the roots, and a parabola that never meets the horizontal axis has no roots to work from. Rewriting the equation so that the unknown appears inside one squared bracket and nowhere else puts the turning point on display.\n\nCOMPLETING THE SQUARE rewrites $x^2+bx+c$ as $(x+p)^2+q$, using $x^2+bx+c=\\left(x+\\tfrac b2\\right)^2+c-\\tfrac{b^2}4$. Since the smallest value of $(x+p)^2$ is $0$ (at $x=-p$), the graph of $y=(x+p)^2+q$ has its MINIMUM at $(-p,q)$.\n\nIn that rewriting $b$ and $c$ are the coefficients of the original quadratic, while $p$ and $q$ are the two numbers the rewriting produces: $-p$ is the $x$-coordinate of the turning point and $q$ is its $y$-coordinate, both plain numbers read straight off the completed square.\n\nFor $y=-(x+p)^2+q$, the turning point is a MAXIMUM at $(-p,q)$. For $y=a(x+p)^2+q$, the turning point is still $(-p,q)$, a minimum if $a>0$ and a maximum if $a<0$.\n\nCheck a completed-square result by expanding it back out and confirming it matches the original expression."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-ALG18-5",
+     "block": {
+      "id": "TH-ALG18-5B",
+      "type": "connection",
+      "scope": "ADVANCED",
+      "title": "Three more families, read in the same order",
+      "body": "Completing the square finishes the parabola. The three families that close the lesson, cubic, reciprocal and exponential, are not a new set of rules to memorise: each one is read in exactly the order used for the quadratic. Recognise the characteristic shape from the FORM of the equation first, then let the numbers decide where that shape sits on the axes.\n\nWhat is new is the last item on the list of things a sketch must show: the ASYMPTOTE, a line the curve approaches as it runs out towards the edge of the diagram without ever settling on it. Cubics have none, so their sketches live on roots and turning points; reciprocal and exponential curves do have them, and the equation of each asymptote is part of the answer."
+     }
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "03_Ordering_and_the_Four_Operations.json",
+   "diagnostico_propio": "Es una leccion de dos mitades (numeros con signo y BIDMAS) bien escritas cada una pero sin bisagra: BIDMAS entra en frio en TH-NUM-03-6 y los decimales a mano en TH-NUM-03-8 todavia mas. Y la regla de los signos se enuncia sin la intuicion que la sostiene, que es la de girar la direccion del movimiento.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-03-4",
+     "body": "Adding and subtracting were movements along the number line. Multiplying is repeated movement, and a negative multiplier REVERSES the direction of that movement; reversing twice leaves you facing the way you started. That is the whole content of the sign rule.\n\nMultiplying or dividing: SAME signs give a positive answer; DIFFERENT signs give a negative answer.\n\n$$(+)(+)=+,\\qquad(-)(-)=+,\\qquad(+)(-)=-,\\qquad(-)(+)=-.$$\n\nEach bracketed sign there stands for the SIGN of a factor, not for a particular number. The same rule holds for division. With several factors, count the negatives: an EVEN number of negative factors gives $+$; an ODD number gives $-$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-03-6",
+     "body": "Directed numbers are now settled: the number line says where a number sits and which way each operation moves. The rest of the lesson is about the CONVENTION promised at the start, which is not about which operations to do but about which one to do first.\n\nTo give every expression a single value, calculations are done in a fixed order, remembered as **BIDMAS**: **B**rackets (and fraction bars), **I**ndices (powers, roots), **D**ivision and **M**ultiplication (equal priority, left to right), **A**ddition and **S**ubtraction (equal priority, left to right).\n\nA fraction bar acts as a bracket around the top AND the bottom; a root sign acts as a bracket around what is inside it."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-03-8",
+     "body": "BIDMAS fixes the order in which the operations happen; the three routines below are how each operation is actually carried out by hand once the numbers have decimal points in them.\n\n- **Add or subtract:** line up the decimal points and fill gaps with zeros.\n- **Multiply:** ignore the decimal points, multiply the whole numbers, then give the answer the same TOTAL number of decimal places as the two numbers together.\n- **Divide:** multiply both numbers by the same power of $10$ so that the divisor becomes a whole number."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "15_Using_a_Calculator_Efficiently.json",
+   "diagnostico_propio": "El hilo (planificar, teclear, leer la pantalla) esta en el primer bloque y luego no se vuelve a usar: precision, parentesis y fracciones entran como temas sueltos. Y el bloque titulado \"Three precision slips\" es un unico parrafo con los tres fallos pegados, cuando los demas caveat de este curso van en lista.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-15-1",
+     "body": "Deciding what to calculate is the first of those steps; carrying the full value through while you key it in is the second, and that is where accuracy is usually thrown away.\n\nThe calculator stores about $10$ to $12$ significant figures. Every time you copy a ROUNDED number back into the calculator you lose accuracy, and the error can grow as the calculation continues.\n\nUse the **answer memory** (the Ans key) or a **store** key to carry a full value forward, and round only the **final** answer, to the accuracy asked for (usually $3$ significant figures, or $2$ decimal places for money)."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-15-2",
+     "body": "Keeping the full value sounds easy, but the accuracy leaks out through three disguises, each one a rounded number re-entered as if it were exact:\n\n- [[red:Writing an intermediate result rounded to $2$ or $3$ figures and using THAT]]: $\\sqrt2\\approx1.41$ then $1.41\\times1000\\neq\\sqrt2\\times1000=1414.2$.\n- Using a rounded value from an earlier part of a question in the next part: use the unrounded calculator value (or the Ans key) unless the question itself GIVES you the rounded value to use.\n- Writing $\\tfrac13=0.33$ and then multiplying: use the fraction key, or keep the full display $0.3333333333$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-15-3",
+     "body": "The last of those slips, writing $\\tfrac13$ as $0.33$, is not really about rounding: it is about how the expression gets typed in, and that depends on the order the machine works in.\n\nA calculator follows the order of operations (brackets, powers, division and multiplication, addition and subtraction).\n\nA long fraction bar acts as BRACKETS around the numerator and denominator on paper, but a typed division sign does NOT do this automatically — the brackets must be typed in explicitly."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U03_Coordinate_Geometry.json",
+   "lesson_key": "03_Equations_of_Straight-Line_Graphs.json",
+   "diagnostico_propio": "Esta leccion es la mas sana del paquete: abre con una imagen concreta y el hilo de \"dos numeros, $m$ y $c$\" se mantiene. Solo falla en dos sitios: TH-COORD-03-3 es una lista numerada sin ninguna frase de entrada y TH-COORD-03-5 tiene una frase cortada por una linea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-COORD-03-3",
+     "body": "With those three errors in mind, reading an equation off a drawn line is just a hunt for the same two numbers: where the line crosses the $y$-axis, and how steep it is.\n\n1. Read $c$ where the line crosses the $y$-axis.\n2. Find $m$ with a gradient triangle (pick two clear grid points; remember the sign).\n3. Write $y=mx+c$.\n4. Check with another point on the line."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-COORD-03-5",
+     "body": "Extended questions give lines such as $5x+4y=8$. To find the gradient and $y$-intercept, rearrange into $y=mx+c$ by isolating $y$ step by step.\n\nThe $y$-intercept can also be found directly by substituting $x=0$; the gradient equals $-\\tfrac ab$ once the equation is written as $ax+by=c$ (provided $b\\ne0$), which gives a quick check on the rearranged value."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "03_Equations_of_Straight-Line_Graphs / TH-COORD-03-0: la marca ARRANQUE_FRIO no se sostiene. El detalle dice \"la leccion abre al 10% de notacion\", y ese 10% es justo lo deseable: el bloque abre con la imagen del mensaje de texto, sin simbolos. No se ha tocado.",
+  "18_Sketching_Curves / TH-ALG18-2: SALTO_SIN_ENLACE no se sostiene. Su primera frase ya reutiliza INTERCEPTS, que es la palabra clave de la lista del bloque anterior. No se ha tocado.",
+  "18_Sketching_Curves / TH-ALG18-7: SALTO_SIN_ENLACE marcado sobre el original. No se ha reescrito el bloque: el escalon que faltaba era el anuncio de las tres familias Extended, y eso lo cubre el bloque nuevo TH-ALG18-5B (que menciona ya reciprocas, exponenciales y asintotas).",
+  "15_Using_a_Calculator_Efficiently / TH-NUM-15-7: ENTRADA_SECA no se sostiene. El bloque abre con una frase entera en palabras (\"After every calculator answer do a QUICK ESTIMATE with rounded values\"); la notacion que levanta el porcentaje es la estimacion resuelta, que es justo lo que hay que ver. No se ha tocado.",
+  "03_Ordering_and_the_Four_Operations / TH-NUM-03-7: ENTRADA_SECA no se sostiene. Es una lista deliberada de fallos tipicos de BIDMAS, y cada linea necesita su ejemplo numerico para significar algo. No se ha tocado.",
+  "03_Ordering_and_the_Four_Operations / TH-NUM-03-9: el bloque de autoevaluacion (self_explanation, pregunta en negrita y respuesta en cita) tiene formato fijo y funciona. No se ha tocado.",
+  "18_Sketching_Curves / TH-ALG18-6: posible descuido de contenido, NO corregido. El primer parrafo escribe la cubica como $y=ax^3+bx^2+cx$ (sin termino constante) y el segundo habla del corte en $(0,d)$ \"for $y=ax^3+bx^2+cx+d$\". Los dos enunciados son correctos por separado, pero la forma general de la cubica deberia llevar el $+d$ desde el principio.",
+  "15_Using_a_Calculator_Efficiently / TH-NUM-15-6: la tabla usa $\\$4.80$ con el dolar escapado. Es correcto y el visor lo protege; cuidado con los contadores de $ que no descuentan \\$, que lo marcan como desbalanceado (en este paquete es el unico caso).",
+  "07_Constructing_and_Solving_Linear_Equations / TH-ALG-07-4: el SALTO_SIN_ENLACE marcado aqui es en realidad la frontera CORE -> ADVANCED del array de bloques (viene detras de TH-ALG-07-9, \"Exam command words\"). No se ha puesto ninguna frase de relleno: el enlace que se ha anadido retoma el paso 1 del metodo de la balanza, que es de lo que trata el bloque.",
+  "07_Constructing_and_Solving_Linear_Equations / TH-ALG-07-3: el bloque remite a \"see *Sign care when clearing fractions (Extended)* below\" y ese bloque esta mas abajo en el array, detras de los CORE. La referencia funciona; se deja como esta.",
+  "07_Constructing_and_Solving_Linear_Equations / TH-ALG-07-3 y TH-ALG-07-5: los pasos iban como prosa corrida con marcas \"(1) (2) (3) (4)\" dentro del parrafo y ahora van como lista numerada \"1. 2. 3. 4.\", que es el estilo del resto del curso. Un contador de numeros fuera de $...$ dira que faltan el 1, 2, 3 y 4 del original: estan, pero ahora como marcador de lista (el visor los sustituye por su propia numeracion).",
+  "Frases partidas por una linea en blanco recompuestas sin cambiar ni una palabra: TH-ALG-07-1, TH-ALG-07-7, TH-COORD-03-5 y TH-ALG18-3 (esta ademas tenia la cita del syllabus repartida en dos parrafos y un salto de linea simple dentro de \"stop at step 4\", que el visor convertia en un <br> a mitad de frase)."
+ ]
+}

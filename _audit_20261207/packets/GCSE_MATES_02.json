@@ -1,0 +1,2226 @@
+{
+ "paquete": "GCSE_MATES_02",
+ "area": "GCSE_MATES",
+ "idioma": "en",
+ "lecciones": [
+  {
+   "bundle": "gcse_mates__U06_Trigonometry.json",
+   "lesson_key": "06_Non-Right-Angled_Triangles_The_Sine_and_Cosine_Rules.json",
+   "title": "Non-Right-Angled Triangles: The Sine and Cosine Rules",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.01→0.35"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "media",
+     "det": "2 formulas destacadas sin explicar sus simbolos"
+    }
+   ],
+   "prioridad": 11.2,
+   "objectives": [
+    {
+     "id": "LO-TRIG-06-1",
+     "statement": "Use the sine rule to find an unknown side or angle in a non-right-angled triangle.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-TRIG-06-SINE-RULE"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-TRIG-06-2",
+     "statement": "Use the cosine rule to find an unknown side (given two sides and the included angle) or an unknown angle (given three sides).",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-TRIG-06-COSINE-RULE"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-TRIG-06-3",
+     "statement": "Recognise the ambiguous case of the sine rule and decide whether one or two triangles satisfy the given information.",
+     "bloom": "analyze",
+     "concept_ids": [
+      "C-TRIG-06-SINE-RULE"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-TRIG-06-4",
+     "statement": "Find the area of any triangle using Area $=\\tfrac12ab\\sin C$, and select the correct rule (sine, cosine or area) for a given triangle problem.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-TRIG-06-AREA"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-TRIG-06-1",
+     "statement": "Use SOH-CAH-TOA to find a side or angle in a RIGHT-angled triangle (from Lesson 6.2).",
+     "why_it_matters": "The sine and cosine rules are needed precisely because SOH-CAH-TOA only works when there is a right angle; recognising that absence is the trigger for using these new rules.",
+     "blocking": true
+    },
+    {
+     "id": "PR-TRIG-06-2",
+     "statement": "Use the angle sum of a triangle ($180^{\\circ}$) to find a missing angle.",
+     "why_it_matters": "The sine rule is frequently combined with the angle sum to find a third angle once two are known, and the ambiguous case specifically requires checking that a candidate angle still leaves $180^{\\circ}$ available for the remaining two angles.",
+     "blocking": true
+    },
+    {
+     "id": "PR-TRIG-06-3",
+     "statement": "Rearrange a simple equation to isolate an unknown, including one appearing inside a trigonometric function (e.g. solving $\\sin B=0.47$ for $B$).",
+     "why_it_matters": "Every sine/cosine rule calculation ends with an equation of exactly this shape that must be rearranged and then solved with an inverse trigonometric function.",
+     "blocking": true
+    },
+    {
+     "id": "PR-TRIG-06-4",
+     "statement": "Substitute values into a formula and evaluate it correctly, respecting order of operations (from Lesson 6.1, Pythagoras).",
+     "why_it_matters": "The cosine rule and area formula are substitution-heavy; a single misplaced term or order-of-operations slip gives a completely wrong triangle.",
+     "blocking": false
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Sine rule",
+     "definition": "The relationship $\\tfrac{a}{\\sin A}=\\tfrac{b}{\\sin B}=\\tfrac{c}{\\sin C}$, valid in any triangle, used when a complete side/opposite-angle pair is known."
+    },
+    {
+     "term": "Cosine rule",
+     "definition": "The relationship $a^2=b^2+c^2-2bc\\cos A$ (or its rearrangement for an angle), valid in any triangle, used with two sides and the included angle or all three sides."
+    },
+    {
+     "term": "Included angle",
+     "definition": "The angle positioned directly between two specific named sides of a triangle."
+    },
+    {
+     "term": "Ambiguous case",
+     "definition": "A sine-rule situation where two sides and a non-included angle produce TWO valid triangles, one with an acute and one with an obtuse version of the unknown angle."
+    },
+    {
+     "term": "Area formula (general triangle)",
+     "definition": "Area $=\\tfrac12ab\\sin C$, where $C$ is the angle included between sides $a$ and $b$."
+    },
+    {
+     "term": "Opposite pair",
+     "definition": "A side and the angle directly across the triangle from it, labelled with the same letter in lower/upper case (e.g. side $a$ and angle $A$)."
+    }
+   ],
+   "summary": {
+    "big_idea": "Any triangle, not just a right-angled one, can be solved using the sine rule (a complete opposite pair plus one more piece) or the cosine rule (two sides and the included angle, or all three sides); the sine rule can occasionally produce TWO valid triangles (the ambiguous case), which must always be checked for when finding an angle this way.",
+    "key_points": [
+     "Sine rule: $\\tfrac{a}{\\sin A}=\\tfrac{b}{\\sin B}=\\tfrac{c}{\\sin C}$ — needs a complete opposite pair plus one more piece of information.",
+     "Cosine rule (side): $a^2=b^2+c^2-2bc\\cos A$ — needs two sides and the INCLUDED angle.",
+     "Cosine rule (angle): $\\cos A=\\tfrac{b^2+c^2-a^2}{2bc}$ — needs all three sides; a negative result means $A$ is obtuse.",
+     "Area $=\\tfrac12ab\\sin C$ — needs two sides and the angle between them.",
+     "The ambiguous case: when finding an angle with the sine rule from two sides and a non-included angle, always check whether the obtuse supplement $B_2=180^{\\circ}-B_1$ also satisfies $A+B_2<180^{\\circ}$."
+    ],
+    "formulas": [
+     "\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}",
+     "a^2=b^2+c^2-2bc\\cos A",
+     "\\cos A=\\frac{b^2+c^2-a^2}{2bc}",
+     "\\text{Area}=\\frac12ab\\sin C"
+    ],
+    "what_to_remember_if_nothing_else": "No right angle: use the sine rule (complete opposite pair known) or cosine rule (two sides + included angle, or three sides); when the sine rule finds an angle from two sides and a non-included angle, always check the obtuse supplement for a second valid triangle before finalising the answer."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-TRIG-06-0",
+     "type": "intuition",
+     "title": "When SOH-CAH-TOA is not enough",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-TRIG-06-SINE-RULE"
+     ],
+     "objective_ids": [
+      "LO-TRIG-06-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "A triangular field has sides of 80 m and 120 m with an angle of $70^{\\circ}$ between them, and the farmer wants the third side. There is no right angle anywhere, so there is no 'opposite' and no 'adjacent' — SOH-CAH-TOA has nothing to grip.\n\nThat is the gap this lesson fills. Right angles are convenient but rare: most real triangles — a field, a surveying sightline, a slice of a polygon, a roof truss — have none at all.\n\nTwo new rules extend trigonometry to ANY triangle: [[blue:the sine rule]], when you have pairs of a side and the angle opposite it, and [[orange:the cosine rule]], when you have three sides, or two sides and the angle **between** them. Choosing between them is almost the whole skill, and the question to ask is always the same: *do I have a complete side-and-opposite-angle pair?* If yes, sine rule; if not, cosine rule. (The field's third side, by the cosine rule, is about 119 m.)",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-TRIG-06-1",
+     "type": "formalisation",
+     "title": "The sine rule",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-TRIG-06-SINE-RULE"
+     ],
+     "objective_ids": [
+      "LO-TRIG-06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "In any triangle $ABC$, with side $a$ opposite angle $A$, side $b$ opposite angle $B$, and side $c$ opposite angle $C$:\n$$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}.$$\nUse the version with the unknown on top ($\\tfrac{a}{\\sin A}=\\tfrac{b}{\\sin B}$) to find a SIDE, given one full pair (a side and its opposite angle) plus one more angle or side.\n\nUse it upside down ($\\tfrac{\\sin A}{a}=\\tfrac{\\sin B}{b}$) to find an ANGLE.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-TRIG-06-2",
+     "type": "caveat",
+     "title": "Which rule, which way up",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-TRIG-06-SINE-RULE"
+     ],
+     "objective_ids": [
+      "LO-TRIG-06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "The sine rule needs a complete OPPOSITE PAIR (one side and the angle directly across the triangle from it) to be known, plus one more piece of information (another side or angle).\n\n[[red:If no complete opposite pair is known]] — for example, two sides and the angle BETWEEN them — the sine rule cannot be started, and [[green:the cosine rule must be used instead]].",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-TRIG-06-3",
+     "type": "formalisation",
+     "title": "The cosine rule",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-TRIG-06-COSINE-RULE"
+     ],
+     "objective_ids": [
+      "LO-TRIG-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "To find a side, given two sides and the INCLUDED angle:\n$$a^2=b^2+c^2-2bc\\cos A.$$\nTo find an angle, given all three sides (rearranged):\n$$\\cos A=\\frac{b^2+c^2-a^2}{2bc}.$$\nHere $A$ is always the angle opposite side $a$, and (in the side-finding version) the angle INCLUDED between the two known sides $b$ and $c$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-TRIG-06-4",
+     "type": "caveat",
+     "title": "Three setup errors with the cosine rule",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-TRIG-06-COSINE-RULE"
+     ],
+     "objective_ids": [
+      "LO-TRIG-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- Using the cosine rule's side-finding version when the known angle is NOT between the two known sides (the sine rule is needed instead).\n- Getting the order of operations wrong when substituting: square $b$ and $c$ FIRST, then subtract the whole term $2bc\\cos A$.\n- When finding an angle from three sides, forgetting that $\\cos A$ can come out NEGATIVE (meaning $A$ is obtuse) — this is a normal, valid result, not a sign of an error.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-TRIG-06-5",
+     "type": "caveat",
+     "title": "The ambiguous case",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-TRIG-06-SINE-RULE"
+     ],
+     "objective_ids": [
+      "LO-TRIG-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "When the sine rule is used to find an angle (given two sides and a non-included angle), sine's positive value in both quadrant 1 and quadrant 2 means there can be TWO valid triangles.\n\nIf $\\sin B=k$ gives an acute angle $B_1$, the obtuse supplement $B_2=180^{\\circ}-B_1$ is ALSO a valid triangle angle exactly when $A+B_2<180^{\\circ}$ (there is still room left for the third angle).\n\nIf $A+B_2\\ge180^{\\circ}$, only $B_1$ is valid — the obtuse triangle would leave no room for the third angle.\nWhen the known angle $A$ is acute, this happens exactly when the side opposite it ($a$) satisfies $b\\sin A<a<b$: the known side is long enough to reach the base line in two different places, but shorter than $b$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-TRIG-06-6",
+     "type": "worked_rule",
+     "title": "A three-step check for the ambiguous case",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-TRIG-06-SINE-RULE"
+     ],
+     "objective_ids": [
+      "LO-TRIG-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "1. Find the acute angle $B_1=\\sin^{-1}(k)$ as usual.\n2. Compute the obtuse supplement $B_2=180^{\\circ}-B_1$.\n3. Check: is $A+B_2<180^{\\circ}$? If yes, BOTH $B_1$ and $B_2$ give valid triangles (state both, and the two different third angles and remaining sides that follow). If no, only $B_1$ is valid.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-TRIG-06-7",
+     "type": "formalisation",
+     "title": "The area of any triangle",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-TRIG-06-AREA"
+     ],
+     "objective_ids": [
+      "LO-TRIG-06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "When two sides and the INCLUDED angle are known, the area of a triangle is:\n$$\\text{Area}=\\frac12ab\\sin C,$$\nwhere $C$ is the angle between sides $a$ and $b$. This generalises the familiar $\\tfrac12\\times\\text{base}\\times\\text{height}$ formula: $b\\sin C$ IS the height of the triangle when $a$ is taken as the base.\nWhen only the three sides are known, find one angle first with the cosine rule, then apply this formula.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-TRIG-06-8",
+     "type": "worked_rule",
+     "title": "Choosing the right rule",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-TRIG-06-SINE-RULE",
+      "C-TRIG-06-COSINE-RULE",
+      "C-TRIG-06-AREA"
+     ],
+     "objective_ids": [
+      "LO-TRIG-06-1",
+      "LO-TRIG-06-2",
+      "LO-TRIG-06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- Right angle present? Use SOH-CAH-TOA (and ordinary Pythagoras), not these new rules.\n- A complete opposite side/angle pair known, plus one more piece? Sine rule.\n- Two sides and the INCLUDED angle known, want the third side (or the area)? Cosine rule for the side / Area $=\\tfrac12ab\\sin C$.\n- All three sides known, want an angle? Cosine rule, rearranged.\n- Two sides and a NON-included angle known, want the third side or an angle? Sine rule (and check for the ambiguous case if finding an angle).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-TRIG-06-9",
+     "type": "connection",
+     "title": "Bearings problems with the sine/cosine rule",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-TRIG-06-SINE-RULE",
+      "C-TRIG-06-COSINE-RULE"
+     ],
+     "objective_ids": [
+      "LO-TRIG-06-1",
+      "LO-TRIG-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A bearings problem with two legs that are NOT at right angles to each other needs the interior angle at the 'turn' point, found from the two bearings (the angle between the incoming and outgoing direction),\n\nbefore the sine or cosine rule can be applied to the resulting non-right-angled triangle.",
+     "tiene_figura": true
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U00_Foundations.json",
+   "lesson_key": "03_Basic_Algebra.json",
+   "title": "Basic Algebra",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→definition) densidad 0.03→0.33"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "3 salto(s) sin enlace ni vocabulario comun: bloque 4→5 (coh 0.04), bloque 7→8 (coh 0.0), bloque 10→11 (coh 0.0)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-FND-03-1",
+     "statement": "Use letters to represent unknown values and write simple algebraic expressions.",
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FND-03-2",
+     "statement": "Substitute numerical values into algebraic expressions and evaluate.",
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FND-03-3",
+     "statement": "Collect like terms to simplify expressions.",
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FND-03-4",
+     "statement": "Solve simple one-step and two-step linear equations.",
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FND-03-5",
+     "statement": "Understand and use correct algebraic notation.",
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [],
+   "keywords": [
+    {
+     "term": "algebra",
+     "definition": "Using letters to represent numbers in expressions and equations."
+    },
+    {
+     "term": "expression",
+     "definition": "A combination of numbers, letters and operations, with no equals sign."
+    },
+    {
+     "term": "equation",
+     "definition": "A statement that two expressions are equal, containing an equals sign."
+    },
+    {
+     "term": "term",
+     "definition": "A single number or letter, or a product of them, within an expression."
+    },
+    {
+     "term": "coefficient",
+     "definition": "The number multiplying a letter in a term, e.g. $3$ in $3x$."
+    },
+    {
+     "term": "like terms",
+     "definition": "Terms with exactly the same letters and powers, which can be combined."
+    },
+    {
+     "term": "substitute",
+     "definition": "To replace a letter with a given number."
+    },
+    {
+     "term": "solve",
+     "definition": "To find the value(s) of the unknown that make an equation true."
+    },
+    {
+     "term": "inverse operation",
+     "definition": "The operation that undoes another ($-$ undoes $+$, $\\div$ undoes $\\times$)."
+    },
+    {
+     "term": "variable",
+     "definition": "A letter standing for a quantity that can change."
+    }
+   ],
+   "summary": {
+    "big_idea": "A letter is just a placeholder for a number, so the ordinary rules of arithmetic still apply; algebra simply lets you state a relationship once and solve it for every value at the same time.",
+    "key_points": [
+     "Letters represent numbers; $3a$ means $3 \\times a$.",
+     "Substitute by replacing letters with values and computing carefully.",
+     "Only like terms (same letter, same power) can be combined.",
+     "Solve equations by applying inverse operations to both sides.",
+     "Always check your answer by substituting it back.",
+     "**What comes next:** You are now ready to explore coordinate geometry and more complex equations."
+    ],
+    "formulas": [
+     "3a\\ \\text{means}\\ 3\\times a,\\qquad a^2\\ \\text{means}\\ a\\times a",
+     "\\text{solve by inverse operations, doing the SAME to both sides}"
+    ],
+    "what_to_remember_if_nothing_else": "Treat a letter as a number you don't yet know: combine only LIKE terms, and solve an equation by undoing its operations in reverse, doing the same to both sides — then check by substituting your answer back."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-FND-03-0",
+     "type": "intuition",
+     "title": "What is algebra?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-INTRO"
+     ],
+     "objective_ids": [
+      "LO-FND-03-1"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "Algebra uses letters to stand for numbers we do not yet know (or that can vary). Instead of saying 'I think of a number, double it, and add three', we write $2n + 3$.\n\nThis compact language lets us describe relationships, set up equations, and solve problems.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-1",
+     "type": "definition",
+     "title": "Algebraic notation conventions",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-NOTATION"
+     ],
+     "objective_ids": [
+      "LO-FND-03-5"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "In algebra:\n\n• $3a$ means $3 \\times a$ — we drop the multiplication sign.\n• $ab$ means $a \\times b$.\n• $\\tfrac{a}{b}$ means $a \\div b$.\n• $a^2$ means $a \\times a$.\n• [[red:Write $3a$, never $a3$.]] The number always goes before the letter.\n• [[red:Write $a$ not $1a$; write $-b$ not $-1b$.]]",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-2",
+     "type": "definition",
+     "title": "Terms, expressions, equations",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-VOCAB"
+     ],
+     "objective_ids": [
+      "LO-FND-03-1"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "• A **term** is a single part of an expression: $5x$, $-3y^2$, $7$.\n• An **expression** is a collection of terms with no equals sign: $2x + 3y - 1$.\n• An **equation** has an equals sign and a value to find: $2x + 5 = 13$.\n• A **coefficient** is the number in front of a letter: in $7m$, the coefficient is $7$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-3",
+     "type": "procedure",
+     "title": "Substitution",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-SUB"
+     ],
+     "objective_ids": [
+      "LO-FND-03-2"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "To **substitute**, replace each letter with its given value and compute:\n\n**Example:** Find $3a - 2b$ when $a = 5$, $b = 4$.\n\n$3(5) - 2(4) = 15 - 8 = 7$\n\n[[green:Use brackets around negative values to avoid sign errors: if $a = -2$, write $3(-2) = -6$.]]",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-4",
+     "type": "definition",
+     "title": "Like terms",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-LIKE"
+     ],
+     "objective_ids": [
+      "LO-FND-03-3"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "**Like terms** have the same letter(s) raised to the same power:\n\n• $5x$ and $-2x$ are like terms (both have $x$).\n• $3x^2$ and $7x^2$ are like terms (both have $x^2$).\n• [[red:$4x$ and $4x^2$ are **not** like terms — different powers.]]",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-5",
+     "type": "procedure",
+     "title": "Collecting like terms",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-COLLECT"
+     ],
+     "objective_ids": [
+      "LO-FND-03-3"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "Add or subtract the coefficients of like terms:\n\n$$4x + 3y - x + 5y = (4x - x) + (3y + 5y) = 3x + 8y$$\n\nDifferent letters and constant numbers cannot be combined.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-6",
+     "type": "worked_example",
+     "title": "Collecting like terms with negatives",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-COLLECT"
+     ],
+     "objective_ids": [
+      "LO-FND-03-3"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "**Simplify** $7a - 3b + 2a + b - 4$.\n\nGroup like terms: $(7a + 2a) + (-3b + b) + (-4) = 9a - 2b - 4$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-7",
+     "type": "procedure",
+     "title": "Solving one-step equations",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-SOLVE"
+     ],
+     "objective_ids": [
+      "LO-FND-03-4"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "Use **inverse operations** to isolate the unknown:\n\n• $x + 5 = 12$ → subtract $5$: $x = 7$\n• $x - 3 = 10$ → add $3$: $x = 13$\n• $4x = 20$ → divide by $4$: $x = 5$\n• $\\tfrac{x}{3} = 6$ → multiply by $3$: $x = 18$\n\n[[green:Whatever you do to one side, you must do to the other.]]",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-8",
+     "type": "procedure",
+     "title": "Solving two-step equations",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-SOLVE2"
+     ],
+     "objective_ids": [
+      "LO-FND-03-4"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "**Example:** Solve $2x + 5 = 13$.\n\n1. Subtract $5$: $2x = 8$\n2. Divide by $2$: $x = 4$\n\n**Check:** $2(4) + 5 = 13$ ✓\n\n[[red:Always undo addition/subtraction first, then multiplication/division.]]",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-9",
+     "type": "worked_example",
+     "title": "Equation with the unknown on the right",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-SOLVE2"
+     ],
+     "objective_ids": [
+      "LO-FND-03-4"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "**Solve** $15 = 3y - 6$.\n\n1. Add $6$: $21 = 3y$\n2. Divide by $3$: $y = 7$\n\nIt does not matter which side the unknown is on — apply the same method.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-10",
+     "type": "intuition",
+     "title": "Why checking matters",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-CHECK"
+     ],
+     "objective_ids": [
+      "LO-FND-03-4"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "After solving, substitute your answer back into the original equation to check it works. This takes a few seconds and catches sign errors and arithmetic mistakes — two of the most common reasons students lose marks.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-03-11",
+     "type": "summary",
+     "title": "Key algebra rules",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-03-INTRO"
+     ],
+     "objective_ids": [
+      "LO-FND-03-1",
+      "LO-FND-03-3",
+      "LO-FND-03-4"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "• A letter represents a number; $3a$ means $3 \\times a$.\n• Only like terms can be combined: $5x + 2x = 7x$, but $5x + 2y$ cannot simplify further.\n• To solve an equation, use inverse operations to isolate the variable.\n• Always check your solution by substituting back.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U00_Foundations.json",
+   "lesson_key": "05_Units_and_Measurement.json",
+   "title": "Units and Measurement",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→definition) densidad 0.00→0.37"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "7 salto(s) sin enlace ni vocabulario comun: bloque 1→2 (coh 0.023), bloque 2→3 (coh 0.0), bloque 3→4 (coh 0.0), bloque 5→6 (coh 0.0)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-FND-05-1",
+     "statement": "Know the standard metric units for length, mass and capacity.",
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FND-05-2",
+     "statement": "Convert between metric units using powers of 10.",
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FND-05-3",
+     "statement": "Read values from scales accurately, including between marked divisions.",
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FND-05-4",
+     "statement": "Perform calculations with time, including the 24-hour clock.",
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FND-05-5",
+     "statement": "Choose appropriate units for a given measurement context.",
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [],
+   "keywords": [
+    {
+     "term": "metric",
+     "definition": "The decimal system of units: metres, grams and litres."
+    },
+    {
+     "term": "kilometre",
+     "definition": "A unit of length equal to $1000$ metres (km)."
+    },
+    {
+     "term": "metre",
+     "definition": "The base metric unit of length (m)."
+    },
+    {
+     "term": "centimetre",
+     "definition": "A unit of length equal to one hundredth of a metre; $100$ cm $=1$ m."
+    },
+    {
+     "term": "millimetre",
+     "definition": "A unit of length equal to one thousandth of a metre; $10$ mm $=1$ cm."
+    },
+    {
+     "term": "kilogram",
+     "definition": "A unit of mass equal to $1000$ grams (kg)."
+    },
+    {
+     "term": "gram",
+     "definition": "A metric unit of mass (g); $1000$ g $=1$ kg."
+    },
+    {
+     "term": "litre",
+     "definition": "The metric unit of capacity (l); $1000$ ml $=1$ l."
+    },
+    {
+     "term": "millilitre",
+     "definition": "A unit of capacity equal to one thousandth of a litre (ml)."
+    },
+    {
+     "term": "24-hour clock",
+     "definition": "A way of writing time from $00\\,00$ to $23\\,59$ without a.m./p.m."
+    },
+    {
+     "term": "convert",
+     "definition": "To change a quantity from one unit to another."
+    },
+    {
+     "term": "scale",
+     "definition": "The ratio between a length on a drawing or map and the real length."
+    }
+   ],
+   "summary": {
+    "big_idea": "Every metric conversion is just multiplying or dividing by a power of ten, because the prefixes (kilo-, centi-, milli-) ARE powers of ten; measuring well is then only a matter of choosing a sensible unit and reading the scale carefully.",
+    "key_points": [
+     "Kilo- means $1000$, centi- means $\\tfrac{1}{100}$, milli- means $\\tfrac{1}{1000}$.",
+     "Larger → smaller: multiply. Smaller → larger: divide.",
+     "$1\\,\\text{m} = 100\\,\\text{cm} = 1000\\,\\text{mm}$. $1\\,\\text{kg} = 1000\\,\\text{g}$. $1\\,\\text{L} = 1000\\,\\text{ml}$.",
+     "For 24-hour time: add $12$ to pm hours.",
+     "When reading a scale, always work out what each small division is worth.",
+     "**What comes next:** You are ready to tackle mensuration — area, perimeter, and volume."
+    ],
+    "formulas": [
+     "1\\,\\text{m}=100\\,\\text{cm}=1000\\,\\text{mm}",
+     "1\\,\\text{kg}=1000\\,\\text{g},\\qquad1\\,\\text{L}=1000\\,\\text{ml}",
+     "\\text{larger}\\to\\text{smaller unit: multiply;}\\quad\\text{smaller}\\to\\text{larger: divide}"
+    ],
+    "what_to_remember_if_nothing_else": "Decide which way the unit is changing: moving to a SMALLER unit multiplies, moving to a LARGER unit divides — and whenever you read a scale, first work out what one small division is worth."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-FND-05-0",
+     "type": "intuition",
+     "title": "Why measurement matters",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-05-INTRO"
+     ],
+     "objective_ids": [
+      "LO-FND-05-1"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "Measurement turns the world into numbers we can compare, calculate with and communicate. You already measure every day — checking the time, weighing ingredients, reading a thermometer.\n\nIn IGCSE Mathematics, accurate measurement and unit conversion underpin geometry, data, and real-world problem solving.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-05-1",
+     "type": "definition",
+     "title": "Metric units of length",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-05-LENGTH"
+     ],
+     "objective_ids": [
+      "LO-FND-05-1"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "| Unit | Symbol | Relative size |\n|---|---|---|\n| kilometre | km | $1\\,\\text{km} = 1000\\,\\text{m}$ |\n| metre | m | base unit |\n| centimetre | cm | $1\\,\\text{m} = 100\\,\\text{cm}$ |\n| millimetre | mm | $1\\,\\text{cm} = 10\\,\\text{mm}$ |\n\n[[green:The prefix tells you the factor: *kilo* = $1000$, *centi* = $\\tfrac{1}{100}$, *milli* = $\\tfrac{1}{1000}$.]]",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-05-2",
+     "type": "definition",
+     "title": "Metric units of mass and capacity",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-05-MASS"
+     ],
+     "objective_ids": [
+      "LO-FND-05-1"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "**Mass:** $1\\,\\text{kg} = 1000\\,\\text{g}$, $1\\,\\text{tonne} = 1000\\,\\text{kg}$\n\n**Capacity (volume of liquid):** $1\\,\\text{litre} = 1000\\,\\text{ml}$, $1\\,\\text{cl} = 10\\,\\text{ml}$\n\n[[red:Mass and weight are used interchangeably in everyday language, but scientifically they are different.]]",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-05-3",
+     "type": "procedure",
+     "title": "Converting between metric units",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-05-CONVERT"
+     ],
+     "objective_ids": [
+      "LO-FND-05-2"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "To convert:\n\n• **Larger → smaller:** [[green:multiply]] (more smaller units fit).\n• **Smaller → larger:** [[red:divide]] (fewer bigger units needed).\n\n**Examples:**\n\n• $2.5\\,\\text{km} = 2.5 \\times 1000 = 2500\\,\\text{m}$\n• $350\\,\\text{g} = 350 \\div 1000 = 0.35\\,\\text{kg}$\n• $1.2\\,\\text{m} = 1.2 \\times 100 = 120\\,\\text{cm}$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-05-4",
+     "type": "worked_example",
+     "title": "Multi-step conversion",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-05-CONVERT"
+     ],
+     "objective_ids": [
+      "LO-FND-05-2"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "**Convert $4.7\\,\\text{km}$ to centimetres.**\n\n$4.7\\,\\text{km} = 4.7 \\times 1000\\,\\text{m} = 4700\\,\\text{m}$\n\n$4700\\,\\text{m} = 4700 \\times 100\\,\\text{cm} = 470\\,000\\,\\text{cm}$\n\nOr in one step: $\\times 100\\,000$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-05-5",
+     "type": "procedure",
+     "title": "Reading a scale",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-05-SCALE"
+     ],
+     "objective_ids": [
+      "LO-FND-05-3"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "To read a scale:\n\n1. Identify what two neighbouring marked values are.\n2. Count how many small divisions are between them.\n3. Work out what each small division is worth: $\\text{gap} \\div \\text{divisions}$.\n4. Count from the lower marked value to the pointer.\n\n**Example:** Marks at $20$ and $30$ with $5$ small divisions → each division = $2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-05-6",
+     "type": "definition",
+     "title": "The 24-hour clock",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-05-TIME"
+     ],
+     "objective_ids": [
+      "LO-FND-05-4"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "The 24-hour clock runs from $00{:}00$ (midnight) to $23{:}59$.\n\n| 12-hour | 24-hour |\n|---|---|\n| $12{:}00$ midnight | $00{:}00$ |\n| $8{:}30\\,\\text{am}$ | $08{:}30$ |\n| $12{:}00$ noon | $12{:}00$ |\n| $3{:}45\\,\\text{pm}$ | $15{:}45$ |\n| $11{:}15\\,\\text{pm}$ | $23{:}15$ |\n\nTo convert pm → 24-hour: add $12$ to the hours.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-05-7",
+     "type": "procedure",
+     "title": "Time calculations",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-05-TIMECALC"
+     ],
+     "objective_ids": [
+      "LO-FND-05-4"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "To find the time between $09{:}45$ and $13{:}20$:\n\n1. From $09{:}45$ to $10{:}00$ = $15$ minutes.\n2. From $10{:}00$ to $13{:}00$ = $3$ hours.\n3. From $13{:}00$ to $13{:}20$ = $20$ minutes.\n4. Total = $3$ hours $35$ minutes.\n\n[[red:Do not subtract times like decimals. $13.20 - 9.45 \\neq 3.75$, because there are $60$ minutes in an hour, not $100$.]]",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-05-8",
+     "type": "intuition",
+     "title": "Choosing appropriate units",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-05-CHOOSE"
+     ],
+     "objective_ids": [
+      "LO-FND-05-5"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "Choose the unit that gives a sensible number:\n\n• Length of a pencil: cm (not km!)\n• Distance between cities: km\n• Mass of a person: kg\n• Volume of a swimming pool: litres or m³\n• Volume of a teaspoon: ml\n\nAvoiding very large or very small numbers makes answers easier to understand.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FND-05-9",
+     "type": "summary",
+     "title": "Conversion shortcuts",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FND-05-CONVERT"
+     ],
+     "objective_ids": [
+      "LO-FND-05-2"
+     ],
+     "provenance": "AUTHOR_ORIGINAL",
+     "body": "**Length:** mm $\\xrightarrow{\\times 10}$ cm $\\xrightarrow{\\times 100}$ m $\\xrightarrow{\\times 1000}$ km (reverse: divide)\n\n**Mass:** g $\\xrightarrow{\\times 1000}$ kg $\\xrightarrow{\\times 1000}$ tonne\n\n**Capacity:** ml $\\xrightarrow{\\times 1000}$ litre\n\n**Time:** $60$ seconds = $1$ minute, $60$ minutes = $1$ hour, $24$ hours = $1$ day",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "06_Standard_Form.json",
+   "title": "Standard Form",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 2→3 (formalisation→worked_rule) densidad 0.12→0.53"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "3 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.053), bloque 4→5 (coh 0.054), bloque 6→7 (coh 0.048)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-NUM-06-1",
+     "statement": "Write a number in standard form $A\\times10^n$ with $1\\leqslant A<10$ and $n$ an integer, and convert a standard-form number back to an ordinary number.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-06-WRITE"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-NUM-06-2",
+     "statement": "Recognise whether an expression is in standard form, and correct it when it is not.",
+     "bloom": "analyze",
+     "concept_ids": [
+      "C-NUM-06-WRITE"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-NUM-06-3",
+     "statement": "Use a calculator to multiply, divide, add and subtract numbers given in standard form, giving the answer correctly in standard form.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-06-CALC"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-NUM-06-4",
+     "statement": "Calculate with standard form without a calculator, using the laws of indices on the powers of ten.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-06-CALC"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-NUM-06-1",
+     "statement": "Multiply and divide whole numbers and decimals by powers of $10$, by moving the decimal point.",
+     "why_it_matters": "Converting a number into or out of standard form IS exactly this skill, applied in a specific direction: moving the decimal point and tracking how many places it moved.",
+     "blocking": true
+    },
+    {
+     "id": "PR-NUM-06-2",
+     "statement": "Apply the multiplication and division laws of indices, $a^m\\times a^n=a^{m+n}$ and $a^m\\div a^n=a^{m-n}$ (from Lesson 5).",
+     "why_it_matters": "Multiplying or dividing two numbers in standard form means combining their powers of ten using exactly these laws on the index $n$; without them, the power-of-ten part of a calculation has no reliable method.",
+     "blocking": true
+    },
+    {
+     "id": "PR-NUM-06-3",
+     "statement": "Round a number to a given number of significant figures.",
+     "why_it_matters": "Standard-form answers in context (e.g. a calculated distance or a population density) are usually required to a stated number of significant figures, most often 3, and $A$ itself must be rounded correctly before the final answer is written down.",
+     "blocking": false
+    },
+    {
+     "id": "PR-NUM-06-4",
+     "statement": "Evaluate zero and negative integer indices (from Lesson 5).",
+     "why_it_matters": "Small numbers in standard form always use a NEGATIVE power of ten, and correctly reading what a negative index means (reciprocal, not a negative value) prevents the number itself from being mistaken for something negative.",
+     "blocking": true
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Standard form",
+     "definition": "A number written as $A\\times10^n$, with $1\\leqslant A<10$ and $n$ an integer.",
+     "concept_id": "C-NUM-06-WRITE"
+    },
+    {
+     "term": "Order of magnitude",
+     "definition": "The approximate size of a number, indicated by the power of ten in its standard-form representation.",
+     "concept_id": "C-NUM-06-WRITE"
+    },
+    {
+     "term": "Re-standardising",
+     "definition": "Adjusting a result so its $A$ part falls back within $1\\leqslant A<10$ after a calculation, by moving a factor of $10$ between $A$ and the power.",
+     "concept_id": "C-NUM-06-CALC"
+    },
+    {
+     "term": "EXP key (×10^ key)",
+     "definition": "The calculator key used to enter a number in standard form directly, avoiding separate $\\times$, $10$ and $\\wedge$ key presses.",
+     "concept_id": "C-NUM-06-CALC"
+    }
+   ],
+   "summary": {
+    "big_idea": "Standard form separates a number's digits ($A$) from its size (the power of ten), and almost every calculation in this lesson reduces to handling those two pieces separately — combining the powers with the laws of indices for multiplication/division, but matching them first for addition/subtraction — then re-standardising at the very end.",
+    "key_points": [
+     "A number is in standard form when written as $A\\times10^n$ with $1\\leqslant A<10$ and $n$ an integer; large numbers have $n>0$, small numbers $n<0$.",
+     "To convert: move the decimal point so one non-zero digit remains in front; $n$ is the number of places moved (negative if moved right).",
+     "Multiply: multiply the $A$'s and ADD the powers. Divide: divide the $A$'s and SUBTRACT the powers. Re-standardise if $A$ leaves $[1,10)$.",
+     "Add or subtract: make the powers of $10$ EQUAL first, then combine the $A$ parts directly.",
+     "On a calculator, use the $\\times10^{\\square}$ key; never write 'E' in a final written answer."
+    ],
+    "formulas": [
+     "A\\times10^n,\\quad 1\\leqslant A<10",
+     "(a\\times10^m)\\times(b\\times10^n)=(a\\times b)\\times10^{m+n}",
+     "(a\\times10^m)\\div(b\\times10^n)=(a\\div b)\\times10^{m-n}"
+    ],
+    "what_to_remember_if_nothing_else": "A negative power of ten makes a number small, not negative; and before writing down any final standard-form answer, check the single condition $1\\leqslant A<10$ one last time."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-NUM-06-0",
+     "type": "intuition",
+     "title": "Digits and size, kept separate",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-06-WRITE"
+     ],
+     "objective_ids": [
+      "LO-NUM-06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Standard form separates a number into two pieces of information: its [[blue:DIGITS]], held in $A$ (between $1$ and $10$), and its [[blue:SIZE]], held in the power of $10$.\n\nThe power tells you the order of magnitude: any number written with $10^8$ is bigger than any number written with $10^7$, whatever the digits are, and for similar digits it is about ten times bigger.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-06-1",
+     "type": "formalisation",
+     "title": "What standard form means",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-06-WRITE"
+     ],
+     "objective_ids": [
+      "LO-NUM-06-1",
+      "LO-NUM-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A number is in **standard form** when it is written as $A\\times10^n$, with $1\\leqslant A<10$ and $n$ an integer. $A$ has exactly ONE non-zero digit before the decimal point.\n\nIf the number is $10$ or more, $n$ is positive; if it is between $0$ and $1$, $n$ is negative; if it is between $1$ and $10$, $n=0$.\n\nTo write a number in standard form, move the decimal point so that exactly one non-zero digit is in front of it, and count how many places you moved. For LARGE numbers, you move left and $n$ is that count.\n\nFor SMALL numbers, you move right and $n$ is minus that count.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-NUM-06-2",
+     "type": "worked_rule",
+     "title": "Correcting a non-standard expression",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-06-WRITE"
+     ],
+     "objective_ids": [
+      "LO-NUM-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "When $A$ falls outside $[1,10)$ (e.g. $56\\times10^5$ or $0.04\\times10^{-3}$), rewrite $A$ itself in standard form first,\n\nthen combine the two powers of ten using the laws of indices: $56\\times10^5=5.6\\times10^1\\times10^5=5.6\\times10^6$; $0.04\\times10^{-3}=4\\times10^{-2}\\times10^{-3}=4\\times10^{-5}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-06-3",
+     "type": "caveat",
+     "title": "Four common standard-form errors",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-06-WRITE"
+     ],
+     "objective_ids": [
+      "LO-NUM-06-1",
+      "LO-NUM-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- Leaving $A$ outside $[1,10)$: $12\\times10^3$ and $0.5\\times10^4$ are NOT in standard form.\n- Getting the sign of $n$ wrong: $0.00081$ is [[green:$8.1\\times10^{-4}$]], not [[red:$8.1\\times10^4$]]. Small numbers have NEGATIVE powers.\n- Counting zeros instead of moving places: $45\\,000\\,000$ has six zeros but $n=7$.\n- Thinking $3.2\\times10^{-5}$ is negative. The INDEX is negative; the number is positive.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-06-5",
+     "type": "formalisation",
+     "title": "Adding and subtracting in standard form",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-06-CALC"
+     ],
+     "objective_ids": [
+      "LO-NUM-06-3",
+      "LO-NUM-06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Adding needs the SAME power of ten, just as adding 'like terms' does. Rewrite one number so the powers match, add or subtract the $A$ parts, then tidy up (re-standardise) if needed.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-06-6",
+     "type": "self_explanation",
+     "title": "Check yourself before the exercises",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-06-CALC"
+     ],
+     "objective_ids": [
+      "LO-NUM-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**1. Is $12\\times10^3$ written in standard form?**\n\n> No. Standard form demands $1\\leqslant A<10$ — exactly one non-zero digit before the point. Rewrite it as $1.2\\times10^4$. Matching the visual pattern \"digits $\\times$ power of ten\" is not enough; the size of $A$ is part of the definition.\n\n**2. Write $0.00081$ in standard form. Positive or negative power?**\n\n> Negative: $8.1\\times10^{-4}$. Numbers **below** $1$ take a negative index; numbers above $10$ take a positive one. Counting the places you move feels like it should always count upwards, but the direction of the move carries the sign.\n\n**3. Is $3.2\\times10^{-5}$ a negative number?**\n\n> No, it is $0.000032$ — small and positive. The negative index makes the number **tiny**, not negative. A number in standard form is negative only when $A$ itself is negative.\n\nIf any of the three caught you out, re-read the condition on $A$ and the sign rule before the exercises.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-06-7",
+     "type": "connection",
+     "title": "Entering standard form on a calculator",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-06-CALC"
+     ],
+     "objective_ids": [
+      "LO-NUM-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Standard form is entered with the $\\times10^{\\square}$ (or EXP) key: for $3.2\\times10^{-5}$, press $3.2$, then $\\times10^{\\square}$, then $(-)\\ 5$.\n\nDo not type $\\times$ and $10$ and $\\wedge$ separately unless brackets are used. If the display shows 3.2E-05, write $3.2\\times10^{-5}$ in the answer — never write 'E' in an exam answer.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-06-4",
+     "type": "worked_rule",
+     "title": "Multiplying and dividing by hand",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-06-CALC"
+     ],
+     "objective_ids": [
+      "LO-NUM-06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "$(a\\times10^m)\\times(b\\times10^n)=(a\\times b)\\times10^{m+n}$, and $(a\\times10^m)\\div(b\\times10^n)=(a\\div b)\\times10^{m-n}$. If the new $a\\times b\\geqslant10$ (or $a\\div b<1$), rewrite in standard form and adjust the power of $10$.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "13_Exponential_Growth_and_Decay.json",
+   "title": "Exponential Growth and Decay",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.00→0.38"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "5 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.055), bloque 6→7 (coh 0.017), bloque 7→8 (coh 0.038), bloque 8→9 (coh 0.024)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-NUM-13-1",
+     "statement": "Write the multiplier for a percentage increase or decrease, or for doubling, halving or tripling, and use the model $\\text{value}=a\\times b^{n}$ to predict a value after $n$ periods.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-13-MODEL"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-NUM-13-2",
+     "statement": "Model and calculate exponential growth in context (population, bacteria, prices), interpreting the result sensibly for the quantity involved.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-13-GROWTH"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-NUM-13-3",
+     "statement": "Model and calculate exponential decay and depreciation in context, and explain why a quantity decaying by a constant percentage never reaches exactly zero.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-13-DECAY"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-NUM-13-4",
+     "statement": "Find an unknown constant percentage rate from two given values, or an unknown number of periods by trial and improvement, and explain how exponential change differs from linear change.",
+     "bloom": "analyze",
+     "concept_ids": [
+      "C-NUM-13-RATE_TIME"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-NUM-13-1",
+     "statement": "Convert a percentage increase or decrease into a decimal multiplier (from the Percentages lesson).",
+     "why_it_matters": "The multiplier $b$ is the single building block of every calculation in this lesson; without it there is no way to even start the model $a\\times b^n$.",
+     "blocking": true
+    },
+    {
+     "id": "PR-NUM-13-2",
+     "statement": "Use the compound-interest model $P\\times(1+r/100)^n$ (from the Money, Simple and Compound Interest lesson).",
+     "why_it_matters": "Exponential growth and decay are the SAME model as compound interest, written with a general starting value $a$ and multiplier $b$ instead of a principal and a rate; recognising this means almost nothing new has to be learned, only generalised.",
+     "blocking": true
+    },
+    {
+     "id": "PR-NUM-13-3",
+     "statement": "Evaluate a power and an $n$th root on a calculator (e.g. $1.03^{10}$ and $\\sqrt[3]{0.614125}$).",
+     "why_it_matters": "Predicting a future value needs a power; finding an unknown rate needs the matching root — without fluent calculator use for both, neither direction of this lesson's work is possible.",
+     "blocking": true
+    },
+    {
+     "id": "PR-NUM-13-4",
+     "statement": "Build and read a simple table of values from a rule (e.g. substitute $n=1,2,3,\\ldots$ into an expression).",
+     "why_it_matters": "Finding an unknown number of periods by trial and improvement means generating successive values in a table and reading off where the target is crossed; without this skill, the search has no organised method.",
+     "blocking": false
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Exponential model",
+     "definition": "The rule $\\text{value}=a\\times b^n$, where a quantity starting at $a$ is multiplied by the same factor $b$ every period.",
+     "concept_id": "C-NUM-13-MODEL"
+    },
+    {
+     "term": "Multiplier",
+     "definition": "The number $b$ by which a quantity is multiplied every period; also called the growth or decay factor.",
+     "concept_id": "C-NUM-13-MODEL"
+    },
+    {
+     "term": "Exponential growth",
+     "definition": "Repeated multiplication by a factor greater than $1$, so the quantity increases and the increase itself grows larger each period.",
+     "concept_id": "C-NUM-13-GROWTH"
+    },
+    {
+     "term": "Exponential decay",
+     "definition": "Repeated multiplication by a factor between $0$ and $1$, so the quantity decreases, approaching but never reaching zero.",
+     "concept_id": "C-NUM-13-DECAY"
+    },
+    {
+     "term": "Depreciation",
+     "definition": "The fall in the value of an object, such as a car or machine, over time, often modelled as exponential decay.",
+     "concept_id": "C-NUM-13-DECAY"
+    },
+    {
+     "term": "Period",
+     "definition": "The fixed length of time (or number of events) after which a quantity is multiplied by the multiplier once.",
+     "concept_id": "C-NUM-13-MODEL"
+    },
+    {
+     "term": "Trial and improvement",
+     "definition": "Computing successive values of an exponential expression for whole numbers of periods to find when a target value is first crossed.",
+     "concept_id": "C-NUM-13-RATE_TIME"
+    },
+    {
+     "term": "Linear change",
+     "definition": "Change by the same fixed amount every period, as opposed to exponential change, which is by the same fixed factor.",
+     "concept_id": "C-NUM-13-RATE_TIME"
+    }
+   ],
+   "summary": {
+    "big_idea": "Exponential change means multiplying by the same factor $b$ every period, so the model $a\\times b^n$ makes growth speed up and decay slow down without ever reaching zero — and because it compounds, it is never found by adding or multiplying the raw percentage by the number of periods.",
+    "key_points": [
+     "The model is $\\text{value}=a\\times b^n$; $b=1+r/100$ for growth, $b=1-r/100$ for decay, and the same idea covers doubling ($b=2$), tripling ($b=3$) and halving ($b=0.5$).",
+     "Always find the length of one period first, and convert the given total time into the correct number of periods before applying any power.",
+     "A constant percentage change compounds: the overall change after $n$ periods is found from $b^n$, never from $1\\pm n\\times r/100$.",
+     "To find an unknown rate from two values, divide and take the $n$th root; to find an unknown number of periods, use trial and improvement, showing values either side of the target.",
+     "Never round the multiplier or an intermediate value — keep full precision until the final answer, since powers magnify rounding errors."
+    ],
+    "formulas": [
+     "\\text{value}=a\\times b^{\\,n}",
+     "b=1+\\dfrac{r}{100}\\ (\\text{growth}),\\qquad b=1-\\dfrac{r}{100}\\ (\\text{decay})",
+     "b=\\sqrt[n]{\\dfrac{\\text{final value}}{\\text{starting value}}}"
+    ],
+    "what_to_remember_if_nothing_else": "Exponential change compounds a multiplier by raising it to a power, $a\\times b^n$ — it is never found by adding or scaling the raw percentage by the number of periods, and the multiplier must always be kept unrounded until the very last step."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-NUM-13-0",
+     "type": "intuition",
+     "title": "Linear adds, exponential multiplies",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-MODEL"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Which would you rather be given: £10 a day for a month, or 1p on the first day doubling every day after? The £10 feels obviously better for about three weeks. By day 28 the penny plan has passed £1.3 million.\n\n[[blue:**Linear**]] change adds the same *amount* each step. [[orange:**Exponential**]] change multiplies by the same *factor* each step. Because every step multiplies the PREVIOUS result, exponential growth speeds up as the quantity grows, and exponential decay slows down as it shrinks — approaching zero without ever reaching it.\n\nThat last detail is why a hot drink never quite reaches room temperature and why a decaying isotope always has a half-life left. Watch for the word that gives the game away: *adds* means linear, *per cent of* or *times* means exponential.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-13-1",
+     "type": "formalisation",
+     "title": "The exponential model",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-MODEL"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "If a quantity starts at $a$ and is multiplied by the same number $b$ in every time period, then after $n$ periods\n$$\\text{value}=a\\times b^{\\,n}.$$\n$b$ is the **multiplier** (growth or decay factor). For a percentage change of $r\\%$:\n$$b=1+\\frac{r}{100}\\ \\text{(growth, }b>1\\text{)},\\qquad b=1-\\frac{r}{100}\\ \\text{(decay, }0<b<1\\text{)}.$$\nDoubling has $b=2$, tripling $b=3$, halving $b=0.5$.\n\n| Change per period | Multiplier $b$ | Type |\n|---|---|---|\n| $+8\\%$ | $1.08$ | growth |\n| $+2.5\\%$ | $1.025$ | growth |\n| $-15\\%$ | $0.85$ | decay |\n| $-0.5\\%$ | $0.995$ | decay |\n| doubles | $2$ | growth |\n| halves | $0.5$ | decay |",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-13-2",
+     "type": "connection",
+     "title": "This is the compound interest formula, generalised",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-MODEL"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "$a\\times b^n$ is exactly the compound-interest formula from the previous lesson, $P\\times(1+r/100)^n$, with $a$ in place of $P$ and $b$ in place of $1+r/100$ — interest is just ONE context of exponential growth,\n\nalongside population, bacteria and depreciation. $n$ counts **periods**, not necessarily years: if a quantity changes every $20$ minutes, one period is $20$ minutes, not one year or one minute.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-13-3",
+     "type": "worked_rule",
+     "title": "Find the length of a period before anything else",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-GROWTH"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Always identify the length of one *period* first, and convert the TOTAL time given in the question into a number of periods by dividing.\n\nWorking in minutes when the multiplier applies per $20$ minutes is the most common cause of a huge, wrong answer. The starting value $a$ is the value when $n=0$: the point where the graph would meet the vertical axis.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-13-4",
+     "type": "formalisation",
+     "title": "Depreciation and exponential decay",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-DECAY"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Depreciation** is the fall in the value of an object (such as a car or machine) over time. If the value falls by $r\\%$ per period, the multiplier is $1-r/100$. The value is multiplied by a number smaller than $1$ each period, so it gets smaller every period but never becomes exactly zero.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-13-5",
+     "type": "caveat",
+     "title": "Decay is not a straight line to zero",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-DECAY"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A car bought for $\\$18\\,500$ that loses $15\\%$ of its value each year [[red:does NOT lose the same number of dollars each year]]: it loses $\\$2\\,775$ in year $1$ but\n\nonly $\\$1\\,449$ in year $5$, because each $15\\%$ is taken of a smaller base. If a quantity lost the same *amount* each year it would follow a straight line (linear change) and would eventually reach exactly zero; a constant *percentage* loss never does.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-NUM-13-6",
+     "type": "worked_rule",
+     "title": "Finding the rate or the time",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-RATE_TIME"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Finding the rate.** Divide the final value by the starting value to get $b^n$, then take the $n$th root (or recognise a familiar power). Convert $b$ into a percentage: growth rate $=(b-1)\\times100\\%$.\n\n**Finding the time.** At Extended level this is done by **trial and improvement**: compute the value for successive whole numbers of periods until the target is passed. Record each value so you can show the two values either side of the target.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-13-7",
+     "type": "caveat",
+     "title": "Three slips that wreck an exponential calculation",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-MODEL"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-1",
+      "LO-NUM-13-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Multiplying by $r$ instead of $1\\pm r/100$: a $3\\%$ increase is $\\times1.03$, not $\\times3$ or $\\times0.03$.\n\nUsing '$n\\times$ percentage' as if change were linear: a fall of $15\\%$ a year for $4$ years is NOT a fall of $60\\%$ — the actual overall fall is $1-0.85^4=47.8\\%$.\n\nRounding the multiplier or an intermediate value: rounding $1.03^{10}$ to $1.34$ before multiplying by $24\\,000$ gives $32\\,160$, not the correct $32\\,254$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-13-8",
+     "type": "connection",
+     "title": "Sanity-check the direction of change",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-GROWTH",
+      "C-NUM-13-DECAY"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Use the direction of change as a sanity check: for growth the answer must be *bigger* than the start, and for decay *smaller* but still positive.\n\nAlso check by working one or two steps by hand: $24\\,000\\times1.03=24\\,720$ should be a plausible first step towards the final answer $32\\,254$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-13-9",
+     "type": "connection",
+     "title": "Comparing exponential and linear change",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-RATE_TIME"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "| Year | 0 | 2 | 4 | 6 | 8 |\n|---|---|---|---|---|---|\n| Linear: add \\$100 a year | 500 | 700 | 900 | 1100 | 1300 |\n| Exponential: $\\times1.2$ a year | 500 | 720 | 1037 | 1493 | 2150 |\n\nBoth plans add $\\$100$ in the first year (from $500$ to $600$). After that, the exponential quantity adds $\\$120$, then $\\$144$, then $\\$173$, and so on,\n\nwhile the linear quantity keeps adding only $\\$100$ every year. The gap widens every year — this is why compound interest and population growth become dramatic over long periods, even when the starting rate looks modest.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-NUM-13-10",
+     "type": "formalisation",
+     "title": "The graph of an exponential model",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-NUM-13-MODEL"
+     ],
+     "objective_ids": [
+      "LO-NUM-13-1"
+     ],
+     "provenance": null,
+     "body": "Plotting $\\text{value}=a\\times b^{\\,n}$ against $n$ always gives a **curve**, never a straight line.\n\n- It meets the vertical axis at the starting value $a$, the value when $n=0$.\n- For **growth** ($b>1$) the curve rises, and rises ever more steeply: equal steps along the $n$-axis give bigger and bigger jumps.\n- For **decay** ($0<b<1$) the curve falls steeply at first and then flattens out, getting closer and closer to the horizontal axis without ever touching it.\n\nTo draw one, make a table of values for whole-number $n$, plot the points and join them with a [[green:smooth curve]] — never with a ruler.\n\nTo read from one, go up from the $n$-axis to the curve and across to the value axis; to answer 'after how long?', go across from the value and down. Read to within half a small square.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "05_Algebraic_Fractions.json",
+   "title": "Algebraic Fractions",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 2→3 (formalisation→caveat) densidad 0.11→0.44"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "4 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.024), bloque 3→4 (coh 0.033), bloque 4→5 (coh 0.029), bloque 5→6 (coh 0.051)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-ALG-05-1",
+     "statement": "Simplify an algebraic fraction by factorising the numerator and denominator completely and cancelling common factors (never common terms), stating values of $x$ for which the fraction is undefined.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG-05-SIMPLIFY"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-ALG-05-2",
+     "statement": "Multiply and divide algebraic fractions, factorising and cancelling across before multiplying out, using the reciprocal to divide.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG-05-MULDIV"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-ALG-05-3",
+     "statement": "Add and subtract algebraic fractions using a common denominator, including linear and quadratic denominators and the case where two denominators are the negative of each other.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG-05-ADDSUB"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-ALG-05-4",
+     "statement": "Simplify a compound fraction and apply algebraic fractions to a word problem (e.g. combined time or resistance), checking results by substitution.",
+     "bloom": "analyze",
+     "concept_ids": [
+      "C-ALG-05-ADDSUB",
+      "C-ALG-05-MULDIV"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-ALG-05-1",
+     "statement": "Factorise a quadratic expression completely, including common factor, difference of squares, and trinomial factorisation (Lessons 2.2 and 2.3).",
+     "why_it_matters": "Every algebraic fraction skill in this lesson begins by factorising the numerator and denominator; without this, no factor is ever visible to cancel.",
+     "blocking": true
+    },
+    {
+     "id": "PR-ALG-05-2",
+     "statement": "Simplify a numeric fraction by cancelling a common factor, and understand that $\\tfrac ab=\\tfrac{ac}{bc}$ for $c\\neq0$.",
+     "why_it_matters": "Algebraic fractions obey exactly the same rule; the only new difficulty is that the factor being cancelled is an expression rather than a number.",
+     "blocking": true
+    },
+    {
+     "id": "PR-ALG-05-3",
+     "statement": "Expand a bracket preceded by a negative sign, e.g. $-2(x-2)=-2x+4$.",
+     "why_it_matters": "Subtracting algebraic fractions always requires placing the second numerator in brackets and expanding it correctly; a sign error here is the single most common mistake when combining fractions.",
+     "blocking": true
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Algebraic fraction",
+     "definition": "A fraction whose numerator or denominator (or both) contains letters, such as $\\tfrac{x^2-2x}{x^2-5x+6}$."
+    },
+    {
+     "term": "Simplest form",
+     "definition": "The state of a fraction when its numerator and denominator have no common factor other than $1$."
+    },
+    {
+     "term": "Common factor vs. term",
+     "definition": "A factor is a quantity joined to the rest by multiplication, and only factors can be cancelled; a term is joined by addition or subtraction, and can never be cancelled."
+    },
+    {
+     "term": "Common denominator",
+     "definition": "A single denominator, shared by every fraction being combined, that contains each distinct factor of the original denominators (to its highest power)."
+    },
+    {
+     "term": "Reciprocal",
+     "definition": "The fraction turned upside down; dividing by a fraction is the same as multiplying by its reciprocal."
+    },
+    {
+     "term": "Compound fraction",
+     "definition": "A fraction whose own numerator or denominator contains another fraction (or a sum of fractions)."
+    }
+   ],
+   "summary": {
+    "big_idea": "Algebraic fractions obey exactly the rules of ordinary fractions, but every rule depends on first factorising numerator and denominator into genuine products, because only a whole factor — never a term of a sum — can ever be cancelled, and factorising is also what reveals the simplest common denominator.",
+    "key_points": [
+     "Simplify by factorising completely, then cancelling only shared FACTORS, never terms.",
+     "Multiply: factorise and cancel across, then multiply what remains. Divide: multiply by the reciprocal of the second fraction.",
+     "Add/subtract: find the common denominator (checking for an already-shared factor), rewrite each fraction, then combine numerators, bracketing a subtracted one.",
+     "Watch for denominators that are negatives of each other, such as $2-x=-(x-2)$.",
+     "A fraction is undefined exactly where its original (unsimplified) denominator is zero.",
+     "A compound fraction is cleared by multiplying its top and bottom by the common denominator of the fractions inside it."
+    ],
+    "formulas": [
+     "\\frac ab\\times\\frac cd=\\frac{ac}{bd},\\qquad \\frac ab\\div\\frac cd=\\frac ab\\times\\frac dc",
+     "2-x=-(x-2)"
+    ],
+    "what_to_remember_if_nothing_else": "Factorise before you cancel, cancel only whole factors, and test any simplification with a number if unsure — almost every error in this topic comes from treating a term as if it were a factor."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ALG-05-0",
+     "type": "intuition",
+     "title": "A fraction is a division; cancelling divides out a common factor",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-05-SIMPLIFY"
+     ],
+     "objective_ids": [
+      "LO-ALG-05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Think of $\\tfrac ab$ as $a\\div b$. Cancelling means dividing the numerator and the denominator by the same non-zero **factor**, which never changes the value.\n\nSince only factors (things multiplied) can be divided out, an expression like $x^2-2x$ must first be turned into a product, $x(x-2)$, before anything can be cancelled.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ALG-05-1",
+     "type": "formalisation",
+     "title": "Simplest form and excluded values",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-05-SIMPLIFY"
+     ],
+     "objective_ids": [
+      "LO-ALG-05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "An algebraic fraction is in its **simplest form** when the numerator and denominator have no common factor other than $1$. To simplify: (1) factorise the numerator and the denominator completely;\n\n(2) cancel every factor that appears in both; (3) write what remains. The fraction $\\tfrac pq$ is not defined when $q=0$, so any value of $x$ that makes a denominator zero is excluded (e.g. $x\\neq3$ in $\\tfrac{x}{x-3}$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-05-2",
+     "type": "caveat",
+     "title": "Factors can be cancelled; terms cannot",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-05-SIMPLIFY"
+     ],
+     "objective_ids": [
+      "LO-ALG-05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "[[red:The most common mistake in the whole topic is 'cancelling' terms that are added or subtracted: $\\tfrac{x+3}{x}=3$ or $\\tfrac{x^2+3}{x^2+5}=\\tfrac35$.]] \n\nTest with a number: if $x=2$, $\\tfrac{x+3}{x}=\\tfrac52$ but $3\\neq\\tfrac52$. \n\nOnly factors — parts joined by multiplication, or a whole bracket — can be cancelled. [[green:Allowed: $\\tfrac{x(x-2)}{3x}=\\tfrac{x-2}{3}$]], $\\tfrac{5(x+1)}{(x+1)(x-4)}=\\tfrac5{x-4}$. \n\nNot allowed: $\\tfrac{x+2}{x}\\neq2$, $\\tfrac{2x+5}{2}\\neq x+5$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-05-3",
+     "type": "connection",
+     "title": "Checking a simplification",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-05-SIMPLIFY"
+     ],
+     "objective_ids": [
+      "LO-ALG-05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Check a simplification by substituting a number that does not make any denominator zero, in the original and in the answer.\n\nFor $\\tfrac{x^2-2x}{x^2-5x+6}=\\tfrac{x}{x-3}$, take $x=4$: the original is $\\tfrac{16-8}{16-20+6}=\\tfrac82=4$, and $\\tfrac{x}{x-3}=\\tfrac41=4$. ✓",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-05-4",
+     "type": "worked_rule",
+     "title": "Multiplying and dividing algebraic fractions",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-05-MULDIV"
+     ],
+     "objective_ids": [
+      "LO-ALG-05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "To multiply, multiply numerators and denominators: $\\tfrac ab\\times\\tfrac cd=\\tfrac{ac}{bd}$. To divide, multiply by the **reciprocal** of the second fraction: $\\tfrac ab\\div\\tfrac cd=\\tfrac ab\\times\\tfrac dc$.\n\nThe efficient method is to **factorise everything first and cancel across before multiplying out**, leaving the answer in a short, often factorised, form rather than a large expanded one.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-05-5",
+     "type": "formalisation",
+     "title": "The adding/subtracting pipeline",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-05-ADDSUB"
+     ],
+     "objective_ids": [
+      "LO-ALG-05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Like ordinary fractions, algebraic fractions can only be added or subtracted when they share the **same denominator**.\n\nThe pipeline is: factorise each denominator $\\to$ find the common denominator (each factor once, to its highest power) $\\to$ rewrite each fraction over it $\\to$ combine the numerators (bracketing a subtracted numerator, since the minus sign changes every term of it) $\\to$ expand,\n\ncollect like terms, and factorise to see if anything cancels.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-05-6",
+     "type": "connection",
+     "title": "Reuse a factor already shared between denominators",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-05-ADDSUB"
+     ],
+     "objective_ids": [
+      "LO-ALG-05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "If one denominator already contains the other once factorised, the larger one IS the common denominator: for $\\tfrac1{x^2-4}+\\tfrac1{x+2}$, $x^2-4=(x-2)(x+2)$ already contains $(x+2)$,\n\nso the common denominator is simply $x^2-4$, not the larger product $(x^2-4)(x+2)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-05-7",
+     "type": "caveat",
+     "title": "Denominators that are negatives of each other",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-05-ADDSUB"
+     ],
+     "objective_ids": [
+      "LO-ALG-05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Watch for denominators that are the negative of each other. Since $2-x=-(x-2)$: $\\tfrac1{x-2}+\\tfrac3{2-x}=\\tfrac1{x-2}-\\tfrac3{x-2}=\\tfrac{-2}{x-2}$.\n\nRewriting one denominator in the other's form avoids a much larger common denominator and often makes further cancellation possible.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-05-8",
+     "type": "worked_rule",
+     "title": "Compound fractions",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-05-ADDSUB",
+      "C-ALG-05-MULDIV"
+     ],
+     "objective_ids": [
+      "LO-ALG-05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A **compound fraction** has a fraction (or a sum of fractions) inside its own numerator or denominator. Multiply the numerator and the denominator of the whole thing by a common denominator of every small fraction inside;\n\nthis clears every inner fraction in a single step. For $\\tfrac{\\frac1x+\\frac1y}{\\frac1x-\\frac1y}$, multiplying top and bottom by $xy$ gives $\\tfrac{y+x}{y-x}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-05-9",
+     "type": "connection",
+     "title": "Exam phrasing to recognise",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-05-SIMPLIFY",
+      "C-ALG-05-ADDSUB"
+     ],
+     "objective_ids": [
+      "LO-ALG-05-1",
+      "LO-ALG-05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "On Papers 2 and 4, 'Simplify' usually needs factorising, and 'Write as a single fraction' needs a common denominator;\n\nthe final answer is expected in simplest form, with either a factorised or an expanded denominator accepted, but the numerator should be expanded and collected.\n\n'Show that' requires every step to be shown explicitly. Method marks are given for a correct common denominator and for factorising, so show both even if a later arithmetic slip costs an accuracy mark.\n\nFluency here feeds directly into solving fractional equations (Lesson 2.8).",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "08_Fractional_Equations.json",
+   "title": "Fractional Equations",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 2→3 (formalisation→connection) densidad 0.09→0.51"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "7 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.032), bloque 3→4 (coh 0.0), bloque 5→6 (coh 0.043), bloque 7→8 (coh 0.024)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-ALG-08-1",
+     "statement": "State the restrictions (excluded values) of an equation containing algebraic fractions, understanding that a solution can never be an excluded value.",
+     "bloom": "understand",
+     "concept_ids": [
+      "C-ALG-08-RESTRICT"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-ALG-08-2",
+     "statement": "Solve an equation with one fraction on each side by cross-multiplying, and an equation with several fractions by multiplying every term through by the lowest common denominator.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG-08-SOLVE"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-ALG-08-3",
+     "statement": "Reduce a fractional equation to a quadratic equation, solve it by factorising or by the quadratic formula (giving answers to 2 decimal places when required), and reject any solution that is an excluded value.",
+     "bloom": "analyze",
+     "concept_ids": [
+      "C-ALG-08-QUADRATIC"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-ALG-08-4",
+     "statement": "Construct and solve a fractional equation from a word problem involving speed, time, or rate of work, and reject any solution that does not make sense in context.",
+     "bloom": "analyze",
+     "concept_ids": [
+      "C-ALG-08-CONTEXT"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-ALG-08-1",
+     "statement": "Combine and simplify algebraic fractions using a common denominator, and factorise before cancelling (Lesson 2.5).",
+     "why_it_matters": "Every fractional equation in this lesson is built from the same combining skill; recognising the common denominator is the first and most important step in clearing fractions from an equation.",
+     "blocking": true
+    },
+    {
+     "id": "PR-ALG-08-2",
+     "statement": "Factorise a quadratic expression, and use the quadratic formula $x=\\tfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$ when it does not factorise with integers.",
+     "why_it_matters": "Many fractional equations reduce to a quadratic equation once the fractions are cleared; this lesson assumes the quadratic can already be solved, and focuses on the new skill of getting to that quadratic correctly. The quadratic formula and discriminant are developed in full in the Quadratic Equations lesson; any non-factorising quadratic that arises here can also be solved by completing the square.",
+     "blocking": true
+    },
+    {
+     "id": "PR-ALG-08-3",
+     "statement": "Solve a linear equation using the balance method, including expanding brackets and collecting like terms (Lesson 2.7).",
+     "why_it_matters": "Several fractional equations in this lesson reduce to a LINEAR equation after clearing fractions, and the final steps are solved exactly as in Lesson 2.7.",
+     "blocking": true
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Restriction (excluded value)",
+     "definition": "A value of $x$ that makes a denominator in an equation equal to $0$; it can never be a genuine solution."
+    },
+    {
+     "term": "Cross-multiplying",
+     "definition": "The technique of converting $\\tfrac ab=\\tfrac cd$ into $ad=bc$ when there is exactly one fraction on each side of an equation."
+    },
+    {
+     "term": "Lowest common denominator (LCD)",
+     "definition": "The smallest expression that every denominator in an equation divides into exactly; multiplying every term by it clears all the fractions at once."
+    },
+    {
+     "term": "Extraneous solution",
+     "definition": "A value produced by solving the cleared (fraction-free) equation that does not satisfy the original fractional equation, because it is a restriction."
+    },
+    {
+     "term": "Quadratic formula",
+     "definition": "$x=\\tfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$, used to solve $ax^2+bx+c=0$ when it does not factorise with integers."
+    },
+    {
+     "term": "Rate equation",
+     "definition": "An equation built from time $=\\tfrac{\\text{distance}}{\\text{speed}}$ or a work rate $\\tfrac1x$ (the fraction of a job done per unit time), used to model speed, time and work-rate word problems."
+    }
+   ],
+   "summary": {
+    "big_idea": "A fractional equation is cleared by multiplying every single term, on both sides, by the lowest common denominator, which always reduces it to a familiar linear or quadratic equation already solvable with earlier skills — but because that multiplying step can introduce extraneous roots, every candidate solution must be checked against the equation's own restrictions before being accepted.",
+    "key_points": [
+     "State restrictions first: values that make any denominator $0$ can never be solutions.",
+     "One fraction each side: cross-multiply, $\\tfrac ab=\\tfrac cd\\Rightarrow ad=bc$.",
+     "Several fractions: multiply EVERY term by the LCD, cancel before expanding.",
+     "If an $x^2$ term appears, collect to $ax^2+bx+c=0$ and factorise or use the quadratic formula.",
+     "Never divide by an expression containing $x$ — factorise instead to keep every solution.",
+     "In context problems, reject solutions that are restrictions or that make no physical sense."
+    ],
+    "formulas": [
+     "\\frac ab=\\frac cd\\ \\Rightarrow\\ ad=bc",
+     "x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}"
+    ],
+    "what_to_remember_if_nothing_else": "Clear every fraction by multiplying every term by the LCD, solve the resulting linear or quadratic equation with familiar methods, and always reject any solution that is an excluded value or makes no sense in context."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ALG-08-0",
+     "type": "intuition",
+     "title": "Fractions are awkward; multiply them away",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-SOLVE"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-2"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Nobody enjoys $\\dfrac{3}{x}+\\dfrac{2}{x+1}=1$. But look what one move does to it: multiply everything by $x(x+1)$ and the fractions vanish, leaving a quadratic you already know how to solve.\n\nThat is the strategy in full. Fractions are awkward; equations without them are routine. Multiplying BOTH sides by the same non-zero quantity keeps the equation balanced, so you may multiply by the denominators and clear them away.\n\nThe catch is in the words *non-zero*. If you multiply by an expression that could be zero, you may invent a solution that was never valid — here, $x=0$ and $x=-1$ can never be answers, because they would have made the original fractions undefined. So every answer gets checked against the original denominators before you write it down. That check is not optional politeness; it is part of the method.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ALG-08-1",
+     "type": "formalisation",
+     "title": "Restrictions: values a solution can never be",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-RESTRICT"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "An algebraic fraction such as $\\tfrac3{x-2}$ is a number for every value of $x$ EXCEPT $x=2$, where the denominator is $0$ and the fraction is undefined.\n\nThe **restrictions** (excluded values) of an equation are the values of $x$ that make ANY denominator equal to $0$. A solution can never be an excluded value, however cleanly the algebra produces it.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-08-2",
+     "type": "connection",
+     "title": "Two reused skills: combining and simplifying",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-RESTRICT",
+      "C-ALG-08-SOLVE"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-1",
+      "LO-ALG-08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Two skills from Lesson 2.5 are needed throughout. To combine fractions, use the common denominator: $\\tfrac2{x+1}+\\tfrac3{x-2}=\\tfrac{2(x-2)+3(x+1)}{(x+1)(x-2)}=\\tfrac{5x-1}{(x+1)(x-2)}$.\n\nTo simplify, factorise first: $\\tfrac{x^2-9}{x+3}=\\tfrac{(x-3)(x+3)}{x+3}=x-3$ for $x\\neq-3$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-08-3",
+     "type": "formalisation",
+     "title": "Cross-multiplying: one fraction on each side",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-SOLVE"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "If an equation has a single fraction on each side, multiply both sides by both denominators (this is what 'cross-multiplying' means): $$\\dfrac ab=\\dfrac cd\\;\\Longrightarrow\\;ad=bc.$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-08-4",
+     "type": "caveat",
+     "title": "Three cross-multiplying traps",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-SOLVE"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- Cross-multiplying with a sum on one side: $\\tfrac ax+\\tfrac b2=c$ is NOT $2a+bx=c$. The right side $c$ must also be multiplied by the same LCD.\n- Cancelling terms instead of factors: $\\tfrac{x+3}{x+5}\\neq\\tfrac35$.\n- Multiplying only the fractions and forgetting terms without a fraction, for example the '$=1$' in $\\tfrac2{x+2}+\\tfrac3{2x-1}=1$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-08-5",
+     "type": "worked_rule",
+     "title": "Several fractions: multiply by the common denominator",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-SOLVE",
+      "C-ALG-08-QUADRATIC"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-2",
+      "LO-ALG-08-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "(1) Factorise denominators and write down the restrictions. (2) Find the common denominator (LCD) and multiply EVERY term, on both sides, by it; cancel each denominator BEFORE expanding.\n\n(3) Expand and collect terms. If an $x^2$ term appears, get everything to one side and solve the quadratic (factorise, or use the quadratic formula). (4) Reject any value that is a restriction, and check the rest in the original equation.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-08-6",
+     "type": "caveat",
+     "title": "Never divide by an expression containing $x$",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-QUADRATIC"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Do not divide both sides of an equation by an expression containing $x$. For example, from $x(x-3)=2(x-3)$, [[red:dividing by $(x-3)$ gives $x=2$ and LOSES the solution $x=3$]].\n\nInstead, move everything to one side and factorise: [[green:$(x-3)(x-2)=0$]], which correctly keeps both solutions.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-08-7",
+     "type": "formalisation",
+     "title": "When the quadratic does not factorise",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-QUADRATIC"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Sometimes the quadratic reached after clearing fractions has no integer factors. Then use the quadratic formula (given in the exam's formula list): the solutions of $ax^2+bx+c=0$ are $$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}.$$ Give the answers to the accuracy asked (usually $2$ decimal places),\n\nand still check that neither is a restriction.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-08-8",
+     "type": "connection",
+     "title": "Checking an unrounded value",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-QUADRATIC"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Substitute the (unrounded, or carefully rounded) value back into the original equation, or at least confirm it is not an excluded value.\n\nFor $x\\approx9.62$ in $\\tfrac{x}{x+2}=\\tfrac3{x-6}$: $\\tfrac{9.62}{11.62}\\approx0.828$ and $\\tfrac3{3.62}\\approx0.829$ ✓ (small rounding difference expected).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-08-9",
+     "type": "formalisation",
+     "title": "Fractional equations in context",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-CONTEXT"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Speed, time and work problems produce fractions naturally: time $=\\tfrac{\\text{distance}}{\\text{speed}}$, and if a job takes $x$ hours, then in one hour $\\tfrac1x$ of it is done.\n\nComparing two such times or rates, when a problem states their difference or sum, is exactly where fractional equations arise in realistic contexts.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-08-10",
+     "type": "connection",
+     "title": "Exam guidance",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-08-SOLVE",
+      "C-ALG-08-QUADRATIC",
+      "C-ALG-08-CONTEXT"
+     ],
+     "objective_ids": [
+      "LO-ALG-08-2",
+      "LO-ALG-08-3",
+      "LO-ALG-08-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "This topic is Extended only, so it appears on Paper 2 (non-calculator) and Paper 4 (calculator), often as a 'solve' or 'show that' question.\n\n'Show that the equation can be written as $x^2-\\ldots=0$' requires every line of the expansion to be shown.\n\nFollow instructions about accuracy (usually $2$ decimal places for formula answers), and in context problems, reject solutions that do not make sense (negative lengths, speeds or times).",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U03_Coordinate_Geometry.json",
+   "lesson_key": "04_Length_and_Midpoint_of_a_Line_Segment.json",
+   "title": "Length and Midpoint of a Line Segment",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.04→0.37"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "3 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.045), bloque 6→7 (coh 0.02), bloque 7→8 (coh 0.011)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-COORD-04-1",
+     "statement": "Calculate the distance between two points using $AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$, giving exact or rounded answers as required.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-COORD-04-LENGTH"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-COORD-04-2",
+     "statement": "Find the midpoint of a line segment, and find a missing end point when the midpoint and one end point are known.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-COORD-04-MIDPOINT"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-COORD-04-3",
+     "statement": "Use lengths and midpoints together to classify a triangle (isosceles, right-angled) or find a circle's centre and radius from a diameter.",
+     "bloom": "analyze",
+     "concept_ids": [
+      "C-COORD-04-APPLY"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-COORD-04-1",
+     "statement": "Use Pythagoras' theorem, $a^2+b^2=c^2$, to find the hypotenuse of a right-angled triangle from its two shorter sides.",
+     "why_it_matters": "The distance formula IS Pythagoras' theorem applied to the horizontal and vertical differences between two points; without it, the formula is just a rule to memorise rather than something understood.",
+     "blocking": true
+    },
+    {
+     "id": "PR-COORD-04-2",
+     "statement": "Find the average of two numbers, such as $\\tfrac{-3+9}{2}$, including when one or both are negative.",
+     "why_it_matters": "The midpoint formula finds the average of the two $x$-coordinates and the average of the two $y$-coordinates separately; every midpoint calculation is two averages side by side.",
+     "blocking": true
+    },
+    {
+     "id": "PR-COORD-04-3",
+     "statement": "Simplify a surd, such as writing $\\sqrt{20}$ as $2\\sqrt5$, and round a decimal to $3$ significant figures.",
+     "why_it_matters": "A distance is rarely a whole number; the IGCSE convention is to leave it as an exact surd when asked, or round to $3$ s.f. otherwise, and both skills are needed to give a correctly-formatted final answer.",
+     "blocking": false
+    },
+    {
+     "id": "PR-COORD-04-4",
+     "statement": "Apply the converse of Pythagoras' theorem: if $a^2+b^2=c^2$ for a triangle's three sides, the angle opposite the longest side is a right angle.",
+     "why_it_matters": "Showing a triangle found from coordinates is right-angled relies entirely on this converse statement, applied to the three squared lengths found with the distance formula.",
+     "blocking": false
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Distance formula",
+     "definition": "$AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$, the length of the segment joining two coordinate points.",
+     "concept_id": "C-COORD-04-LENGTH"
+    },
+    {
+     "term": "Midpoint",
+     "definition": "The point exactly half way between two others; its coordinates are the averages of the two end points' coordinates.",
+     "concept_id": "C-COORD-04-MIDPOINT"
+    },
+    {
+     "term": "Converse of Pythagoras",
+     "definition": "If a triangle's three squared sides satisfy $a^2+b^2=c^2$, the angle opposite the longest side is a right angle.",
+     "concept_id": "C-COORD-04-APPLY"
+    },
+    {
+     "term": "Diameter",
+     "definition": "A line segment joining two points on a circle and passing through its centre; its midpoint is the circle's centre and its length is twice the radius.",
+     "concept_id": "C-COORD-04-APPLY"
+    }
+   ],
+   "summary": {
+    "big_idea": "The distance between two points is just Pythagoras' theorem applied to their horizontal and vertical differences, and the midpoint is just the average of their coordinates — both formulas repackage ideas already known, and most 'new' problems in this lesson (triangles, circles, missing end points) are just these two formulas applied together.",
+    "key_points": [
+     "Length: $AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$ (Pythagoras).",
+     "Midpoint: $\\left(\\tfrac{x_1+x_2}2,\\tfrac{y_1+y_2}2\\right)$ (average of coordinates).",
+     "To find a missing end point, apply the midpoint formula to each coordinate as an EQUATION, and solve it — not by averaging again.",
+     "Centre of a circle = midpoint of a diameter; radius = half the diameter.",
+     "To prove a triangle is isosceles or right-angled, compare $AB^2$, $BC^2$, $AC^2$ directly — no square roots needed for the right-angle check."
+    ],
+    "formulas": [
+     "AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}",
+     "M=\\left(\\dfrac{x_1+x_2}2,\\dfrac{y_1+y_2}2\\right)"
+    ],
+    "what_to_remember_if_nothing_else": "Distance is Pythagoras on the coordinate differences (square, add, THEN root); midpoint is the average of each pair of coordinates — and finding a missing end point means solving the midpoint formula, not repeating the averaging."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-COORD-04-0",
+     "type": "intuition",
+     "title": "Two ideas you already know, applied to coordinates",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-04-LENGTH",
+      "C-COORD-04-MIDPOINT"
+     ],
+     "objective_ids": [
+      "LO-COORD-04-1",
+      "LO-COORD-04-2"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "You want the distance from $(1,2)$ to $(5,5)$. There is no ruler on a coordinate grid — but there is a right-angled triangle hiding in the picture, and you have known what to do with those since Pythagoras.\n\nGo $4$ across and $3$ up: those horizontal and vertical differences are the two short sides of a right-angled triangle whose hypotenuse is the segment itself. So the LENGTH between two points is just Pythagoras' theorem, giving $5$.\n\nThe midpoint needs even less. It is the point exactly half way in BOTH directions at once, so its coordinates are simply the [[blue:AVERAGES]] of the two end points' coordinates: $(3,3.5)$.\n\nNothing here is a genuinely new idea. Both formulas are things you already know, applied to coordinate pairs — which is why they are worth deriving once rather than memorising twice.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-04-1",
+     "type": "formalisation",
+     "title": "The distance formula",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-04-LENGTH"
+     ],
+     "objective_ids": [
+      "LO-COORD-04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "To go from $A(x_1,y_1)$ to $B(x_2,y_2)$, the horizontal move is $x_2-x_1$ and the vertical move is $y_2-y_1$. Pythagoras' theorem then gives the length of the segment joining them:\n$$AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.$$",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-COORD-04-2",
+     "type": "worked_rule",
+     "title": "Method for finding a distance",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-04-LENGTH"
+     ],
+     "objective_ids": [
+      "LO-COORD-04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "1. Find the horizontal change $x_2-x_1$ and the vertical change $y_2-y_1$ (a quick sketch helps).\n2. Square both, and add them.\n3. Take the square root. Leave the answer as an exact surd if the question asks for one; otherwise round to $3$ significant figures.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-04-3",
+     "type": "caveat",
+     "title": "Common slips with the distance formula",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-04-LENGTH"
+     ],
+     "objective_ids": [
+      "LO-COORD-04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Three errors are common:\n\n- [[red:Forgetting the square root]]: $AB^2=100$ is not the length — it is [[orange:the length SQUARED]].\n- Squaring the SUM instead of summing the squares: $(6+8)^2\\ne6^2+8^2$.\n- Dropping a sign when the coordinates are negative, e.g. writing $x_2-x_1=2-3$ for the points $(-3,5)$ and $(2,-1)$ instead of the correct $2-(-3)$. Always bracket a negative coordinate before subtracting it.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-04-4",
+     "type": "formalisation",
+     "title": "The midpoint formula",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-04-MIDPOINT"
+     ],
+     "objective_ids": [
+      "LO-COORD-04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "The midpoint of the segment joining $A(x_1,y_1)$ and $B(x_2,y_2)$ is\n$$M=\\left(\\frac{x_1+x_2}{2},\\ \\frac{y_1+y_2}{2}\\right).$$\nEach coordinate of $M$ is simply the average of the matching coordinates of $A$ and $B$: average the $x$-values for $M$'s $x$-coordinate, and separately average the $y$-values for $M$'s $y$-coordinate.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-04-5",
+     "type": "connection",
+     "title": "Checking a midpoint",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-04-MIDPOINT"
+     ],
+     "objective_ids": [
+      "LO-COORD-04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A midpoint must lie BETWEEN the two end points, so each of its coordinates should lie between the corresponding coordinates of $A$ and $B$.\n\nAs a further check, $AM=MB=\\tfrac12AB$: for $A(-2,1)$ and $B(6,5)$, the midpoint is $M(2,3)$; $AM=\\sqrt{16+4}=\\sqrt{20}$, while $AB=\\sqrt{64+16}=\\sqrt{80}=4\\sqrt5$, confirming $AM$ is exactly half of $AB$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-04-6",
+     "type": "connection",
+     "title": "Exam guidance for length and midpoint",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-04-LENGTH",
+      "C-COORD-04-MIDPOINT"
+     ],
+     "objective_ids": [
+      "LO-COORD-04-1",
+      "LO-COORD-04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Length and midpoint questions are Extended content, so they can appear on Paper 2 (non-calculator) or Paper 4 (calculator). Give exact answers as surds (e.g. $\\sqrt{61}$) when asked, and otherwise round to $3$ significant figures.\n\nDo not round any intermediate value — keep $\\sqrt{61}$ in full, or use the calculator's memory. On the non-calculator paper, expect numbers that give a whole-number length or a surd to simplify.\n\nIn a 'show that' problem, write out each squared difference explicitly and finish with the exact concluding statement, e.g. $AB^2+BC^2=AC^2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-04-7",
+     "type": "enrichment",
+     "title": "Going further: the equation of a circle",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-04-LENGTH",
+      "C-COORD-04-MIDPOINT"
+     ],
+     "objective_ids": [
+      "LO-COORD-04-1",
+      "LO-COORD-04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "The distance formula used in this lesson, applied in one specific way, gives the equation of a circle directly.\n\nA circle is the set of ALL points that are a fixed distance $r$ (the radius) from a fixed point $(a,b)$ (the centre). Writing that condition using the distance formula between a general point $(x,y)$ and the centre $(a,b)$:\n$$\\sqrt{(x-a)^2+(y-b)^2}=r.$$\nSquaring both sides removes the root and gives the standard equation of a circle:\n$$(x-a)^2+(y-b)^2=r^2.$$\n\nThis is exactly the same idea as this lesson's length formula — nothing new has been added, only a fixed distance $r$ has been set instead of calculated between two given points.\n\n[[blue:A circle centred at the origin]] simplifies this to $x^2+y^2=r^2$, since $(a,b)=(0,0)$.\n\nThis equation becomes central to coordinate geometry at A-level, including finding where a line intersects a circle by solving the two equations simultaneously — exactly the simultaneous-equations skill from Unit 2, now applied to a curved graph.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,419 @@
+{
+ "paquete": "GCSE_CHEM_01",
+ "area": "GCSE_CHEM",
+ "idioma": "en",
+ "lecciones": [
+  {
+   "bundle": "gcse_ciencias_chem__U03_Formulas_and_Amounts.json",
+   "lesson_key": "02_Relative_masses_and_direct_proportions.json",
+   "title": "Relative masses and direct proportions",
+   "course_label": "GCSE Chemistry",
+   "lang": "en",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO",
+     "bloque": "TH-C03-02-4",
+     "det": "896 car al 47% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-C03-02-2",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-C03-02-1",
+     "det": "la leccion abre al 11% de notacion"
+    }
+   ],
+   "prioridad": 10.2,
+   "objectives": [
+    {
+     "id": "LO-C03-02-1",
+     "statement": "Describe relative atomic mass (Ar) as an average compared with carbon-12, and calculate relative formula mass (Mr) by summing the Ar values in a formula.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-C03-04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-C03-02-2",
+     "statement": "Calculate a reacting mass from a balanced equation using proportional reasoning based on relative formula masses, without using mole terminology.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-C03-05"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-C03-02-1",
+     "statement": "Write and balance a symbol equation using whole-number coefficients.",
+     "blocking": true,
+     "why_it_matters": "A mass ratio is read directly from a balanced equation's coefficients; an unbalanced equation gives a wrong ratio."
+    },
+    {
+     "id": "PR-C03-02-2",
+     "statement": "Scale a ratio by a chosen factor, and recognise that multiplying every term in a ratio by the same number keeps it equivalent.",
+     "blocking": true,
+     "why_it_matters": "Turning a stoichiometric ratio into an actual reacting mass is exactly one proportional scaling step."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "relative atomic mass (Ar)",
+     "definition": "How many times heavier the average atom of an element is than 1/12 of the mass of one carbon-12 atom; no unit."
+    },
+    {
+     "term": "relative formula mass (Mr)",
+     "definition": "The sum of the Ar values of every atom shown in a formula; no unit."
+    },
+    {
+     "term": "isotope",
+     "definition": "An atom of an element with the same number of protons but a different number of neutrons, and so a different mass."
+    },
+    {
+     "term": "abundance",
+     "definition": "The percentage of atoms of an element that are a particular isotope."
+    },
+    {
+     "term": "stoichiometric mass ratio",
+     "definition": "The ratio (coefficient × Mr) for each substance in a balanced equation."
+    },
+    {
+     "term": "scale factor",
+     "definition": "The number obtained by dividing an actual mass by its stoichiometric mass, used to scale every substance in a reaction proportionally."
+    }
+   ],
+   "summary": {
+    "big_idea": "Ar and Mr are unit-free comparisons with carbon-12; weighting each equation coefficient by its own Mr turns a balanced equation into a reacting-mass ratio that can be scaled to any actual mass, all without using the mole.",
+    "key_points": [
+     "Ar is the abundance-weighted average across all of an element's naturally occurring isotopes, never a single isotope's mass number.",
+     "Mr is the sum of Ar values in a formula, applying each subscript (including inside brackets) to its own element only.",
+     "Neither Ar nor Mr has a unit, because both are ratios compared with 1/12 of a carbon-12 atom.",
+     "A reacting-mass ratio needs (coefficient × Mr) for each substance, not the bare coefficients alone.",
+     "Once a stoichiometric mass ratio is found, any single actual mass sets a scale factor that applies equally to every substance in the equation."
+    ],
+    "formulas": [
+     "M_r = \\sum (\\text{subscript} \\times A_r)",
+     "\\text{scale factor} = \\dfrac{\\text{actual mass of one substance}}{\\text{its stoichiometric mass}}"
+    ],
+    "what_to_remember_if_nothing_else": "A mass ratio from an equation always needs coefficient times Mr for every substance - never the coefficients on their own."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-C03-02-1",
+     "type": "intuition",
+     "title": "Ar is a comparison, not a mass",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-C03-04"
+     ],
+     "objective_ids": [
+      "LO-C03-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Individual atoms are far too light to weigh directly, so chemists instead compare them with one another.\n\n**Relative atomic mass, Ar,** is the average mass of the isotopes of an element compared with $\\tfrac{1}{12}$ of the mass of an atom of $^{12}\\mathrm{C}$: it states how many times heavier the average atom of an element is than $\\tfrac{1}{12}$ of the mass of one carbon-12 atom.\n\nCarbon-12 itself is defined to have Ar exactly 12, and every other element's Ar is read from this same scale: hydrogen (Ar = 1) is roughly $\\tfrac{1}{12}$ as heavy as carbon-12, oxygen (Ar = 16) is roughly $\\tfrac{16}{12}$ as heavy.\n\nBecause Ar is the ratio of two masses, the units of mass cancel completely: Ar has [[blue:**no unit**]]. It is a pure comparison, and it stays the same number whether you are thinking about one atom or an enormous collection of them.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-C03-02-3",
+     "type": "formalisation",
+     "title": "Relative formula mass, Mr",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-C03-04"
+     ],
+     "objective_ids": [
+      "LO-C03-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Relative formula mass, Mr,** is the sum of the Ar values of every atom shown in a formula, counting repeated atoms as many times as the subscript shows. For carbon dioxide, $\\mathrm{CO_{2}}$:\n$$M_r(\\mathrm{CO_{2}}) = A_r(\\mathrm{C}) + 2\\times A_r(\\mathrm{O}) = 12 + 2\\times16 = 44.$$\nFor a substance made of molecules, such as $\\mathrm{CO_{2}}$, this sum is called the **relative molecular mass**; for an ionic compound, such as NaCl, which is not made of molecules, it is called the **relative formula mass**.\n\nBoth use the symbol Mr and are calculated in exactly the same way.\n\nLike Ar, Mr has no unit, for the same reason: it is still a ratio compared with $\\tfrac{1}{12}$ of a carbon-12 atom, just applied to a whole particle instead of a single atom.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-C03-02-4",
+     "type": "worked_rule",
+     "title": "From a balanced equation to a reacting-mass ratio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-C03-05"
+     ],
+     "objective_ids": [
+      "LO-C03-02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A balanced equation already fixes the ratio in which particles react. To turn that into a **mass** ratio, multiply each substance's coefficient by its own Mr; do not use the bare coefficients:\n$$\\text{mass ratio term for a substance} = (\\text{its coefficient}) \\times (\\text{its } M_r).$$\nFor $2\\mathrm{H_{2}} + \\mathrm{O_{2}} \\rightarrow 2\\mathrm{H_{2}O}$, with $A_r(\\mathrm{H})=1$ and $A_r(\\mathrm{O})=16$: $M_r(\\mathrm{H_{2}})=2$, $M_r(\\mathrm{O_{2}})=32$, $M_r(\\mathrm{H_{2}O})=18$, so the mass ratio is $2\\times2: 1\\times32: 2\\times18 = 4:32:36$.\n\nOnce this stoichiometric ratio is known, any single reacting mass can be scaled up or down proportionally: if 8 g of $\\mathrm{H_{2}}$ reacts completely, the scale factor is $8\\div4=2$, so $32\\mathrm{\\ g}$ of $\\mathrm{O_{2}}$ is needed and $36\\times2=72\\mathrm{\\ g}$ of $\\mathrm{H_{2}O}$ is made.\n\nAlways check: $8+64=72$, so mass is conserved.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-C03-02-5",
+     "type": "caveat",
+     "title": "A preview, not yet the full story",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-C03-05"
+     ],
+     "objective_ids": [
+      "LO-C03-02-2"
+     ],
+     "provenance": "SOURCE_DEVELOPED",
+     "body": "This mass-proportion method answers 'if this much reacts, how much of that is needed or made', using only a balanced equation and Mr values; [[blue:it never needs to mention how many particles are actually present]].\n\nThe next lesson introduces a counting unit, the **mole**, which connects a measured mass directly to a number of particles. The reacting-mass method used here still works once moles are introduced; moles simply explain, underneath, why the proportions work in the first place.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-C03-02-2",
+     "type": "formalisation",
+     "title": "Why Ar is usually not a whole number: averaging isotopes",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-C03-04"
+     ],
+     "objective_ids": [
+      "LO-C03-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Extension (beyond the 0654 syllabus).** 0654 asks you only to *describe* $A_r$ as the average mass of the isotopes of an element compared with $\\tfrac{1}{12}$ of the mass of an atom of $^{12}\\mathrm{C}$; working that average out from isotope abundances is not examined in this course. It is kept here because it explains where a value such as 35.5 comes from.\n\nMost elements exist naturally as a mixture of isotopes: atoms with the same number of protons but different numbers of neutrons, so slightly different masses.\n\nThe Ar printed on a periodic table is the **abundance-weighted average** across all of an element's naturally occurring isotopes, not the mass number of any single isotope.\n\nFor chlorine, about 75% of atoms are $^{35}\\mathrm{Cl}$ and about 25% are $^{37}\\mathrm{Cl}$:\n$$A_r(\\mathrm{Cl}) = 0.75\\times35 + 0.25\\times37 = 35.5.$$\nNotice that 35.5 is not the mass number of either isotope on its own; it only appears once both isotopes are weighted by how common each one actually is.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_ciencias_chem__U04_Electrochemistry.json",
+   "lesson_key": "02_Predicting_electrode_products.json",
+   "title": "Predicting electrode products",
+   "course_label": "GCSE Chemistry",
+   "lang": "en",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-C04-02-2",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-C04-02-1",
+     "det": "la leccion abre al 23% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-C04-02-4",
+     "det": "cohesion 0.043 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-C04-02-2",
+     "det": "cohesion 0.036 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-C04-02-7",
+     "det": "cohesion 0.038 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 9.2,
+   "objectives": [
+    {
+     "id": "LO-C04-02-1",
+     "statement": "Name the products formed, and the observations that reveal them, at each electrode for molten lead(II) bromide, concentrated aqueous sodium chloride and dilute sulfuric acid, using inert electrodes.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-C04-03",
+      "C-C04-04",
+      "C-C04-05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-C04-02-2",
+     "statement": "State the general pattern for electrolysing a molten binary ionic compound (metal at the cathode, non-metal at the anode) and use it to predict the products for a molten binary compound not met before.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-C04-03"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-C04-02-1",
+     "statement": "an earlier lesson: in an electrolytic cell, positive ions (cations) migrate to the cathode and negative ions (anions) migrate to the anode, carried by the electrolyte's own ions.",
+     "blocking": true,
+     "why_it_matters": "Predicting a product starts from knowing which ion has already arrived at which electrode; without that, 'discharge' has nothing to act on."
+    },
+    {
+     "id": "PR-C04-02-2",
+     "statement": "C02: ions and ionic bonds, including how to read the charge on a simple ion from its formula (e.g. Pb2+, Br-, Na+, H+).",
+     "blocking": true,
+     "why_it_matters": "Deciding which ion is reduced or oxidised, and balancing the resulting half-equation, requires knowing each ion's charge."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "discharge",
+     "definition": "The process by which an ion reaching an electrode loses its charge and becomes a neutral atom or molecule."
+    },
+    {
+     "term": "inert electrode",
+     "definition": "An electrode, such as graphite or platinum, that conducts current without itself reacting or dissolving."
+    },
+    {
+     "term": "molten binary compound",
+     "definition": "A liquefied ionic compound made of just one metal and one non-metal, with no water present."
+    },
+    {
+     "term": "preferential discharge",
+     "definition": "When more than one ion could be discharged at an electrode, the one actually discharged, decided by reactivity (cathode) or concentration (anode)."
+    },
+    {
+     "term": "concentrated solution",
+     "definition": "A solution containing a relatively large amount of dissolved solute per unit volume, which here determines whether a halide ion out-competes water at the anode."
+    }
+   ],
+   "summary": {
+    "big_idea": "The product at each electrode is whichever ion actually wins the competition to be discharged there; water, when present, adds extra competing candidates that a molten compound never has.",
+    "key_points": [
+     "A molten binary compound has only its own two ions present: metal at the cathode, non-metal at the anode, always.",
+     "In aqueous solution, $\\mathrm{H^+}$ competes with the solute's metal ion at the cathode; hydrogen wins unless the metal is less reactive than hydrogen.",
+     "At the anode, a concentrated halide ion is discharged in preference to water; with no halide present, water is oxidised to oxygen instead.",
+     "Which electrode a product appears at is decided by the charge of the ion discharged, never by the product's physical state."
+    ],
+    "formulas": [
+     "\\mathrm{Pb^{2+} + 2e^- \\rightarrow Pb}",
+     "\\mathrm{2Br^- \\rightarrow Br_{2} + 2e^-}"
+    ],
+    "what_to_remember_if_nothing_else": "Before naming any product, ask: is water present, and if so, which candidate ion actually wins at each electrode?",
+    "exit_check": {
+     "question": "Molten calcium bromide, $\\mathrm{CaBr_{2}}$, and dilute hydrobromic acid, $\\mathrm{HBr(aq)}$, are each electrolysed with inert electrodes. Predict the cathode product for each, and explain why they differ.",
+     "answer": "Molten $\\mathrm{CaBr_{2}}$: calcium metal at the cathode ($\\mathrm{Ca^{2+} + 2e^- \\rightarrow Ca}$), since only $\\mathrm{Ca^{2+}}$ and $\\mathrm{Br^-}$ are present. Dilute $\\mathrm{HBr(aq)}$: hydrogen gas at the cathode ($\\mathrm{2H^+ + 2e^- \\rightarrow H_{2}}$), since its only cation is $\\mathrm{H^+}$ itself. They differ because the molten compound supplies a metal cation with no water to compete, while the aqueous acid has no metal ion at all, only $\\mathrm{H^+}$."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-C04-02-1",
+     "type": "intuition",
+     "title": "The simplest case first: only two ions to choose from",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-C04-03"
+     ],
+     "objective_ids": [
+      "LO-C04-02-1"
+     ],
+     "provenance": "SOURCE_DEVELOPED",
+     "body": "Molten lead(II) bromide, $\\mathrm{PbBr_{2}}$, is the cleanest possible electrolysis to reason about, because exactly two types of ion are present and nothing else: $\\mathrm{Pb^{2+}}$ and $\\mathrm{Br^-}$.\n\nThere is no competition, no third candidate ion, and no water. $\\mathrm{Pb^{2+}}$ migrates to the cathode (opposite charges attract) and is [[blue:**discharged**]] there, meaning it gains electrons and turns into neutral lead atoms, which collect as a silvery liquid bead. $\\mathrm{Br^-}$ migrates to the anode and is discharged there, losing electrons and turning into bromine molecules, $\\mathrm{Br_{2}}$, seen as orange-brown fumes.\n\nEvery other case in this lesson is harder only because more candidate ions are available; the underlying idea, that whichever ion actually arrives and is discharged at an electrode decides the product there, never changes.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-C04-02-3",
+     "type": "connection",
+     "title": "Observations are the evidence, not the explanation",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-C04-05"
+     ],
+     "objective_ids": [
+      "LO-C04-02-1"
+     ],
+     "provenance": "SOURCE_DEVELOPED",
+     "body": "A real experiment does not hand you ion symbols; it hands you what you can see, smell or test for. For molten lead(II) bromide: the cathode product is a dense, shiny, silvery liquid bead (molten lead); the anode product is a choking, orange-brown fume (bromine vapour) that bleaches damp litmus paper. Naming 'lead' and 'bromine' is the explanation; the colour, state and smell are the observations that justify it. A good answer always offers both: the name of the product, and the observation that supports it.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-C04-02-4",
+     "type": "intuition",
+     "title": "Adding water changes the list of candidates",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-C04-04"
+     ],
+     "objective_ids": [
+      "LO-C04-02-1"
+     ],
+     "provenance": "SOURCE_DEVELOPED",
+     "body": "Now dissolve an ionic compound in water instead of melting it. Water itself, $\\mathrm{H_{2}O}$, very slightly provides two extra candidate ions everywhere in the solution: $\\mathrm{H^+}$ (a possible cathode candidate, alongside the solute's metal ion) and $\\mathrm{OH^-}$ (a possible anode candidate, alongside the solute's negative ion, where one is present).\n\nAn aqueous electrolyte therefore usually has two candidates competing at each electrode (dilute sulfuric acid, whose only cation is $\\mathrm{H^+}$ itself, is an exception at the cathode), where a molten electrolyte of the same compound would have had only one.\n\nThis single difference, water present or not, is the entire reason the aqueous and molten cases need separate rules, and why the same compound can give different products depending on its state.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-C04-02-5",
+     "type": "formalisation",
+     "title": "Core aqueous rules: cathode and anode",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-C04-04"
+     ],
+     "objective_ids": [
+      "LO-C04-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED + SOURCE_DEVELOPED",
+     "body": "**At the cathode** (choosing between the solute's metal ion and $\\mathrm{H^+}$ from water): if the metal is more reactive than hydrogen (true for all the common reactive metals met so far, such as sodium, potassium, calcium, magnesium, zinc and iron), $\\mathrm{H^+}$ is discharged instead of the metal ion, so **hydrogen gas** forms at the cathode. Only a metal less reactive than hydrogen (such as copper) would itself be deposited at the cathode from aqueous solution.\n\n**At the anode** (choosing between a halide ion, if present, and $\\mathrm{OH^-}$/water): a concentrated halide ion, such as $\\mathrm{Cl^-}$ in concentrated sodium chloride solution, is discharged in preference to water, producing the halogen gas, here **chlorine**. Where no halide ion is present, as in dilute sulfuric acid, water itself is oxidised at the anode, producing **oxygen gas**.\n\nApplying both rules: concentrated $\\mathrm{NaCl(aq)}$ gives hydrogen at the cathode and chlorine at the anode; dilute $\\mathrm{H_{2}SO_{4}(aq)}$ gives hydrogen at the cathode (its only cation is $\\mathrm{H^+}$ itself) and oxygen at the anode (it has no halide ion to compete with water).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-C04-02-6",
+     "type": "caveat",
+     "title": "Hydrogen's electrode is decided by its charge, not by being a gas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-C04-03"
+     ],
+     "objective_ids": [
+      "LO-C04-02-1"
+     ],
+     "provenance": "SOURCE_DEVELOPED",
+     "body": "Dilute sulfuric acid produces a gas at both electrodes, which tempts a guess that either gas could go at either electrode.\n\nIt cannot: $\\mathrm{H^+}$ is positively charged, so by the same attraction rule used throughout this unit it can only migrate to [[blue:the negative cathode]], never [[red:the anode]], whatever physical state the resulting product happens to have.\n\nDecide the electrode from the ion's charge first; only afterwards ask what the resulting product looks like.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-C04-02-8",
+     "type": "worked_rule",
+     "title": "The observations to quote at each electrode",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-C04-05"
+     ],
+     "objective_ids": [
+      "LO-C04-02-1"
+     ],
+     "provenance": "SOURCE_DEVELOPED",
+     "body": "Two of the three Core electrolytes give a colourless gas at an electrode, so 'bubbles of gas' on its own never identifies a product; the test does.\n\nThese are the observations to quote for the three electrolytes named in the syllabus, all with inert (platinum or carbon/graphite) electrodes:\n\n| Electrolyte | At the cathode | At the anode |\n|---|---|---|\n| molten $\\mathrm{PbBr_{2}}$ | a shiny, silvery bead of molten lead collects on the electrode | orange-brown fumes of bromine |\n| concentrated $\\mathrm{NaCl(aq)}$ | bubbles of a colourless gas: hydrogen, which gives a squeaky pop with a lighted splint | bubbles of a pale yellow-green gas with a sharp, choking smell: chlorine, which bleaches damp litmus paper |\n| dilute $\\mathrm{H_{2}SO_{4}(aq)}$ | bubbles of a colourless gas: hydrogen, squeaky pop with a lighted splint | bubbles of a colourless gas: oxygen, which relights a glowing splint |\n\nOne further observation for dilute sulfuric acid: gas collects about [[blue:twice as fast at the cathode as at the anode]], because $\\mathrm{2H_{2}O \\rightarrow 2H_{2} + O_{2}}$ makes two molecules of hydrogen for every one molecule of oxygen.\n\nA full answer therefore has two halves at each electrode: what is seen (the colour, state or smell, or bubbles), and the test result that pins the identity down.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-C04-02-2",
+     "type": "formalisation",
+     "title": "Discharge and the half-equations for molten lead(II) bromide",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-C04-03"
+     ],
+     "objective_ids": [
+      "LO-C04-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED + SOURCE_DEVELOPED",
+     "body": "**Discharge** is the process by which an ion that reaches an electrode loses its charge and becomes a neutral atom or molecule, by gaining or losing electrons.\n\nAt the cathode (reduction, electrons gained): $$\\mathrm{Pb^{2+} + 2e^- \\rightarrow Pb}$$\n\nAt the anode (oxidation, electrons lost): $$\\mathrm{2Br^- \\rightarrow Br_{2} + 2e^-}$$\n\nBoth half-equations balance: charge on the left of the cathode equation is $(+2) + (-2) = 0$, matching the 0 charge of neutral $\\mathrm{Pb}$ on the right; charge on the left of the anode equation is $(-2)$, matching $0 + (-2) = -2$ on the right. The two half-equations also use the same number of electrons (2), so they combine directly into the overall equation $\\mathrm{Pb^{2+} + 2Br^- \\rightarrow Pb + Br_{2}}$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-C04-02-7",
+     "type": "formalisation",
+     "title": "Going further: the general pattern for a molten binary compound",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-C04-03"
+     ],
+     "objective_ids": [
+      "LO-C04-02-2"
+     ],
+     "provenance": "SOURCE_DEVELOPED",
+     "body": "For *any* molten binary ionic compound (made of just one metal and one non-metal, with no water present), the same two-ion logic as lead(II) bromide always applies, because a molten binary compound never has more than its own two ions to choose from: **the metal forms at the cathode, and the non-metal forms at the anode.** For example, molten zinc chloride, $\\mathrm{ZnCl_{2}}$, gives zinc metal at the cathode ($\\mathrm{Zn^{2+} + 2e^- \\rightarrow Zn}$) and chlorine gas at the anode ($\\mathrm{2Cl^- \\rightarrow Cl_{2} + 2e^-}$),\n\nby exactly the same reasoning as lead(II) bromide, with no new rule needed.\n\nThis pattern is specifically for the *molten* state. The moment water is added, the Core aqueous rules above take over instead, because water supplies the extra competing candidates that a molten compound never has.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

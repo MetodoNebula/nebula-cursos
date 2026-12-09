@@ -1,0 +1,234 @@
+{
+ "paquete": "GCSE_MATES_02",
+ "patches": [
+  {
+   "bundle": "gcse_mates__U00_Foundations.json",
+   "lesson_key": "04_Coordinates_and_Graphs.json",
+   "diagnostico_propio": "La leccion ensena a plotear puntos y despues, sin aviso, a dibujar la grafica de una ecuacion: falta el escalon que explica que una grafica es el conjunto de puntos que cumplen la regla. Los bloques de procedimiento entran directamente con el paso 1, sin decir que traen del bloque anterior.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-04-3",
+     "body": "Those quadrants tell you which region points land in, and the axes tell you what to count from. Plotting is the act of getting there, and the two moves are always made in the same order.\n\nTo plot $(3, -2)$:\n\n1. Start at the origin.\n2. Move $3$ units to the right (positive $x$).\n3. Move $2$ units down (negative $y$).\n4. Mark the point with a cross or dot.\n\n[[red:Always go along the $x$-axis first, then up/down.]] A helpful mnemonic: 'along the corridor, then up the stairs'."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-04-4",
+     "body": "Reading a point off the grid is the same journey backwards. Instead of going along the corridor and up the stairs, you ask how far along and how far up the point already is.\n\nTo read the coordinates of a plotted point:\n\n1. Draw a vertical line from the point to the $x$-axis — this gives the $x$-coordinate.\n2. Draw a horizontal line from the point to the $y$-axis — this gives the $y$-coordinate.\n3. Write them as $(x, y)$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-04-5",
+     "body": "Both skills in one place: each point below is read from its coordinates and then plotted. With all four quadrants in play, the signs of the two numbers are what decide where the point lands.\n\n**Plot and label these points:** $A(2, 3)$, $B(-4, 1)$, $C(-1, -3)$, $D(3, -2)$.\n\n• $A$ is in the 1st quadrant (right 2, up 3).\n• $B$ is in the 2nd quadrant (left 4, up 1).\n• $C$ is in the 3rd quadrant (left 1, down 3).\n• $D$ is in the 4th quadrant (right 3, down 2)."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-FND-04-5",
+     "block": {
+      "id": "TH-FND-04-5B",
+      "type": "connection",
+      "title": "From separate points to a whole line",
+      "scope": "CORE",
+      "body": "Those four points were handed to you one at a time. The rest of the lesson does the opposite: it starts from an equation such as $y = 2x - 1$ and asks you to find the points yourself.\n\nAn equation of that kind is a rule linking the two coordinates: pick any value of $x$, and the rule tells you the matching value of $y$. Each pair you get is one point whose coordinates obey the rule — and there are infinitely many of them, far too many to plot.\n\nSo you work out only a handful, plot them, and join them up. That joined-up picture is what is meant by the **graph** of the equation: not a new kind of object, just all the points that obey the rule, shown at once."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-04-6",
+     "body": "A table of values is how that handful of points is worked out in an orderly way: one row for the values of $x$ you choose, one row for the matching values of $y$ that the rule produces. Only then does any plotting happen.\n\nTo draw the graph of $y = 2x - 1$:\n\n1. **Make a table** of $x$ and $y$ values:\n\n| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ |\n|---|---|---|---|---|---|---|\n| $y$ | $-5$ | $-3$ | $-1$ | $1$ | $3$ | $5$ |\n\n2. **Plot** each pair $(x, y)$.\n3. **Join** the points with a straight line (for a linear equation).\n4. **Label** the line with its equation."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-04-9",
+     "body": "One family of points never sits inside a quadrant at all, and reading them off a grid is easier than it looks: the points that lie exactly on an axis. For those, one of the two coordinates is always zero.\n\n• Every point on the $x$-axis has $y = 0$: e.g. $(5, 0)$, $(-3, 0)$.\n• Every point on the $y$-axis has $x = 0$: e.g. $(0, 4)$, $(0, -2)$.\n• The **origin** is the only point on both axes: $(0, 0)$."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "04_Fractions_Decimals_and_Percentages.json",
+   "diagnostico_propio": "El hilo esta bien pensado (una idea, tres notaciones) pero los bloques de reglas y de errores entran en frio, con la primera linea ya en notacion. Ademas una frase de TH-NUM-04-1 estaba partida en dos parrafos por una linea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-04-1",
+     "body": "A **proper** fraction is less than one ($\\tfrac34$); an **improper** fraction has a numerator greater than or equal to its denominator ($\\tfrac{11}4$); a **mixed number** combines a whole number and a proper fraction ($2\\tfrac34$). To convert a mixed number to improper: $2\\tfrac34=\\tfrac{2\\times4+3}4=\\tfrac{11}4$; to convert back, divide: $11\\div4=2$ remainder $3$.\n\nFractions that look different can have the same value: multiplying or dividing the top and bottom by the SAME non-zero number gives an **equivalent fraction**.\n\nTo **simplify** a fraction, divide top and bottom by their HCF; it is in lowest terms once the HCF is $1$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-04-3",
+     "body": "Each of the four rules above has a neighbour that looks almost the same, and that is where the marks go. All three errors below are a rule borrowed from the wrong operation: the shortcut that genuinely works for multiplying, used where it does not belong.\n\n- [[red:Adding the tops and the bottoms separately: $\\tfrac12+\\tfrac13\\neq\\tfrac25$.]] The correct value is [[green:$\\tfrac36+\\tfrac26=\\tfrac56$]].\n- Multiplying mixed numbers piecewise (whole $\\times$ whole, fraction $\\times$ fraction): $2\\tfrac12\\times3\\tfrac12\\neq6\\tfrac14$. Convert first: $\\tfrac52\\times\\tfrac72=\\tfrac{35}4=8\\tfrac34$.\n- Inverting the WRONG fraction when dividing: only the SECOND fraction is turned upside down."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-04-4",
+     "body": "Those errors all happen inside fraction arithmetic. Changing notation is a different skill, and a safer one: the value stays the same while only the costume changes. It is often worth the swap — convert mixed numbers to decimals first and a messy comparison turns into an easy one.\n\nTo go from a decimal to a fraction, read the place value: $0.35=\\tfrac{35}{100}=\\tfrac7{20}$. From a fraction to a decimal, divide the numerator by the denominator (or make the denominator $10,100,\\ldots$): $\\tfrac7{40}=7\\div40=0.175=17.5\\%$.\n\nPercentages above $100\\%$ are entirely allowed: $112\\%=\\tfrac{112}{100}=\\tfrac{28}{25}=1.12$.\n\n| Fraction | $\\tfrac12$ | $\\tfrac14$ | $\\tfrac34$ | $\\tfrac15$ | $\\tfrac1{10}$ | $\\tfrac18$ | $\\tfrac38$ | $\\tfrac13$ | $\\tfrac23$ |\n|---|---|---|---|---|---|---|---|---|---|\n| Decimal | $0.5$ | $0.25$ | $0.75$ | $0.2$ | $0.1$ | $0.125$ | $0.375$ | $0.333\\ldots$ | $0.666\\ldots$ |\n| Percentage | $50\\%$ | $25\\%$ | $75\\%$ | $20\\%$ | $10\\%$ | $12.5\\%$ | $37.5\\%$ | $33\\tfrac13\\%$ | $66\\tfrac23\\%$ |"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-04-5",
+     "body": "That table is what makes ordering a mixed list of fractions, decimals and percentages quick: once every value wears the same notation, comparing them is just comparing numbers.\n\nConvert EVERY value in the list to the same form (decimals are usually the easiest to compare), compare them, then write the final answer back in the ORIGINAL forms if the question asks for it."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-04-7",
+     "body": "Two entries in that conversion table did not behave like the others: a third and two thirds came out as decimals with no last digit, and a calculator shows only as many digits as its screen has room for. Rounding them would throw away the exact value the non-calculator papers ask for, so the Extended course looks at what such a decimal really is, and at how to turn one back into a fraction.\n\nSome fractions do not terminate: $\\tfrac13=0.3333\\ldots$ A digit or block of digits that repeats forever is shown with a dot over the first and last repeating digit: $0.\\dot3=0.333\\ldots$, $0.\\dot1\\dot8=0.181818\\ldots$, $0.1\\dot6=0.1666\\ldots$\n\nA fraction in lowest terms gives a **terminating** decimal exactly when its denominator has NO prime factors other than $2$ and $5$; otherwise the decimal recurs. Every recurring decimal is rational."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U05_Mensuration.json",
+   "lesson_key": "03_Circles_Arcs_and_Sectors.json",
+   "diagnostico_propio": "La intuicion de la porcion de pizza esta muy bien puesta, pero los dos bloques de formulas la abandonan: arrancan con la formula destacada y no dicen que es cada simbolo ni en que unidades sale el resultado. TH-MEN-03-4 llega al 61% de notacion en su entrada.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-03-2",
+     "body": "The names are fixed now, so the two measurements of a whole circle can be written down. Its boundary has a length, the circumference; the region inside it has an area. Both are built from the radius and from $\\pi$.\n\nFor a circle of radius $r$ (diameter $d=2r$):\n$$C=2\\pi r=\\pi d,\\qquad A=\\pi r^2.$$\nHere $r$ is the radius of the circle and $d$ its diameter, $C$ is the length all the way round the boundary, and $A$ is the area enclosed inside it.\nBoth formulas ARE given in the exam's List of formulas. Circumference is a length (cm); area is in $\\text{cm}^2$.\n\nMany questions say 'give your answer in terms of $\\pi$': then $\\pi$ is left as a symbol with no decimal, e.g. for $r=7$, $C=14\\pi$ and $A=49\\pi$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-03-4",
+     "body": "Both of these are the pizza slice from the opening of the lesson, written out. Take the fraction of the full turn that the slice occupies, then multiply it by the whole circumference to get the arc, or by the whole area to get the sector.\n\nFor a sector of radius $r$ and angle $\\theta$ (in degrees):\n$$\\text{arc length}=\\frac{\\theta}{360}\\times2\\pi r,\\qquad \\text{sector area}=\\frac{\\theta}{360}\\times\\pi r^2,$$\n$$\\text{perimeter of a sector}=2r+\\text{arc length}.$$\nHere $\\theta$ is the angle of the sector at the centre, measured in degrees, and $r$ is the radius; with $r$ in cm the arc length comes out in cm and the sector area in $\\text{cm}^2$.\nNeither the arc length nor the sector area formula is given in the exam: learn the fraction idea, not just the two formulas."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-03-5",
+     "body": "That third formula is the one most often skipped. A sector is not bounded by its arc alone: the fraction idea gives you the curved edge, and the two radii still have to be added by hand.\n\nThe PERIMETER of a sector or a semicircle includes the two straight radii (or the diameter) as well as the arc. The arc length alone is only PART of the perimeter."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U09_Statistics.json",
+   "lesson_key": "03_Averages_and_Measures_of_Spread.json",
+   "diagnostico_propio": "El bloque formal de los tres promedios entra con notacion antes de nombrar en palabras que son, y el salto del final del nucleo a los cuartiles (Extended) no se enlaza con la lista ordenada que el alumno ya sabe construir. TH-STA-03-7 tenia una frase partida en dos parrafos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-03-1",
+     "body": "Three different answers to 'what is a typical value?' are in common use — the mean, the median and the mode — and one plain answer to 'how much do the values vary?', the range. Each one is a short recipe; the whole lesson is running them accurately and choosing between them.\n\nFor a set of $n$ data values:\n\n- **Mean** $=\\tfrac{\\text{sum of all the values}}{\\text{number of values}}$.\n- **Median** $=$ the middle value when the data is arranged **in order**: the $\\tfrac{n+1}{2}$th value in the ordered list. If $n$ is even, this position falls between two values, so the median is the mean of the two middle values.\n- **Mode** $=$ the value that occurs most often (there may be no mode, or more than one).\n- **Range** $=$ largest value $-$ smallest value."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-03-7",
+     "body": "The frequency column is doing real work in that method: it is the weight on each value, not a label to be counted. The totals $\\sum f$ and $\\sum fx$ are where the weighting happens, and the commonest mistake is to leave it out altogether.\n\nDo not add the $x$-values and divide by the number of columns (categories). The mean of $0,1,2,3,4$ averaged this naive way is $2$, but the data is almost never spread evenly across those values — the frequencies act as [[blue:**weights**]], and the true mean uses $\\sum fx\\div\\sum f$, not a plain average of the $x$-values."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-STA-03-10",
+     "body": "The ordered list that the median needed does more than locate one middle value. The quartiles mentioned just above cut that same ordered list into four, and they give the Extended course a measure of spread that one extreme value cannot distort. Finding them starts exactly where the median did: always show the ordered list, because every quartile is read off a position in it.\n\nThe range uses only the two most extreme values, so a single outlier can make it huge. A better measure of spread looks only at the MIDDLE half of the data. Arrange the $n$ values in order; the median $Q_2$ splits the data into a lower half and an upper half.\n\n- **Lower quartile** $Q_1=$ median of the lower half (a quarter of the data lie below it).\n- **Upper quartile** $Q_3=$ median of the upper half (a quarter of the data lie above it).\n- **Interquartile range** $\\mathrm{IQR}=Q_3-Q_1$: the spread of the middle $50\\%$ of the data.\n\nWhen $n$ is odd, do NOT include the median itself in either half."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "03_Advanced_Factorisation.json",
+   "diagnostico_propio": "Los bloques son correctos y breves, pero cada patron se presenta como una ficha independiente: no se dice por que se pasa de cuatro terminos a dos y de dos a tres, que es justamente el criterio de eleccion que anuncia la idea grande. La formula de agrupacion aparece sin glosa de letras.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-03-1",
+     "body": "Of the patterns just listed, start with the one for four terms. Multiplying two brackets together can never produce more than four terms, so four terms are a strong hint that two brackets were multiplied — and grouping is how you go hunting for them.\n\nWhen an expression has four terms and no factor common to all of them, split it into two pairs. Take a common factor from each pair; if a common bracket appears in both, it can be taken out as a factor of the whole expression:\n$$px+py+qx+qy=p(x+y)+q(x+y)=(x+y)(p+q).$$\nHere $p$ and $q$ are the factors taken out of each pair, and $(x+y)$ is the bracket the two pairs turn out to share; any letters can play these roles, as long as the same bracket appears twice."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-03-3",
+     "body": "Grouping needed four terms, a common factor from each pair, and a bracket that had to match. Two terms give you no pair to work with, so a different pattern takes over — and with exactly two terms it is the only pattern there is.\n\nFor any $a$ and $b$: $a^2-b^2=(a-b)(a+b)$. It applies when an expression is **one square minus another square**: both terms are squares and they are separated by a minus sign. For instance $25x^2-49y^2=(5x)^2-(7y)^2=(5x-7y)(5x+7y)$.\n\nWhy does this work? Expand $(a-b)(a+b)=a^2+ab-ab-b^2=a^2-b^2$: the middle terms cancel exactly."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-03-6",
+     "body": "Three terms now, not two, and no difference of squares in sight: the first term is a plain square, but the sign pattern does not match. What this case needs instead is a search for two numbers.\n\nSince $(x+p)(x+q)=x^2+(p+q)x+pq$, to factorise $x^2+bx+c$ find two numbers $p,q$ with $p\\times q=c$ and $p+q=b$. The signs help narrow the search: if $c>0$, the two numbers have the **same** sign (that of $b$); if $c<0$, they have **opposite** signs (the one that is larger in size has the sign of $b$)."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-03-9",
+     "body": "Step 4 of that checklist — expand to confirm — is worth making automatic. Factorising is the hard direction and expanding is the easy one, so the check costs seconds and catches every sign slip.\n\nAlways expand your answer. For $x^2-5x-14=(x+2)(x-7)$: $(x+2)(x-7)=x^2-7x+2x-14=x^2-5x-14$. ✓\n\nFor a quick check of signs and size, test a value such as $x=1$: the original gives $1-5-14=-18$, and $(3)(-6)=-18$."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U05_Mensuration.json",
+   "lesson_key": "04_Surface_Area_and_Volume.json",
+   "diagnostico_propio": "La leccion se sostiene sobre dos imagenes muy buenas (la pila de monedas y el gorro de fiesta) hasta que llega la esfera: TH-MEN-04-7 son dos formulas soltadas en tres lineas, sin anclaje, sin glosa y sin relacion con la seccion transversal que organiza todo lo anterior.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-04-7",
+     "body": "A sphere is the one solid here that the cross-section idea cannot reach: slice a ball anywhere and you expose a circle of a different size, so there is no uniform cross-section to multiply by a length. There is no vertical or slant height either, and no flat face to add on at the end — only the radius. So both of its formulas depend on $r$ alone, and the surface area is a single curved surface with nothing to add to it.\n\nFor a sphere of radius $r$:\n$$V=\\tfrac43\\pi r^3,\\qquad SA=4\\pi r^2.$$\nHere $r$ is the radius in cm, $V$ is the volume enclosed in $\\text{cm}^3$, and $SA$ is the whole surface in $\\text{cm}^2$.\nBoth formulas ARE given in the exam's List of formulas.\n\nThe powers are worth noticing, because they give you a check: the volume goes with $r^3$ and the surface with $r^2$, so doubling a sphere's radius multiplies its surface area by $4$ and its volume by $8$. The units follow the same powers, $\\text{cm}^2$ for areas and $\\text{cm}^3$ for volumes."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-04-8",
+     "body": "Every answer in this lesson can be tested twice over — against another solid, and against its units — and both tests take seconds.\n\nA cone must have EXACTLY one third the volume of the cylinder sharing its $r$ and $h$: a quick way to catch a dropped or extra factor of $\\tfrac13$.\n\nAlways check that the units make sense: lengths in cm, areas in $\\text{cm}^2$, volumes in $\\text{cm}^3$ — and remember $1000\\,\\text{cm}^3$ is one litre (Lesson 5.1)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-04-9",
+     "body": "Those sense checks belong at the end of a calculation. This is the order the calculation itself should follow, and it is the same whether the solid is a prism, a cylinder, a cone, a pyramid or a sphere — it finishes with the two checks you have just read, the units and the size of the answer.\n\n1. Sketch the solid and label $r$, $h$, $l$ or the cross-section.\n2. Write the formula: if it is given on the list, copy it carefully; if not, build it (faces, cross-section, Pythagoras).\n3. Substitute keeping $\\pi$ symbolic; convert to a decimal only at the very end.\n4. For a missing length: write 'formula $=$ given value' and solve.\n5. Check the units and the size of the answer."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U06_Trigonometry.json",
+   "lesson_key": "01_Pythagoras_Theorem.json",
+   "diagnostico_propio": "La entrada y el nucleo estan muy bien construidos; lo que falla es la seccion Extended: la cadena algebraica de la demostracion no dice que representa cada area, la formula de la distancia entra en notacion sin dibujar antes el triangulo, y el bloque de surd vs decimal no se engancha con la respuesta que le acaba de dar el bloque anterior.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-01-2",
+     "body": "Take four copies of the same right-angled triangle (legs $a,b$, hypotenuse $c$) and place them inside a square of side $a+b$.\n\nThe tilted quadrilateral left uncovered in the middle has four equal sides of length $c$ and four right angles, so it is itself a square, of area $c^2$.\n\nThe big square has area $(a+b)^2$, and it is made up of the middle square plus four triangles of area $\\tfrac12ab$ each:\n$$(a+b)^2=c^2+4\\times\\tfrac12ab\\ \\Longrightarrow\\ a^2+2ab+b^2=c^2+2ab\\ \\Longrightarrow\\ a^2+b^2=c^2.$$\nHere $(a+b)^2$ is the area of the big square, $c^2$ is the area of the tilted square in the middle and $\\tfrac12ab$ is the area of one of the four triangles; the $2ab$ that appears on both sides is those four triangles, which is why it cancels and leaves the theorem behind."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-01-10",
+     "body": "Two points are plotted on a grid and the question asks how far apart they are. There is no triangle in the picture — but there is one waiting to be drawn: go across, then up, and the straight line joining the two points becomes the hypotenuse of a right-angled triangle you made yourself.\n\nTo find the distance between $A(x_1,y_1)$ and $B(x_2,y_2)$, draw a right-angled triangle whose legs are the horizontal and vertical differences between the two points:\n$$d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.$$\nHere $d$ is the distance between the two points, $x_2-x_1$ is the horizontal difference and $y_2-y_1$ the vertical one; which point you subtract from which does not matter, because both differences are squared.\nFor example, between $A(-2,1)$ and $B(4,5)$ the horizontal difference is $4-(-2)=6$ and the vertical difference is $5-1=4$, so $d^2=6^2+4^2=52$ and $d=\\sqrt{52}=2\\sqrt{13}\\approx7.21$ (3 s.f.)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-01-11",
+     "body": "That distance between the two points came out twice over: as an exact surd and as a rounded decimal. The root came from two squared differences, so it is exact as it stands, while the decimal is only as good as the number of figures kept — and which of the two the question wants is where the final mark sits.\n\nOn the calculator papers, give 3 significant figures unless told otherwise. If the question says *'give your answer in surd form'* or *'exact'*, simplify the root: look for the largest square factor, e.g. $\\sqrt{72}=\\sqrt{36\\times2}=6\\sqrt2$.\n\nOn non-calculator papers, leave $\\sqrt{52}$ as $2\\sqrt{13}$ rather than guessing a decimal."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "01_Introduction_to_Algebra.json",
+   "diagnostico_propio": "El vocabulario de algebra venia en un unico parrafo de 859 caracteres con seis definiciones seguidas, imposible de leer de un tiron. Y la leccion cambia de mitad (escribir expresiones -> sustituir) sin decirlo, justo donde el alumno necesita saber que el metodo nuevo sirve para otra cosa.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-01-1",
+     "body": "A handful of words do most of the work in algebra, and they are easy to mix up. Each one names a different kind of thing you can meet on the page, and which kind you are looking at decides what you are allowed to do with it.\n\n- A **variable** is a letter that represents a number, e.g. $x$, $n$, $t$.\n- A **term** is a single piece of an expression, made of numbers and letters multiplied together, carrying its own sign: in $5x^2-3x+7$ the terms are $5x^2$, $-3x$ and $+7$.\n- The **coefficient** of a term is the number multiplying the letters: the coefficient of $-3x$ is $-3$. A term with no letters ($7$ here) is a **constant**.\n\n- An **expression** is a collection of terms with no equals sign, e.g. $5x^2-3x+7$. It can be simplified or evaluated, but never 'solved'.\n- An **equation** states that two expressions are equal, e.g. $3x+2=14$; it is only true for particular values of the letter, which are found by solving.\n- A **formula** is a rule connecting several quantities, written with an equals sign, e.g. $A=\\tfrac12bh$; known values are substituted to find an unknown one."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-01-4",
+     "body": "Read it twice, test it with a real number: that habit turns words into algebra. Substitution runs the same road in the other direction — the letters already have values, and the only thing left to get right is the order of the operations.\n\n1. Rewrite the expression, replacing every letter by its value **in brackets**, e.g. $2x-y^2\\to2(3)-(-4)^2$.\n2. Work out powers first, then multiplications and divisions, then additions and subtractions.\n3. Write each step on its own line, so that a slip earns method marks rather than nothing."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-01-5",
+     "body": "Each step of that method exists because of a trap. All three below happen with the method in front of you: the brackets go in, the order of operations is respected, and the answer still comes out wrong.\n\n- Confusing $-a^2$ and $(-a)^2$. If $a=-4$: [[blue:$-a^2=-(-4)^2=-16$]], but [[purple:$(-a)^2=4^2=16$]]. The power applies only to what is directly in front of it.\n- Writing $3x$ with $x=4$ as the digits $34$. Multiplication is hidden, so $3x=3\\times4=12$.\n- Dropping the sign of a negative value: $5-y$ with $y=-2$ is $5-(-2)=7$, not $3$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-01-6",
+     "body": "A negative value, a hidden multiplication, a sign dropped on the way: each of those traps leaves working that looks perfectly tidy. That is why a substitution is worth checking rather than admiring, and there are two cheap ways to do it.\n\nCheck a substitution in two ways: redo it using a different order of working (for example, evaluate a bracket first and then expand), and use a calculator with brackets around every negative number and compare.\n\nAn answer that is very different in size from what is expected (a negative area, a temperature of $500^{\\circ}$C) is a sign of a slip."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "GCSE_MATES_02: 8 lecciones revisadas y 8 tocadas, con 31 ops (30 reescrituras y 1 bloque nuevo). En todas ellas quedan marcas del diagnóstico sin tocar por considerarlas falsos positivos; se detallan abajo una por una.",
+  "ARRANQUE_FRIO descartado en las tres lecciones donde aparece: TH-FND-04-0 abre con la imagen del plano de calles, TH-NUM-04-0 con la pregunta '¿qué es más, tres octavos o el 37%?' y TH-MEN-03-0 con la porción de pizza. Las tres primeras frases son anclajes concretos sin un solo símbolo; la densidad medida (11-14%) viene de la notación que llega después. Retocarlas sólo habría diluido una buena entrada.",
+  "SALTO_SIN_ENLACE descartado en los cierres y en los apartes deliberados: TH-FND-04-10 (checklist final de la lección, formato de consulta), TH-STA-03-16 y los dos TH-HIST (de 01_Pythagoras_Theorem y de 01_Introduction_to_Algebra), los tres auto-rotulados como material no evaluable o histórico. Un enlace de continuidad ahí sería falso: el bloque no continúa el hilo, se sale de él a propósito.",
+  "SALTO_SIN_ENLACE descartado también en TH-TRIG-01-6 (triples pitagóricos) y TH-TRIG-01-9 (Pitágoras en contexto): los dos abren con una frase en prosa que enlaza conceptualmente ('Three whole numbers that satisfy...', 'Many problems hide a right-angled triangle...') y su cohesión léxica baja (0.053) es efecto de ser bloques cortos con vocabulario propio. Lo único que cabría añadir ahí es relleno.",
+  "ENTRADA_SECA descartada en los tres bloques que son procedimiento de consulta colocado justo detrás del bloque que glosa sus símbolos: TH-STA-03-6 y TH-STA-03-13 (métodos numerados para tabla de frecuencias y para media agrupada; $f$, $x$ y los puntos medios quedan definidos en TH-STA-03-5 y TH-STA-03-12) y TH-MEN-03-8, que abre con prosa sobre Core y Extended y mide 27% por los ángulos entre paréntesis. Poner una frase de entrada a una lista de pasos la empeora.",
+  "POSIBLE ERRATA, no corregida: en TH-STA-03-16 (03_Averages_and_Measures_of_Spread) el último porcentaje se escribe '(99.7%)' en texto plano, sin $...$ y sin escapar el signo, mientras que tres líneas antes el mismo número va como $99.7\\%$. No rompe el render, pero es inconsistente dentro del bloque.",
+  "CONTENIDO AÑADIDO que conviene mirar por si se considera fuera de alcance (las dos cosas son correctas y caben en una frase): en TH-MEN-04-7 he añadido que al duplicar el radio de una esfera la superficie se multiplica por 4 y el volumen por 8, que engancha con los factores de escala de la unidad y sirve de comprobación; y en TH-TRIG-01-10 he hecho explícito que el orden de la resta no importa porque ambas diferencias van al cuadrado.",
+  "Tres frases partidas por una línea en blanco (el visor las convierte en dos párrafos sueltos) recompuestas sin cambiar una palabra: TH-NUM-04-1 ('...($\\tfrac{11}4$);' + 'a mixed number...'), TH-STA-03-7 ('...is $2$,' + 'but the data is almost never...') y TH-ALG-03-6 ('...(that of $b$);' + 'if $c<0$...').",
+  "Convenios del paquete respetados: scope en mayúsculas (CORE / ADVANCED), viñetas con el carácter unicode de punto en 04_Coordinates_and_Graphs (el resto del corpus usa '- ') y todo el texto en inglés. No he tocado ningún id, type, scope, concept_ids ni objective_ids existente, ni ninguna fórmula, valor numérico o convenio de signo. El único bloque nuevo (TH-FND-04-5B, type connection, scope CORE) cubre el escalón que faltaba entre plotear puntos sueltos y dibujar la gráfica de una ecuación.",
+  "Las glosas de símbolos nuevas van justo detrás de la fórmula destacada y empiezan por 'Here' en lugar de 'where' porque varias fórmulas del paquete terminan con punto dentro de los $$...$$, y un 'where' en minúscula detrás de un punto se lee mal en pantalla."
+ ]
+}

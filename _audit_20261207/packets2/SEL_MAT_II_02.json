@@ -1,0 +1,1820 @@
+{
+ "paquete": "SEL_MAT_II_02",
+ "area": "SEL_MAT_II",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas__mat_limites.json",
+   "lesson_key": "06_Continuidad_en_un_punto_y_continuidad_lateral.json",
+   "title": "Continuidad en un punto y continuidad lateral",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Límites y continuidad",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-ML06-2",
+     "det": "los primeros 220 caracteres van al 27% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-ML06-4",
+     "det": "los primeros 220 caracteres van al 32% de notacion"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-ML06-0",
+     "det": "la leccion abre al 11% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ML06-5",
+     "det": "cohesion 0.036 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 8.2,
+   "objectives": [
+    {
+     "id": "LO-ML06-1",
+     "statement": "Enunciar y comprobar las tres condiciones de continuidad de una función en un punto: que exista $f(a)$, que exista $\\lim_{x\\to a} f(x)$, y que los dos valores coincidan.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML06-2",
+     "statement": "Determinar el valor de un parámetro desconocido en una función definida a trozos para que sea continua en el punto de empalme.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML06-3",
+     "statement": "Definir la continuidad lateral de una función en un punto y aplicarla para estudiar la continuidad en el extremo de un intervalo cerrado.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML06-4",
+     "statement": "Reconocer que las funciones elementales (polinómicas, racionales, radicales, exponenciales, logarítmicas y trigonométricas) son continuas en todo su dominio, y usar esta propiedad para localizar los posibles puntos de discontinuidad sin calcular ningún límite innecesario.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ML06-1",
+     "statement": "Calcular límites y límites laterales de una función en un punto (lecciones 1 y 2).",
+     "blocking": true,
+     "why_it_matters": "La condición central de continuidad es, precisamente, que ese límite exista y coincida con el valor de la función."
+    },
+    {
+     "id": "P-ML06-2",
+     "statement": "Determinar el dominio de una función con raíces de índice par o con logaritmos (el radicando no negativo, el argumento del logaritmo positivo).",
+     "blocking": false,
+     "why_it_matters": "Localizar los puntos de discontinuidad de funciones no polinómicas empieza casi siempre por encontrar las restricciones de su dominio."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Continuidad en un punto",
+     "definition": "Propiedad de una función que cumple a la vez: existe $f(a)$, existe el límite en $a$, y ambos coinciden.",
+     "concept_id": "C-ML07"
+    },
+    {
+     "term": "Continuidad lateral",
+     "definition": "Coincidencia de $f(a)$ con el límite lateral (izquierdo o derecho) correspondiente.",
+     "concept_id": "C-ML07"
+    },
+    {
+     "term": "Continuidad en un intervalo",
+     "definition": "Continuidad en cada punto del intervalo, incluyendo continuidad lateral en los extremos si el intervalo es cerrado.",
+     "concept_id": "C-ML07"
+    },
+    {
+     "term": "Dominio de continuidad",
+     "definition": "Conjunto de puntos donde $f$ es continua. Para una función elemental coincide con su dominio; para una función a trozos hay que excluir los puntos de empalme donde falle la continuidad.",
+     "concept_id": "C-ML07"
+    }
+   ],
+   "summary": {
+    "big_idea": "La continuidad en un punto traduce «dibujar sin levantar el lápiz» en tres condiciones comprobables: que la función exista, que tenga límite, y que ambos coincidan.",
+    "key_points": [
+     "$f$ es continua en $a$ si existe $f(a)$, existe $\\lim_{x\\to a} f(x)$, y ambos coinciden.",
+     "Para fijar un parámetro de continuidad en el empalme de una función a trozos, se iguala el valor de la rama que define $f(a)$ con el límite lateral de la otra.",
+     "La continuidad lateral extiende la idea a un solo lado; la continuidad en $[a,b]$ exige continuidad lateral en los dos extremos.",
+     "Las funciones elementales son continuas en todo su dominio: los candidatos a discontinuidad están siempre fuera de él o en los empalmes de una función a trozos."
+    ],
+    "formulas": [
+     "f \\text{ continua en } a \\iff f(a) = \\lim_{x\\to a^-} f(x) = \\lim_{x\\to a^+} f(x)"
+    ],
+    "what_to_remember_if_nothing_else": "Las tres condiciones de continuidad son independientes: hay que comprobar las tres, nunca dar una por buena porque se cumpla otra."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ML06-0",
+     "type": "intuition",
+     "title": "Dibujar sin levantar el lápiz, con precisión",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "objective_ids": [
+      "LO-ML06-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "«Sin levantar el lápiz» vale para explicárselo a alguien en un minuto, pero no sirve para decidir si $f(x)=\\tfrac{x^{2}-1}{x-1}$ es continua en $x=1$. Ahí hace falta algo que se pueda comprobar.\n\nLa idea intuitiva de continuidad —poder dibujar la gráfica de una función sin levantar el lápiz del papel— se puede traducir, con lo ya estudiado, en tres condiciones precisas y comprobables: que el punto exista en la gráfica, que la gráfica se aproxime a un único sitio cerca de él, y que ese sitio sea exactamente el punto.\n\nLas tres a la vez, nunca solo una.\n\nEn símbolos: existe $f(a)$, existe $\\lim_{x\\to a}f(x)$ y ambos coinciden. Comprueba las tres en el ejemplo de arriba y verás que la segunda se cumple (el límite es $2$) mientras la primera falla, porque $f(1)$ no existe. Una sola condición incumplida basta para que no haya continuidad, y saber **cuál** falla es lo que te dará el tipo de discontinuidad en la lección siguiente.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ML06-1",
+     "type": "formalisation",
+     "title": "Las tres condiciones de continuidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "objective_ids": [
+      "LO-ML06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una función $y=f(x)$ es **continua en $x=a$** si se cumplen, a la vez, estas tres condiciones:\n\n1. **Existe $f(a)$**, es decir, $a$ pertenece al dominio de $f$.\n2. **Existe $\\lim_{x\\to a} f(x)$** (y es finito), es decir, $\\lim_{x\\to a^-} f(x) = \\lim_{x\\to a^+} f(x)$.\n3. **Los dos valores coinciden**: $f(a) = \\lim_{x\\to a} f(x)$.\n\nSi falla cualquiera de las tres, la función es **discontinua** en $a$ (los distintos modos de fallar dan lugar a los tipos de discontinuidad de la próxima lección).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML06-2",
+     "type": "worked_rule",
+     "title": "Procedimiento para comprobar continuidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "objective_ids": [
+      "LO-ML06-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para estudiar si $f$ es continua en $a$:\n\n1. Calcula $f(a)$ (o comprueba que no existe).\n2. Calcula $\\lim_{x\\to a^-} f(x)$ y $\\lim_{x\\to a^+} f(x)$ (o, si la función no es a trozos cerca de $a$, el límite directamente).\n3. Compara los tres valores. Si los tres coinciden, la función es continua en $a$; si no, es discontinua, y conviene decir **por qué** falla (qué condición exactamente no se cumple).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML06-3",
+     "type": "worked_rule",
+     "title": "Determinar un parámetro para que haya continuidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "objective_ids": [
+      "LO-ML06-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuando una función a trozos depende de un parámetro, imponer continuidad en el punto de empalme da una ecuación. El procedimiento, paso a paso:\n\n1. Calcula $f(a)$ con la rama que incluye la igualdad (el «$\\leq$» o «$\\geq$»).\n2. Calcula el límite lateral de la otra rama en $a$.\n3. Iguala los dos resultados del paso 1 y el paso 2, y despeja el parámetro.\n\nEn la práctica, si las dos ramas son funciones elementales (continuas en todo su dominio) y **ambas están definidas en $a$**, los pasos 1 y 2 se reducen a sustituir $a$ en cada rama, así que basta con igualar las dos ramas evaluadas en el punto de empalme.\n\nPero si alguna rama no está definida en $a$ (por ejemplo, da $0/0$ al sustituir), hay que calcular su límite en $a$ en vez de sustituir directamente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML06-4",
+     "type": "formalisation",
+     "title": "Continuidad lateral y continuidad en un intervalo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "objective_ids": [
+      "LO-ML06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una función es **continua por la izquierda** en $a$ si $\\lim_{x\\to a^-} f(x) = f(a)$, y **continua por la derecha** si $\\lim_{x\\to a^+} f(x) = f(a)$.\n\nCon esto:\n\n- $f$ es **continua en el intervalo abierto $(a,b)$** si lo es en cada punto de ese intervalo.\n- $f$ es **continua en el intervalo cerrado $[a,b]$** si es continua en $(a,b)$, **y además** continua por la derecha en $a$ y por la izquierda en $b$ (los dos únicos lados del extremo que tienen sentido dentro del intervalo).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML06-5",
+     "type": "formalisation",
+     "title": "Continuidad de las funciones elementales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "objective_ids": [
+      "LO-ML06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Las funciones que se usan habitualmente son continuas en **todo su dominio** (no hace falta demostrarlo caso por caso, se da por sabido):\n\n- Las **polinómicas** son continuas en todo $\\mathbb{R}$.\n- Las **racionales** son continuas en todo su dominio, es decir, en todo punto donde el denominador no se anula.\n- Las **radicales de índice par** son continuas donde el radicando es $\\geq0$; las de índice impar, en todo $\\mathbb{R}$.\n- Las **exponenciales** son continuas en todo $\\mathbb{R}$.\n- Las **logarítmicas** son continuas donde el argumento es $>0$.\n- Las **trigonométricas** seno y coseno son continuas en todo $\\mathbb{R}$; tangente y secante, donde no se anula el coseno.\n\nPor eso, para localizar posibles discontinuidades de una función «normal» no hace falta calcular ningún límite en los puntos de su dominio: solo hay que mirar **fuera** del dominio, o en los puntos de empalme de una función a trozos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML06-6",
+     "type": "caveat",
+     "title": "«Definida» no es lo mismo que «continua»",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML07"
+     ],
+     "objective_ids": [
+      "LO-ML06-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Conviene separar bien estas dos ideas, que se confunden con facilidad:\n\n- Si $a$ no pertenece al dominio pero $f$ está definida a ambos lados de $a$ (por ejemplo $x=3$ en $\\dfrac{x^2-9}{x-3}$ o en $\\dfrac1{x-3}$), $f$ es discontinua en $a$ porque falla la condición 1; el tipo (evitable, salto finito o infinito, esencial) se decide con los límites laterales (lección 7). Solo en puntos donde la función no está definida en ningún entorno lateral (p. ej. $x<2$ para $\\sqrt{x-2}$) no se habla de continuidad.\n- Que $f(a)$ exista **no basta** para la continuidad: falta comprobar también el límite y la coincidencia.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: las tres condiciones de continuidad",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. $f(a)$ existe. ¿Es $f$ continua en $a$?**\n\n> No basta. Hacen falta **tres** cosas: que exista $f(a)$, que exista $\\lim_{x\\to a}f(x)$ y que ambos **coincidan**. Estar definida es solo la primera.\n\n**2. ¿Y en un intervalo cerrado $[a,b]$?**\n\n> En los extremos solo se puede exigir continuidad **lateral**: por la derecha en $a$ y por la izquierda en $b$, porque por el otro lado la función no existe. Pedir continuidad bilateral en los extremos es pedir algo imposible.\n\n> El esquema de comprobación es siempre el mismo y conviene escribirlo así en el examen: $\\exists f(a)$, $\\exists\\lim$, $\\lim=f(a)$. Si falla la tercera, la discontinuidad es evitable.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_derivadas.json",
+   "lesson_key": "05_La_regla_de_la_cadena_y_la_derivación_implícita.json",
+   "title": "La regla de la cadena y la derivación implícita",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Derivadas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD05-1B",
+     "det": "los primeros 220 caracteres van al 35% de notacion"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MD05-SEL",
+     "det": "parrafo de 764 caracteres"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-MD05-0",
+     "det": "la leccion abre al 14% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MD05-4",
+     "det": "cohesion 0.033 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 8.0,
+   "objectives": [
+    {
+     "id": "LO-MD05-1",
+     "statement": "Enunciar la regla de la cadena para derivar una función compuesta $f(g(x))$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD05-2",
+     "statement": "Aplicar la regla de la cadena a composiciones simples (una sola función \"envolviendo\" a otra).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD05-3",
+     "statement": "Aplicar la regla de la cadena a composiciones anidadas, con varias funciones encadenadas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD05-4",
+     "statement": "Aplicar la derivación implícita para hallar $y'$ en ecuaciones donde $y$ no está despejada, y usarla para hallar la pendiente de la tangente a una curva implícita en un punto dado.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD05-1",
+     "statement": "Aplicar las reglas básicas de derivación: potencia, producto, cociente y funciones elementales (lección 4).",
+     "blocking": true,
+     "why_it_matters": "La regla de la cadena se combina siempre con las reglas de la lección 4 para derivar cada \"capa\" de la composición."
+    },
+    {
+     "id": "P-MD05-2",
+     "statement": "Hallar la ecuación de la recta tangente a partir de un punto y una pendiente (lección 2).",
+     "blocking": false,
+     "why_it_matters": "Un uso típico de la derivación implícita es hallar la pendiente de la tangente a una curva no despejada, reutilizando exactamente esa fórmula."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Regla de la cadena",
+     "definition": "$[f(g(x))]'=f'(g(x))\\cdot g'(x)$, para derivar funciones compuestas.",
+     "concept_id": "C-MD05"
+    },
+    {
+     "term": "Función compuesta",
+     "definition": "Una función aplicada al resultado de otra, $f(g(x))$.",
+     "concept_id": "C-MD05"
+    },
+    {
+     "term": "Derivación implícita",
+     "definition": "Técnica para hallar $y'$ derivando toda una ecuación en $x$ e $y$, tratando $y$ como función de $x$.",
+     "concept_id": "C-MD05"
+    }
+   ],
+   "summary": {
+    "big_idea": "La regla de la cadena deriva una composición multiplicando la derivada de la función exterior (con el interior intacto) por la derivada de la función interior; la derivación implícita es esa misma regla aplicada sistemáticamente a cada término con $y$, tratándola como función de $x$.",
+    "key_points": [
+     "$[f(g(x))]'=f'(g(x))\\cdot g'(x)$: derivada de fuera, interior sin tocar, por derivada de dentro.",
+     "Con varias capas, se encadenan todos los factores, de fuera hacia dentro.",
+     "En derivación implícita, cada término con $y$ lleva un factor $y'$ adicional, por la regla de la cadena.",
+     "Para hallar $y'$: derivar toda la ecuación respecto de $x$, agrupar los términos con $y'$ y despejar."
+    ],
+    "formulas": [
+     "[f(g(x))]'=f'(g(x))\\cdot g'(x)"
+    ],
+    "what_to_remember_if_nothing_else": "Nunca derives una composición sin multiplicar por la derivada de la función interior; en derivación implícita, ese factor interior es siempre $y'$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD05-0",
+     "type": "intuition",
+     "title": "Funciones dentro de funciones",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Muchas funciones se construyen \"metiendo\" una función dentro de otra: $\\operatorname{sen}(x^2)$ primero calcula $x^2$ y luego le aplica el seno al resultado.\n\nSi $x$ cambia un poquito, ese cambio se \"propaga\" en dos etapas: primero afecta a $x^2$ (con su propia rapidez de cambio, $2x$), y ese cambio de $x^2$ afecta, a su vez, al seno (con SU propia rapidez de cambio, $\\cos(x^2)$).\n\nLa regla de la cadena dice que el efecto total es el **producto** de esos dos efectos sucesivos.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD05-1",
+     "type": "formalisation",
+     "title": "Regla de la cadena",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $h(x)=f(g(x))$ es una composición, entonces $$h'(x)=f'(g(x))\\cdot g'(x).$$ En palabras: se deriva la función de \"fuera\" ($f$), dejando la de \"dentro\" ($g(x)$) sin tocar dentro de esa derivada, y se multiplica por la derivada de la función de \"dentro\" ($g'(x)$).\n\nEjemplo: en $h(x)=\\operatorname{sen}(x^2)$, $f(u)=\\operatorname{sen}u$ (de fuera) y $g(x)=x^2$ (de dentro). $f'(u)=\\cos u$, así que $f'(g(x))=\\cos(x^2)$, y $g'(x)=2x$. Por tanto, $h'(x)=\\cos(x^2)\\cdot2x$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD05-1B",
+     "type": "formalisation",
+     "title": "Tabla de derivadas compuestas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-2",
+      "LO-MD05-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Aplicando la regla de la cadena a cada función elemental con un interior $u=u(x)$ cualquiera se obtiene una tabla muy usada en la PAU:\n\n- $(u^n)'=n\\,u^{n-1}u'$\n- $(\\sqrt{u})'=\\dfrac{u'}{2\\sqrt{u}}$\n- $(e^u)'=u'e^u$; $(a^u)'=u'a^u\\ln a$\n- $(\\ln u)'=\\dfrac{u'}{u}$\n- $(\\operatorname{sen}u)'=u'\\cos u$; $(\\cos u)'=-u'\\operatorname{sen}u$; $(\\operatorname{tg}u)'=\\dfrac{u'}{\\cos^2u}$\n- $(\\operatorname{arctg}u)'=\\dfrac{u'}{1+u^2}$\n\nEn todas, el factor $u'$ (la derivada del interior) es imprescindible: es, precisamente, lo que aporta la regla de la cadena.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD05-2",
+     "type": "worked_rule",
+     "title": "Composiciones anidadas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si hay más de dos \"capas\" (una función dentro de otra dentro de otra), se aplica la regla de la cadena repetidamente, de fuera hacia dentro, multiplicando todos los factores.\n\n**Ejemplo:** $h(x)=\\sqrt{\\operatorname{sen}(x^2)}$ tiene tres capas: raíz (fuera), seno (en medio), $x^2$ (dentro). $$h'(x)=\\dfrac{1}{2\\sqrt{\\operatorname{sen}(x^2)}}\\cdot\\cos(x^2)\\cdot2x=\\dfrac{x\\cos(x^2)}{\\sqrt{\\operatorname{sen}(x^2)}}.$$ Cada capa aporta su propio factor multiplicativo, en el mismo orden en que aparecen al leer la función de fuera hacia dentro.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD05-3",
+     "type": "formalisation",
+     "title": "Derivación implícita",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Algunas curvas vienen dadas por una ecuación que relaciona $x$ e $y$ sin despejar $y$ explícitamente (por ejemplo, $x^2+y^2=25$, una circunferencia).\n\nPara hallar $y'$ sin despejar $y$, se deriva **toda la ecuación** respecto de $x$, tratando $y$ como una función de $x$ (así que cualquier término con $y$ necesita la regla de la cadena, con factor $y'$), y después se despeja $y'$ algebraicamente.\n\nEjemplo: $x^2+y^2=25$. Derivando ambos lados respecto de $x$: $2x+2y\\,y'=0$. Despejando: $y'=-\\dfrac{x}{y}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD05-3B",
+     "type": "worked_rule",
+     "title": "Derivación logarítmica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuando la variable $x$ aparece a la vez en la base y en el exponente (funciones del tipo $f(x)^{g(x)}$, como $x^x$ o $(\\operatorname{sen}x)^x$), ni la regla de la potencia ni la de la exponencial se aplican solas.\n\nEl truco es tomar logaritmos neperianos en ambos lados y derivar implícitamente.\n\nEjemplo: $y=x^x$ (con $x>0$). Tomando logaritmos: $\\ln y=x\\ln x$. Derivando ambos lados respecto de $x$ (el izquierdo con la regla de la cadena, el derecho con la del producto): $\\dfrac{y'}{y}=\\ln x+x\\cdot\\dfrac1x=\\ln x+1$.\n\nDespejando: $y'=y(\\ln x+1)=x^x(\\ln x+1)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD05-4",
+     "type": "caveat",
+     "title": "No olvides el factor interior",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-2",
+      "LO-MD05-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El error más frecuente de esta lección es derivar solo la función de fuera y olvidar multiplicar por la derivada de la de dentro.\n\nComprobación rápida: si la función interior fuera, simplemente, $x$ (la identidad), su derivada sería $1$ y el factor \"desaparecería\" sin cambiar nada; en cuanto la función interior es cualquier otra cosa, ese factor **nunca** puede omitirse. En derivación implícita, ese mismo factor es precisamente $y'$, que aparece multiplicando cada término donde interviene $y$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD05-SEL",
+     "type": "connection",
+     "title": "¿Qué regla de derivación uso?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD05-1",
+      "LO-MD05-2",
+      "LO-MD05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Derivar es casi siempre **reconocer la estructura** de la función y aplicar la regla que le toca. Lee la función de fuera hacia dentro y pregúntate:\n\n1. **¿Es una suma o una resta** (o una constante por una función)? Deriva **término a término**; la constante multiplicativa se conserva.\n2. **¿Es un producto de dos funciones** que dependen de $x$ (y ninguna es constante)? **Regla del producto**: $(u\\cdot v)'=u'v+uv'$.\n3. **¿Es un cociente?** **Regla del cociente**: $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$.\n4. **¿Hay una función dentro de otra** (una composición, como $(\\ \\cdot\\ )^{n}$, $e^{(\\cdot)}$, $\\ln(\\cdot)$ o $\\operatorname{sen}(\\cdot)$)? **Regla de la cadena**: deriva la de fuera **y multiplica** por la derivada de lo de dentro. Es la que más se olvida.\n5. Para las piezas básicas usa las **derivadas inmediatas** (potencia $x^{n}\\to nx^{n-1}$, $e^{x}$, $a^{x}$, $\\ln x$, seno, coseno…).\n\n[[blue:Clave]]: muchas funciones combinan varias reglas (un producto con una composición dentro). Identifica primero la operación **más externa** y aplica su regla; las de dentro se aplican después, en cadena.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "La pregunta que decide todo el tema: ¿qué es «de dentro»?",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Antes de los ejemplos, resuelve esto mentalmente. La regla de la cadena no se falla por no saberla, se falla por identificar mal la composición.\n\n**1. ¿$\\operatorname{sen}(x^{2})$ es un producto o una composición? ¿Y $\\operatorname{sen}(x)\\cdot x^{2}$?**\n\n> La primera es una composición (metes $x^{2}$ dentro del seno); la segunda, un producto. Se parecen al escribirlas y piden reglas distintas. Derivar la primera con la regla del producto es un error típico de examen.\n\n**2. Deriva $\\operatorname{sen}(x^{2})$ y di en voz alta de dónde sale cada factor.**\n\n> $\\cos(x^{2})\\cdot 2x$. El $\\cos(x^{2})$ es la derivada de fuera **evaluada en lo de dentro sin tocarlo**; el $2x$ es la derivada de dentro. Quedarse en $\\cos(x^{2})$ es olvidar el factor interior: el fallo más repetido del tema.\n\n**3. En derivación implícita, ¿cuánto vale $\\dfrac{d}{dx}(y^{2})$?**\n\n> $2y\\,y'$, no $2y$. Cada vez que derivas un término con $y$ aparece un $y'$, porque $y$ es función de $x$. Si tratas $y$ como una constante, la ecuación que montes será falsa.\n\n> Regla de bolsillo para decidir: pregúntate **qué operación harías última si tuvieras que evaluar la expresión con una calculadora**. Esa es la función «de fuera», y es la primera que derivas. Si dudas al empezar un ejercicio, vuelve a «¿Qué regla de derivación uso?».",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_vectores.json",
+   "lesson_key": "03_El_producto_escalar_ángulos_y_cosenos_directores.json",
+   "title": "El producto escalar: ángulos y cosenos directores",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Geometría del espacio",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MV03-1",
+     "det": "los primeros 220 caracteres van al 31% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-MV03-1",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MV03-4",
+     "det": "los primeros 220 caracteres van al 29% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MV03-5",
+     "det": "los primeros 220 caracteres van al 38% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MV03-4",
+     "det": "cohesion 0.031 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 8.0,
+   "objectives": [
+    {
+     "id": "LO-MV03-1",
+     "statement": "Calcular el producto escalar de dos vectores a partir de sus componentes.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV03-2",
+     "statement": "Calcular el ángulo entre dos vectores a partir de su producto escalar y sus módulos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV03-3",
+     "statement": "Decidir si dos vectores son perpendiculares comprobando que su producto escalar es cero.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV03-4",
+     "statement": "Calcular la proyección de un vector sobre otro y los cosenos directores de un vector.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV06",
+      "C-MV07"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MV-07",
+     "statement": "Calcular el módulo de un vector del espacio (lección 1).",
+     "blocking": true,
+     "why_it_matters": "La fórmula del ángulo y la de la proyección usan el módulo de cada vector en el denominador."
+    },
+    {
+     "id": "P-MV-08",
+     "statement": "Manejar la función coseno y su relación con ángulos notables (0°, 30°, 45°, 60°, 90°, 120°, 180°).",
+     "blocking": true,
+     "why_it_matters": "El ángulo entre dos vectores se obtiene, en última instancia, invirtiendo el coseno de un valor calculado; reconocer ángulos notables agiliza la lectura del resultado."
+    },
+    {
+     "id": "P-MV-09",
+     "statement": "Multiplicar y sumar números reales, incluyendo negativos.",
+     "blocking": false,
+     "why_it_matters": "El producto escalar es, mecánicamente, una suma de tres productos; un error de signo en cualquiera de ellos cambia el resultado."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Producto escalar",
+     "definition": "$u\\cdot v=u_1v_1+u_2v_2+u_3v_3$: un número que codifica el ángulo entre dos vectores.",
+     "concept_id": "C-MV05"
+    },
+    {
+     "term": "Ángulo entre dos vectores",
+     "definition": "$\\theta=\\arccos\\left(\\dfrac{u\\cdot v}{|u||v|}\\right)$.",
+     "concept_id": "C-MV05"
+    },
+    {
+     "term": "Vectores perpendiculares (ortogonales)",
+     "definition": "Vectores no nulos con producto escalar igual a cero.",
+     "concept_id": "C-MV05"
+    },
+    {
+     "term": "Proyección escalar",
+     "definition": "$\\operatorname{proy}_u(v)=\\dfrac{u\\cdot v}{|u|}$: cuánto de $v$ se extiende en la dirección de $u$.",
+     "concept_id": "C-MV06"
+    },
+    {
+     "term": "Cosenos directores",
+     "definition": "Cosenos de los ángulos que un vector forma con los tres ejes; su suma de cuadrados es siempre 1.",
+     "concept_id": "C-MV07"
+    }
+   ],
+   "summary": {
+    "big_idea": "El producto escalar $u\\cdot v=u_1v_1+u_2v_2+u_3v_3$ es un número que codifica el ángulo entre dos vectores, y permite decidir de forma inmediata si son perpendiculares.",
+    "key_points": [
+     "$u\\cdot v$ es siempre un número, nunca otro vector.",
+     "$\\cos\\theta=\\dfrac{u\\cdot v}{|u|\\,|v|}$ da el ángulo entre $u$ y $v$.",
+     "$u\\cdot v=0$ (con ambos no nulos) equivale a perpendicularidad.",
+     "El signo de $u\\cdot v$ indica el tipo de ángulo, pero no dice nada sobre paralelismo.",
+     "$\\operatorname{proy}_u(v)=\\dfrac{u\\cdot v}{|u|}$ mide cuánto de $v$ se extiende en la dirección de $u$.",
+     "Los cosenos directores de un vector cumplen $\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1$."
+    ],
+    "formulas": [
+     "u\\cdot v=u_1v_1+u_2v_2+u_3v_3",
+     "\\cos\\theta=\\dfrac{u\\cdot v}{|u|\\,|v|}",
+     "\\operatorname{proy}_u(v)=\\dfrac{u\\cdot v}{|u|}"
+    ],
+    "what_to_remember_if_nothing_else": "$u\\cdot v=0$ equivale a vectores perpendiculares; en general, $\\cos\\theta=\\dfrac{u\\cdot v}{|u|\\,|v|}$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MV03-0",
+     "type": "intuition",
+     "title": "Un número a partir de dos vectores",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV05"
+     ],
+     "objective_ids": [
+      "LO-MV03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hasta ahora, operar con vectores (sumar, restar, multiplicar por un escalar) siempre daba como resultado otro vector.\n\nEl **producto escalar** es distinto: a partir de dos vectores produce **un único número**, que resulta estar relacionado con el ángulo que forman entre sí.\n\nEsta nueva operación abre la puerta a preguntas que antes no se podían responder: ¿qué ángulo forman dos vectores? ¿son perpendiculares?",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MV03-1",
+     "type": "formalisation",
+     "title": "Definición analítica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV05"
+     ],
+     "objective_ids": [
+      "LO-MV03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dados $u=(u_1,u_2,u_3)$ y $v=(v_1,v_2,v_3)$, su **producto escalar** es\n\n$$u\\cdot v=u_1v_1+u_2v_2+u_3v_3,$$\n\nun número real (nunca otro vector): se multiplican las componentes correspondientes y se suman los tres productos.\n\n**Propiedades.** El producto escalar es conmutativo, $u\\cdot v=v\\cdot u$; distributivo respecto de la suma, $u\\cdot(v+w)=u\\cdot v+u\\cdot w$; y saca escalares, $(\\lambda u)\\cdot v=\\lambda(u\\cdot v)$. Además, $u\\cdot u=|u|^2\\geq0$, de donde $|u|=\\sqrt{u\\cdot u}$: el módulo de la lección 1 no es más que un caso particular del producto escalar. Por ejemplo, desarrollando $(u+v)\\cdot(u+v)$ con estas propiedades se obtiene $|u+v|^2=|u|^2+2\\,u\\cdot v+|v|^2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV03-2",
+     "type": "worked_rule",
+     "title": "Ángulo entre dos vectores",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV05"
+     ],
+     "objective_ids": [
+      "LO-MV03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El producto escalar se relaciona con el ángulo $\\theta\\in[0°,180°]$ entre $u$ y $v$ (el ángulo entre dos vectores se toma siempre en ese rango, nunca reflejo ni superior a $180°$) mediante\n\n$$u\\cdot v=|u|\\,|v|\\,\\cos\\theta \\quad\\Longrightarrow\\quad \\cos\\theta=\\dfrac{u\\cdot v}{|u|\\,|v|}.$$\n\nIntuitivamente, $|v|\\cos\\theta$ es lo que $v$ \"avanza\" en la dirección de $u$ (su proyección sobre $u$), así que $u\\cdot v$ combina esa proyección con el módulo de $u$;\n\npor eso codifica a la vez el módulo de ambos vectores y el ángulo entre ellos. Para hallar $\\theta$: se calcula $u\\cdot v$ (analíticamente) y $|u|,|v|$ (lección 1), se forma el cociente, y se invierte el coseno (como $\\theta\\in[0°,180°]$, el arcocoseno siempre da un único ángulo, sin ambigüedad).\n\nEl signo de $u\\cdot v$ ya anticipa si $\\theta$ es agudo (positivo), obtuso (negativo) o recto (cero) — pero el signo por sí solo no dice nada sobre paralelismo, que es un criterio distinto (proporcionalidad de componentes, lección 2).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV03-3",
+     "type": "worked_rule",
+     "title": "Perpendicularidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV05"
+     ],
+     "objective_ids": [
+      "LO-MV03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dos vectores no nulos $u,v$ son **perpendiculares** (ortogonales) si y solo si $u\\cdot v=0$ (pues $\\cos 90°=0$).\n\nEs, con diferencia, el uso más frecuente del producto escalar: una simple suma de tres productos decide, sin ambigüedad, si dos vectores forman un ángulo recto.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV03-4",
+     "type": "worked_rule",
+     "title": "Proyección de un vector sobre otro",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV06"
+     ],
+     "objective_ids": [
+      "LO-MV03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La **proyección escalar** de $v$ sobre $u$ es\n\n$$\\operatorname{proy}_u(v)=\\dfrac{u\\cdot v}{|u|},$$\n\nun número que mide cuánto de $v$ se extiende en la dirección de $u$ (el resultado se refiere siempre a la dirección de $u$, no a la de $v$).\n\nSi además interesa el **vector proyección** (con la dirección de $u$), se multiplica este número por el vector unitario de $u$: $\\operatorname{proy}_u(v)\\cdot\\dfrac{u}{|u|}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV03-5",
+     "type": "formalisation",
+     "title": "Cosenos directores",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV07"
+     ],
+     "objective_ids": [
+      "LO-MV03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Los **cosenos directores** de un vector $v=(v_1,v_2,v_3)$ son los cosenos de los ángulos que forma con cada uno de los tres ejes, y se calculan como $\\cos\\alpha=\\dfrac{v_1}{|v|}$, $\\cos\\beta=\\dfrac{v_2}{|v|}$, $\\cos\\gamma=\\dfrac{v_3}{|v|}$ (el producto escalar de $v$ con cada vector de la base canónica, dividido entre $|v|$).\n\nCumplen siempre\n\n$$\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1,$$\n\nuna identidad útil para comprobar el cálculo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: el escalar da un número",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Qué tipo de objeto es $\\vec u\\cdot\\vec v$?**\n\n> Un **número**, no un vector. De ahí su nombre: producto *escalar*. Dar una terna como resultado es confundirlo con el vectorial.\n\n**2. El producto escalar sale positivo. ¿Son paralelos?**\n\n> No: significa que el ángulo es **agudo**. Las lecturas del signo son: positivo → ángulo agudo; cero → **perpendiculares**; negativo → obtuso. El paralelismo no se detecta con el escalar sino con la proporcionalidad de componentes o con el producto vectorial nulo.\n\n**3. ¿Para qué sirve entonces el escalar?**\n\n> Para dos cosas: comprobar **perpendicularidad** ($\\vec u\\cdot\\vec v=0$) y calcular **ángulos** mediante $\\cos\\alpha=\\frac{\\vec u\\cdot\\vec v}{|\\vec u||\\vec v|}$. Son sus dos únicos usos en este curso, y ninguno tiene que ver con el paralelismo.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "04_Variables_aleatorias_continuas_y_función_de_densidad.json",
+   "title": "Variables aleatorias continuas y función de densidad",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Distribuciones de probabilidad",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MN04-3",
+     "det": "los primeros 220 caracteres van al 50% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-MN04-3",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MN04-4",
+     "det": "los primeros 220 caracteres van al 32% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MN04-3",
+     "det": "cohesion 0.021 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MN04-4",
+     "det": "cohesion 0.000 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 7.4,
+   "objectives": [
+    {
+     "id": "LO-MN04-1",
+     "statement": "Reconocer qué funciones pueden ser función de densidad de una variable aleatoria continua: $f(x)\\geq0$ y área total bajo la curva igual a 1.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MN07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MN04-2",
+     "statement": "Calcular probabilidades $P(a<X<b)$ como el área bajo la función de densidad entre $a$ y $b$, mediante una integral definida.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MN04-3",
+     "statement": "Calcular la media y la varianza de una variable aleatoria continua a partir de su función de densidad.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN06"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MN05",
+     "statement": "Cálculo de integrales definidas y áreas bajo una curva (bloque de cálculo integral de este curso).",
+     "blocking": true,
+     "why_it_matters": "Toda probabilidad y todo momento (media, varianza) de una variable continua se calcula con una integral definida; sin saber integrar, no se puede avanzar en esta lección."
+    },
+    {
+     "id": "P-MN06",
+     "statement": "Variable aleatoria discreta: tabla de distribución, media y varianza (lección 1 de esta unidad).",
+     "blocking": false,
+     "why_it_matters": "El paso de lo discreto (sumas) a lo continuo (integrales) es más fácil de entender viéndolo como una analogía directa: suma se convierte en integral, $x_ip_i$ se convierte en $x\\,f(x)\\,dx$."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Variable aleatoria continua",
+     "definition": "Variable que puede tomar cualquier valor real dentro de un intervalo (infinitos valores posibles).",
+     "concept_id": "C-MN06"
+    },
+    {
+     "term": "Función de densidad",
+     "definition": "$f(x)\\geq0$ con área total 1 bajo su dominio; $P(a<X<b)$ es el área entre $a$ y $b$.",
+     "concept_id": "C-MN07"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una variable aleatoria continua se describe con una función de densidad; las probabilidades son áreas bajo esa curva, calculadas con integrales.",
+    "key_points": [
+     "**Función de densidad:** $f(x)\\geq0$ en todo el dominio, área total bajo la curva = 1.",
+     "**Probabilidad:** $P(a<X<b)=\\int_a^bf(x)dx$, un área, nunca un valor puntual.",
+     "**Punto exacto:** $P(X=a)=0$ siempre, en cualquier variable continua.",
+     "**Media y varianza:** mismas ideas que en lo discreto, cambiando sumas por integrales."
+    ],
+    "formulas": [
+     "P(a<X<b)=\\int_a^bf(x)\\,dx",
+     "E(X)=\\int xf(x)\\,dx",
+     "Var(X)=\\int x^2f(x)\\,dx-[E(X)]^2"
+    ],
+    "what_to_remember_if_nothing_else": "La probabilidad es siempre un área (integral), nunca el valor puntual de f(x); y P(X=a)=0 siempre."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MN04-0",
+     "type": "intuition",
+     "title": "De una tabla a una curva continua",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN06"
+     ],
+     "objective_ids": [
+      "LO-MN04-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El tiempo que tarda un autobús en llegar, la estatura de una persona elegida al azar, o el peso exacto de un producto, pueden tomar CUALQUIER valor real dentro de un intervalo, no solo valores 'contables' como 0, 1, 2...\n\nPara estas variables, una tabla de distribución (lección 1) no tiene sentido: hay infinitos valores posibles.\n\nEn su lugar, se usa una **función de densidad** $f(x)$, una curva tal que el ÁREA bajo ella entre dos valores da la probabilidad de que la variable caiga en ese intervalo.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MN04-1",
+     "type": "formalisation",
+     "title": "Condiciones y cálculo con la función de densidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN07"
+     ],
+     "objective_ids": [
+      "LO-MN04-1",
+      "LO-MN04-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Una función $f(x)$ es una función de densidad de una variable aleatoria continua $X$ en un dominio (por ejemplo, $[a,b]$) si: (1) $f(x)\\geq0$ para todo $x$ del dominio; (2) el área total bajo la curva en todo el dominio vale 1, es decir $\\int_a^b f(x)\\,dx=1$. Fuera de $[a,b]$, $f(x)=0$. Con estas condiciones: $$P(c<X<d)=\\int_c^d f(x)\\,dx \\qquad (\\text{área bajo la curva entre } c \\text{ y } d)$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN04-2",
+     "type": "caveat",
+     "title": "Un punto exacto tiene probabilidad 0",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN07"
+     ],
+     "objective_ids": [
+      "LO-MN04-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "A diferencia de una variable discreta, en una variable continua $P(X=a)=0$ para cualquier valor concreto $a$: un único punto corresponde a un intervalo de ancho CERO, y el área bajo una curva en un intervalo de ancho cero es cero.\n\nPor esta razón, en variables continuas da igual escribir $P(a<X<b)$, $P(a\\leq X<b)$ o $P(a\\leq X\\leq b)$: incluir o excluir los extremos no cambia el valor de la probabilidad.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN04-3",
+     "type": "formalisation",
+     "title": "Media y varianza en el caso continuo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN06"
+     ],
+     "objective_ids": [
+      "LO-MN04-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Las fórmulas de la lección 1 se generalizan cambiando la suma por una integral, y $x_ip_i$ por $x\\,f(x)\\,dx$: $$E(X)=\\int_a^b x\\,f(x)\\,dx \\qquad Var(X)=E(X^2)-[E(X)]^2=\\int_a^b x^2f(x)\\,dx-[E(X)]^2$$ integrando sobre todo el dominio de la densidad (en general, $\\int_{-\\infty}^{\\infty}$).\n\nLa estructura es exactamente la misma idea que en el caso discreto; solo cambia la herramienta (integral en vez de suma) porque ahora hay infinitos valores posibles.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN04-4",
+     "type": "formalisation",
+     "title": "La función de distribución F(x)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN07"
+     ],
+     "objective_ids": [
+      "LO-MN04-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La **función de distribución** $F(x)=P(X\\leq x)=\\int_{-\\infty}^{x}f(t)\\,dt$ acumula la probabilidad hasta cada valor $x$, y cumple $dF/dx=f(x)$.\n\nPermite calcular directamente $P(X\\leq a)$, y por complementario $P(X>a)=1-F(a)$, o $P(c<X<d)=F(d)-F(c)$. La **mediana** es el valor $x$ tal que $F(x)=0{,}5$.\n\nEjemplo: para $f(x)=x/8$ en $[0,4]$ (y $f(x)=0$ fuera), $F(x)=0$ si $x<0$; $F(x)=x^2/16$ si $0\\leq x\\leq4$; $F(x)=1$ si $x>4$. Así, $P(1<X<3)=F(3)-F(1)=9/16-1/16=1/2$; la mediana cumple $x^2/16=1/2\\Rightarrow x=2\\sqrt2\\approx2{,}83$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Explícatelo: la densidad no es una probabilidad",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Este es el salto conceptual de discreto a continuo. Responde antes de seguir.\n\n- **$f(3)=0{,}4$. ¿Significa que $P(X=3)=0{,}4$?**\n No. En una variable continua $f(x)$ es una **densidad**, no una probabilidad: puede incluso valer más de 1. La probabilidad es el **área** bajo la curva, $P(a<X<b)=\\int_a^b f(x)\\,dx$. Las probabilidades viven en los intervalos, no en los puntos.\n\n- **¿Cuánto vale $P(X=3)$ exactamente?**\n **Cero**, para cualquier valor concreto, porque el área de un segmento de anchura nula es nula. Consecuencia práctica muy útil: en variables continuas da igual que la desigualdad sea estricta o no, $P(X<3)=P(X\\leq3)$. En discretas no.\n\n- **¿Puede cualquier función no negativa ser una densidad?**\n No: además de ser $f(x)\\geq0$, la integral en todo el recorrido debe valer **exactamente 1**. Cuando el enunciado da una densidad con un parámetro $k$, esa condición es precisamente la ecuación que lo determina. Usar la función sin comprobarlo es dar por buena una «probabilidad» que no suma 1.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_rectas_planos.json",
+   "lesson_key": "07_Haces_de_planos_y_rectas_definidas_por_intersección.json",
+   "title": "Haces de planos y rectas definidas por intersección",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Rectas y planos en el espacio",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MR07-1",
+     "det": "los primeros 220 caracteres van al 56% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MR07-1B",
+     "det": "los primeros 220 caracteres van al 30% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-MR07-3",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MR07-3",
+     "det": "cohesion 0.044 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.056 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 7.4,
+   "objectives": [
+    {
+     "id": "LO-MR07-1",
+     "statement": "Plantear la ecuación del haz de planos secantes a una recta (dada como intersección de dos planos) y hallar el miembro que cumple una condición adicional: pasar por un punto, ser paralelo a una recta dada o ser perpendicular a un plano dado.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MR07-2",
+     "statement": "Plantear la ecuación del haz de planos perpendiculares a una recta, usando su vector director como vector normal común, y hallar el miembro que pasa por un punto dado.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MR07-3",
+     "statement": "Reconocer el caso especial en que la condición pedida solo la cumple el segundo plano que define la recta, fuera del alcance de la parametrización con $\\lambda$ finito, y resolverlo.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MR07-4",
+     "statement": "Usar la técnica del haz para sustituir el par de ecuaciones implícitas de una recta por otro par más simple, conectando esta idea con la noción de 'recta contenida en un plano' de la lección 5.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MR-19",
+     "statement": "Reconocer que cualquier combinación lineal, con coeficientes constantes, de dos ecuaciones de plano es de nuevo una ecuación de plano (o una identidad $0=0$).",
+     "blocking": true,
+     "why_it_matters": "Es la base algebraica de toda la lección: el haz de planos secantes es, exactamente, el conjunto de esas combinaciones lineales."
+    },
+    {
+     "id": "P-MR-20",
+     "statement": "Sustituir las coordenadas de un punto en una expresión con un parámetro $\\lambda$ y despejar $\\lambda$.",
+     "blocking": true,
+     "why_it_matters": "Hallar el plano concreto del haz que cumple una condición es, en la práctica, despejar $\\lambda$ de una ecuación lineal."
+    },
+    {
+     "id": "P-MR-21",
+     "statement": "Calcular el producto vectorial de dos vectores normales para hallar el director de una recta dada en implícitas.",
+     "blocking": false,
+     "why_it_matters": "El haz de planos perpendiculares usa directamente ese vector director como normal común de todos sus planos."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Haz de planos secantes",
+     "definition": "Conjunto de todos los planos que contienen a una recta dada.",
+     "concept_id": "C-MR10"
+    },
+    {
+     "term": "Haz de planos perpendiculares",
+     "definition": "Conjunto de todos los planos perpendiculares a una recta dada, con su director como normal común.",
+     "concept_id": "C-MR10"
+    },
+    {
+     "term": "Caso especial del haz (λ→∞)",
+     "definition": "El segundo plano definitorio de la recta, que la parametrización simplificada con $\\lambda$ finito nunca produce.",
+     "concept_id": "C-MR10"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un haz de planos secantes a una recta $r$ (dada por dos planos $\\pi_1,\\pi_2$) es el conjunto $\\pi_1+\\lambda\\pi_2=0$ de todos los planos que la contienen —salvo $\\pi_2$ mismo, que queda fuera de la fórmula y hay que comprobar aparte; un haz de planos perpendiculares a $r$ usa en cambio su vector director como normal común, $v_1x+v_2y+v_3z+D=0$.",
+    "key_points": [
+     "**Haz secante:** $\\pi_1+\\lambda\\pi_2=0$; representa todos los planos que contienen a $r$, EXCEPTO $\\pi_2=0$ mismo.",
+     "**Caso especial:** si la condición pedida no da solución en $\\lambda$, comprobar si $\\pi_2=0$ la cumple directamente.",
+     "**Haz perpendicular:** $v_1x+v_2y+v_3z+D=0$, con $\\vec v$ el director de $r$ (nunca el normal de los planos que la definen).",
+     "**Simplificar una recta:** sustituir una de sus dos ecuaciones por una combinación lineal elegida, manteniendo la otra."
+    ],
+    "formulas": [
+     "\\pi_1+\\lambda\\pi_2=0",
+     "v_1x+v_2y+v_3z+D=0"
+    ],
+    "what_to_remember_if_nothing_else": "El haz secante es $\\pi_1+\\lambda\\pi_2=0$, pero deja fuera a $\\pi_2$ mismo: si $\\lambda$ no da solución, comprueba $\\pi_2$ directamente. El haz perpendicular usa el director de $r$ como normal."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MR07-0",
+     "type": "intuition",
+     "title": "Un abanico de planos con una bisagra común",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "objective_ids": [
+      "LO-MR07-1",
+      "LO-MR07-2"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Imagina un libro abierto de pie sobre su lomo: cada página es un plano distinto, pero TODAS comparten el mismo lomo, una recta común $r$.\n\nEl conjunto de todos esos planos (todas las 'páginas' posibles, giradas cualquier ángulo alrededor del lomo) es lo que se llama el **haz de planos secantes** a $r$: todos los planos que contienen a la recta $r$.\n\nHay un segundo tipo de haz, distinto: el de todos los planos PERPENDICULARES a una recta $r$ (como las lonchas de un salchichón cortado perpendicularmente a su eje). Esta lección trata ambos.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MR07-1",
+     "type": "formalisation",
+     "title": "La ecuación del haz de planos secantes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "objective_ids": [
+      "LO-MR07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $r:\\{Ax+By+Cz+D=0,\\ A'x+B'y+C'z+D'=0\\}$, el haz de planos secantes a $r$ es $\\alpha(Ax+By+Cz+D)+\\beta(A'x+B'y+C'z+D')=0$, con $(\\alpha,\\beta)\\neq(0,0)$.\n\nCada miembro del haz es un plano (su normal $\\alpha\\vec n_1+\\beta\\vec n_2\\neq\\vec0$, porque $\\vec n_1$ y $\\vec n_2$ no son proporcionales) y contiene a $r$: en cualquier punto de $r$ ambos paréntesis valen 0, así que toda combinación suya también vale 0.\n\nRecíprocamente, todo plano que contiene a $r$ es de esta forma (se demuestra en el reto C1). Cuando $\\alpha\\neq0$, dividiendo entre $\\alpha$ se obtiene la forma simplificada $\\pi_1+\\lambda\\pi_2=0$, con $\\lambda=\\beta/\\alpha$.\n\nSi $r$ viene dada en forma continua, hay que pasarla primero a implícitas: igualando cada par de fracciones de $\\dfrac{x-x_0}{v_1}=\\dfrac{y-y_0}{v_2}=\\dfrac{z-z_0}{v_3}$ se obtienen las dos ecuaciones $\\pi_1$ y $\\pi_2$ que definen el haz.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MR07-1B",
+     "type": "procedure",
+     "title": "Condiciones sobre el haz: punto, paralelismo y perpendicularidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "objective_ids": [
+      "LO-MR07-2",
+      "LO-MR07-3"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "El normal genérico de un miembro del haz (forma simplificada $\\pi_1+\\lambda\\pi_2=0$) es $\\vec n(\\lambda)=\\vec n_1+\\lambda\\vec n_2$. Las condiciones habituales en PAU se traducen así:\n\n- **Pasar por un punto $P$:** sustituir $P$ en $\\pi_1+\\lambda\\pi_2=0$ y despejar $\\lambda$.\n- **Ser paralelo a una recta de director $\\vec u$:** $\\vec n(\\lambda)\\cdot\\vec u=0$.\n- **Ser perpendicular a un plano $\\pi_0$ de normal $\\vec n_0$:** $\\vec n(\\lambda)\\cdot\\vec n_0=0$.\n\nCualquiera de las tres da, en general, una ecuación lineal en $\\lambda$ con uno de estos tres resultados posibles: un valor único de $\\lambda$ (el plano buscado); una ecuación imposible, del tipo $k=0$ con $k\\neq0$ (entonces el plano buscado es, en realidad, el propio $\\pi_2$, el miembro que la forma simplificada deja fuera); o una identidad $0=0$ (la condición la cumplen TODOS los planos del haz, por ejemplo cuando el punto dado ya está sobre $r$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MR07-2",
+     "type": "caveat",
+     "title": "El plano que la fórmula con $\\lambda$ nunca recupera",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "objective_ids": [
+      "LO-MR07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La versión simplificada del haz (bloque anterior) tiene un precio: para escribirla hizo falta dividir entre $\\alpha$, lo cual exige $\\alpha\\neq0$.\n\nPero dentro del haz SÍ existe el caso $\\alpha=0,\\beta\\neq0$: el propio segundo plano, $A'x+B'y+C'z+D'=0$. Ese plano jamás aparece para ningún valor FINITO de $\\lambda$ en la fórmula simplificada (correspondería, informalmente, a $\\lambda\\to\\infty$).\n\nEn la práctica: si al imponer una condición (pasar por un punto, ser paralelo a algo, etc.) la ecuación en $\\lambda$ resulta **sin solución** (del tipo $k=0$ con $k\\neq0$), no hay que concluir que 'no existe tal plano'.\n\nHay que comprobar, aparte, si el segundo plano, $A'x+B'y+C'z+D'=0$, cumple él mismo la condición pedida: y en ese caso el plano buscado es exactamente $\\pi_2$,\n\nporque la ecuación $c_1+\\lambda c_2=0$ es imposible justo cuando $c_2=0$, es decir, cuando $\\pi_2$ ya cumple la condición.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MR07-3",
+     "type": "formalisation",
+     "title": "La ecuación del haz de planos perpendiculares",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "objective_ids": [
+      "LO-MR07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El haz de planos perpendiculares a una recta $r$ está formado por TODOS los planos cuyo vector normal es, precisamente, el vector director $\\vec v=(v_1,v_2,v_3)$ de $r$ (son planos paralelos entre sí, uno por cada valor de $D$):\n\n$$v_1x+v_2y+v_3z+D=0,\\qquad D\\in\\mathbb R$$\n\nSi $r$ viene dada como intersección de dos planos $\\pi_1,\\pi_2$ (normales $\\vec n_1,\\vec n_2$), primero hay que calcular su director: $\\vec v=\\vec n_1\\times\\vec n_2$.\n\nPara el plano de este haz que pasa por un punto $P(x_0,y_0,z_0)$ dado, basta sustituir: $D=-(v_1x_0+v_2y_0+v_3z_0)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MR07-4",
+     "type": "connection",
+     "title": "Un mismo haz, leído desde la lección 5",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "objective_ids": [
+      "LO-MR07-4"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "En la lección 5 se vio que, para una recta $r$ (dada por dos planos) y un tercer plano $\\pi$, el caso $\\mathrm{rg}(M)=\\mathrm{rg}(M^*)=2$ significaba '$r$ contenida en $\\pi$'.\n\nVisto ahora con el lenguaje de esta lección, esa condición es exactamente decir que **$\\pi$ pertenece al haz de planos secantes a $r$**: los tres planos (los dos que definen $r$, más $\\pi$) contienen todos la misma recta, y por eso uno de ellos es combinación lineal de los otros dos (de ahí el rango 2, no 3).\n\nEsta es la razón por la que, cuando en un problema aparecen tres planos y se pide comprobar si 'pertenecen a un mismo haz', basta comprobar si uno de ellos es combinación lineal de los otros dos: es la misma condición algebraica, solo que mirada desde otro ángulo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MR07-5",
+     "type": "worked_rule",
+     "title": "Usar el haz para simplificar las ecuaciones de una recta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR10"
+     ],
+     "objective_ids": [
+      "LO-MR07-4"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "El haz de planos secantes también sirve para algo muy práctico: si una recta viene dada por dos ecuaciones 'feas', se puede sustituir UNA de ellas por una combinación lineal elegida a propósito para que resulte más simple (por ejemplo, eliminando una variable), sin cambiar en absoluto la recta que definen.\n\nLa razón es la misma de siempre: la nueva ecuación, al ser combinación lineal de las dos originales, sigue perteneciendo al mismo haz, es decir, sigue conteniendo exactamente la misma recta $r$.\n\nBasta mantener UNA de las dos ecuaciones originales (para no perder información) y sustituir la otra por la combinación elegida.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: el haz se deja uno fuera",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Genera la ecuación $(\\pi_1)+\\lambda(\\pi_2)=0$ todos los planos que contienen a $r$?**\n\n> Todos **menos uno**: $\\pi_2$ mismo, que solo se obtendría con $\\lambda=\\infty$. Consecuencia práctica importante: si al imponer una condición la ecuación en $\\lambda$ resulta imposible, no hay que concluir «no existe tal plano» sin antes **comprobar $\\pi_2$**. A menudo es justo la solución.\n\n**2. Para el haz de planos perpendiculares a $r$, ¿qué normal usas?**\n\n> El **vector director de $r$**, que es el que marca la dirección perpendicular a esos planos. No el normal de ninguno de los dos planos que definen $r$: esos son paralelos a $r$, no perpendiculares.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_vectores.json",
+   "lesson_key": "06_Coordenadas_sistemas_de_referencia_y_puntos_del_espacio.json",
+   "title": "Coordenadas, sistemas de referencia y puntos del espacio",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Geometría del espacio",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MV06-0b",
+     "det": "los primeros 220 caracteres van al 30% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MV06-1",
+     "det": "los primeros 220 caracteres van al 39% de notacion"
+    },
+    {
+     "c": "MURO",
+     "bloque": "TH-MV06-1",
+     "det": "813 car al 50% de notacion"
+    }
+   ],
+   "prioridad": 7.2,
+   "objectives": [
+    {
+     "id": "LO-MV06-1",
+     "statement": "Calcular el punto medio de un segmento y el baricentro de un triángulo a partir de las coordenadas de sus extremos/vértices.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV06-2",
+     "statement": "Determinar si tres puntos del espacio están alineados, mediante el rango de los vectores que determinan.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MV12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV06-3",
+     "statement": "Calcular el cuarto vértice de un paralelogramo conocidos los otros tres.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV06-4",
+     "statement": "Calcular el punto simétrico de uno dado respecto de otro (el punto medio entre ambos).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV13"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MV-16",
+     "statement": "Sumar y restar vectores, y multiplicarlos por un escalar (lección 1).",
+     "blocking": true,
+     "why_it_matters": "Todas las fórmulas de este tema (punto medio, baricentro, cuarto vértice, simétrico) son, en esencia, combinaciones de sumas, restas y productos por un escalar de los vectores de posición de los puntos."
+    },
+    {
+     "id": "P-MV-17",
+     "statement": "Obtener el vector que une dos puntos, $\\vec{AB}=B-A$ (lección 1).",
+     "blocking": true,
+     "why_it_matters": "La condición de alineación de tres puntos se expresa en términos de los vectores $\\vec{AB}$ y $\\vec{AC}$."
+    },
+    {
+     "id": "P-MV-18",
+     "statement": "Calcular el rango de un conjunto de vectores para decidir su dependencia lineal (lección 2).",
+     "blocking": true,
+     "why_it_matters": "La alineación de tres puntos es, exactamente, la dependencia lineal de los vectores $\\vec{AB}$ y $\\vec{AC}$: rango 1."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Punto medio",
+     "definition": "$M=\\dfrac{A+B}{2}$, el promedio de dos puntos.",
+     "concept_id": "C-MV12"
+    },
+    {
+     "term": "Baricentro",
+     "definition": "$G=\\dfrac{A+B+C}{3}$, el promedio de los tres vértices de un triángulo.",
+     "concept_id": "C-MV12"
+    },
+    {
+     "term": "Puntos alineados",
+     "definition": "Puntos tales que los vectores que determinan tienen rango 1 (son proporcionales).",
+     "concept_id": "C-MV12"
+    },
+    {
+     "term": "Cuarto vértice de un paralelogramo",
+     "definition": "$D=C-\\vec{AB}$, obtenido de la condición $\\vec{AB}=\\vec{DC}$.",
+     "concept_id": "C-MV13"
+    },
+    {
+     "term": "Punto simétrico",
+     "definition": "$A'=2M-A$, el punto tal que $M$ es el punto medio de $A$ y $A'$.",
+     "concept_id": "C-MV13"
+    }
+   ],
+   "summary": {
+    "big_idea": "Los puntos del espacio se manipulan como vectores de posición: el punto medio, el baricentro, el cuarto vértice de un paralelogramo y el punto simétrico son todos combinaciones sencillas (sumas, restas, promedios) de esos vectores de posición.",
+    "key_points": [
+     "Punto medio de $A,B$: $M=\\dfrac{A+B}{2}$ (una suma, no una resta).",
+     "Baricentro de $A,B,C$: $G=\\dfrac{A+B+C}{3}$.",
+     "Alineación de $A,B,C$: $\\vec{AB}$ y $\\vec{AC}$ proporcionales (rango 1).",
+     "Cuarto vértice de un paralelogramo $ABCD$: $D=C-\\vec{AB}$.",
+     "Punto simétrico de $A$ respecto de $M$: $A'=2M-A$."
+    ],
+    "formulas": [
+     "M=\\dfrac{A+B}{2}",
+     "G=\\dfrac{A+B+C}{3}",
+     "D=C-(B-A)",
+     "A'=2M-A"
+    ],
+    "what_to_remember_if_nothing_else": "El punto medio divide entre 2, el baricentro entre 3; nunca confundir ninguno de los dos con el vector $\\vec{AB}=B-A$, que es una resta, no un promedio."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MV06-0",
+     "type": "intuition",
+     "title": "De vectores a puntos: cerrando el círculo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV12"
+     ],
+     "objective_ids": [
+      "LO-MV06-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Hasta ahora los vectores flotaban: $(2,1,3)$ era un desplazamiento, igual de válido saliendo del origen o de cualquier otro sitio. En esta lección los anclamos al suelo y pasan a describir posiciones concretas.\n\nLas lecciones anteriores han trabajado con vectores \"libres\" (sin posición fija). Esta lección cierra el círculo aplicando esas herramientas a **puntos concretos** del espacio, identificados por sus coordenadas $(x,y,z)$ respecto de un sistema de referencia con origen y tres ejes.\n\nCada punto $P$ se identifica con su **vector de posición** $\\vec{OP}$, lo que permite sumar, restar y promediar puntos usando las reglas ya conocidas de los vectores.\n\nEse puente es el que convierte la unidad en una herramienta de examen: el **punto medio** de $A$ y $B$ es $\\tfrac12(A+B)$, el **baricentro** de un triángulo es la media de sus tres vértices, y comprobar si tres puntos están alineados es comprobar si $\\vec{AB}$ y $\\vec{AC}$ son proporcionales. Ninguna de las tres cosas necesita una fórmula nueva: son operaciones con vectores aplicadas a vectores de posición.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MV06-0b",
+     "type": "formalisation",
+     "title": "Sistema de referencia y coordenadas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV12"
+     ],
+     "objective_ids": [
+      "LO-MV06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un **sistema de referencia** en el espacio es un conjunto $\\mathcal{R}=\\{O;\\vec i,\\vec j,\\vec k\\}$ formado por un punto fijo $O$ (el **origen**) y una base de vectores $\\vec i,\\vec j,\\vec k$ (los **ejes**, habitualmente perpendiculares entre sí y de módulo $1$).\n\nLas **coordenadas** de un punto $P$ respecto de $\\mathcal{R}$ son, por definición, las componentes de su vector de posición $\\vec{OP}=(x,y,z)$ en esa base: $P(x,y,z) \\Leftrightarrow \\vec{OP}=x\\,\\vec i+y\\,\\vec j+z\\,\\vec k$.\n\nPor ejemplo, si $O=(0,0,0)$ y $P=(2,-1,3)$, entonces $\\vec{OP}=(2,-1,3)$: las coordenadas del punto y las componentes de su vector de posición coinciden numéricamente, aunque conceptualmente un punto (una posición) y un vector (un desplazamiento) sean cosas distintas.\n\nEsto permite calcular el vector que une dos puntos cualesquiera $A(a_1,a_2,a_3)$ y $B(b_1,b_2,b_3)$: como $\\vec{AB}=\\vec{AO}+\\vec{OB}=\\vec{OB}-\\vec{OA}$, y las coordenadas de $A$ y $B$ son, precisamente, las componentes de $\\vec{OA}$ y $\\vec{OB}$, se obtiene $\\vec{AB}=B-A=(b_1-a_1,\\,b_2-a_2,\\,b_3-a_3)$.\n\nPor ejemplo, con $A(1,2,0)$ y $B(4,-1,3)$: $\\vec{AB}=(4-1,\\,-1-2,\\,3-0)=(3,-3,3)$. Cuando en esta lección se \"suma\" o se \"promedia\" puntos (como en el punto medio o el baricentro), en realidad se están sumando o promediando sus vectores de posición: la operación tiene sentido porque cada punto está identificado con un vector.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV06-1",
+     "type": "formalisation",
+     "title": "Punto medio de un segmento",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV12"
+     ],
+     "objective_ids": [
+      "LO-MV06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para llegar al punto medio se parte de $A$ y se recorre la mitad del vector $\\vec{AB}$: $M=A+\\tfrac12\\vec{AB}=A+\\tfrac12(B-A)=\\tfrac{A+B}{2}$. Así, el **punto medio** $M$ del segmento de extremos $A(a_1,a_2,a_3)$ y $B(b_1,b_2,b_3)$ es\n\n$$M=\\dfrac{A+B}{2}=\\left(\\dfrac{a_1+b_1}{2},\\dfrac{a_2+b_2}{2},\\dfrac{a_3+b_3}{2}\\right)$$\n\n(Error frecuente: confundirlo con la resta $B-A$, que da el vector $\\vec{AB}$, no un punto.)\n\nLa misma idea se generaliza a **dividir un segmento en partes**: el punto que divide $AB$ en la razón $\\lambda$ desde $A$ (con $\\lambda\\in[0,1]$) es $P=A+\\lambda\\,\\vec{AB}$.\n\nPor ejemplo, para trisecar $AB$ se toman $\\lambda=\\tfrac13$ y $\\lambda=\\tfrac23$: con $A(1,-2,0)$ y $B(4,1,6)$, $\\vec{AB}=(3,3,6)$, los puntos son $P_1=A+\\tfrac13\\vec{AB}=(2,-1,2)$ y $P_2=A+\\tfrac23\\vec{AB}=(3,0,4)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV06-2",
+     "type": "formalisation",
+     "title": "Baricentro de un triángulo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV12"
+     ],
+     "objective_ids": [
+      "LO-MV06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El **baricentro** (centro de gravedad) de un triángulo de vértices $A,B,C$ es\n\n$$G=\\dfrac{A+B+C}{3},$$\n\nel promedio de las tres coordenadas: una generalización directa del punto medio (que es el promedio de dos puntos) a tres puntos.\n\nGeométricamente, $G$ es el punto donde se cortan las tres **medianas** del triángulo, y está a $\\tfrac23$ de cada vértice sobre su mediana: por ejemplo, desde $A$ hacia el punto medio $M_{BC}$ del lado opuesto, $G=A+\\tfrac23\\big(M_{BC}-A\\big)=\\dfrac{A+B+C}{3}$ (puede comprobarse desarrollando $M_{BC}=\\tfrac{B+C}{2}$).\n\nEsta razón $2:1$ es, precisamente, lo que justifica el denominador $3$ de la fórmula, y permite resolver problemas inversos: conocidos $G$ y dos vértices, el tercero es $C=3G-A-B$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV06-3",
+     "type": "worked_rule",
+     "title": "Condición de alineación de tres puntos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV12"
+     ],
+     "objective_ids": [
+      "LO-MV06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Tres puntos $A,B,C$ están **alineados** (en la misma recta) si y solo si los vectores $\\vec{AB}$ y $\\vec{AC}$ tienen **rango 1**, es decir, son proporcionales: $\\vec{AC}=k\\cdot\\vec{AB}$ para algún número $k$.\n\nSi el rango es 2 (no son proporcionales), los puntos **no** están alineados y determinan un verdadero plano, no una recta (no basta con que «parezcan» alineados en un dibujo).\n\nEn la práctica, para comprobar la proporcionalidad conviene mirar los tres menores de orden $2$ de la matriz $2\\times3$ formada por $\\vec{AB}$ y $\\vec{AC}$: rango $1$ $\\Leftrightarrow$ los tres menores valen $0$ (equivalentemente, $\\vec{AB}\\times\\vec{AC}=\\vec0$).\n\nSi alguna componente de $\\vec{AB}$ es $0$, la componente correspondiente de $\\vec{AC}$ también debe serlo para que sean proporcionales: por ejemplo, $\\vec{AB}=(2,0,4)$ y $\\vec{AC}=(1,0,2)$ sí son proporcionales ($\\vec{AC}=\\tfrac12\\vec{AB}$),\n\npero $\\vec{AB}=(2,0,4)$ y $\\vec{AC}=(1,1,2)$ no lo son, porque la segunda componente de $\\vec{AB}$ es $0$ y la de $\\vec{AC}$ no.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV06-4",
+     "type": "worked_rule",
+     "title": "Cuarto vértice de un paralelogramo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV13"
+     ],
+     "objective_ids": [
+      "LO-MV06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $A,B,C$ son tres vértices consecutivos de un paralelogramo $ABCD$ (y no están alineados, pues de lo contrario no habría paralelogramo), el cuarto vértice $D$ se obtiene de la condición de que los lados opuestos sean el mismo vector: $\\vec{AB}=\\vec{DC}$, de donde\n\n$$D=C-\\vec{AB}=C-(B-A)=A+C-B$$\n\n(Error frecuente: confundirlo con un punto medio o con el baricentro de $A,B,C$, fórmulas que no corresponden a esta figura.) Esta forma $D=A+C-B$ también se lee como «las diagonales $AC$\n\ny $BD$ tienen el mismo punto medio»: $\\tfrac{A+C}{2}=\\tfrac{B+D}{2}$.\n\nSi en el enunciado no se indica el orden de los vértices, hay **tres** paralelogramos posibles según qué dos vértices se tomen como opuestos: $D_1=A+C-B$ (si $B$ y $D_1$ son los opuestos), $D_2=A+B-C$\n\n(si $C$ y $D_2$ son los opuestos) y $D_3=B+C-A$ (si $A$ y $D_3$ son los opuestos).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV06-5",
+     "type": "worked_rule",
+     "title": "Punto simétrico respecto de otro",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV13"
+     ],
+     "objective_ids": [
+      "LO-MV06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El punto $A'$ **simétrico** de $A$ respecto de otro punto $M$ (es decir, tal que $M$ es el punto medio de $A$ y $A'$) se despeja directamente de la fórmula del punto medio: de $M=\\dfrac{A+A'}{2}$ se obtiene\n\n$$A'=2M-A.$$\n\nLeído vectorialmente, la idea es ir de $A$ a $M$ y repetir el mismo desplazamiento: $A'=M+\\vec{AM}=A+2\\vec{AM}$.\n\nPor ejemplo, si $A(1,0,2)$ y $M(3,1,-1)$: $\\vec{AM}=(2,1,-3)$, y $A'=A+2\\vec{AM}=(1+4,\\,0+2,\\,2-6)=(5,2,-4)$ (que coincide con $2M-A=(6,2,-2)-(1,0,2)=(5,2,-4)$).\n\nEsta misma idea —reflejar un punto a través de otro punto fijo— se reutilizará más adelante con $M$ = una proyección ortogonal (el simétrico respecto de una recta o un plano).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: punto medio se suma",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Punto medio de $A$ y $B$.**\n\n> $M=\\dfrac{A+B}{2}$: se **suman** las coordenadas y se divide entre dos, como cualquier promedio. $B-A$ es un **vector**, no un punto, y es el error que más se repite aquí.\n\n**2. ¿Cómo compruebas si tres puntos están alineados?**\n\n> Calculando $\\overrightarrow{AB}$ y $\\overrightarrow{AC}$ y viendo si son **proporcionales** (rango 1, o producto vectorial nulo). Nunca a ojo sobre un dibujo: en el espacio la perspectiva engaña, y además los enunciados dan coordenadas precisamente para que se calcule.\n\n> Relacionado: el simétrico de $A$ respecto de $M$ es $2M-A$, que es la misma fórmula del punto medio despejada al revés.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_derivadas.json",
+   "lesson_key": "06_Derivabilidad_y_continuidad_qué_implica_qué.json",
+   "title": "Derivabilidad y continuidad: qué implica qué",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Derivadas",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD06-1",
+     "det": "los primeros 220 caracteres van al 28% de notacion"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MD06-4",
+     "det": "parrafo de 864 caracteres"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-MD06-0",
+     "det": "la leccion abre al 13% de notacion"
+    }
+   ],
+   "prioridad": 7.0,
+   "objectives": [
+    {
+     "id": "LO-MD06-1",
+     "statement": "Enunciar el teorema \"derivable ⇒ continua\" y explicar por qué su recíproco no es cierto en general.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD06-2",
+     "statement": "Reconocer los tres motivos típicos por los que una función continua puede no ser derivable en un punto: pico (laterales finitas distintas), tangente vertical (derivada infinita) y oscilación.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD06-3",
+     "statement": "Calcular derivadas laterales en puntos de unión de funciones definidas a trozos para determinar su derivabilidad.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD06-4",
+     "statement": "Hallar parámetros desconocidos en una función definida a trozos imponiendo continuidad y derivabilidad en el punto de unión.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD06-1",
+     "statement": "Calcular derivadas laterales y saber que $f'(a)$ existe si y solo si coinciden (lección 1).",
+     "blocking": true,
+     "why_it_matters": "El criterio de derivabilidad en un punto de unión se reduce exactamente a comparar esas dos derivadas laterales."
+    },
+    {
+     "id": "P-MD06-2",
+     "statement": "Determinar si una función es continua en un punto, incluida la continuidad en puntos de unión de funciones a trozos (lección 6 de límites).",
+     "blocking": true,
+     "why_it_matters": "La continuidad en el punto de unión es un paso previo obligatorio, y más barato de comprobar, antes de mirar siquiera las derivadas laterales."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Derivable ⇒ continua",
+     "definition": "Teorema: toda función derivable en un punto es continua ahí (el recíproco es falso).",
+     "concept_id": "C-MD06"
+    },
+    {
+     "term": "Pico",
+     "definition": "Punto donde las dos derivadas laterales existen, son finitas, pero distintas.",
+     "concept_id": "C-MD06"
+    },
+    {
+     "term": "Tangente vertical",
+     "definition": "Punto donde la derivada tiende a $+\\infty$ o $-\\infty$.",
+     "concept_id": "C-MD06"
+    }
+   ],
+   "summary": {
+    "big_idea": "Ser derivable en un punto es una exigencia más fuerte que ser continua: toda función derivable es continua, pero no toda función continua es derivable (puede tener un pico, una tangente vertical o una oscilación), y en funciones a trozos ambas condiciones se comprueban por separado y en ese orden.",
+    "key_points": [
+     "Teorema: derivable en $a$ ⇒ continua en $a$. El recíproco es falso (contraejemplo $|x|$ en $0$).",
+     "Tres motivos de no derivabilidad con continuidad: pico, tangente vertical, oscilación.",
+     "En funciones a trozos: primero continuidad en el punto de unión, después comparar derivadas laterales.",
+     "Para hallar parámetros, se plantean dos ecuaciones (continuidad y derivabilidad) y se resuelve el sistema."
+    ],
+    "formulas": [],
+    "what_to_remember_if_nothing_else": "Derivable implica continua, pero continua NO implica derivable; en funciones a trozos, comprueba siempre la continuidad antes de comparar derivadas laterales."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD06-0",
+     "type": "intuition",
+     "title": "Gráficas suaves frente a gráficas con sorpresas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "objective_ids": [
+      "LO-MD06-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Dibuja $f(x)=\\sqrt[3]{x}$ cerca del origen. El trazo pasa por el $(0,0)$ sin interrupción, así que es continua; pero al acercarte, la curva se va poniendo **vertical**. Una recta vertical no tiene pendiente —sería $\\tfrac{1}{0}$—, así que ahí no hay derivada. Nadie ha roto la gráfica: simplemente la tangente existe y no es una función.\n\nQue una función sea derivable en un punto significa, intuitivamente, que su gráfica es \"suave\" ahí: sin picos, sin paredes verticales, sin temblores.\n\nQue sea continua significa algo más débil: solo que no tiene saltos ni agujeros. Una gráfica puede perfectamente no tener saltos (ser continua) y, aun así, tener un pico, una pared vertical o un temblor en algún punto concreto (no ser derivable ahí): continuidad y derivabilidad son exigencias distintas, y la segunda es más fuerte que la primera.\n\nLos tres fallos tienen nombre y conviene reconocerlos por separado, porque en Selectividad aparecen los tres: **pico** (derivadas laterales finitas y distintas, como en $|x|$), **tangente vertical** (derivadas laterales infinitas, como la de arriba) y **oscilación** sin límite de pendiente.\n\nLa implicación, por tanto, va en un solo sentido: **derivable ⟹ continua**, pero **continua ⇏ derivable**. De ahí el orden de trabajo en los ejercicios de funciones a trozos con parámetros: primero se impone la continuidad y solo después la derivabilidad, porque una función que no es continua no puede ser derivable.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD06-1",
+     "type": "formalisation",
+     "title": "Derivable implica continua",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "objective_ids": [
+      "LO-MD06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Teorema**: si $f$ es derivable en $a$, entonces $f$ es continua en $a$.\n\nIntuición de por qué es cierto: si existe el límite que define $f'(a)$ (un número finito), entonces $f(a+h)-f(a)=\\dfrac{f(a+h)-f(a)}{h}\\cdot h$ tiende a (número finito)$\\cdot0=0$ cuando $h\\to0$,\n\nasí que $f(a+h)\\to f(a)$: eso es, exactamente, la condición de continuidad.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD06-2",
+     "type": "caveat",
+     "title": "El recíproco es falso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "objective_ids": [
+      "LO-MD06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "No toda función continua es derivable: $f(x)=|x|$ es continua en $x=0$ (no hay salto ni agujero ahí), pero no es derivable (las derivadas laterales, calculadas en la lección 1, son $f'(0^-)=-1$ y $f'(0^+)=1$, distintas).\n\nLa continuidad es, por tanto, **necesaria pero no suficiente** para la derivabilidad.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD06-3",
+     "type": "formalisation",
+     "title": "Tres motivos de no derivabilidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "objective_ids": [
+      "LO-MD06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una función continua puede no ser derivable en un punto por (al menos) tres motivos distintos:\n\n1. **Punto anguloso (o pico)**: las dos derivadas laterales existen, son finitas, pero distintas (como $|x|$ en $x=0$: $-1$ y $1$).\n2. **Tangente vertical**: la derivada tiende a $+\\infty$ o $-\\infty$ (como $\\sqrt[3]{x}$ en $x=0$, donde $\\lim_{h\\to0}\\dfrac{h^{1/3}}{h}=\\lim_{h\\to0}h^{-2/3}=+\\infty$): la gráfica tiene, en ese punto, una tangente vertical en vez de una recta con pendiente finita.\n3. **Oscilación**: el cociente de la definición no se estabiliza en ningún valor, ni finito ni infinito, cerca de ese punto.\n\n**Ejemplo (oscilación).** $f(x)=x\\operatorname{sen}(1/x)$ si $x\\neq 0$, $f(0)=0$: es continua en $x=0$ (límite 0) pero no derivable allí, porque el cociente incremental $\\operatorname{sen}(1/h)$ oscila sin converger.\n\n**Ejemplo (función completa con valor absoluto).** Estudia la derivabilidad de $f(x)=|x^2-4|$ en todo $\\mathbb R$. Como $x^2-4<0$ en $(-2,2)$ y $\\geq0$ fuera, $f(x)=4-x^2$ en $[-2,2]$ y $f(x)=x^2-4$ fuera de ese intervalo; $f$ es continua en todo $\\mathbb R$ (las dos piezas coinciden en $x=\\pm2$: ambas dan $0$). La derivada de cada pieza es $f'(x)=-2x$ en $(-2,2)$ y $f'(x)=2x$ fuera. En $x=2$: $f'(2^-)=-4$, $f'(2^+)=4$ (distintas, punto anguloso); en $x=-2$: $f'(-2^-)=-4$, $f'(-2^+)=4$ (también distintas). Así, $f$ es derivable en todo $\\mathbb R$ salvo en $x=2$ y $x=-2$, con $f'(x)=-2x$ en $(-2,2)$ y $f'(x)=2x$ en el resto.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD06-4",
+     "type": "worked_rule",
+     "title": "Procedimiento en funciones a trozos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "objective_ids": [
+      "LO-MD06-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para estudiar la derivabilidad de una función a trozos en su punto de unión $x=a$:\n\n1. Comprueba primero la **continuidad** en $a$ (las dos piezas deben dar el mismo valor ahí). Si falla, la función **no es derivable** en $a$, sin necesidad de ningún otro cálculo.\n2. Si es continua, calcula las dos **derivadas laterales** (derivando cada pieza por separado con las reglas de las lecciones 4 y 5, y evaluando en $a$). Este atajo funciona precisamente porque $f$ es continua en $a$: entonces $f'(a^-)=\\lim_{x\\to a^-}f'(x)$ y $f'(a^+)=\\lim_{x\\to a^+}f'(x)$, así que basta con derivar la expresión de cada pieza y sustituir $x=a$. Sin continuidad, el atajo no vale: al calcular por definición, alguna derivada lateral sería infinita (como en WE-MD06-4, donde la discontinuidad impide siquiera llegar a comparar derivadas).\n3. Si las dos derivadas laterales coinciden, $f$ es derivable en $a$ (y ese valor común es $f'(a)$); si no coinciden, no lo es.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD06-5",
+     "type": "worked_rule",
+     "title": "Hallar parámetros para garantizar derivabilidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "objective_ids": [
+      "LO-MD06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si una función a trozos tiene parámetros desconocidos y se pide que sea derivable en el punto de unión, se plantean **dos ecuaciones**: una de continuidad (las dos piezas coinciden en valor) y otra de derivabilidad (las dos derivadas laterales coinciden), y se resuelve el sistema.\n\nEjemplo: $f(x)=x^2$ si $x\\leq1$, $f(x)=ax+b$ si $x>1$. Continuidad en $x=1$: $1=a+b$. Derivabilidad: la derivada de $x^2$ en $x=1$ es $2$, y la de $ax+b$ es $a$; igualando, $a=2$. Sustituyendo en la primera ecuación: $b=1-2=-1$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: qué implica qué (y en qué dirección)",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Este es el tema donde una implicación leída al revés cuesta el ejercicio entero. Responde sin mirar atrás.\n\n- **1.** Completa en los dos sentidos: derivable en $a$ $\\Rightarrow$ ? ; continua en $a$ $\\Rightarrow$ ?\n *Respuesta:* derivable $\\Rightarrow$ continua, **sí**. Continua $\\Rightarrow$ derivable, **no**. La implicación solo vale en una dirección, y $|x|$ en $0$ es el contraejemplo que lo demuestra.\n\n- **2.** Una función a trozos tiene derivadas laterales iguales en el punto de unión. ¿Es derivable ahí?\n *Respuesta:* no necesariamente. Si la función **salta** en ese punto, no es continua, y sin continuidad no hay derivabilidad por mucho que las pendientes coincidan. El orden correcto es: primero continuidad, después derivadas laterales.\n\n- **3.** Nombra los tres motivos por los que una función continua puede no ser derivable en un punto.\n *Respuesta:* pico o punto anguloso (laterales distintas y finitas), tangente vertical (laterales infinitas) y punto de retroceso o cúspide. Creer que solo existe el pico deja sin detectar los otros dos.\n\n- **4.** Te piden $a$ y $b$ para que una función a trozos sea derivable en el empalme. ¿Cuántas ecuaciones planteas?\n *Respuesta:* dos: una de continuidad y otra de igualdad de derivadas laterales. Resolver solo una es el error que convierte un ejercicio hecho en medio ejercicio.\n\n> Si has fallado la 2 o la 4, relee «Procedimiento en funciones a trozos»: son los dos puntos donde este tema se gana o se pierde en el examen.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "01_Variable_aleatoria_discreta_media_varianza_y_desviación.json",
+   "title": "Variable aleatoria discreta: media, varianza y desviación típica",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Distribuciones de probabilidad",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MN01-1",
+     "det": "los primeros 220 caracteres van al 54% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MN01-2",
+     "det": "los primeros 220 caracteres van al 27% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MN01-3",
+     "det": "los primeros 220 caracteres van al 28% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-MN01-4",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    }
+   ],
+   "prioridad": 7.0,
+   "objectives": [
+    {
+     "id": "LO-MN01-1",
+     "statement": "Definir una variable aleatoria discreta y construir su tabla de distribución de probabilidad.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MN01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MN01-2",
+     "statement": "Calcular la esperanza (media) $E(X)$ de una variable aleatoria discreta e interpretarla como un promedio ponderado por las probabilidades.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MN01-3",
+     "statement": "Calcular la varianza $Var(X)$ y la desviación típica $\\sigma(X)$, interpretando qué miden sobre la dispersión de los valores.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN02"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MN01",
+     "statement": "Probabilidad de sucesos simples y regla de Laplace (unidad de probabilidad, lecciones 1 y 2).",
+     "blocking": true,
+     "why_it_matters": "Toda tabla de distribución de probabilidad se apoya en probabilidades ya calculadas con Laplace; sin eso, no hay nada que poner en la tabla."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Variable aleatoria discreta",
+     "definition": "Función que asigna un número a cada resultado de un experimento aleatorio, con un número finito o infinito numerable de valores.",
+     "concept_id": "C-MN01"
+    },
+    {
+     "term": "Esperanza (media)",
+     "definition": "$E(X)=\\sum_i x_ip_i$: promedio de los valores de X ponderado por sus probabilidades.",
+     "concept_id": "C-MN02"
+    },
+    {
+     "term": "Varianza y desviación típica",
+     "definition": "$Var(X)=E(X^2)-[E(X)]^2$ mide la dispersión; $\\sigma(X)=\\sqrt{Var(X)}$ la expresa en las unidades originales.",
+     "concept_id": "C-MN02"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una variable aleatoria discreta resume un experimento aleatorio en números; su media y su varianza describen, respectivamente, su valor típico y su dispersión.",
+    "key_points": [
+     "**Variable aleatoria discreta:** asigna un número a cada resultado, con una tabla de distribución $(x_i,p_i)$ que suma 1.",
+     "**Esperanza:** $E(X)=\\sum x_ip_i$, un promedio ponderado, no necesariamente un valor posible de X.",
+     "**Varianza:** $Var(X)=E(X^2)-[E(X)]^2$, nunca negativa.",
+     "**Desviación típica:** $\\sigma(X)=\\sqrt{Var(X)}$, en las unidades originales de X."
+    ],
+    "formulas": [
+     "E(X)=\\sum_i x_ip_i",
+     "Var(X)=E(X^2)-[E(X)]^2",
+     "\\sigma(X)=\\sqrt{Var(X)}"
+    ],
+    "what_to_remember_if_nothing_else": "La media es un promedio ponderado por probabilidades, no el valor más probable; la varianza nunca es negativa."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MN01-0",
+     "type": "intuition",
+     "title": "De una tabla de probabilidades a una variable aleatoria",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN01"
+     ],
+     "objective_ids": [
+      "LO-MN01-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Al lanzar dos monedas, cada resultado (CC, CX, XC, XX) tiene una probabilidad, pero lo que suele interesar no es el resultado exacto, sino un número asociado a él: el número de caras.\n\nUna **variable aleatoria discreta** $X$ es, precisamente, una regla que asigna un número a cada resultado de un experimento aleatorio, y toma un número finito (o infinito numerable) de valores.\n\nAgrupando los resultados según el valor de $X$ se obtiene la **tabla de distribución de probabilidad**: cada valor posible $x_i$ junto con su probabilidad $p_i=P(X=x_i)$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MN01-1",
+     "type": "formalisation",
+     "title": "Esperanza, varianza y desviación típica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN02"
+     ],
+     "objective_ids": [
+      "LO-MN01-2",
+      "LO-MN01-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Dada la tabla de distribución $(x_i, p_i)$ de una variable aleatoria discreta $X$, con media $\\mu=E(X)$: $$E(X)=\\sum_i x_i\\,p_i \\qquad Var(X)=\\sum_i (x_i-\\mu)^2\\,p_i \\qquad \\sigma(X)=\\sqrt{Var(X)}$$ La **esperanza** $E(X)$ (también llamada media) es el promedio de los valores de $X$, ponderado por sus probabilidades: resume 'el valor típico a largo plazo' si el experimento se repitiera muchas veces.\n\nLa **varianza** $Var(X)$ es la media ponderada de las desviaciones al cuadrado respecto de la media: mide cuánto se dispersan los valores alrededor de ella (cuanto mayor, más dispersos) y, por ser una suma de términos no negativos, siempre cumple $Var(X)\\geq0$, con igualdad solo si $X$ es constante.\n\nDesarrollando el cuadrado se obtiene una fórmula equivalente, más cómoda para calcular: $$Var(X)=E(X^2)-[E(X)]^2=\\sum_i x_i^2\\,p_i-[E(X)]^2$$ la **desviación típica** $\\sigma(X)$ es su raíz cuadrada, en las mismas unidades que $X$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN01-2",
+     "type": "worked_rule",
+     "title": "Una tabla de cálculo ordenada evita errores",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN02"
+     ],
+     "objective_ids": [
+      "LO-MN01-2",
+      "LO-MN01-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para no perderse entre tantos números, conviene organizar el cálculo en una tabla con columnas $x_i$, $p_i$, $x_i\\,p_i$ y $x_i^2\\,p_i$. Sumando la columna $x_i\\,p_i$ se obtiene $E(X)$;\n\nsumando la columna $x_i^2\\,p_i$ se obtiene $E(X^2)$, que luego se combina con $E(X)$ para dar $Var(X)$. Esta tabla, además, permite comprobar de un vistazo que $\\sum_i p_i=1$ antes de seguir calculando.\n\nPor ejemplo, para $X$ con valores $-1,2,5$ y probabilidades $1/4,1/2,1/4$:\n\n| $x_i$ | $p_i$ | $x_i\\,p_i$ | $x_i^2\\,p_i$ |\n|---|---|---|---|\n| $-1$ | $1/4$ | $-1/4$ | $1/4$ |\n| $2$ | $1/2$ | $1$ | $2$ |\n| $5$ | $1/4$ | $5/4$ | $25/4$ |\n| **Suma** | $1$ | $2$ | $17/2$ |\n\nDe la fila de sumas se lee directamente $E(X)=2$ y $E(X^2)=17/2$, de donde $Var(X)=17/2-2^2=9/2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN01-3",
+     "type": "formalisation",
+     "title": "Transformaciones lineales y función de distribución",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN02"
+     ],
+     "objective_ids": [
+      "LO-MN01-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si se transforma $X$ linealmente en $Y=aX+b$, la media y la varianza cambian según $$E(aX+b)=aE(X)+b \\qquad Var(aX+b)=a^2\\,Var(X)$$ Sumar una constante $b$ desplaza todos los valores por igual (y desplaza la media lo mismo), pero no cambia cuánto se dispersan ENTRE SÍ, así que no afecta a la varianza; multiplicar por $a$ sí estira o encoge esa dispersión, y como la varianza está en unidades al cuadrado, el factor de escala es $a^2$ (no $a$).\n\nPor otro lado, la **función de distribución** $F(x)=P(X\\leq x)$ acumula probabilidad hasta cada valor: permite calcular directamente $P(X\\leq k)$ y, por complementario, $P(X>k)=1-F(k)$.\n\nPor ejemplo, para $X=$ número de caras al lanzar dos monedas: $F(0)=1/4$, $F(1)=3/4$, $F(2)=1$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN01-4",
+     "type": "caveat",
+     "title": "Propiedades de la esperanza y la varianza",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN02"
+     ],
+     "objective_ids": [
+      "LO-MN01-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La esperanza es **lineal**: si $a$ y $b$ son constantes,\n\n$$E(aX+b)=aE(X)+b$$\n\nEsto permite cambiar de unidades sin rehacer toda la tabla: si las notas se multiplican por 2 y se suman 5, la nueva media es $2\\mu+5$.\n\nLa varianza, en cambio, **no es lineal**: al escalar y trasladar,\n\n$$Var(aX+b)=a^2\\,Var(X), \\qquad \\sigma(aX+b)=|a|\\,\\sigma(X)$$\n\nObserva que la constante aditiva $b$ **no afecta a la varianza** (desplazar todos los valores la misma cantidad no cambia la dispersión), y que el factor multiplicativo $a$ aparece al cuadrado (la varianza mide 'distancias al cuadrado').\n\nEstas propiedades son la base de la tipificación que aparecerá en la lección de la distribución normal: tipificar es, exactamente, tomar $a=1/\\sigma$ y $b=-\\mu/\\sigma$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar: media no es moda",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Tápate lo anterior y responde.\n\n**1. La media de una variable aleatoria, ¿es su valor más probable?**\n\n> No: eso es la **moda**. La media es un promedio **ponderado**, $E(X)=\\sum x_i p_i$: cada valor pesa lo que vale su probabilidad. Puede perfectamente no coincidir con ningún valor posible de la variable (una familia media de 1,8 hijos).\n\n**2. Escribe la fórmula de la varianza.**\n\n> $\\mathrm{Var}(X)=E(X^{2})-[E(X)]^{2}$, en ese orden. Invertirla da un número negativo, y una varianza negativa es imposible: si te sale negativa, has restado al revés. Esa es la señal de alarma.\n\n**3. ¿Qué diferencia hay entre varianza y desviación típica?**\n\n> La desviación típica es la **raíz cuadrada** de la varianza: $\\sigma=\\sqrt{\\mathrm{Var}(X)}$. Importa porque $\\sigma$ va en las mismas unidades que la variable, y la varianza en unidades al cuadrado. Si te piden la desviación y das la varianza, la respuesta está incompleta.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

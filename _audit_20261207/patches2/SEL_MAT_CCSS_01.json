@@ -1,0 +1,222 @@
+{
+ "paquete": "SEL_MAT_CCSS_01",
+ "patches": [
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_derivadas.json",
+   "lesson_key": "01_La_derivada_en_un_punto_tasa_de_variación_y_límite.json",
+   "diagnostico_propio": "El contenido es correcto y el orden también, pero la lección entra por la notación: el alumno ve $(a,f(a))$ y $(a+h,f(a+h))$ antes de saber qué dos preguntas se están distinguiendo, y las fórmulas destacadas aparecen sin decir qué es $h$ ni en qué unidades va el resultado. El salto real está entre el ejemplo resuelto y las derivadas laterales: se pasa de «sale un número» a «puede no salir» sin ningún escalón intermedio.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD01-0",
+     "body": "Una empresa cierra el año con doce datos de beneficio, uno por mes. Con ellos puedes responder a dos preguntas que parecen la misma y no lo son. La primera: ¿cuánto creció el beneficio de media cada mes durante el año? La segunda: ¿a qué ritmo estaba creciendo justo en septiembre? La primera resume doce meses en un solo número; la segunda mira un único instante.\n\nEn una gráfica esas dos preguntas son dos rectas distintas: la que une dos puntos de la curva y la que solo la roza en uno. La figura las muestra juntas, y toda la lección consiste en pasar de la primera a la segunda.\n\nSi tomas dos puntos de una gráfica, $(a,f(a))$ y $(a+h,f(a+h))$, la pendiente de la recta que los une (la recta **secante**) es $\\dfrac{f(a+h)-f(a)}{h}$: esta es la **tasa de variación media** (TVM) de $f$ en $[a,a+h]$.\n\nSi acercas el segundo punto al primero, haciendo $h$ cada vez más pequeño, la secante gira hasta \"pegarse\" a la curva en el punto $a$: esa posición límite es la recta **tangente**, y su pendiente es la **derivada** de $f$ en $a$.\n\nTraducido a lo que te van a preguntar: si $f$ son los beneficios de una empresa por mes, la TVM entre enero y diciembre es *cuánto creció en media al mes durante el año*, un resumen de doce meses en un número. La derivada en septiembre es otra cosa: *a qué ritmo estaba creciendo el beneficio en septiembre*, el dato que de verdad sirve para decidir en septiembre.\n\nY fíjate en que $h$ nunca llega a valer $0$: con $h=0$ el cociente sería $\\tfrac00$. La derivada es el **límite** de esas tasas medias cuando el intervalo se encoge, no la tasa de un intervalo de longitud cero."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD01-1",
+     "body": "La pendiente de la secante, esa fracción que acabas de ver, es la primera de las dos cosas que hay que distinguir. Le ponemos nombre y notación ahora, porque es la pieza que luego llevaremos al límite.\n\nLa **tasa de variación media** de $f$ en el intervalo $[a,a+h]$ es\n$$\\mathrm{TVM}(a,h)=\\dfrac{f(a+h)-f(a)}{h}.$$\ndonde $a$ es el extremo izquierdo del intervalo, $h$ es su longitud (cuánto avanzamos en la $x$) y $f(a+h)-f(a)$ es lo que ha cambiado la función en ese avance.\n\nEs un cociente entre cuánto cambia $f$ y cuánto cambia $x$: resume en un solo número el comportamiento de $f$ en todo ese intervalo, pero no dice nada sobre lo que ocurre en un instante concreto dentro de él. Las unidades lo dicen todo: si $x$ son meses y $f$ euros, la TVM va en euros por mes, es decir, unidades de $f$ por unidad de $x$.\n\nSi el intervalo es $[a,b]$ (con $b=a+h$), la misma idea se escribe $\\mathrm{TVM}[a,b]=\\dfrac{f(b)-f(a)}{b-a}$.\n\nPor ejemplo, si $B(x)$ es el beneficio (en euros) al producir $x$ unidades, $\\mathrm{TVM}_B[100,150]=\\dfrac{B(150)-B(100)}{150-100}$ es el beneficio medio obtenido por cada unidad adicional producida entre esos dos niveles."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD01-2",
+     "body": "La TVM depende del intervalo que elijas: cambia si cambias $h$. La pregunta por el ritmo en un instante concreto es qué le pasa a ese número cuando el intervalo se encoge hasta ser casi nada, y eso es exactamente lo que define la derivada.\n\nLa **derivada** de $f$ en el punto $a$, escrita $f'(a)$, es el límite de la TVM cuando $h\\to0$:\n$$f'(a)=\\lim_{h\\to0}\\dfrac{f(a+h)-f(a)}{h}.$$\ndonde $a$ es el punto fijo que estamos mirando, $h$ es la longitud del intervalo que se va encogiendo y $f'(a)$ es un número: la pendiente de la tangente en $a$, en unidades de $f$ por unidad de $x$. Si este límite existe y es finito, se dice que $f$ es **derivable** en $a$.\n\nAl sustituir $h=0$ sin más se obtiene siempre $0/0$, así que hace falta operar (desarrollar, factorizar la $h$, racionalizar) antes de tomar el límite."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-MD01-3",
+     "block": {
+      "id": "TH-MD01-3B",
+      "type": "intuition",
+      "title": "Cuando ese límite puede no existir",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-MD01"
+      ],
+      "objective_ids": [
+       "LO-MD01-4"
+      ],
+      "body": "El ejemplo anterior salió redondo: se canceló la $h$ y quedó un número. Pero no siempre queda un número al final, y conviene ver por qué antes de escribir más fórmulas.\n\nPiensa en un aparcamiento que cobra una tarifa por hora durante las dos primeras horas y otra más barata a partir de la tercera. El coste está definido en todo momento, también en el instante exacto en que cambia la tarifa. Pero si preguntas a qué ritmo sube el precio justo en ese instante, no hay una respuesta única: un segundo antes sube a un ritmo y un segundo después a otro.\n\nAcercarse por la izquierda y acercarse por la derecha pueden dar resultados distintos. Por eso el límite de la definición hay que mirarlo por separado a cada lado, y eso es justo lo que formalizan las derivadas laterales."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD01-4",
+     "body": "Ese «un segundo antes» y «un segundo después» del aparcamiento se escriben acercando $h$ a cero solo por valores negativos o solo por valores positivos.\n\nIgual que con los límites, se definen las **derivadas laterales**: $f'(a^-)=\\lim_{h\\to0^-}\\dfrac{f(a+h)-f(a)}{h}$ y $f'(a^+)=\\lim_{h\\to0^+}\\dfrac{f(a+h)-f(a)}{h}$.\nEl signo menos indica que $h$ se acerca a cero por valores negativos, es decir, que nos acercamos a $a$ por la izquierda; el signo más, por valores positivos (por la derecha).\n\nLa derivada $f'(a)$ **existe** si y solo si existen las dos laterales **y coinciden**; en ese caso, $f'(a)$ es ese valor común."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD01-5",
+     "body": "Las dos derivadas laterales pueden existir, ser dos números perfectamente normales y aun así no coincidir. El ejemplo de libro es el valor absoluto, la versión matemática del cambio de tarifa: una gráfica en forma de V, con una rama que baja y otra que sube.\n\n$f(x)=|x|$ está perfectamente definida en $x=0$ ($f(0)=0$), pero no es derivable ahí: $f'(0^-)=\\lim_{h\\to0^-}\\dfrac{|h|}{h}=\\lim_{h\\to0^-}\\dfrac{-h}{h}=-1$, mientras que $f'(0^+)=\\lim_{h\\to0^+}\\dfrac{|h|}{h}=\\lim_{h\\to0^+}\\dfrac{h}{h}=1$.\n\nComo $-1\\neq1$, $f'(0)$ no existe: la gráfica tiene un \"pico\" en $x=0$, y no hay una única recta tangente ahí."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_muestreo_inferencia.json",
+   "lesson_key": "06_Intervalo_de_confianza_para_una_proporción_y_tamaño.json",
+   "diagnostico_propio": "La lección está bien construida y la comparación con el intervalo de la media es de las cosas mejor resueltas del paquete; lo que falla es el acabado. La fórmula central llega sin decir qué es $z_{1-\\alpha/2}$ ni en qué escala va $\\hat p$, y hay dos frases cortadas por una línea en blanco (en el tamaño de muestra y en el problema inverso) que el visor convierte en párrafos sueltos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MU06-1",
+     "body": "El bloque anterior terminaba diciendo que lo único distinto es de dónde sale la desviación típica. Se ve escribiendo el intervalo dos veces: primero tal como sale del despeje, y luego tal como se usa de verdad.\n\nTipificando $\\hat p$ y despejando $p$ exactamente igual que en la lección 5, se obtiene:\n$$\\left(\\hat p - z_{1-\\alpha/2}\\sqrt{\\dfrac{p(1-p)}{n}},\\ \\ \\hat p + z_{1-\\alpha/2}\\sqrt{\\dfrac{p(1-p)}{n}}\\right).$$\ndonde $\\hat p$ es la proporción observada en la muestra (un número entre 0 y 1, sin unidades), $n$ es el tamaño de la muestra y $z_{1-\\alpha/2}$ es el valor crítico de la normal estándar que corresponde al nivel de confianza elegido ($1{,}96$ para el $95\\,\\%$).\n\nHay un problema: dentro de la propia desviación típica aparece $p$, que es precisamente lo que se quiere estimar. La solución que se usa en la práctica es sustituir ese $p$ desconocido por su mejor estimación disponible, $\\hat p$:\n$$\\left(\\hat p - z_{1-\\alpha/2}\\sqrt{\\dfrac{\\hat p(1-\\hat p)}{n}},\\ \\ \\hat p + z_{1-\\alpha/2}\\sqrt{\\dfrac{\\hat p(1-\\hat p)}{n}}\\right).$$\ndonde ahora, dentro de la raíz, está $\\hat p$, que sale de la muestra que tienes, y ya no aparece el $p$ desconocido: esta es la versión que de verdad se sustituye en los ejercicios.\n\nEs una aproximación razonable cuando $n$ es grande, que es justo la condición que ya se exige para que valga la distribución normal de partida.\n\nEn la práctica se considera $n$ grande si $n\\ge30$ y $n\\hat p\\ge5$, $n(1-\\hat p)\\ge5$ (la misma condición de la lección 3)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MU06-3",
+     "body": "Si se dispone de una estimación previa $p_0$ de la proporción (por ejemplo, de un estudio piloto o de una encuesta anterior), el error máximo admisible es\n$$E = z_{1-\\alpha/2}\\sqrt{\\dfrac{p_0(1-p_0)}{n}}\\ \\Longrightarrow\\ n = \\left(\\dfrac{z_{1-\\alpha/2}}{E}\\right)^{2} p_0(1-p_0),$$\ny, como siempre, se redondea hacia arriba. En esa fórmula, $E$ es el margen de error máximo que se acepta (va en la misma escala que la proporción: $E=0{,}03$ son tres puntos porcentuales), $p_0$ es la estimación previa de la proporción y $n$ es el tamaño de muestra que se busca.\n\nObserva que, a diferencia del caso de la media, aquí $\\sigma$ no aparece: en su lugar, lo que multiplica a $(z_{1-\\alpha/2}/E)^2$ es $p_0(1-p_0)$, un número que depende de lo cerca o lejos que esté $p_0$ de $0{,}5$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MU06-5",
+     "body": "Los dos bloques anteriores iban de dentro hacia fuera: con $\\hat p$, $n$ y el nivel de confianza, construir el intervalo o decidir el tamaño de muestra. El examen pregunta muchas veces al revés.\n\nEs muy frecuente en la PAU dar directamente el intervalo $(L,U)$ para $p$ y pedir, a partir de él, $\\hat p$, $E$ o el nivel de confianza. Aquí $L$ y $U$ son los extremos inferior y superior del intervalo que te dan, y $\\Phi$ es la función de distribución de la normal estándar, la que se lee en la tabla.\n\nSe calcula $\\hat p=\\dfrac{L+U}{2}$ (el centro del intervalo) y $E=\\dfrac{U-L}{2}$ (la semiamplitud), y con esos dos valores se despeja lo que falte: si se conoce también $n$, el valor crítico es $z=\\dfrac{E}{\\sqrt{\\hat p(1-\\hat p)/n}}$ y el nivel de confianza es $1-\\alpha=2\\Phi(z)-1$.\n\n*Ejemplo*: con $n=400$ se obtuvo el intervalo de confianza $(0{,}2108;\\ 0{,}2892)$. Entonces $\\hat p=\\dfrac{0{,}2108+0{,}2892}{2}=0{,}25$, $E=\\dfrac{0{,}2892-0{,}2108}{2}=0{,}0392$, $\\sqrt{\\hat p(1-\\hat p)/n}=\\sqrt{0{,}25\\cdot0{,}75/400}=0{,}02165$, $z=0{,}0392/0{,}02165\\approx1{,}81$ y el nivel de confianza es $2\\Phi(1{,}81)-1\\approx0{,}93$, es decir, un $93\\,\\%$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_estadistica.json",
+   "lesson_key": "02_Regresion_lineal_la_recta_de_minimos_cuadrados.json",
+   "diagnostico_propio": "Es la lección con el hueco más serio del paquete para un alumno de CCSS: las dos rectas aparecen con $S_{xy}$, $S_x^2$ y $S_y^2$ sin que en ningún momento se diga qué son esos símbolos, y $r$ se usa antes de nombrarlo. Los bloques de las pendientes y del procedimiento arrancan directamente en notación o en «Paso 1», sin recoger nada del bloque anterior.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ME02-1",
+     "body": "La recta de mínimos cuadrados del bloque anterior pasa por el centro de gravedad de la nube, $(\\bar{x},\\bar{y})$; lo único que falta es su pendiente. Y ahí aparece el detalle que más puntos cuesta en el examen: no hay una recta, hay dos, según cuál de las dos variables quieras predecir.\n\n**Recta de regresión de $y$ sobre $x$** (para predecir $y$ dado $x$):\n$$y-\\bar{y}=\\frac{S_{xy}}{S_x^2}(x-\\bar{x})$$\ndonde $\\bar{x}$ e $\\bar{y}$ son las medias de cada variable, $S_x^2$ y $S_y^2$ son sus varianzas y $S_{xy}$ es la covarianza, que mide cómo varían las dos juntas (su signo es el de la pendiente). La pendiente va en unidades de $y$ por unidad de $x$: si $x$ son años y $y$ euros, dice cuántos euros cambia $y$ por cada año más.\n\nEquivalentemente: $y=\\frac{S_{xy}}{S_x^2}x+\\left(\\bar{y}-\\frac{S_{xy}}{S_x^2}\\bar{x}\\right)$.\n\n**Recta de regresión de $x$ sobre $y$** (para predecir $x$ dado $y$):\n$$x-\\bar{x}=\\frac{S_{xy}}{S_y^2}(y-\\bar{y})$$\nEs la misma estructura con los papeles cambiados: ahora se divide entre $S_y^2$, la varianza de la variable que ya conoces.\n\n[[orange:¿Cuándo usar cada una?]]\n\n- Quieres predecir $y$ → usa la recta de $y$ sobre $x$.\n- Quieres predecir $x$ → usa la recta de $x$ sobre $y$.\n- [[red:Nunca despejes $x$ de la recta de $y$ sobre $x$]] para predecir $x$: es la recta equivocada.\n\n**Ambas rectas pasan por $(\\bar{x},\\bar{y})$** y coinciden solo si $|r|=1$ (correlación perfecta)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ME02-2",
+     "body": "Con las dos rectas escritas, lo que queda es el orden de operaciones cuando te dan una tabla de datos. Siempre es el mismo, y los cinco pasos valen igual para la recta de $y$ sobre $x$ que para la otra.\n\n**Paso 1.** Calcular $\\bar{x}$, $\\bar{y}$, $S_{xy}$, $S_x^2$ (y $S_y^2$ si se pide la otra recta).\n\n**Paso 2.** Calcular la pendiente: $m=\\dfrac{S_{xy}}{S_x^2}$ (para $y$ sobre $x$).\n\n**Paso 3.** Escribir la recta: $y-\\bar{y}=m(x-\\bar{x})$.\n\n**Paso 4.** Simplificar a la forma $y=mx+b$.\n\n**Paso 5.** Para predicciones, sustituir el valor dado de $x$ (o $y$) en la recta correspondiente.\n\n[[green:Comprobación rápida]]: sustituir $x=\\bar{x}$ → debe dar $y=\\bar{y}$ (la recta pasa por el centro de gravedad)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ME02-3",
+     "body": "El paso 5 del bloque anterior te da un número, pero no dice si ese número es de fiar.\n\n[[red:No toda predicción con la recta es fiable]]. Dos factores clave:\n\n**1. El coeficiente de correlación**: si $|r|$ es cercano a $1$, la predicción es fiable; si $|r|$ es bajo, la recta de regresión no representa bien los datos y la predicción será imprecisa.\n\n**2. Interpolación vs. extrapolación**:\n\n- **Interpolación** (predecir dentro del rango de datos): razonablemente fiable si $|r|$ es alto.\n- **Extrapolación** (predecir fuera del rango): arriesgada, incluso con $|r|$ alto. La relación lineal puede no mantenerse fuera del rango observado.\n\n[[blue:Regla para el examen]]: si te piden valorar la predicción, menciona siempre $|r|$ y si es interpolación o extrapolación."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ME02-4",
+     "body": "Las dos pendientes del bloque de las rectas no son independientes entre sí: multiplicadas dan algo que ya conoces, y de ahí sale tanto una comprobación rápida como la forma estándar de medir la calidad del ajuste.\n\nSi $m_1=\\frac{S_{xy}}{S_x^2}$ es la pendiente de $y$ sobre $x$ y $m_2=\\frac{S_{xy}}{S_y^2}$ es la pendiente de $x$ sobre $y$, entonces:\n\n$$m_1\\cdot m_2=\\frac{S_{xy}^2}{S_x^2 S_y^2}=r^2$$\ndonde $m_1$ y $m_2$ son las dos pendientes y $r$ es el coeficiente de correlación lineal, el mismo que mide la fiabilidad de la predicción en el bloque anterior.\n\n[[blue:Coeficiente de determinación]]: $R^2=r^2$ indica la proporción de variabilidad de $y$ explicada por la relación lineal con $x$.\n\n- $R^2=0{,}81$ ($r=0{,}9$): el $81\\%$ de la variación de $y$ se explica por la relación lineal con $x$.\n- $R^2=0{,}25$ ($r=0{,}5$): solo el $25\\%$ se explica → ajuste pobre.\n\n[[green:En el examen]]: si te piden el coeficiente de determinación, es $r^2$ (no $r$)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_muestreo_inferencia.json",
+   "lesson_key": "04_Estimación_puntual_y_la_idea_de_intervalo_de_confianza.json",
+   "diagnostico_propio": "La lección razona muy bien, pero el bloque del estadístico pivote es un muro: tres despejes encadenados con flechas dentro de un mismo párrafo, sin decir qué operación hace cada flecha, justo donde el alumno de CCSS tiene menos soltura algebraica. Además abre con $\\mu$, $p$ y $\\sigma$ en la primera línea y tiene una frase cortada por una línea en blanco en el bloque de los estimadores centrados.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-04-0",
+     "body": "Un instituto quiere saber cuántas horas duermen de media sus dos mil alumnos. Nadie va a preguntar a los dos mil: se pregunta a cincuenta y sale una media de siete horas y cuarto. La pregunta de esta lección no es cuánto vale esa media de cincuenta —ese dato ya lo tenemos— sino qué derecho tiene ese número a hablar de los dos mil.\n\nFíjate en que el camino va de la muestra a la población, al revés de todo lo que hemos hecho hasta ahora.\n\nEn las lecciones de la media y la proporción muestral el punto de partida era conocer $\\mu$ (o $p$) y $\\sigma$, y a partir de ahí predecir cómo se comportaría $\\bar X$ (o $\\hat p$) en una muestra futura.\n\nEsa es la dirección natural de la probabilidad: de la población hacia la muestra.\n\nLa **inferencia estadística**, que empieza en esta lección, invierte el sentido: en la práctica casi nunca se conoce $\\mu$ (si se conociera, no haría falta muestrear).\n\nLo que se tiene es **una** muestra concreta, con su $\\bar x$ calculado, y la pregunta pasa a ser: ¿qué se puede decir, a partir de ese único $\\bar x$, sobre el $\\mu$ desconocido?"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-04-2",
+     "body": "Un estimador es **centrado** (o insesgado) si la media de su distribución coincide con el parámetro que estima. $\\bar x$ y $\\hat p$ son estimadores centrados de $\\mu$ y $p$, porque $E(\\bar X)=\\mu$ y $E(\\hat p)=p$ (lo que se vio al estudiar sus distribuciones muestrales), sea cual sea $n$: sus medias son, exactamente, el parámetro buscado.\n\nUn estimador es **eficiente** si tiene varianza mínima entre los estimadores centrados disponibles. La eficiencia se mide como la inversa de esa varianza:\n\n- Eficiencia de $\\bar x$: $\\dfrac{n}{\\sigma^2}$\n- Eficiencia de $\\hat p$: $\\dfrac{n}{p(1-p)}$\n\nFíjate en que, en los dos casos, la eficiencia **aumenta** con $n$: es la misma idea de las distribuciones muestrales de $\\bar X$ y $\\hat p$ (más muestra, menos dispersión) expresada ahora como un número que crece en vez de como una desviación típica que decrece.\n\n(En rigor, estas expresiones miden la **precisión** o **información** de *estos* estimadores concretos; la noción general de eficiencia compara varianzas entre estimadores, así que $n/\\sigma^2$ no debe leerse como una definición universal de «eficiencia».)"
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-04-4",
+     "body": "Para construir un intervalo de confianza de un parámetro desconocido (por ejemplo, $\\mu$) se necesita una cantidad especial: el **estadístico pivote**, una expresión que depende del parámetro pero cuya distribución se conoce sin necesidad de conocerlo.\n\nLa idea, antes de la notación: hay afirmaciones que se pueden hacer *antes* de mirar ningún dato, porque solo dependen de la forma de la distribución y no del valor desconocido. El pivote es la expresión que permite hacerlas, y el intervalo sale de darles la vuelta hasta que hablen del parámetro.\n\nPor ejemplo, $Z=\\dfrac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\sim N(0,1)$ depende de $\\mu$ (desconocido), pero su distribución (la normal estándar) es siempre la misma, sea $\\mu$ el que sea.\n\nSe elige un **nivel de confianza** $1-\\alpha$ y el **valor crítico** $z_{\\alpha/2}$ tal que $P(-z_{\\alpha/2}<Z<z_{\\alpha/2})=1-\\alpha$ (los más usados: $90\\,\\%\\to1{,}645$; $95\\,\\%\\to1{,}96$; $99\\,\\%\\to2{,}576$).\nAquí $1-\\alpha$ es el nivel de confianza y $\\alpha$ es la probabilidad que se deja fuera, repartida a partes iguales entre las dos colas: con un $95\\,\\%$ de confianza, $\\alpha=0{,}05$ y queda un $2{,}5\\,\\%$ a cada lado.\n\nDespejando el parámetro paso a paso:\n\n1. $P\\left(-z_{\\alpha/2}<\\dfrac{\\bar X-\\mu}{\\sigma/\\sqrt n}<z_{\\alpha/2}\\right)=1-\\alpha$: el punto de partida, cierto sea cual sea el valor de $\\mu$.\n2. $\\Rightarrow$ multiplicando los tres miembros por $\\sigma/\\sqrt n$: $P\\left(-z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}<\\bar X-\\mu<z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\right)=1-\\alpha$.\n3. $\\Rightarrow$ pasando $\\bar X$ al otro lado, para dejar a $\\mu$ solo en el centro: $P\\left(\\bar x-z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}<\\mu<\\bar x+z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\right)=1-\\alpha$.\n\nLo que queda en la última línea es ya un intervalo alrededor de $\\bar x$: dos números calculados con la muestra, entre los cuales se sitúa el parámetro desconocido con la probabilidad fijada.\n\nEl **margen de error** $E$ es la semiamplitud del intervalo. Si el intervalo es $(L,U)$, entonces $E=(U-L)/2$ y su centro es $(L+U)/2$. Por tanto, el intervalo puede escribirse como estimación $\\pm E$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_probabilidad.json",
+   "lesson_key": "06_El_teorema_de_Bayes.json",
+   "diagnostico_propio": "La lección abre con $P(B/A)$ en la primera línea, cuando el ejemplo que lo hace evidente (la prueba médica) está a dos bloques de distancia, y el teorema llega con un sumatorio sin que se diga qué es cada factor hasta el final del bloque. El selector de reglas es muy útil, pero es una lista de 890 caracteres de un tirón, imposible de recorrer con la vista.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MP06-0",
+     "body": "Una prueba médica detecta casi siempre la enfermedad cuando la persona la tiene. A alguien le sale positiva. La pregunta que le importa a esa persona no es «si estuviera enfermo, ¿daría positivo?», que es el dato que viene en el folleto de la prueba, sino la contraria: «ha dado positivo, ¿estoy enfermo?».\n\nSon dos preguntas distintas y, como se verá en esta lección, pueden tener respuestas muy distintas. Pasar de la primera a la segunda es dar la vuelta al árbol, y eso es lo que hace el teorema de Bayes.\n\nHasta ahora, dado un suceso $A$ (una causa), sabíamos calcular $P(B/A)$ (el efecto, conocida la causa).\n\nEl teorema de Bayes responde a la pregunta inversa: **conocido el efecto $B$, ¿cuál es la probabilidad de cada causa $A_k$?** Es decir, calcula $P(A_k/B)$ a partir de las $P(B/A_k)$ y las $P(A_k)$.\n\nEsta inversión es exactamente lo que se necesita en diagnóstico médico (conocido un test positivo, ¿cuál es la probabilidad real de enfermedad?), en control de calidad (conocida una pieza defectuosa, ¿de qué máquina vino?) o en peritaje (conocida una prueba, ¿cuál es la probabilidad de cada hipótesis?)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MP06-1",
+     "body": "La pregunta inversa del bloque anterior —del efecto a la causa— tiene una respuesta corta, y es casi todo lo que hay que recordar del tema: se divide la rama que interesa entre la suma de todas las ramas que acaban en el mismo efecto. Escrito con símbolos:\n\nSi $\\{A_1,\\dots,A_n\\}$ es un sistema completo de sucesos y $B$ es un suceso con $P(B)>0$, entonces para cada $A_k$:\n$$P(A_k/B)=\\dfrac{P(B/A_k)\\cdot P(A_k)}{P(B)}=\\dfrac{P(B/A_k)\\cdot P(A_k)}{\\displaystyle\\sum_{i=1}^n P(B/A_i)\\cdot P(A_i)}$$\ndonde $A_1,\\dots,A_n$ son las causas posibles (incompatibles entre sí y que cubren todos los casos), $B$ es el efecto que se ha observado, $P(A_k)$ es lo que se creía de cada causa antes de observar nada y $P(A_k/B)$ es lo que se cree después. Todas son probabilidades: números entre 0 y 1, sin unidades.\n\nEl numerador es la misma hoja de árbol que ya se calculaba en la lección 5; el denominador es exactamente $P(B)$ según el teorema de la probabilidad total.\n\nPor eso Bayes no es una fórmula nueva que aprender de memoria, sino el teorema de la probabilidad total reorganizado: se divide la hoja de interés entre la suma de todas las hojas que terminan en $B$.\n\n**De dónde sale la fórmula.** Por la regla del producto, la misma intersección $A_k\\cap B$ se puede escribir de dos formas: $P(A_k\\cap B)=P(A_k/B)\\cdot P(B)=P(B/A_k)\\cdot P(A_k)$. Igualando las dos expresiones y despejando $P(A_k/B)$ se obtiene directamente la fórmula de Bayes: no hay que memorizarla como algo nuevo, sale de despejar en la definición de probabilidad condicionada.\n\n**Caso con dos causas, $\\{A,\\bar A\\}$.** Cuando solo hay una causa y su contraria, la fórmula se simplifica a $$P(A/B)=\\dfrac{P(B/A)\\cdot P(A)}{P(B/A)\\cdot P(A)+P(B/\\bar A)\\cdot P(\\bar A)}$$ que es la versión que más aparece en la PAU de CCSS.\n\n**Vocabulario.** $P(A_k)$ es la probabilidad **a priori** de la causa (antes de observar $B$); $P(B/A_k)$ es la **verosimilitud** (lo probable que es el efecto dentro de cada causa); $P(A_k/B)$ es la probabilidad **a posteriori** (la causa, recalculada después de observar el efecto).\n\n**Vocabulario de los tests diagnósticos.** En un problema de enfermedad y test: la **prevalencia** es $P(\\text{Enf})$, la probabilidad a priori de estar enfermo; la **sensibilidad** es $P(+/\\text{Enf})$, la probabilidad de que el test detecte correctamente a un enfermo; la **especificidad** es $P(-/\\text{Sano})$, la probabilidad de que el test dé negativo en un sano; la **tasa de falsos positivos** es $P(+/\\text{Sano})=1-\\text{especificidad}$; la **tasa de falsos negativos** es $P(-/\\text{Enf})=1-\\text{sensibilidad}$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MP06-SEL",
+     "body": "Con el teorema de Bayes y su paradoja del falso positivo se cierra la lista de reglas del tema: ya están todas. Y aquí aparece la otra dificultad del examen, que no es calcular sino elegir, porque el enunciado no dice qué regla usar: lo dicen las palabras con las que está escrito.\n\nCasi todos los ejercicios de probabilidad se resuelven identificando **qué conecta los sucesos**. Palabras clave y la regla que disparan:\n\n### Un suceso o una combinación de dos\n\n- **Casos igualmente probables** («una carta al azar», «un dado»): **regla de Laplace**, $P=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}$.\n- **«al menos uno», «alguno», «no»**: suele salir mejor por el **suceso contrario**, $P(A)=1-P(\\overline{A})$.\n- **«A o B» (unión)**: $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$ (si son incompatibles, el último término es $0$).\n\n### Varias etapas o varias causas\n\n- **«A y B», o una secuencia de pasos**: **producto**. Si son **independientes**, $P(A\\cap B)=P(A)\\,P(B)$; si no, $P(A\\cap B)=P(A)\\,P(B\\mid A)$ (extracciones sin reemplazo, etapas encadenadas).\n- **«sabiendo que», «si ha ocurrido…»**: **condicionada**, $P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}$.\n- **El resultado llega por varias «fuentes» o causas** (máquinas, urnas, grupos): **probabilidad total**; y si piden **la causa a partir del efecto** («ha salido defectuosa, ¿de qué máquina es más probable?»): **teorema de Bayes**.\n\n[[blue:Consejo]]: dibuja un **diagrama de árbol** en cuanto haya etapas o fuentes. Cada rama es un producto y la probabilidad total es la suma de las ramas que llevan al suceso."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_limites.json",
+   "lesson_key": "02_Límites_laterales_y_existencia_del_límite.json",
+   "diagnostico_propio": "El contenido es impecable y el ejemplo de la función a trozos está bien elegido, pero la lección empieza definiendo esa función en vez de con la situación que la motiva, y el ejemplo tiene una frase partida por una línea en blanco. El bloque de la condición de existencia abre literalmente con una fórmula destacada, sin una palabra delante ni glosa de $L$ ni del símbolo de doble implicación.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML02-0",
+     "body": "Una empresa de mensajería cobra cinco euros por los paquetes de hasta dos kilos y nueve euros por los que pasan de dos kilos. Imagina paquetes cada vez más cerca de los dos kilos: todos los que se quedan justo por debajo cuestan cinco euros, y todos los que se pasan aunque sea un gramo cuestan nueve.\n\nAcercarse a los dos kilos por un lado o por el otro no lleva al mismo precio. Decir «el precio cuando el peso tiende a dos kilos» no tiene una única respuesta: hay que decir por qué lado se llega. Esa es la situación que vamos a describir con precisión.\n\nConsidera la función $f(x)=x+1$ si $x<1$, y $f(x)=4-x$ si $x\\geq1$. Si te acercas a $x=1$ por la izquierda, usas la primera rama: $f(0{,}9)=1{,}9$, $f(0{,}99)=1{,}99$... los valores se acercan a $2$. Si te acercas por la derecha, usas la segunda rama: $f(1{,}1)=2{,}9$, $f(1{,}01)=2{,}99$... los valores se acercan a $3$.\n\nDos tendencias distintas según el lado por el que se mire. Para describir esto con precisión hacen falta los **límites laterales**."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML02-1",
+     "body": "Para hablar con precisión de «acercarse por un lado» hay que nombrar cada lado. Eso es lo único que hacen los entornos laterales: son trozos de recta pegados al punto, uno a su izquierda y otro a su derecha, sin el punto dentro.\n\nSe llama **entorno lateral izquierdo** de $a$ y radio $\\delta$ al intervalo $E^-(a,\\delta)=(a-\\delta,\\ a)$, y **entorno lateral derecho** a $E^+(a,\\delta)=(a,\\ a+\\delta)$: cada uno es la mitad del entorno completo, sin incluir el propio punto $a$.\nAquí $\\delta$ es la anchura de ese trozo: un número positivo tan pequeño como se quiera, que es lo que permite decir «todo lo cerca que haga falta».\n\nDe forma intuitiva, $f$ tiene **límite por la izquierda** $L$ en $a$ (y se escribe $\\lim_{x\\to a^-} f(x)=L$) si $f(x)$ se acerca a $L$ tanto como se quiera cuando $x$ se acerca a $a$ por valores menores que $a$.\n\nEl **límite por la derecha**, $\\lim_{x\\to a^+} f(x)$, se define igual pero acercándose por valores mayores que $a$.\n\n**Ampliación** (no exigida en la PAU de CCSS): con precisión métrica, $\\lim_{x\\to a^-} f(x)=L$ si para todo $\\varepsilon>0$ existe $\\delta>0$ tal que, si $x\\in E^-(a,\\delta)$ (es decir, $a-\\delta<x<a$), entonces $|f(x)-L|<\\varepsilon$; análogamente con $E^+(a,\\delta)$ para el límite por la derecha.\n\nEn el ejemplo anterior: $\\lim_{x\\to 1^-} f(x) = 2$ y $\\lim_{x\\to 1^+} f(x) = 3$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML02-2",
+     "body": "Con los dos laterales ya definidos, la pregunta de si existe el límite «sin apellidos» se responde en una línea, y es la igualdad más importante de la lección:\n\n$$\\lim_{x\\to a} f(x) = L \\iff \\lim_{x\\to a^-} f(x) = \\lim_{x\\to a^+} f(x) = L.$$\ndonde $a$ es el punto al que nos acercamos y $L$ el número al que tiende $f(x)$; el símbolo $\\iff$ se lee «si y solo si», es decir, que cada lado garantiza el otro.\n\nEs decir: el límite global existe **exactamente cuando** los dos límites laterales existen y además **coinciden**; en ese caso el límite global es ese valor común.\n\nSi existen pero son distintos, o si alguno de los dos no existe, el límite global **no existe**.\n\nEn el ejemplo: como $2\\neq3$, $\\lim_{x\\to1} f(x)$ no existe, aunque los dos laterales sí existan por separado y sean finitos."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_programacion_lineal.json",
+   "lesson_key": "01_Inecuaciones_lineales_con_dos_incógnitas_el_semiplano.json",
+   "diagnostico_propio": "Es la lección más fácil del paquete y aun así abre con $ax+by$ y los cuatro símbolos de desigualdad antes de que exista ninguna situación en la que eso signifique algo, cuando todo el tema de programación lineal nace de restricciones muy concretas. Las cuatro formas se presentan juntas sin decir qué papel tiene cada letra.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-PL01-0",
+     "body": "Un taller monta bicicletas y patinetes. Cada bicicleta le lleva tres horas de trabajo y cada patinete una, y en la semana no dispone de más de cuarenta horas. Esa frase no dice cuántas bicicletas y cuántos patinetes se montan: dice qué combinaciones son posibles y qué combinaciones no.\n\nSi se dibujan todas las combinaciones en unos ejes, las posibles no son unos pocos puntos sueltos: llenan una región entera del plano. Y lo que las separa de las imposibles es una recta, la de las semanas en que se gastan las cuarenta horas exactas. Resolver una inecuación es describir esa región.\n\nUna inecuación lineal con dos incógnitas se parece mucho a una ecuación lineal: la misma expresión $ax+by$, pero comparada con un número mediante $<$, $>$, $\\le$ o $\\ge$ en lugar de $=$.\n\nLa idea clave es esta: si la ecuación $ax+by=c$ dibuja una **recta**, esa recta separa el resto del plano en dos mitades, dos **semiplanos**.\n\nEn cada una de esas dos mitades el signo de $ax+by-c$ no cambia: es positivo en toda una mitad y negativo en toda la otra (nunca mezclado).\n\nPor eso **todos** los puntos de un semiplano cumplen la misma desigualdad a la vez, y resolver una inecuación lineal es, literalmente, identificar cuál de los dos semiplanos es."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-PL01-1",
+     "body": "En el taller hay una diferencia pequeña pero real entre «no pasar de cuarenta horas» y «usar menos de cuarenta horas»: en el primer caso la semana de cuarenta horas justas vale, y en el segundo no. Esa diferencia es exactamente la que separa los cuatro tipos de inecuación.\n\nEn su forma reducida hay cuatro inecuaciones lineales posibles:\n\n$$ax+by<c \\qquad ax+by>c \\qquad ax+by\\le c \\qquad ax+by\\ge c$$\ndonde $x$ e $y$ son las dos incógnitas (en el taller, el número de bicicletas y el de patinetes), $a$ y $b$ son los coeficientes que las acompañan (las horas que cuesta cada una), y $c$ es el número con el que se comparan (las horas disponibles). Los cuatro casos solo se diferencian en el símbolo del medio.\n\nLas dos primeras son **estrictas**: la recta frontera **no** forma parte de la solución (semiplano **abierto**). Las dos últimas son **amplias**: la recta **sí** forma parte de la solución (semiplano **cerrado**).\n\nEsa distinción se traduce en el dibujo en el **trazo** de la frontera: discontinuo para una desigualdad estricta, continuo para una amplia.\n\nEl sombreado (qué lado) y el trazo (si incluye la raya) son dos decisiones independientes: hay que tomar las dos."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_muestreo_inferencia.json",
+   "lesson_key": "03_La_distribución_de_una_proporción_muestral.json",
+   "diagnostico_propio": "La lección abre con $n$, $B(1,p)$ y $B(n,p)$ en la primera línea, y además esa primera frase está descarrilada: el guion del inciso no se cierra nunca y la oración queda sin construcción. En el bloque de la distribución, la fórmula destacada y su continuación están separadas por una línea en blanco, así que el visor muestra un párrafo que empieza en minúscula y cuelga de la nada.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-0",
+     "body": "Una encuesta pregunta a mil doscientas personas si usan el transporte público y cuatrocientas dicen que sí: una de cada tres. Si mañana se pregunta a otras mil doscientas personas distintas, la cifra no volverá a ser exactamente una de cada tres, pero tampoco se irá a la mitad ni a cero: se quedará cerca.\n\nEsta lección dice cuánto es «cerca», y para eso basta darse cuenta de que esa cifra es, en el fondo, una media disfrazada.\n\nEn un experimento de éxito/fracaso repetido $n$ veces de forma independiente —cada repetición es una $B(1,p)$—, el número total de éxitos sigue una binomial $B(n,p)$, por la propiedad de reproductividad ya conocida.\n\nLa **proporción muestral**, $\\hat p$, es ese número de éxitos dividido entre $n$. Y dividir entre $n$ una suma de $n$ cosas es, exactamente, calcular una media: si a cada repetición se le asigna un 1 (éxito) o un 0 (fracaso), $\\hat p$ es ni más ni menos que la **media** de esos $n$ ceros y unos.\n\nPor eso el teorema central del límite, que ya se aplicó a la media de datos cualesquiera en la lección anterior, se puede aplicar también aquí: solo cambia qué media se está calculando."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-1",
+     "body": "Esa media de ceros y unos se puede escribir con la notación de siempre, y lo único que hace falta es la media y la desviación típica de la binomial, que ya se conocen.\n\nSea $p$ la proporción (parámetro) de una población, y $\\hat p$ la proporción observada en una muestra de tamaño $n$. Si $X\\sim B(n,p)$ es el número de éxitos en esa muestra, se sabe que $E(X)=np$ y $\\sigma_X=\\sqrt{np(1-p)}$.\n\nComo $\\hat p=X/n$, al dividir entre la constante $n$: $E(\\hat p)=\\dfrac{np}{n}=p$ y $\\sigma_{\\hat p}=\\dfrac{\\sqrt{np(1-p)}}{n}=\\sqrt{\\dfrac{p(1-p)}{n}}$.\n\nEquivalentemente, cada observación es una $B(1,p)$ con media $p$ y desviación típica $\\sqrt{p(1-p)}$, y $\\hat p$ es la media de $n$ de esas observaciones, así que se aplica el mismo $\\sigma/\\sqrt n$ que para $\\bar X$.\n\nPor el teorema central del límite:\n$$\\hat p \\sim N\\!\\left(p,\\ \\sqrt{\\dfrac{p(1-p)}{n}}\\right)$$\na medida que $n$ crece, siempre que $p$ no tome valores muy próximos a 0 o a 1.\ndonde el primer argumento de la normal es la media de $\\hat p$ y el segundo su desviación típica, con la raíz cuadrada incluida; $p$ es la proporción de toda la población, $\\hat p$ la de la muestra y $n$ el tamaño de esa muestra.\n\nLa estructura es idéntica a la de $\\bar X$: la media de la distribución es el parámetro $p$ (no se desplaza), y la desviación típica $\\sqrt{p(1-p)/n}$ disminuye al crecer $n$, concentrando $\\hat p$ cada vez más cerca de $p$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-4",
+     "body": "Fíjate en un detalle de la condición que acabamos de ver: está escrita sobre $p$, la proporción de la población, no sobre la que se observa en la muestra. Conviene tener siempre claro cuál de las dos es cuál.\n\nComo con $\\bar x$ y $\\mu$: $p$ es el parámetro, un número fijo (casi siempre desconocido) de toda la población; $\\hat p$ es el estadístico, calculado sobre una muestra concreta, y cambia si se elige otra muestra.\n\nToda la notación $\\mu,\\sigma,\\bar x,\\bar X,p,\\hat p,n$ fijada en la lección de la media muestral se mantiene sin cambios en esta lección."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "TH-04-5 (Estimación puntual, «Lo que SÍ y lo que NO significa el nivel de confianza»): el texto escribe 95\\,\\% fuera de modo matemático, tres veces. Sin los $...$ el visor muestra literalmente la barra invertida y la coma. No lo he tocado porque el bloque no necesitaba nada pedagógicamente y esto es un arreglo de sintaxis, no de andamiaje: queda señalado para la pasada de fix_sintaxis.",
+  "TH-MU06-2 (Intervalo para una proporción, «Comparación con el intervalo para la media»): marcado como ENTRADA_SECA, pero el bloque abre con una frase llana («Conviene tener las dos fórmulas una junto a otra…») y lo que dispara la marca son las dos viñetas de comparación, que son justamente el contenido del bloque. Falso positivo: no lo he tocado.",
+  "TH-MU06-4 (Intervalo para una proporción, «Tamaño de muestra sin estimación previa»): marcado como FORMULA_SIN_GLOSA. Los símbolos $z_{1-\\alpha/2}$ y $E$ se glosan en el bloque inmediatamente anterior, al que sí he añadido esa glosa. Repetirla a dos párrafos de distancia no mejora nada: no lo he tocado.",
+  "TH-AUTOTEST de las ocho lecciones: cinco vienen marcados como SALTO_SIN_ENLACE o ENTRADA_SECA. Son bloques de formato fijo (pregunta en negrita, respuesta en cita) que cierran la lección y que por diseño no encadenan con el bloque anterior. No he tocado ninguno.",
+  "TH-03-5 (Proporción muestral, «Qué viene después»): marcado como SALTO_SIN_ENLACE. Es el bloque que cierra la lección mirando hacia la siguiente y abre con «Con la distribución de $\\bar X$ y la de $\\hat p$ ya establecidas», que enlaza con la lección entera y no con el bloque inmediatamente anterior. No le he puesto una frase de enlace artificial.",
+  "TH-MU06-1 y TH-MU06-4 (Intervalo para una proporción): el bloque TH-MU06-1 tenía dos fórmulas destacadas seguidas con los mismos símbolos; he glosado las dos, señalando en la segunda que ahí ya no aparece el $p$ desconocido, que es la diferencia que importa. En TH-MU06-4 no he repetido la glosa (ver aviso anterior).",
+  "Inconsistencia de metadatos, no de contenido: en la lección de regresión, TH-ME02-1 usa type \"formalization\" (grafía inglesa) y TH-ME02-2 usa \"procedure\", mientras el resto del paquete usa \"formalisation\" y \"worked_rule\". No he tocado ningún type existente.",
+  "Contenido que me ha chirriado y NO he corregido: la condición de validez de la aproximación normal se escribe con el parámetro en la lección 03 ($np\\ge5$, $n(1-p)\\ge5$) y con el estimador en la lección 06 ($n\\hat p\\ge5$, $n(1-\\hat p)\\ge5$). Las dos versiones son defendibles, pero el alumno ve dos condiciones distintas y la lección 06 las presenta como «la misma condición de la lección 3».",
+  "TH-04-2 (Estimación puntual, «Qué hace bueno a un estimador»): el propio bloque advierte al final de que llamar «eficiencia» a $n/\\sigma^2$ no es la definición general. La advertencia ya estaba y la he conservado tal cual; solo he recompuesto la frase que estaba partida en dos párrafos.",
+  "TH-PL01-3 (Inecuaciones, «Un atajo: mirar los signos»): 1346 caracteres, y su párrafo final («Del dibujo a la inecuación») mete tres pasos numerados dentro de un párrafo de prosa en lugar de una lista. Queda por debajo del umbral de párrafo largo y el contenido es correcto, así que no lo he tocado; sería la siguiente mejora de esa lección si hay otra pasada.",
+  "Las ocho lecciones del paquete llevan al menos un cambio, pero en siete de ellas son retoques de entrada, glosa de símbolos o recomposición de frases partidas. El único bloque nuevo es TH-MD01-3B (derivadas): es el único sitio donde faltaba un escalón entero, entre «el límite sale» y «el límite puede no existir».",
+  "AVISO DE SINCRONIZACION (no es contenido): apply_patches corrio sobre patches2 a las 02:49 y aplico a los bundles una version anterior de este parche, de 25 ops. El archivo que entrego tiene 27: ademas de los 25 anteriores, lleva TH-ME02-3 y TH-03-4 (dos frases de enlace) y una glosa mas en TH-MU06-1 y en TH-MP06-SEL. Validado contra el estado original del packet: 0 errores. Si se vuelve a pasar apply_patches sobre los bundles ya parcheados, este paquete saldra RECHAZADO por \"id duplicado\" en TH-MD01-3B, porque la insercion ya esta hecha: hay que aplicar solo esas cuatro ops a mano, o rehacer la tanda desde el estado original."
+ ]
+}

@@ -1,0 +1,492 @@
+{
+ "paquete": "GCSE_MATES_02",
+ "patches": [
+  {
+   "bundle": "gcse_mates__U06_Trigonometry.json",
+   "lesson_key": "06_Non-Right-Angled_Triangles_The_Sine_and_Cosine_Rules.json",
+   "diagnostico_propio": "Los dos resultados centrales entran en seco: la regla del seno y la del coseno sueltan sus fórmulas destacadas sin decir qué es cada símbolo ni en qué unidades, y el campo de 80 m y 120 m con el que abre la lección se cita al principio pero no se resuelve nunca. Además hay una frase partida en dos por una línea en blanco en el bloque de rumbos, y en el caso ambiguo un «this» que parece referirse a la situación contraria a la que de verdad describe la desigualdad.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-06-1",
+     "body": "The question the field left us with was whether a complete side-and-opposite-angle pair is available. When it is, the rule that uses it is [[blue:the sine rule]] — and before writing it down we need the labelling convention it relies on: every side takes the lower-case letter of the angle sitting directly across the triangle from it.\n\nIn any triangle $ABC$, with side $a$ opposite angle $A$, side $b$ opposite angle $B$, and side $c$ opposite angle $C$:\n$$\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}.$$\n\nwhere $a$, $b$ and $c$ are the three side lengths, all measured in the same unit (metres, centimetres — it only matters that they match), and $A$, $B$ and $C$ are the angles facing them, in degrees. A sine is a pure number with no units, so each of the three fractions is a length, and the rule says that in any one triangle those three lengths are all equal.\n\nThat single equality is really three statements in one. In practice you only ever use two of the fractions at a time: the one that contains what you know, and the one that contains what you want.\n\nUse the version with the unknown on top ($\\tfrac{a}{\\sin A}=\\tfrac{b}{\\sin B}$) to find a SIDE, given one full pair (a side and its opposite angle) plus one more angle or side.\n\nUse it upside down ($\\tfrac{\\sin A}{a}=\\tfrac{\\sin B}{b}$) to find an ANGLE."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-06-3",
+     "body": "The previous block named the case in which the sine rule cannot even be started: two sides with the angle BETWEEN them and no complete opposite pair anywhere. That is precisely the farmer's field from the start of the lesson — $80$ m, $120$ m and the $70^{\\circ}$ between them — and it is what [[orange:the cosine rule]] is built for.\n\nTo find a side, given two sides and the INCLUDED angle:\n$$a^2=b^2+c^2-2bc\\cos A.$$\n\nHere $A$ is always the angle opposite side $a$, and (in the side-finding version) the angle INCLUDED between the two known sides $b$ and $c$. The three letters are side lengths in the same unit (metres with metres, centimetres with centimetres) and $A$ is an angle in degrees; every term here is a length squared, so sides in metres make the whole equation an equation in square metres, while $\\cos A$ itself carries no units at all.\n\nTo find an angle, given all three sides (rearranged):\n$$\\cos A=\\frac{b^2+c^2-a^2}{2bc}.$$\n\nIn this second version $a$, $b$ and $c$ are all three known side lengths and $A$ is still the angle opposite $a$. The right-hand side is one squared-length divided by another, so it comes out as a pure number between $-1$ and $1$, exactly as a cosine must."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-TRIG-06-3",
+     "block": {
+      "id": "TH-TRIG-06-3B",
+      "type": "worked_rule",
+      "title": "The field, finished off — and the rule hiding inside the rule",
+      "scope": "ADVANCED",
+      "body": "Put the field's numbers into the side-finding version to see the machinery turn. The unknown third side faces the known angle, so it is $a$, and the two given sides are $b=80$ m and $c=120$ m with $A=70^{\\circ}$ between them:\n\n$$a^2=80^2+120^2-2(80)(120)\\cos70^{\\circ}=6400+14400-19200\\cos70^{\\circ}.$$\n\nSquaring comes first and the whole product $2bc\\cos A$ is subtracted afterwards: $6400+14400=20800$, and $19200\\cos70^{\\circ}\\approx6567$, so $a^2\\approx14233$ and $a\\approx119$ m — the figure quoted at the start of the lesson. Notice that the square root is taken only at the very end, on the finished value of $a^2$.\n\nThe same formula also explains why you were never taught it before. If the included angle happens to be a right angle, $\\cos90^{\\circ}=0$ and the last term disappears completely, leaving $a^2=b^2+c^2$: [[green:the cosine rule with a right angle in it IS Pythagoras' theorem]]. The $-2bc\\cos A$ term is the correction that Pythagoras needs when the angle is not $90^{\\circ}$ — negative-cosine (obtuse) angles make the opposite side longer, positive-cosine (acute) angles make it shorter."
+     }
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-TRIG-06-5",
+     "body": "When the sine rule is used to find an angle (given two sides and a non-included angle), sine's positive value in both quadrant 1 and quadrant 2 means there can be TWO valid triangles.\n\nIf $\\sin B=k$ gives an acute angle $B_1$, the obtuse supplement $B_2=180^{\\circ}-B_1$ is ALSO a valid triangle angle exactly when $A+B_2<180^{\\circ}$ (there is still room left for the third angle).\n\nIf $A+B_2\\ge180^{\\circ}$, only $B_1$ is valid — the obtuse triangle would leave no room for the third angle.\n\nThere is also a way of telling in advance that you are in the two-triangle situation, before any angle is computed: it depends on whether the side opposite the known angle is long enough to reach the base line twice.\n\nWhen the known angle $A$ is acute, this happens exactly when the side opposite it ($a$) satisfies $b\\sin A<a<b$: the known side is long enough to reach the base line in two different places, but shorter than $b$.\n\nIn words: too short and it never reaches, long enough and it reaches twice, longer than $b$ and it reaches only once. This is why the check below is run every single time an angle is found this way."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-06-7",
+     "body": "The cosine rule asked for two sides and the angle between them. With exactly that same information — and no extra work — you can also write down the area of the triangle, which is why the two formulas are almost always taught together.\n\nWhen two sides and the INCLUDED angle are known, the area of a triangle is:\n$$\\text{Area}=\\frac12ab\\sin C,$$\n\nwhere $C$ is the angle between sides $a$ and $b$. This generalises the familiar $\\tfrac12\\times\\text{base}\\times\\text{height}$ formula: $b\\sin C$ IS the height of the triangle when $a$ is taken as the base.\n\nSo $a$ and $b$ are two side lengths in the same unit and $C$ is the angle in degrees between them, and the result is an area: sides in metres give m$^2$, sides in centimetres give cm$^2$. The $\\tfrac12$ and the sine contribute no units of their own.\n\nWhen only the three sides are known, find one angle first with the cosine rule, then apply this formula."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-06-9",
+     "body": "The checklist above assumed the triangle was already drawn with its sides and angles marked. Bearings questions are the common case where it is not: a boat leaves a harbour on one bearing, turns, and runs on a second bearing, and those two legs are two sides of a triangle whose third side is the distance straight back home.\n\nA bearings problem with two legs that are NOT at right angles to each other needs the interior angle at the 'turn' point, found from the two bearings (the angle between the incoming and outgoing direction), before the sine or cosine rule can be applied to the resulting non-right-angled triangle.\n\nSo the trigonometry is the easy half. The work is in the sketch: mark north at the turn point, use the two bearings to get the interior angle there, and only then ask the usual question — is there a complete opposite pair, or two sides with the angle between them?"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-06-4",
+     "body": "Both versions of the cosine rule are easy to use and easy to set up wrongly, and it is the setup that costs the marks rather than the arithmetic. Three errors account for almost all of them.\n\n- Using the cosine rule's side-finding version when the known angle is NOT between the two known sides (the sine rule is needed instead).\n- Getting the order of operations wrong when substituting: square $b$ and $c$ FIRST, then subtract the whole term $2bc\\cos A$.\n- When finding an angle from three sides, forgetting that $\\cos A$ can come out NEGATIVE (meaning $A$ is obtuse) — this is a normal, valid result, not a sign of an error."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-06-6",
+     "body": "Rather than deciding case by case whether the obtuse supplement fits, run the same three steps on EVERY angle found with the sine rule. Two of them cost a few seconds; the third is the one that earns the mark.\n\n1. Find the acute angle $B_1=\\sin^{-1}(k)$ as usual.\n2. Compute the obtuse supplement $B_2=180^{\\circ}-B_1$.\n3. Check: is $A+B_2<180^{\\circ}$? If yes, BOTH $B_1$ and $B_2$ give valid triangles (state both, and the two different third angles and remaining sides that follow). If no, only $B_1$ is valid."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-06-8",
+     "body": "Sine rule, cosine rule, ambiguous case, area: with all of them in hand, the only decision left is which one a given triangle calls for. The checklist answers that from what you are GIVEN, not from what you are asked to find.\n\n- Right angle present? Use SOH-CAH-TOA (and ordinary Pythagoras), not these new rules.\n- A complete opposite side/angle pair known, plus one more piece? Sine rule.\n- Two sides and the INCLUDED angle known, want the third side (or the area)? Cosine rule for the side / Area $=\\tfrac12ab\\sin C$.\n- All three sides known, want an angle? Cosine rule, rearranged.\n- Two sides and a NON-included angle known, want the third side or an angle? Sine rule (and check for the ambiguous case if finding an angle)."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U00_Foundations.json",
+   "lesson_key": "03_Basic_Algebra.json",
+   "diagnostico_propio": "El contenido es correcto pero telegráfico: casi cada bloque es una lista de reglas introducida por dos puntos, sin una sola frase que enlace con el bloque anterior, y el salto más grande de la lección —pasar de simplificar expresiones a resolver ecuaciones— no se señala en ningún sitio. Falta también el «por qué» de los términos semejantes, que es justo lo que hace que el alumno acepte que $5x+2y$ ya está simplificado.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-0",
+     "body": "Think of a number. Double it, add three, and tell me only the answer. If you say thirteen, I can walk the steps backwards — take away three, halve it — and tell you that you started with five, without ever being told. The whole of this lesson is that trick, written down carefully enough to work every time.\n\nAlgebra uses letters to stand for numbers we do not yet know (or that can vary). Instead of saying 'I think of a number, double it, and add three', we write $2n + 3$.\n\nThe letter is doing something a sentence cannot. 'I think of a number, double it, and add three' describes one number at a time; $2n + 3$ describes what happens to [[blue:every]] number at once, and it stays readable when the recipe has six steps instead of two.\n\nThis compact language lets us describe relationships, set up equations, and solve problems."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-1",
+     "body": "Before using that compact language, it is worth knowing its handwriting rules. Mathematicians have agreed to leave out every symbol that can be guessed, which makes algebra quick to write but only if you read the gaps correctly.\n\nIn algebra:\n\n• $3a$ means $3 \\times a$ — we drop the multiplication sign.\n• $ab$ means $a \\times b$.\n• $\\tfrac{a}{b}$ means $a \\div b$.\n• $a^2$ means $a \\times a$.\n• [[red:Write $3a$, never $a3$.]] The number always goes before the letter.\n• [[red:Write $a$ not $1a$; write $-b$ not $-1b$.]]\n\nThe missing multiplication sign is the one to watch: [[orange:two letters written side by side are always multiplied]], never added. Nothing in this block is new mathematics — it is all ordinary arithmetic — but a misread convention turns a correct method into a wrong answer."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-2",
+     "body": "Those conventions tell you how algebra is written. The four words below tell you what you are looking at once it is written, and exam instructions depend on the difference: an expression can only be *simplified* or *evaluated*, while an equation can be *solved*.\n\n• A **term** is a single part of an expression: $5x$, $-3y^2$, $7$.\n• An **expression** is a collection of terms with no equals sign: $2x + 3y - 1$.\n• An **equation** has an equals sign and a value to find: $2x + 5 = 13$.\n• A **coefficient** is the number in front of a letter: in $7m$, the coefficient is $7$.\n\nThe dividing line is the equals sign. With one, there is a specific value waiting to be found; without one, there is nothing to find and the most you can do is tidy the expression up."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-3",
+     "body": "An expression such as $3a - 2b$ is a recipe, not a number: until the letters are given values, there is nothing to calculate. Substitution is the step that turns the recipe into a number, and it is also how every answer gets checked later in the lesson.\n\nTo **substitute**, replace each letter with its given value and compute:\n\n**Example:** Find $3a - 2b$ when $a = 5$, $b = 4$.\n\n$3(5) - 2(4) = 15 - 8 = 7$\n\n[[green:Use brackets around negative values to avoid sign errors: if $a = -2$, write $3(-2) = -6$.]]"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-4",
+     "body": "Substituting values into $3a - 2b$ worked because each term was handled separately. The next question is the opposite one: when can two terms be merged into a single shorter one before any values are known at all? Only when they are [[blue:like terms]].\n\n**Like terms** have the same letter(s) raised to the same power:\n\n• $5x$ and $-2x$ are like terms (both have $x$).\n• $3x^2$ and $7x^2$ are like terms (both have $x^2$).\n• [[red:$4x$ and $4x^2$ are **not** like terms — different powers.]]"
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-FND-03-4",
+     "block": {
+      "id": "TH-FND-03-4B",
+      "type": "intuition",
+      "title": "Why unlike terms refuse to merge",
+      "scope": "CORE",
+      "body": "The definition says which terms are alike; the reason behind it is easier to see with objects than with letters. Three apples plus two apples is five apples, but three apples plus two bananas is not five of anything — there is no single word for the pile. A letter behaves the same way: $x$ and $y$ are different pieces of shopping.\n\nSubstitution settles the matter. Take $x = 3$ and $y = 10$: then $5x + 2y = 15 + 20 = 35$, while $7x$ would be $21$ and $7y$ would be $70$. Neither equals $35$, so no single term can stand in for the pair — and that is exactly why $5x + 2y$ is already as simple as it gets.\n\nThe same test works on powers. With $x = 3$, $4x = 12$ but $4x^2 = 36$, so $4x$ and $4x^2$ cannot be added into $8x$ or $8x^2$ either. [[green:If a merge is correct, it survives every value you substitute; if it is wrong, one value exposes it.]]"
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-5",
+     "body": "Once like terms can be spotted, collecting them is pure arithmetic on their coefficients — the numbers in front — while the letter part is carried along unchanged.\n\nAdd or subtract the coefficients of like terms:\n\n$$4x + 3y - x + 5y = (4x - x) + (3y + 5y) = 3x + 8y$$\n\nThe step $(4x - x) = 3x$ uses the convention from earlier: a lone $x$ means $1x$, so four of them minus one of them leaves three. Keeping the signs attached to the terms they belong to is what stops the usual slips here.\n\nDifferent letters and constant numbers cannot be combined."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-7",
+     "body": "Everything up to here has tidied expressions, which have no equals sign and therefore no particular answer. From this point on there is an equals sign, and with it a value to find — which brings us back to the number you thought of at the start of the lesson.\n\nPicture an equation as a pair of scales that balance. Whatever is done to one pan must be done to the other, or the balance is lost; and to find out what is in the unknown pan, you take away everything else, one operation at a time, using the operation that undoes it. Adding is undone by subtracting, multiplying by dividing.\n\nUse **inverse operations** to isolate the unknown:\n\n• $x + 5 = 12$ → subtract $5$: $x = 7$\n• $x - 3 = 10$ → add $3$: $x = 13$\n• $4x = 20$ → divide by $4$: $x = 5$\n• $\\tfrac{x}{3} = 6$ → multiply by $3$: $x = 18$\n\n[[green:Whatever you do to one side, you must do to the other.]]"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-8",
+     "body": "Each equation above needed one inverse operation. When the unknown has been through two operations, the same balance applies twice — and the order in which the two are undone is not free: you peel them off in the reverse of the order they were applied, outermost first.\n\n**Example:** Solve $2x + 5 = 13$.\n\n1. Subtract $5$: $2x = 8$\n2. Divide by $2$: $x = 4$\n\n**Check:** $2(4) + 5 = 13$ ✓\n\n[[red:Always undo addition/subtraction first, then multiplication/division.]]"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-10",
+     "body": "Both worked examples finished with a check, and that is not decoration. Checking is substitution — the skill from earlier in the lesson — used in reverse, and it is the only step that tells you whether your answer is right without waiting for someone to mark it.\n\nAfter solving, substitute your answer back into the original equation to check it works. This takes a few seconds and catches sign errors and arithmetic mistakes — two of the most common reasons students lose marks.\n\nIt also costs almost nothing. One substitution into the ORIGINAL equation (never into a line you rewrote, which may already carry the mistake) is enough to confirm the balance still holds."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-6",
+     "body": "Negative coefficients are where collecting goes wrong, so here is the same procedure with signs to watch. Take each sign with the term that follows it, and the constant on its own counts as a term too.\n\n**Simplify** $7a - 3b + 2a + b - 4$.\n\nGroup like terms: $(7a + 2a) + (-3b + b) + (-4) = 9a - 2b - 4$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-9",
+     "body": "In every equation so far the unknown has sat on the left. Nothing in the balance idea depends on that, as this two-step example shows.\n\n**Solve** $15 = 3y - 6$.\n\n1. Add $6$: $21 = 3y$\n2. Divide by $3$: $y = 7$\n\nIt does not matter which side the unknown is on — apply the same method."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-03-11",
+     "body": "Four lines carry the whole lesson, from notation to checking. If one of them looks unfamiliar, go back to the block it came from before starting the exercises.\n\n• A letter represents a number; $3a$ means $3 \\times a$.\n• Only like terms can be combined: $5x + 2x = 7x$, but $5x + 2y$ cannot simplify further.\n• To solve an equation, use inverse operations to isolate the variable.\n• Always check your solution by substituting back."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U00_Foundations.json",
+   "lesson_key": "05_Units_and_Measurement.json",
+   "diagnostico_propio": "La lección es una sucesión de fichas independientes: la tabla de longitudes entra sin una frase previa, las de masa y capacidad no dicen que reutilizan los mismos prefijos, y el salto al reloj de 24 horas llega sin avisar de que ahí se acaban las potencias de diez. El contenido es correcto, pero el alumno no tiene por dónde subir de un bloque al siguiente.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-05-0",
+     "body": "Measurement turns the world into numbers we can compare, calculate with and communicate. You already measure every day — checking the time, weighing ingredients, reading a thermometer.\n\nIn IGCSE Mathematics, accurate measurement and unit conversion underpin geometry, data, and real-world problem solving.\n\nAlmost all of it rests on one historical decision: the metric system was built on [[blue:powers of ten]]. That is why a conversion never needs a calculator trick or a formula to remember — it is only ever a multiplication or a division by $10$, $100$ or $1000$. The only part of the lesson where that promise breaks down is time, and it is flagged when we get there."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-05-1",
+     "body": "Length is where that pattern of tens is easiest to see. The four names below are not four separate words to memorise: each is the metre with a prefix bolted on, and [[blue:the prefix IS the number]] — so knowing three prefixes replaces knowing a whole table of conversions.\n\n| Unit | Symbol | Relative size |\n|---|---|---|\n| kilometre | km | $1\\,\\text{km} = 1000\\,\\text{m}$ |\n| metre | m | base unit |\n| centimetre | cm | $1\\,\\text{m} = 100\\,\\text{cm}$ |\n| millimetre | mm | $1\\,\\text{cm} = 10\\,\\text{mm}$ |\n\n[[green:The prefix tells you the factor: *kilo* = $1000$, *centi* = $\\tfrac{1}{100}$, *milli* = $\\tfrac{1}{1000}$.]]"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-05-2",
+     "body": "Those prefixes do not belong to length. *Kilo* means a thousand of something whatever the something is, so the table above can be reused for mass and for capacity simply by swapping the base unit — the gram for mass, the litre for capacity.\n\n**Mass:** $1\\,\\text{kg} = 1000\\,\\text{g}$, $1\\,\\text{tonne} = 1000\\,\\text{kg}$\n\n**Capacity (volume of liquid):** $1\\,\\text{litre} = 1000\\,\\text{ml}$, $1\\,\\text{cl} = 10\\,\\text{ml}$\n\n[[red:Mass and weight are used interchangeably in everyday language, but scientifically they are different.]]"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-05-3",
+     "body": "Knowing that the factor between metres and centimetres is $100$ is only half of a conversion. The other half is deciding whether to multiply or divide by it, and that is where most marks in this topic are lost. One question settles it every time: is the unit I am moving TO smaller or bigger than the one I am moving from?\n\nTo convert:\n\n• **Larger → smaller:** [[green:multiply]] (more smaller units fit).\n• **Smaller → larger:** [[red:divide]] (fewer bigger units needed).\n\n**Examples:**\n\n• $2.5\\,\\text{km} = 2.5 \\times 1000 = 2500\\,\\text{m}$\n• $350\\,\\text{g} = 350 \\div 1000 = 0.35\\,\\text{kg}$\n• $1.2\\,\\text{m} = 1.2 \\times 100 = 120\\,\\text{cm}$\n\nA measurement has not changed just because its unit has, so the two numbers must tell the same story: a smaller unit always needs MORE of them, a bigger unit always needs FEWER. If your answer came out smaller while the unit got smaller, you divided when you should have multiplied."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-05-4",
+     "body": "Nothing new is needed when the two units are not neighbours. Kilometres to centimetres is just the larger-to-smaller rule applied twice, once through the metre, and the two factors can be combined into one at the end.\n\n**Convert $4.7\\,\\text{km}$ to centimetres.**\n\n$4.7\\,\\text{km} = 4.7 \\times 1000\\,\\text{m} = 4700\\,\\text{m}$\n\n$4700\\,\\text{m} = 4700 \\times 100\\,\\text{cm} = 470\\,000\\,\\text{cm}$\n\nOr in one step: $\\times 100\\,000$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-05-5",
+     "body": "Every conversion so far assumed a number was already in hand. On a ruler, a measuring jug or a dial it is not: the labelled values are far apart and the pointer usually sits between them, so the measurement has to be read off before it can be converted.\n\nTo read a scale:\n\n1. Identify what two neighbouring marked values are.\n2. Count how many small divisions are between them.\n3. Work out what each small division is worth: $\\text{gap} \\div \\text{divisions}$.\n4. Count from the lower marked value to the pointer.\n\n**Example:** Marks at $20$ and $30$ with $5$ small divisions → each division = $2$.\n\n[[red:Never assume a small division is worth $1$.]] On a jug marked every $100$ ml with five divisions between the marks, each one is worth $20$ ml, and guessing otherwise puts the reading out by a factor of twenty."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-FND-05-5",
+     "block": {
+      "id": "TH-FND-05-5B",
+      "type": "connection",
+      "title": "Time is the exception: nothing here is a power of ten",
+      "scope": "CORE",
+      "body": "Everything so far has leaned on the same habit: spot the factor of ten, then multiply or divide. The rest of the lesson is about time, and this is the one place where that habit actively misleads you.\n\nTime was counted in sixties long before anyone thought of the metric system, and it never changed: $60$ seconds in a minute, $60$ minutes in an hour, $24$ hours in a day. There is no prefix to read off and no power of ten anywhere, so $1.5$ hours is $1$ hour and $30$ minutes — not $1$ hour and $50$ minutes.\n\n[[orange:Keep the two systems apart.]] Metres and grams behave decimally and a calculator can be trusted with them; hours and minutes do not, and a calculator will happily give you nonsense if you type a time in as though it were a decimal number. The next two blocks are about doing time arithmetic safely."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-05-6",
+     "body": "Given that time has its own arithmetic, it also has a way of writing itself that removes one source of error. In 12-hour writing, $3{:}45$ happens twice a day and depends on an am or a pm to be clear; the 24-hour clock gives every instant of the day exactly one four-digit name.\n\nThe 24-hour clock runs from $00{:}00$ (midnight) to $23{:}59$.\n\n| 12-hour | 24-hour |\n|---|---|\n| $12{:}00$ midnight | $00{:}00$ |\n| $8{:}30\\,\\text{am}$ | $08{:}30$ |\n| $12{:}00$ noon | $12{:}00$ |\n| $3{:}45\\,\\text{pm}$ | $15{:}45$ |\n| $11{:}15\\,\\text{pm}$ | $23{:}15$ |\n\nTo convert pm → 24-hour: add $12$ to the hours."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-05-7",
+     "body": "With both times written on the 24-hour clock, the usual question is how long there is between them. The safe method does not subtract at all: it walks from one time to the other in easy jumps, up to the next whole hour, then across the whole hours, then on to the finish.\n\nTo find the time between $09{:}45$ and $13{:}20$:\n\n1. From $09{:}45$ to $10{:}00$ = $15$ minutes.\n2. From $10{:}00$ to $13{:}00$ = $3$ hours.\n3. From $13{:}00$ to $13{:}20$ = $20$ minutes.\n4. Total = $3$ hours $35$ minutes.\n\n[[red:Do not subtract times like decimals. $13.20 - 9.45 \\neq 3.75$, because there are $60$ minutes in an hour, not $100$.]]"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-05-8",
+     "body": "Converting and reading are the mechanical half of measuring. The judgement half is choosing which unit to answer in, because the same length can be written as $0.0024$ km or as $2.4$ m and only one of those is readable.\n\nChoose the unit that gives a sensible number:\n\n• Length of a pencil: cm (not km!)\n• Distance between cities: km\n• Mass of a person: kg\n• Volume of a swimming pool: litres or m³\n• Volume of a teaspoon: ml\n\nAvoiding very large or very small numbers makes answers easier to understand."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-05-9",
+     "body": "Here are the chains in one place, to be read as a map of the factors rather than as a set of instructions: each arrow gives the number that separates the two units next to it, and the direction you are travelling is what decides whether you multiply or divide by it (to a smaller unit, multiply; to a larger unit, divide).\n\n**Length:** mm $\\xrightarrow{\\times 10}$ cm $\\xrightarrow{\\times 100}$ m $\\xrightarrow{\\times 1000}$ km (reverse: divide)\n\n**Mass:** g $\\xrightarrow{\\times 1000}$ kg $\\xrightarrow{\\times 1000}$ tonne\n\n**Capacity:** ml $\\xrightarrow{\\times 1000}$ litre\n\n**Time:** $60$ seconds = $1$ minute, $60$ minutes = $1$ hour, $24$ hours = $1$ day\n\nThe time line is the odd one out, exactly as flagged earlier: its numbers are $60$, $60$ and $24$, so none of the powers-of-ten reasoning on the lines above it applies there."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "06_Standard_Form.json",
+   "diagnostico_propio": "La entrada de la lección ya es abstracta (habla de los dígitos y del tamaño en términos de $A$ antes de mostrar un número grande o pequeño de verdad) y el bloque de multiplicar y dividir arranca directamente con la notación y sin glosa. Hay además una frase partida por una línea en blanco al corregir expresiones no estándar, y el bloque de sumas y restas es el más flojo del paquete: enuncia la regla en dos líneas y no da ni un ejemplo.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-06-0",
+     "body": "The Sun is about $150$ million kilometres away. A red blood cell is about $0.000007$ metres across. Written out in full, both numbers are mostly zeros, and comparing two of them means counting those zeros one by one — which is slow, and wrong surprisingly often.\n\nSo we stop writing the zeros and start writing how many there are. That single idea is the whole of standard form, and it is worth noticing what it buys: the interesting digits stay at the front where they can be read, and the size moves into a single exponent where it can be compared at a glance.\n\nStandard form separates a number into two pieces of information: its [[blue:DIGITS]], held in $A$ (between $1$ and $10$), and its [[blue:SIZE]], held in the power of $10$.\n\nThe power tells you the order of magnitude: any number written with $10^8$ is bigger than any number written with $10^7$, whatever the digits are, and for similar digits it is about ten times bigger."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-06-1",
+     "body": "Separating the digits from the size is the idea; here is the agreed way of writing it down, together with the one condition that decides whether a number really is in standard form.\n\nA number is in **standard form** when it is written as $A\\times10^n$, with $1\\leqslant A<10$ and $n$ an integer. $A$ has exactly ONE non-zero digit before the decimal point.\n\nRead that form as two separate pieces of information. $A$ is the digit part, kept in the range $1\\leqslant A<10$ so that exactly one non-zero digit stands before the point; $n$ is the integer that records the size, counting how many places the decimal point has been moved and in which direction. Neither part carries units of its own: standard form is only a way of writing a number, so a length of $4.5\\times10^3$ m is still a length in metres.\n\nIf the number is $10$ or more, $n$ is positive; if it is between $0$ and $1$, $n$ is negative; if it is between $1$ and $10$, $n=0$.\n\nTo write a number in standard form, move the decimal point so that exactly one non-zero digit is in front of it, and count how many places you moved. For LARGE numbers, you move left and $n$ is that count. For SMALL numbers, you move right and $n$ is minus that count."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-06-2",
+     "body": "The condition $1\\leqslant A<10$ is also the thing most often broken, and usually not at the start of a question but at the end of one: a perfectly good calculation can finish with a digit part that has drifted out of range. The repair is mechanical.\n\nWhen $A$ falls outside $[1,10)$ (e.g. $56\\times10^5$ or $0.04\\times10^{-3}$), rewrite $A$ itself in standard form first, then combine the two powers of ten using the laws of indices: $56\\times10^5=5.6\\times10^1\\times10^5=5.6\\times10^6$; $0.04\\times10^{-3}=4\\times10^{-2}\\times10^{-3}=4\\times10^{-5}$.\n\nNotice what makes this work: the digit part is itself a number, so it can be put into standard form like any other, and the two powers of ten then merge into one because multiplying powers of the same base adds the indices."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-06-3",
+     "body": "That repair deals with the first of four errors that account for nearly every lost mark in this topic. Two are about the digit part $A$, and two are about the sign of the index $n$.\n\n- Leaving $A$ outside $[1,10)$: $12\\times10^3$ and $0.5\\times10^4$ are NOT in standard form.\n- Getting the sign of $n$ wrong: $0.00081$ is [[green:$8.1\\times10^{-4}$]], not [[red:$8.1\\times10^4$]]. Small numbers have NEGATIVE powers.\n- Counting zeros instead of moving places: $45\\,000\\,000$ has six zeros but $n=7$.\n- Thinking $3.2\\times10^{-5}$ is negative. The INDEX is negative; the number is positive."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-06-5",
+     "body": "Those four errors all concerned single numbers. Combining two numbers in standard form brings in one more decision, and addition is the case that catches people out, because it does NOT work the way multiplication does.\n\nAdding needs the SAME power of ten, just as adding 'like terms' does. Rewrite one number so the powers match, add or subtract the $A$ parts, then tidy up (re-standardise) if needed.\n\nFor example, $3\\times10^5+4\\times10^4$ cannot be added as it stands. Rewrite the second number with the same power as the first — $4\\times10^4=0.4\\times10^5$ — and the two digit parts can then be added directly: $3+0.4=3.4$, giving $3.4\\times10^5$.\n\nThe check at the end is the usual one: $3.4$ lies between $1$ and $10$, so the answer is already in standard form and needs no tidying. Had the digit parts added to something like $12.6$, the repair from two blocks ago would be needed."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-06-7",
+     "body": "Those three questions were all about writing standard form by hand. On the calculator paper you also have to get it INTO the machine, and the machine has notation of its own that must not leak into your written answer.\n\nStandard form is entered with the $\\times10^{\\square}$ (or EXP) key: for $3.2\\times10^{-5}$, press $3.2$, then $\\times10^{\\square}$, then $(-)\\ 5$.\n\nDo not type $\\times$ and $10$ and $\\wedge$ separately unless brackets are used. If the display shows 3.2E-05, write $3.2\\times10^{-5}$ in the answer — never write 'E' in an exam answer."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-06-4",
+     "body": "The calculator will multiply two numbers in standard form without being asked how. Doing it by hand is still required on the non-calculator paper, and it is easier than addition: because the digit parts and the powers of ten are separate factors, each pair can be handled on its own.\n\n$(a\\times10^m)\\times(b\\times10^n)=(a\\times b)\\times10^{m+n}$, and $(a\\times10^m)\\div(b\\times10^n)=(a\\div b)\\times10^{m-n}$. If the new $a\\times b\\geqslant10$ (or $a\\div b<1$), rewrite in standard form and adjust the power of $10$.\n\nIn both lines $a$ and $b$ are the two digit parts and $m$ and $n$ are the two indices, all of them pure numbers. The powers combine by the laws of indices — add the indices when multiplying, subtract them when dividing — and the only thing left to watch is the condition on the digit part, which a multiplication can easily push out of range."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-06-6",
+     "body": "Before the exercises, three questions covering the three things that go wrong: the condition on the digit part, the sign of the index, and what a negative index actually does to a number. Answer each one before reading the response under it.\n\n**1. Is $12\\times10^3$ written in standard form?**\n\n> No. Standard form demands $1\\leqslant A<10$ — exactly one non-zero digit before the point. Rewrite it as $1.2\\times10^4$. Matching the visual pattern \"digits $\\times$ power of ten\" is not enough; the size of $A$ is part of the definition.\n\n**2. Write $0.00081$ in standard form. Positive or negative power?**\n\n> Negative: $8.1\\times10^{-4}$. Numbers **below** $1$ take a negative index; numbers above $10$ take a positive one. Counting the places you move feels like it should always count upwards, but the direction of the move carries the sign.\n\n**3. Is $3.2\\times10^{-5}$ a negative number?**\n\n> No, it is $0.000032$ — small and positive. The negative index makes the number **tiny**, not negative. A number in standard form is negative only when $A$ itself is negative.\n\nIf any of the three caught you out, re-read the condition on $A$ and the sign rule before the exercises."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "13_Exponential_Growth_and_Decay.json",
+   "diagnostico_propio": "La intuición inicial del penique que se duplica es excelente, pero el modelo $a\\times b^{n}$ aparece con dos fórmulas destacadas y ninguna glosa de símbolos, y la tabla de multiplicadores entra sin una frase que la presente. Lo más urgente son tres frases cortadas por la mitad por líneas en blanco (bloques TH-NUM-13-2, TH-NUM-13-5 y TH-NUM-13-9), que el visor convierte en párrafos sueltos sin sentido.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-13-1",
+     "body": "The penny that doubles is the whole idea in miniature: a starting amount, a factor applied over and over, and a count of how many times it has been applied. Those three things are all the model needs.\n\nIf a quantity starts at $a$ and is multiplied by the same number $b$ in every time period, then after $n$ periods\n$$\\text{value}=a\\times b^{\\,n}.$$\n\nwhere $a$ is the starting value, measured in whatever unit the quantity itself uses (pounds, grams, bacteria, people); $b$ is the multiplier, a pure number with no units; and $n$ is the number of complete periods that have passed, also a pure number. The answer comes out in the same unit as $a$, because multiplying by $b^{\\,n}$ cannot change what is being counted.\n\n$b$ is the **multiplier** (growth or decay factor). For a percentage change of $r\\%$:\n$$b=1+\\frac{r}{100}\\ \\text{(growth, }b>1\\text{)},\\qquad b=1-\\frac{r}{100}\\ \\text{(decay, }0<b<1\\text{)}.$$\n\nwhere $r$ is the percentage change in one period, written as a plain number: $8$ for $8\\%$, not $0.08$. A growth multiplier is therefore always a little MORE than $1$ and a decay multiplier always a little LESS than $1$ — and never negative, since a quantity cannot be multiplied into the other side of zero.\n\nDoubling has $b=2$, tripling $b=3$, halving $b=0.5$.\n\nTurning a stated percentage into its multiplier is the step to make automatic, so it is worth reading this table in both directions:\n\n| Change per period | Multiplier $b$ | Type |\n|---|---|---|\n| $+8\\%$ | $1.08$ | growth |\n| $+2.5\\%$ | $1.025$ | growth |\n| $-15\\%$ | $0.85$ | decay |\n| $-0.5\\%$ | $0.995$ | decay |\n| doubles | $2$ | growth |\n| halves | $0.5$ | decay |"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-13-2",
+     "body": "If the multiplier table felt familiar, that is because you have met this model before under another name.\n\n$a\\times b^n$ is exactly the compound-interest formula from the previous lesson, $P\\times(1+r/100)^n$, with $a$ in place of $P$ and $b$ in place of $1+r/100$ — interest is just ONE context of exponential growth, alongside population, bacteria and depreciation. $n$ counts **periods**, not necessarily years: if a quantity changes every $20$ minutes, one period is $20$ minutes, not one year or one minute."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-13-3",
+     "body": "That last point — that $n$ counts periods and not years — deserves a rule of its own, because it is the single most expensive slip in the topic.\n\nAlways identify the length of one *period* first, and convert the TOTAL time given in the question into a number of periods by dividing.\n\nWorking in minutes when the multiplier applies per $20$ minutes is the most common cause of a huge, wrong answer.\n\nAnd before counting periods, be clear about where the counting starts. The starting value $a$ is the value when $n=0$: the point where the graph would meet the vertical axis."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-13-4",
+     "body": "Everything so far has grown. Nothing in the model requires it to: a multiplier smaller than $1$ makes the same formula run the other way, and the commonest real example has its own name.\n\n**Depreciation** is the fall in the value of an object (such as a car or machine) over time. If the value falls by $r\\%$ per period, the multiplier is $1-r/100$. The value is multiplied by a number smaller than $1$ each period, so it gets smaller every period but never becomes exactly zero."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-13-5",
+     "body": "'Smaller every period but never exactly zero' is a strange thing to picture, so it is worth seeing it in money.\n\nA car bought for $\\$18\\,500$ that loses $15\\%$ of its value each year [[red:does NOT lose the same number of dollars each year]]: it loses $\\$2\\,775$ in year $1$ but only $\\$1\\,449$ in year $5$, because each $15\\%$ is taken of a smaller base. If a quantity lost the same *amount* each year it would follow a straight line (linear change) and would eventually reach exactly zero; a constant *percentage* loss never does."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-13-6",
+     "body": "In every example so far, $a$, $b$ and $n$ were known and the value was wanted. Questions also run the other way: two values are given and the missing piece is the rate or the number of periods. Each has its own route.\n\n**Finding the rate.** Divide the final value by the starting value to get $b^n$, then take the $n$th root (or recognise a familiar power). Convert $b$ into a percentage: growth rate $=(b-1)\\times100\\%$.\n\n**Finding the time.** At Extended level this is done by **trial and improvement**: compute the value for successive whole numbers of periods until the target is passed. Record each value so you can show the two values either side of the target."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-13-7",
+     "body": "Whether you are going forwards to a value or backwards to a rate, three slips account for most wrong answers — and all three are about the multiplier.\n\nMultiplying by $r$ instead of $1\\pm r/100$: a $3\\%$ increase is $\\times1.03$, not $\\times3$ or $\\times0.03$.\n\nUsing '$n\\times$ percentage' as if change were linear: a fall of $15\\%$ a year for $4$ years is NOT a fall of $60\\%$ — the actual overall fall is $1-0.85^4=47.8\\%$.\n\nRounding the multiplier or an intermediate value: rounding $1.03^{10}$ to $1.34$ before multiplying by $24\\,000$ gives $32\\,160$, not the correct $32\\,254$.\n\n[[red:The last one matters more here than anywhere else in the syllabus]]: a power magnifies whatever error is inside it, so a multiplier rounded in the third decimal place can move a ten-period answer by hundreds."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-13-8",
+     "body": "Since those slips are easy to make and hard to spot in a single long calculation, finish every exponential question with two quick tests.\n\nUse the direction of change as a sanity check: for growth the answer must be *bigger* than the start, and for decay *smaller* but still positive.\n\nAlso check by working one or two steps by hand: $24\\,000\\times1.03=24\\,720$ should be a plausible first step towards the final answer $32\\,254$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-13-9",
+     "body": "One last comparison makes the point of the whole lesson concrete. Two savers both start with $\\$500$: one adds a flat $\\$100$ a year, the other earns $20\\%$ a year. Over the first year they do exactly the same thing — and then they part company.\n\n| Year | 0 | 2 | 4 | 6 | 8 |\n|---|---|---|---|---|---|\n| Linear: add \\$100 a year | 500 | 700 | 900 | 1100 | 1300 |\n| Exponential: $\\times1.2$ a year | 500 | 720 | 1037 | 1493 | 2150 |\n\nBoth plans add $\\$100$ in the first year (from $500$ to $600$). After that, the exponential quantity adds $\\$120$, then $\\$144$, then $\\$173$, and so on, while the linear quantity keeps adding only $\\$100$ every year. The gap widens every year — this is why compound interest and population growth become dramatic over long periods, even when the starting rate looks modest."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-13-10",
+     "body": "The two columns of that table, drawn on axes, are the clearest summary of the difference: the flat $\\$100$ a year plots as a straight line, while the $20\\%$ a year bends upwards away from it.\n\nPlotting $\\text{value}=a\\times b^{\\,n}$ against $n$ always gives a **curve**, never a straight line.\n\n- It meets the vertical axis at the starting value $a$, the value when $n=0$.\n- For **growth** ($b>1$) the curve rises, and rises ever more steeply: equal steps along the $n$-axis give bigger and bigger jumps.\n- For **decay** ($0<b<1$) the curve falls steeply at first and then flattens out, getting closer and closer to the horizontal axis without ever touching it.\n\nTo draw one, make a table of values for whole-number $n$, plot the points and join them with a [[green:smooth curve]] — never with a ruler.\n\nTo read from one, go up from the $n$-axis to the curve and across to the value axis; to answer 'after how long?', go across from the value and down. Read to within half a small square."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "05_Algebraic_Fractions.json",
+   "diagnostico_propio": "El bloque de entrada empieza con notación pura y sin un solo número, así que el alumno formaliza antes de reconocer que esto ya lo hacía al simplificar doce dieciochoavos. El defecto dominante, sin embargo, es mecánico: cinco frases partidas por líneas en blanco (bloques 1, 5, 6, 8 y 9) que el visor presenta como párrafos independientes a medio empezar.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-05-0",
+     "body": "Twelve eighteenths is the same thing as two thirds. Everyone knows it, and almost nobody says why: twelve is six times two, eighteen is six times three, and dividing top and bottom by that shared six leaves the fraction pointing at the same amount. Nothing was removed from the fraction — one factor was divided out of both halves of it.\n\nAlgebraic fractions work exactly like that, with one complication: when the top and the bottom are expressions rather than plain numbers, the shared factor is usually hidden until you factorise. That is the entire lesson — find the shared factor, then divide it out.\n\nThink of $\\tfrac ab$ as $a\\div b$. Cancelling means dividing the numerator and the denominator by the same non-zero **factor**, which never changes the value.\n\nSince only factors (things multiplied) can be divided out, an expression like $x^2-2x$ must first be turned into a product, $x(x-2)$, before anything can be cancelled."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-05-1",
+     "body": "With the six divided out, twelve eighteenths had nothing left to cancel; that finished state is what 'simplest form' means, and the algebraic version needs one extra piece of bookkeeping that numerical fractions never did.\n\nAn algebraic fraction is in its **simplest form** when the numerator and denominator have no common factor other than $1$. To simplify: (1) factorise the numerator and the denominator completely; (2) cancel every factor that appears in both; (3) write what remains. The fraction $\\tfrac pq$ is not defined when $q=0$, so any value of $x$ that makes a denominator zero is excluded (e.g. $x\\neq3$ in $\\tfrac{x}{x-3}$).\n\nKeep those excluded values in sight even after cancelling, because the cancelled form can look perfectly harmless at a value that was forbidden in the original. The restriction comes from the fraction you were GIVEN, not from the one you ended up with."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-05-2",
+     "body": "'Cancel every factor that appears in both' hides a trap, because the word FACTOR is doing all the work in that sentence and it is easy to read straight past it.\n\n[[red:The most common mistake in the whole topic is 'cancelling' terms that are added or subtracted: $\\tfrac{x+3}{x}=3$ or $\\tfrac{x^2+3}{x^2+5}=\\tfrac35$.]] \n\nTest with a number: if $x=2$, $\\tfrac{x+3}{x}=\\tfrac52$ but $3\\neq\\tfrac52$. \n\nOnly factors — parts joined by multiplication, or a whole bracket — can be cancelled. [[green:Allowed: $\\tfrac{x(x-2)}{3x}=\\tfrac{x-2}{3}$]], $\\tfrac{5(x+1)}{(x+1)(x-4)}=\\tfrac5{x-4}$. \n\nNot allowed: $\\tfrac{x+2}{x}\\neq2$, $\\tfrac{2x+5}{2}\\neq x+5$.\n\nA one-line way to remember the difference: you may cancel what is MULTIPLYING the whole of the top and the whole of the bottom, and nothing else. If there is a plus or a minus sign between you and the thing you want to cancel, factorise first or leave it alone."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-05-3",
+     "body": "Testing with $x=2$ is what exposed the false cancellation above, and the same test works as a routine check on any simplification you are unsure of — including the correct ones.\n\nCheck a simplification by substituting a number that does not make any denominator zero, in the original and in the answer.\n\nFor $\\tfrac{x^2-2x}{x^2-5x+6}=\\tfrac{x}{x-3}$, take $x=4$: the original is $\\tfrac{16-8}{16-20+6}=\\tfrac82=4$, and $\\tfrac{x}{x-3}=\\tfrac41=4$. ✓\n\nThe logic is worth being clear about: a simplification claims the two expressions are equal for EVERY allowed value, so one disagreement proves it wrong, while agreement at one value is strong (not absolute) evidence that it is right."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-05-4",
+     "body": "So far a single fraction has been simplified. Combining two of them starts with the easy pair of operations: multiplying and dividing need no common denominator at all, which is why they come before addition.\n\nTo multiply, multiply numerators and denominators: $\\tfrac ab\\times\\tfrac cd=\\tfrac{ac}{bd}$. To divide, multiply by the **reciprocal** of the second fraction: $\\tfrac ab\\div\\tfrac cd=\\tfrac ab\\times\\tfrac dc$.\n\nThe efficient method is to **factorise everything first and cancel across before multiplying out**, leaving the answer in a short, often factorised, form rather than a large expanded one.\n\nCancelling across is the same factor-not-term rule as before, just applied between the two fractions: a factor on the top of one may be cancelled with the same factor on the bottom of the other."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-05-5",
+     "body": "Multiplying and dividing needed no common denominator at all. Addition is the harder half, and for the same reason as with ordinary numbers: halves and thirds cannot be added until both are written in the same kind of piece.\n\nLike ordinary fractions, algebraic fractions can only be added or subtracted when they share the **same denominator**.\n\nThe pipeline is: factorise each denominator $\\to$ find the common denominator (each factor once, to its highest power) $\\to$ rewrite each fraction over it $\\to$ combine the numerators (bracketing a subtracted numerator, since the minus sign changes every term of it) $\\to$ expand, collect like terms, and factorise to see if anything cancels.\n\nFactorising is what makes step two possible: an unfactorised denominator hides the factors it shares with the other one, and the price of missing them is a far larger denominator and a numerator that will not cancel at the end."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-05-6",
+     "body": "The second step of that pipeline — 'each factor once, to its highest power' — has a consequence worth stating on its own, because it saves a great deal of expanding.\n\nIf one denominator already contains the other once factorised, the larger one IS the common denominator: for $\\tfrac1{x^2-4}+\\tfrac1{x+2}$, $x^2-4=(x-2)(x+2)$ already contains $(x+2)$, so the common denominator is simply $x^2-4$, not the larger product $(x^2-4)(x+2)$.\n\nMultiplying the two denominators together is never WRONG; it just leaves a common factor behind that has to be cancelled out again at the end, after a much bigger expansion. Factorising first avoids the detour."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-05-7",
+     "body": "There is a second disguise worth knowing, and it is nastier than the first because the shared factor is there but with its signs reversed.\n\nWatch for denominators that are the negative of each other. Since $2-x=-(x-2)$: $\\tfrac1{x-2}+\\tfrac3{2-x}=\\tfrac1{x-2}-\\tfrac3{x-2}=\\tfrac{-2}{x-2}$.\n\nRewriting one denominator in the other's form avoids a much larger common denominator and often makes further cancellation possible."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-05-8",
+     "body": "All of the above assumed the fractions sat side by side. Occasionally they sit inside one another, and the clearing trick is the same common-denominator idea applied one level up.\n\nA **compound fraction** has a fraction (or a sum of fractions) inside its own numerator or denominator. Multiply the numerator and the denominator of the whole thing by a common denominator of every small fraction inside; this clears every inner fraction in a single step. For $\\tfrac{\\frac1x+\\frac1y}{\\frac1x-\\frac1y}$, multiplying top and bottom by $xy$ gives $\\tfrac{y+x}{y-x}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-05-9",
+     "body": "Simplifying, the multiply-and-divide pair, the common-denominator pipeline, compound fractions: knowing the methods is one thing, and recognising which of them a question is asking for is another. The wording is remarkably consistent from paper to paper.\n\nOn Papers 2 and 4, 'Simplify' usually needs factorising, and 'Write as a single fraction' needs a common denominator; the final answer is expected in simplest form, with either a factorised or an expanded denominator accepted, but the numerator should be expanded and collected.\n\n'Show that' requires every step to be shown explicitly. Method marks are given for a correct common denominator and for factorising, so show both even if a later arithmetic slip costs an accuracy mark.\n\nFluency here feeds directly into solving fractional equations (Lesson 2.8)."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "08_Fractional_Equations.json",
+   "diagnostico_propio": "La lección está bien pensada y su bloque de intuición es de los mejores del paquete, pero arranca con la ecuación misma en la primera frase, sin un caso concreto que la motive, y sus dos fórmulas destacadas (producto cruzado y fórmula cuadrática) no glosan sus símbolos. El método general mete además sus cuatro pasos en dos párrafos, y una frase queda cortada por una línea en blanco en el bloque de la fórmula cuadrática.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-08-0",
+     "body": "A question tells you that a cyclist's return journey took an hour less because she rode a little faster. Nothing about that sentence looks algebraic, yet writing it down produces fractions, because a journey time is a distance divided by a speed and the speed is the thing you do not know. Problems like this are where fractional equations come from, and they are the reason it is worth being able to make the fractions disappear.\n\nNobody enjoys $\\dfrac{3}{x}+\\dfrac{2}{x+1}=1$. But look what one move does to it: multiply everything by $x(x+1)$ and the fractions vanish, leaving a quadratic you already know how to solve.\n\nThat is the strategy in full. Fractions are awkward; equations without them are routine. Multiplying BOTH sides by the same non-zero quantity keeps the equation balanced, so you may multiply by the denominators and clear them away.\n\nThe catch is in the words *non-zero*. If you multiply by an expression that could be zero, you may invent a solution that was never valid — here, $x=0$ and $x=-1$ can never be answers, because they would have made the original fractions undefined. So every answer gets checked against the original denominators before you write it down. That check is not optional politeness; it is part of the method."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-08-1",
+     "body": "That compulsory check needs a name and a precise rule, because 'values that would have made the original fractions undefined' is a mouthful to repeat every time.\n\nAn algebraic fraction such as $\\tfrac3{x-2}$ is a number for every value of $x$ EXCEPT $x=2$, where the denominator is $0$ and the fraction is undefined.\n\nThe **restrictions** (excluded values) of an equation are the values of $x$ that make ANY denominator equal to $0$. A solution can never be an excluded value, however cleanly the algebra produces it."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-08-2",
+     "body": "Restrictions come from the denominators, and so does everything else in this lesson — which is why two pieces of machinery from the algebraic-fractions lesson are about to be used on almost every question.\n\nTwo skills from Lesson 2.5 are needed throughout. To combine fractions, use the common denominator: $\\tfrac2{x+1}+\\tfrac3{x-2}=\\tfrac{2(x-2)+3(x+1)}{(x+1)(x-2)}=\\tfrac{5x-1}{(x+1)(x-2)}$.\n\nTo simplify, factorise first: $\\tfrac{x^2-9}{x+3}=\\tfrac{(x-3)(x+3)}{x+3}=x-3$ for $x\\neq-3$.\n\nNotice that both skills end in the same place: a single fraction with a factorised denominator. That is the form in which an equation is easiest to clear."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-08-3",
+     "body": "The simplest shape of fractional equation is one fraction equal to another, and it has a shortcut so familiar that most students use it without knowing what it is short for.\n\nIf an equation has a single fraction on each side, multiply both sides by both denominators (this is what 'cross-multiplying' means): $$\\dfrac ab=\\dfrac cd\\;\\Longrightarrow\\;ad=bc.$$\n\nwhere $a$ and $c$ are the two numerators and $b$ and $d$ the two denominators — any of the four may be an expression containing $x$ rather than a single number. Nothing has units here: both sides are pure numbers, and the move is legitimate only when $b$ and $d$ are non-zero, which is precisely what the restrictions record.\n\nIt is not a new rule, either. Multiplying both sides by $b$ and then by $d$ gives the same line; 'cross-multiplying' is just the name for doing both steps at once."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-08-4",
+     "body": "Because the shortcut is so quick, it gets used where it does not apply. All three traps below come from the same misunderstanding: cross-multiplying is only valid when there is exactly ONE fraction on each side and nothing else.\n\n- Cross-multiplying with a sum on one side: $\\tfrac ax+\\tfrac b2=c$ is NOT $2a+bx=c$. The right side $c$ must also be multiplied by the same LCD.\n- Cancelling terms instead of factors: $\\tfrac{x+3}{x+5}\\neq\\tfrac35$.\n- Multiplying only the fractions and forgetting terms without a fraction, for example the '$=1$' in $\\tfrac2{x+2}+\\tfrac3{2x-1}=1$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-08-5",
+     "body": "When there are more than two fractions, or fractions mixed with ordinary terms, the shortcut is abandoned and the general method takes over: multiply the whole equation by the lowest common denominator. These four steps apply to every question in the exercise set.\n\n(1) Factorise denominators and write down the restrictions.\n\n(2) Find the common denominator (LCD) and multiply EVERY term, on both sides, by it; cancel each denominator BEFORE expanding.\n\n(3) Expand and collect terms. If an $x^2$ term appears, get everything to one side and solve the quadratic (factorise, or use the quadratic formula).\n\n(4) Reject any value that is a restriction, and check the rest in the original equation."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-08-6",
+     "body": "Step three said to get everything to one side and solve the quadratic. There is a tempting shortcut at that point which quietly throws away one of the two answers.\n\nDo not divide both sides of an equation by an expression containing $x$. For example, from $x(x-3)=2(x-3)$, [[red:dividing by $(x-3)$ gives $x=2$ and LOSES the solution $x=3$]].\n\nInstead, move everything to one side and factorise: [[green:$(x-3)(x-2)=0$]], which correctly keeps both solutions.\n\nThe reason is the same one that governs restrictions: dividing is only safe by something that cannot be zero, and an expression containing $x$ is zero for some value of $x$ — the very value you are looking for."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-08-7",
+     "body": "Factorising assumed the quadratic was factorisable. Often enough, after clearing fractions, it is not — and the formula takes over without anything else about the method changing.\n\nSometimes the quadratic reached after clearing fractions has no integer factors. Then use the quadratic formula (given in the exam's formula list): the solutions of $ax^2+bx+c=0$ are $$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}.$$ Give the answers to the accuracy asked (usually $2$ decimal places), and still check that neither is a restriction.\n\nIn that formula $a$, $b$ and $c$ are the coefficients of the quadratic once it is written in the order $ax^2+bx+c=0$, with every term on one side and zero on the other: $a$ is the number multiplying $x^2$, $b$ the number multiplying $x$ and $c$ the constant, each taken WITH its own sign. All three are pure numbers, and the $\\pm$ is what delivers the two solutions."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-08-8",
+     "body": "A rounded answer from the formula makes the final check slightly awkward, since a value correct to two decimal places will not satisfy the equation exactly.\n\nSubstitute the (unrounded, or carefully rounded) value back into the original equation, or at least confirm it is not an excluded value.\n\nFor $x\\approx9.62$ in $\\tfrac{x}{x+2}=\\tfrac3{x-6}$: $\\tfrac{9.62}{11.62}\\approx0.828$ and $\\tfrac3{3.62}\\approx0.829$ ✓ (small rounding difference expected)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-08-9",
+     "body": "The cyclist from the start of the lesson can now be finished off, and so can every question of her kind: in a context problem, the fractions are not handed to you — setting them up is the first half of the work.\n\nSpeed, time and work problems produce fractions naturally: time $=\\tfrac{\\text{distance}}{\\text{speed}}$, and if a job takes $x$ hours, then in one hour $\\tfrac1x$ of it is done.\n\nComparing two such times or rates, when a problem states their difference or sum, is exactly where fractional equations arise in realistic contexts.\n\nContext adds one more filter to the restrictions. A value that is algebraically valid can still be impossible — a negative speed, a negative length, a time of zero — so each solution is tested twice: once against the denominators, once against the story."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-08-10",
+     "body": "That completes the mathematics: clear, solve, reject, check. What remains is how the topic is asked and marked.\n\nThis topic is Extended only, so it appears on Paper 2 (non-calculator) and Paper 4 (calculator), often as a 'solve' or 'show that' question.\n\n'Show that the equation can be written as $x^2-\\ldots=0$' requires every line of the expansion to be shown.\n\nFollow instructions about accuracy (usually $2$ decimal places for formula answers), and in context problems, reject solutions that do not make sense (negative lengths, speeds or times)."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U03_Coordinate_Geometry.json",
+   "lesson_key": "04_Length_and_Midpoint_of_a_Line_Segment.json",
+   "diagnostico_propio": "Es la lección más sana del paquete: la intuición inicial deriva las dos fórmulas de ideas que el alumno ya tiene y el enlace con la circunferencia está bien traído. Lo que falta es glosa de símbolos justo detrás de las dos fórmulas destacadas y el caso inverso del punto medio (dar un extremo y el punto medio y pedir el otro extremo), que el propio resumen de la lección promete en sus key_points y que ningún bloque llega a tratar.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-COORD-04-1",
+     "body": "'Four across and three up' was the whole calculation; all that is needed now is a way of saying 'across' and 'up' for any two points instead of those particular ones. Each one is a subtraction of coordinates.\n\nTo go from $A(x_1,y_1)$ to $B(x_2,y_2)$, the horizontal move is $x_2-x_1$ and the vertical move is $y_2-y_1$. Pythagoras' theorem then gives the length of the segment joining them:\n$$AB=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.$$\n\nwhere $(x_1,y_1)$ and $(x_2,y_2)$ are the coordinates of the two end points, and $AB$ is the length of the segment between them, in whatever unit the axes are marked in — centimetres on the axes give a length in centimetres. Nothing here has a direction: $AB$ is a distance, and so it is never negative.\n\n[[green:The order of the two points does not matter.]] Swapping them changes the sign of both differences, and squaring destroys that sign — which is why $(x_2-x_1)^2$ and $(x_1-x_2)^2$ are the same number, and why the formula gives the same length whichever point you call $A$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-COORD-04-2",
+     "body": "In practice the formula is used as three separate steps rather than written out in one line, which keeps the arithmetic visible and the signs under control.\n\n1. Find the horizontal change $x_2-x_1$ and the vertical change $y_2-y_1$ (a quick sketch helps).\n2. Square both, and add them.\n3. Take the square root. Leave the answer as an exact surd if the question asks for one; otherwise round to $3$ significant figures."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-COORD-04-4",
+     "body": "The distance formula squared the differences between the coordinates. The midpoint does something gentler with the very same four numbers: it adds each pair and halves it, exactly as promised by the averaging idea at the start of the lesson.\n\nThe midpoint of the segment joining $A(x_1,y_1)$ and $B(x_2,y_2)$ is\n$$M=\\left(\\frac{x_1+x_2}{2},\\ \\frac{y_1+y_2}{2}\\right).$$\n\nwhere $(x_1,y_1)$ and $(x_2,y_2)$ are again the two end points and $M$ is the point half way between them, measured in the same units as the axes. The answer is a POINT, so it comes as a pair of coordinates — not a single number like a length.\n\nEach coordinate of $M$ is simply the average of the matching coordinates of $A$ and $B$: average the $x$-values for $M$'s $x$-coordinate, and separately average the $y$-values for $M$'s $y$-coordinate.\n\n[[red:There is no squaring and no square root anywhere in this formula.]] Mixing the two up is the commonest confusion in the lesson: squares and roots belong to the distance, plain averages belong to the midpoint."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-COORD-04-4",
+     "block": {
+      "id": "TH-COORD-04-4B",
+      "type": "worked_rule",
+      "title": "Working backwards: one end point and the midpoint",
+      "scope": "ADVANCED",
+      "body": "Exam questions often give the midpoint and ONE end point, and ask for the other. The formula does not need rearranging for this; it needs to be read as two equations, one for each coordinate, and then solved in the ordinary way.\n\nTake $A(1,2)$ with midpoint $M(4,5)$, and call the unknown end point $B(x,y)$. The $x$-coordinates give $\\tfrac{1+x}{2}=4$, so $1+x=8$ and $x=7$; the $y$-coordinates give $\\tfrac{2+y}{2}=5$, so $2+y=10$ and $y=8$. The missing point is $B(7,8)$.\n\nThe same thing can be done in one step by 'stepping on': the move from $A$ to $M$ is $3$ across and $3$ up, and the move from $M$ to $B$ must repeat it, giving $(4+3,\\ 5+3)=(7,8)$.\n\n[[red:What never works is averaging $A$ and $M$.]] That would give $(2.5,\\ 3.5)$ — the midpoint of the FIRST HALF of the segment, not its far end. Checking is quick: the midpoint of $A(1,2)$ and $B(7,8)$ is $\\left(\\tfrac{1+7}{2},\\tfrac{2+8}{2}\\right)=(4,5)$, which is the $M$ we were given."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-COORD-04-6",
+     "body": "Those checks are worth running in the exam itself, where the two formulas are examined less for their difficulty than for the care taken over surds, rounding and layout.\n\nLength and midpoint questions are Extended content, so they can appear on Paper 2 (non-calculator) or Paper 4 (calculator). Give exact answers as surds (e.g. $\\sqrt{61}$) when asked, and otherwise round to $3$ significant figures.\n\nDo not round any intermediate value — keep $\\sqrt{61}$ in full, or use the calculator's memory. On the non-calculator paper, expect numbers that give a whole-number length or a surd to simplify.\n\nIn a 'show that' problem, write out each squared difference explicitly and finish with the exact concluding statement, e.g. $AB^2+BC^2=AC^2$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-COORD-04-7",
+     "body": "One last thing, beyond what the exam asks for, for anyone who wants to see where this leads. Everything above treated the distance between two points as something to CALCULATE; the moment you instead FIX that distance and let one of the points roam, a new object appears.\n\nThe distance formula used in this lesson, applied in one specific way, gives the equation of a circle directly.\n\nA circle is the set of ALL points that are a fixed distance $r$ (the radius) from a fixed point $(a,b)$ (the centre). Writing that condition using the distance formula between a general point $(x,y)$ and the centre $(a,b)$:\n$$\\sqrt{(x-a)^2+(y-b)^2}=r.$$\nSquaring both sides removes the root and gives the standard equation of a circle:\n$$(x-a)^2+(y-b)^2=r^2.$$\n\nThis is exactly the same idea as this lesson's length formula — nothing new has been added, only a fixed distance $r$ has been set instead of calculated between two given points.\n\nIn both of those lines $(x,y)$ is any point on the circle, $(a,b)$ is the fixed centre and $r$ is the radius, all measured in the units of the axes. The squared form is the one worth memorising: both sides are then lengths squared, with no root to carry around.\n\n[[blue:A circle centred at the origin]] simplifies this to $x^2+y^2=r^2$, since $(a,b)=(0,0)$.\n\nThis equation becomes central to coordinate geometry at A-level, including finding where a line intersects a circle by solving the two equations simultaneously — exactly the simultaneous-equations skill from Unit 2, now applied to a curved graph."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-COORD-04-3",
+     "body": "Those three steps are mechanical; the slips are not, and all of them happen while the formula is being filled in rather than while it is being calculated.\n\nThree errors are common:\n\n- [[red:Forgetting the square root]]: $AB^2=100$ is not the length — it is [[orange:the length SQUARED]].\n- Squaring the SUM instead of summing the squares: $(6+8)^2\\ne6^2+8^2$.\n- Dropping a sign when the coordinates are negative, e.g. writing $x_2-x_1=2-3$ for the points $(-3,5)$ and $(2,-1)$ instead of the correct $2-(-3)$. Always bracket a negative coordinate before subtracting it."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "Posible errata de contenido NO corregida (lección «Units and Measurement», bloque TH-FND-05-9): las cadenas de atajos están escritas como «mm $\\xrightarrow{\\times 10}$ cm $\\xrightarrow{\\times 100}$ m $\\xrightarrow{\\times 1000}$ km (reverse: divide)». Leídas como instrucción de izquierda a derecha son falsas (de mm a cm se divide por 10, no se multiplica); solo son correctas leídas como «factor que separa las dos unidades». No he tocado la cadena: he añadido delante una frase que indica cómo leerla (cada flecha da el factor; la dirección decide si se multiplica o se divide).",
+  "Ambigüedad de redacción NO corregida (lección «Non-Right-Angled Triangles», bloque TH-TRIG-06-5): la frase «When the known angle $A$ is acute, this happens exactly when ... $b\\sin A<a<b$» usa «this» justo después de la frase del caso de UNA sola solución, pero la desigualdad es la condición del caso de DOS triángulos (lo confirma la propia continuación de la frase). No he cambiado ni una palabra: he insertado delante un párrafo que fija el referente correcto.",
+  "Anomalía de orden en «Standard Form»: el bloque TH-NUM-06-4 (multiplicar y dividir, scope ADVANCED) aparece en el paquete en ÚLTIMA posición, después del autochequeo TH-NUM-06-6 y del bloque de calculadora TH-NUM-06-7, mientras que TH-NUM-06-5 (sumar y restar) va antes. He escrito los enlaces respetando el orden en que vienen los bloques, no su numeración; si el visor los reordena por id, dos frases de enlace quedarían descolocadas.",
+  "Sintaxis de listas fuera del estándar del visor, NO modificada: varios bloques usan el carácter «•» con saltos de línea simples en lugar de líneas que empiecen por «- » (lección «Basic Algebra», bloques TH-FND-03-1, -2, -4, -7 y -11; lección «Units and Measurement», bloques TH-FND-05-2, -3 y -8). Se renderizan como texto con <br>, así que no rompen nada, pero no son listas para el visor. Lo dejo tal cual para no alterar el texto original; si queréis, es un pase global de normalización, no un parche pedagógico.",
+  "Bloques con tiene_figura: true cuyo texto no menciona la figura en ningún momento: TH-TRIG-06-1, TH-TRIG-06-5 y TH-TRIG-06-9 (trigonometría), TH-NUM-06-1 (standard form), TH-NUM-13-5 y TH-NUM-13-9 (exponenciales), TH-ALG-05-0 (fracciones algebraicas), TH-ALG-08-0 (ecuaciones fraccionarias) y TH-COORD-04-1 (longitud y punto medio). No he inventado referencias a ellas porque no veo las figuras; conviene revisarlo con la figura delante.",
+  "Incoherencia de etiqueta de curso, NO tocada: el course_label de todas las lecciones es «GCSE Mathematics», pero el texto habla de «IGCSE Mathematics» (TH-FND-05-0), de «Extended level» (TH-NUM-13-6, TH-ALG-08-10, TH-COORD-04-6) y de «Papers 2 and 4» (TH-ALG-05-9, TH-ALG-08-10), que son del Cambridge IGCSE. Es coherente entre sí, pero no con la etiqueta.",
+  "Lección «Units and Measurement», bloque TH-FND-05-1: la columna «Relative size» de la tabla mezcla referencias ($1\\,\\text{km}=1000\\,\\text{m}$, $1\\,\\text{m}=100\\,\\text{cm}$, $1\\,\\text{cm}=10\\,\\text{mm}$), así que no puede leerse como una columna homogénea «respecto al metro». No es un error, pero obliga al alumno a cambiar de referencia en cada fila; no la he modificado.",
+  "Lección «Exponential Growth and Decay», bloque TH-NUM-13-9: la tabla solo da los años pares (0, 2, 4, 6, 8) mientras el texto comenta los incrementos año a año ($120$, $144$, $173$), que no se pueden leer en ella. Los números del texto son correctos (los he verificado); solo aviso de que la tabla no los respalda directamente.",
+  "Bloques que no he tocado en absoluto por estar ya bien resueltos: TH-TRIG-06-0 (el campo del granjero) y TH-TRIG-06-2, TH-NUM-13-0 (el penique que se duplica), y TH-COORD-04-0 y TH-COORD-04-5. A TH-NUM-06-6 (el autochequeo de standard form, el mejor bloque del paquete) solo le he puesto una frase de entrada delante, porque arrancaba directamente con una pregunta numerada.",
+  "Dos bloques nuevos añaden material que el paquete ya prometía pero no desarrollaba: TH-COORD-04-4B resuelve el caso inverso del punto medio, que el summary de esa lección anuncia en key_points sin que ningún bloque lo trate, y TH-TRIG-06-3B termina el cálculo del campo de 80 m y 120 m que la lección deja a medias (y señala que la regla del coseno con un ángulo recto ES Pitágoras). Todos los números añadidos están comprobados a mano."
+ ]
+}

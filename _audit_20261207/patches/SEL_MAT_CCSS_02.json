@@ -1,0 +1,377 @@
+{
+ "paquete": "SEL_MAT_CCSS_02",
+ "patches": [
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_integrales.json",
+   "lesson_key": "02_Integrales_inmediatas_y_propiedades.json",
+   "diagnostico_propio": "La lección es prácticamente una tabla y una propiedad: entre la idea de leer las derivadas al revés y la tabla no hay ningún escalón, la tabla entra sin una frase que la presente ni glosa de qué es cada letra, y la linealidad suelta su fórmula sin decir qué es $k$. Además no hay ni un cálculo hecho paso a paso ni un solo aviso, así que el alumno de CCSS ve las reglas pero no las ve nunca funcionar.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-02-0",
+     "body": "Derivar ya es casi un acto reflejo: se mira la función, se aplica la regla que toca y sale la derivada. Integrar es recorrer ese mismo camino en sentido contrario, y la pregunta cambia de forma: lo que te dan es la derivada, y lo que tienes que decir es de qué función venía.\n\nSirve la imagen de un diccionario de dos columnas. Hasta ahora se consultaba de izquierda a derecha, de la función a su derivada; a partir de ahora se consulta de derecha a izquierda, de la derivada a la función de la que salió. El diccionario es exactamente el mismo y no hay que aprenderse otro: lo único que cambia es el sentido de la consulta.\n\nCada fila de la tabla siguiente se obtiene leyendo una derivada conocida en sentido inverso: si se sabe que $F'=f$, entonces $\\int f\\,dx=F+C$.\n\nNo hace falta memorizar la tabla como algo nuevo, sino reconocerla como un reflejo de la tabla de derivadas ya aprendida."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-02-0",
+     "block": {
+      "id": "TH-02-0B",
+      "type": "connection",
+      "title": "Por qué hace falta una tabla nueva (y qué fila se resiste)",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-INT02"
+      ],
+      "objective_ids": [
+       "LO-02-1",
+       "LO-02-3"
+      ],
+      "body": "Si la tabla de derivadas se lee al revés, parece que no haría falta nada más. Pero esa lectura de vuelta tiene tres peculiaridades que conviene ver antes de la tabla, porque son las que explican todo lo que viene después.\n\nLa primera: la respuesta no es única. Al derivar, cada función tiene una sola derivada; al volver, muchas funciones distintas dejan la misma huella, porque sumarle un número fijo a una función no cambia su derivada. De ahí que toda primitiva arrastre ese $+C$ al final, y que no se hable de *la* primitiva sino de *una* primitiva.\n\nLa segunda: hay una fila que se resiste. La regla de las potencias hace subir el exponente una unidad y dividir entre ese nuevo exponente, pero si el exponente de partida es $-1$ el nuevo exponente vale cero y habría que dividir entre cero. Esa fila necesita una fórmula propia, y es la del logaritmo.\n\nY la tercera: en la tabla solo hay funciones sueltas, mientras que los ejercicios traen sumas de varios términos con números delante. Por eso, detrás de la tabla, hace falta una propiedad que diga cómo trocear una suma en filas de la tabla: es la linealidad.\n\nCon esos tres avisos en la cabeza, la tabla ya se puede leer como lo que es: la tabla de derivadas consultada al revés."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-02-1",
+     "body": "Fíjate primero en cómo está montada la tabla: en la columna de la izquierda está la función que se integra y en la de la derecha la primitiva de la que salió. Merece la pena recorrerla una vez de derecha a izquierda, derivando mentalmente cada primitiva para comprobar que se recupera la función de su izquierda.\n\n| Función | Primitiva |\n|---|---|\n| $k$ (constante) | $kx+C$ |\n| $x^n$ ($n\\ne-1$) | $\\dfrac{x^{n+1}}{n+1}+C$ |\n| $\\dfrac1x$ | $\\ln\\lvert x\\rvert +C$ |\n| $e^x$ | $e^x+C$ |\n| $a^x$ | $\\dfrac{a^x}{\\ln a}+C$ |\n\nEn esa tabla, $k$ es cualquier número fijo, $n$ cualquier exponente distinto de $-1$, $a$ una base positiva y distinta de $1$, $x$ la variable respecto de la que se integra y $C$ la constante de integración. Las barras de $\\ln\\lvert x\\rvert$ son un valor absoluto, no un paréntesis: están ahí porque el logaritmo solo acepta argumentos positivos, y así la fila sirve también cuando $x<0$.\n\n**Reescribir como potencia.** Muchas integrales con raíces o fracciones se resuelven reescribiendo la expresión como potencia de $x$ y usando la fila de $x^n$: $\\sqrt x=x^{1/2}$, $\\dfrac1{x^2}=x^{-2}$, $\\dfrac1{\\sqrt x}=x^{-1/2}$. Ejemplos: $\\displaystyle\\int\\sqrt x\\,dx=\\frac23x^{3/2}+C$; $\\displaystyle\\int\\frac{dx}{x^2}=-\\frac1x+C$; $\\displaystyle\\int\\frac{dx}{\\sqrt x}=2\\sqrt x+C$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-02-2",
+     "body": "La tabla resuelve funciones sueltas, pero en los ejercicios casi nunca aparece una función sola: aparecen sumas de varios términos, con números multiplicando. La propiedad que permite trocearlas se llama linealidad, y dice dos cosas muy concretas: una constante que multiplica se puede sacar fuera de la integral, y una suma se puede integrar término a término.\n\nPara cualquier constante $k$ y funciones $f,g$:\n\n$$\\int k\\,f(x)\\,dx = k\\int f(x)\\,dx \\qquad \\int\\big[f(x)+g(x)\\big]\\,dx = \\int f(x)\\,dx + \\int g(x)\\,dx$$\n\ndonde $k$ es un número fijo (nunca una expresión que lleve $x$), $f$ y $g$ son las dos funciones que se suman y $dx$ indica que se integra respecto de $x$. La primera igualdad saca la constante fuera de la integral; la segunda parte la suma en dos integrales independientes, cada una de ellas una fila de la tabla.\n\nEsto permite descomponer cualquier suma de términos en integrales inmediatas por separado, sumando los resultados (y añadiendo una única constante $C$ final, no una por cada término).\n\nDos avisos de lectura. La linealidad solo rompe sumas, restas y constantes multiplicativas: un producto de dos funciones, un cociente cualquiera o una raíz de una suma no se trocean así. Y la constante tiene que ser un número: en $\\int 3x^2\\,dx$ se puede sacar el $3$, pero en $\\int x\\cdot x^2\\,dx$ no se puede sacar la $x$ fuera, porque depende de la variable."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-02-2",
+     "block": {
+      "id": "TH-02-2C",
+      "type": "caveat",
+      "title": "Los tres tropiezos de este bloque",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-INT02"
+      ],
+      "objective_ids": [
+       "LO-02-3"
+      ],
+      "body": "Casi todos los fallos de este bloque son uno de estos tres, y los tres se pueden evitar antes de escribir nada.\n\n**El exponente $-1$.** La regla de la potencia no admite $n=-1$, porque dejaría un cero en el denominador. En cuanto aparece $\\dfrac1x$ hay que cambiar de fila y escribir $\\ln\\lvert x\\rvert$, con el valor absoluto puesto.\n\n**Una sola constante.** Al partir una suma en tres integrales salen tres constantes, pero la suma de tres números fijos es otro número fijo: se escribe un único $+C$ al final de todo el cálculo, no uno por término.\n\n**La linealidad no es una regla del producto.** No hay ninguna fila de la tabla para el producto o el cociente de dos funciones cualesquiera, y la integral de un producto no es el producto de las integrales. Un cociente como $\\dfrac{x+1}{x}$ hay que reescribirlo antes como $1+\\dfrac1x$; solo entonces la suma se trocea.\n\nY un detalle de la última fila: en $\\int a^x\\,dx$ la base cumple $a>0$ y $a\\neq1$, y el $\\ln a$ del denominador desaparece solo cuando la base es $e$, porque $\\ln e=1$."
+     }
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-02-2",
+     "block": {
+      "id": "TH-02-2B",
+      "type": "worked_rule",
+      "title": "La integral de una suma, paso a paso",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-INT02"
+      ],
+      "objective_ids": [
+       "LO-02-2"
+      ],
+      "body": "Conviene ver la linealidad funcionando una vez con todos los pasos a la vista, sin saltarse ninguno. Se trata de calcular $\\displaystyle\\int\\left(3x^2+\\frac5x-2e^x\\right)dx$.\n\n**Paso 1. Partir la suma.** Cada término se va a su propia integral: $\\displaystyle\\int 3x^2\\,dx+\\int\\frac5x\\,dx-\\int 2e^x\\,dx$.\n\n**Paso 2. Sacar los números fuera.** Lo que multiplica sale de la integral y deja dentro una función limpia de la tabla: $\\displaystyle 3\\int x^2\\,dx+5\\int\\frac1x\\,dx-2\\int e^x\\,dx$.\n\n**Paso 3. Usar la fila que toca en cada caso.** La potencia $x^2$ da $\\dfrac{x^3}{3}$, porque el exponente sube a $3$ y se divide entre $3$; $\\dfrac1x$ es la fila especial y da $\\ln\\lvert x\\rvert$; y $e^x$ se queda como estaba. Queda $3\\cdot\\dfrac{x^3}{3}+5\\ln\\lvert x\\rvert-2e^x$.\n\n**Paso 4. Simplificar y poner una sola constante.** El resultado es $x^3+5\\ln\\lvert x\\rvert-2e^x+C$.\n\n**Paso 5. Comprobar derivando.** Esta es la gran ventaja de integrar: la respuesta se puede verificar sin ayuda de nadie. Al derivar $x^3+5\\ln\\lvert x\\rvert-2e^x+C$ sale $3x^2+\\dfrac5x-2e^x$, que es exactamente el integrando de partida.\n\nCon raíces y fracciones el único paso extra es reescribirlas como potencias antes de empezar, igual que hacía la tabla. Por ejemplo, $\\displaystyle\\int\\left(\\sqrt x-\\frac4{x^2}\\right)dx=\\int\\left(x^{1/2}-4x^{-2}\\right)dx=\\frac23x^{3/2}+\\frac4x+C$, y derivando el resultado se recupera otra vez el integrando."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-AUTOTEST",
+     "body": "Antes de pasar a los ejercicios conviene responder estas tres preguntas en voz alta, tapando la respuesta: son los tres tropiezos del bloque anterior (la fila del exponente $-1$, la constante única y la fila de las exponenciales), vistos ahora como preguntas.\n\n**1. ¿Vale $\\int x^{n}dx=\\dfrac{x^{n+1}}{n+1}+C$ para todo $n$?**\n\n> Para todo **salvo $n=-1$**: ahí el denominador se anula. Ese caso tiene su propia fórmula, $\\int\\frac{1}{x}dx=\\ln|x|+C$, con valor absoluto.\n\n**2. En una suma, ¿cuántas constantes escribes?**\n\n> **Una**, al final: la suma de constantes es otra constante.\n\n**3. ¿Y $\\int a^{x}dx$?**\n\n> $\\dfrac{a^{x}}{\\ln a}+C$. El denominador solo desaparece si $a=e$. Es el mismo $\\ln a$ que aparecía al derivar exponenciales, ahora dividiendo."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_integrales.json",
+   "lesson_key": "07_El_teorema_fundamental_del_cálculo_y_la_regla_de_Barrow.json",
+   "diagnostico_propio": "La intuición de que derivar e integrar son operaciones inversas está bien planteada, pero entrega al alumno directamente al enunciado formal: nadie ha construido antes la idea de \"cantidad acumulada\", así que $F(x)=\\int_a^x f$ aparece como una definición caída del cielo. Las dos fórmulas destacadas llegan además sin decir qué es cada símbolo, y la lección no tiene ni un solo aviso sobre las condiciones de Barrow, de modo que el autotest cae en el vacío.",
+   "ops": [
+    {
+     "op": "insert_block",
+     "after": "TH-09-0",
+     "block": {
+      "id": "TH-09-0B",
+      "type": "intuition",
+      "title": "La cantidad que se acumula, con un caso concreto",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-INT09"
+      ],
+      "objective_ids": [
+       "LO-09-3"
+      ],
+      "body": "Antes de escribir nada, un caso sin una sola fórmula. Una tienda apunta cada día lo que ingresa, y alguien lleva aparte el total acumulado desde el 1 de enero. El día en que la tienda ingresa 300 euros, el acumulado sube 300 euros; el día que la tienda cierra, el acumulado no se mueve.\n\nHay por tanto dos cantidades distintas sobre la mesa. Una es el ingreso diario, que es el dato de cada día. La otra es el acumulado hasta la fecha, que es una cantidad nueva, construida a base de ir sumando la primera.\n\nY entre las dos hay una relación que el ejemplo deja a la vista: lo que crece el acumulado en un día es exactamente el ingreso de ese día. Dicho con el vocabulario del curso, la velocidad a la que crece el acumulado es la función de partida, es decir, la derivada del acumulado es el ingreso diario. La figura del bloque anterior dibuja esa misma idea: la zona sombreada crece a medida que $x$ avanza hacia la derecha.\n\nEso es, en el fondo, todo el teorema fundamental, y la tensión que resuelve es muy práctica. Hasta ahora el área bajo una curva se calculaba con sumas de rectángulos cada vez más finos, un trabajo inviable a mano. Si el área acumulada resulta ser una función cuya derivada es la propia curva, entonces el área se puede calcular al revés: buscando una primitiva, que es algo que ya sabemos hacer.\n\nFalta solo ponerle nombre y notación a esa cantidad acumulada, y es lo que hace el bloque siguiente."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-09-1",
+     "body": "Pongámosle nombre a la cantidad acumulada del ejemplo. Si la curva es $f$ y se empieza a acumular en el punto $a$, lo acumulado depende de dónde se pare: es una función del punto de parada, y a esa función se la llama $F$. El teorema fundamental dice justo qué derivada tiene esa $F$.\n\nSi $f$ es continua en $[a,b]$ y se define $\\displaystyle F(x)=\\int_a^x f(t)\\,dt$ para $x\\in[a,b]$, entonces $F$ es derivable y\n\n$$F'(x) = f(x)$$\n\ndonde $f$ es la función que se integra (la curva; el ingreso diario del ejemplo), $t$ es la variable con la que se recorre el intervalo mientras se acumula, $F(x)$ es lo acumulado desde $a$ hasta el punto $x$, y $F'(x)$ es la velocidad a la que crece ese acumulado. Las unidades encajan solas: si $f$ se midiera en euros por día y el intervalo en días, $F$ saldría en euros y $F'$ otra vez en euros por día.\n\nEs decir, $F$ es una primitiva de $f$.\n\nIntuitivamente: al pasar de $x$ a $x+h$, el área crece una franja de anchura $h$ y altura aproximada $f(x)$, es decir $F(x+h)-F(x)\\approx f(x)\\,h$, luego $\\dfrac{F(x+h)-F(x)}{h}\\to f(x)$ cuando $h\\to0$.\n\nSi el límite superior es, en vez de $x$, una función $g(x)$, se aplica además la regla de la cadena:\n\n$$\\frac{d}{dx}\\int_a^{g(x)}f(t)\\,dt = f(g(x))\\cdot g'(x)$$\n\ndonde $g(x)$ es la función que ocupa el lugar del límite superior y $g'(x)$ su derivada. El teorema sigue devolviendo $f$ evaluada en el límite superior, y el factor $g'(x)$ corrige que ese límite avance más deprisa (o más despacio) que $x$. Si fuera $g(x)=x$, entonces $g'(x)=1$ y se recupera el caso anterior."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-09-2",
+     "body": "Hasta aquí, el teorema dice que la función que acumula tiene por derivada la curva. Ahora conviene darle la vuelta, porque lo que pide un examen casi nunca es derivar un acumulado, sino calcular una integral definida concreta. Si acumular y derivar son caminos opuestos, basta con tener una primitiva para medir lo acumulado entre dos puntos.\n\nComo consecuencia directa del teorema fundamental, si $F$ es **cualquier** primitiva de $f$ (continua en $[a,b]$), entonces\n\n$$\\int_a^b f(x)\\,dx = F(b)-F(a) = \\Big[F(x)\\Big]_a^b$$\n\ndonde $f$ es la función que se integra, $a$ y $b$ son los extremos del intervalo (el de abajo y el de arriba del signo de integral), $F$ es una primitiva cualquiera de $f$, y el corchete $\\Big[F(x)\\Big]_a^b$ es solo una forma abreviada de escribir la resta $F(b)-F(a)$. El resultado es un número, no una función: si $f$ fueran euros por día y el intervalo días, la integral saldría en euros.\n\nEsta es, en la práctica, la forma habitual de calcular una integral definida: se busca una primitiva (con la técnica que haga falta: inmediata, cambio de variable, partes...) y se evalúa en los dos extremos, sin necesidad de usar sumas de Riemann.\n\nPor ejemplo: $\\displaystyle\\int_1^2\\left(x+\\frac1x\\right)dx=\\left[\\frac{x^2}2+\\ln x\\right]_1^2=(2+\\ln2)-\\left(\\frac12+0\\right)=\\frac32+\\ln2$.\n\nCuando hay varios términos, conviene **encerrar cada evaluación entre paréntesis** antes de restar, para no perder ni confundir signos."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-09-2",
+     "block": {
+      "id": "TH-09-2B",
+      "type": "caveat",
+      "title": "Las condiciones de Barrow que no se pueden saltar",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-INT09"
+      ],
+      "objective_ids": [
+       "LO-09-2"
+      ],
+      "body": "La regla de Barrow es tan cómoda que se aplica en automático, y ahí están sus dos trampas: una está en la hipótesis y la otra en la resta.\n\n**La función tiene que ser continua en todo el intervalo.** El teorema pide $f$ continua en $[a,b]$, y no es un adorno. Si se aplicara la fórmula a $\\displaystyle\\int_{-1}^{1}\\frac{dx}{x^2}$ sin mirar, saldría $\\left[-\\frac1x\\right]_{-1}^{1}=(-1)-(1)=-2$: un número negativo para una función que es positiva en todo el intervalo. El resultado es absurdo, y el motivo es que la función no está definida en $x=0$, que cae dentro del intervalo, así que Barrow no se podía aplicar ahí.\n\n**El resultado es un número, y puede salir negativo.** Al aplicar Barrow no se escribe ninguna constante, porque se habría restado consigo misma. Y si la curva va por debajo del eje en parte del intervalo, la integral definida sale negativa o incluso nula, porque acumula con signo; medir el área encerrada, que es siempre positiva, exige un cuidado adicional que se trata más adelante.\n\n**La primitiva, en cambio, puede ser cualquiera.** Como todas las primitivas de $f$ se diferencian en una constante, al restar $F(b)-F(a)$ esa constante desaparece. Elegir la más sencilla, con $C=0$, no es un atajo discutible: es la elección que deja menos cuentas."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-AUTOTEST",
+     "body": "Antes de practicar con Barrow, tres preguntas rápidas sobre lo que acabas de leer: la constante de la primitiva, el límite superior cuando no es $x$ a secas, y el orden de la resta. Conviene responderlas tapando la respuesta.\n\n**1. ¿Qué constante eliges al aplicar Barrow?**\n\n> **Cualquiera**, y lo cómodo es $C=0$: en $F(b)-F(a)$ la constante se resta consigo misma. Preocuparse por elegir «la correcta» es preocuparse por nada.\n\n**2. $G(x)=\\int_0^{x^{2}}f(t)\\,dt$. ¿Cuánto vale $G'(x)$?**\n\n> $f(x^{2})\\cdot 2x$. El teorema fundamental da $f$ del límite superior, pero como ese límite es **función de $x$**, hay que multiplicar por su derivada. Responder $f(x^{2})$ a secas es el error más preguntado.\n\n**3. Orden de evaluación.**\n\n> $F(b)-F(a)$: **arriba menos abajo**. Invertirlo cambia el signo."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_limites.json",
+   "lesson_key": "04_Límites_infinitos_y_límites_en_el_infinito.json",
+   "diagnostico_propio": "El arranque es un cálculo numérico con notación desde la primera línea, y de ahí salta directamente a la regla de los signos sin la idea intermedia de \"dividir entre algo cada vez más pequeño\": el alumno no tiene dónde apoyarse. Falta además en la teoría la condición de que el numerador no se anule (está solo en el autotest), y el bloque de los signos tiene dos frases cortadas por la mitad por una línea en blanco, que el visor convierte en párrafos sueltos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML04-0",
+     "body": "Una empresa tiene un gasto fijo de mil euros al mes y lo reparte entre las unidades que fabrica. Si fabrica cien unidades, el gasto fijo por unidad es de diez euros; si fabrica diez, de cien euros; si fabrica una sola, los mil euros caen enteros sobre ella.\n\nNadie le pone un techo a esa cuenta: cuanto menos se fabrica, más se dispara el gasto por unidad, y siempre se puede fabricar un poco menos para que suba todavía más. Esa es la situación nueva de esta lección, y no hace falta nada más para producirla que dividir entre algo cada vez más pequeño.\n\nCon una función delante se ve igual de claro.\n\nEstudia $f(x)=\\dfrac{1}{(x-2)^2}$ cerca de $x=2$. Con $x=2{,}1$: $f(x)=100$. Con $x=2{,}01$: $f(x)=10\\,000$. Con $x=2{,}001$: $f(x)=1\\,000\\,000$.\n\nLos valores no se acercan a ningún número: **crecen sin ninguna cota**. A esta situación se la describe con la notación\n\n$$\\lim_{x\\to2} \\dfrac{1}{(x-2)^2} = +\\infty.$$\n\nGráficamente, esto se traduce en que la curva se pega cada vez más a la recta vertical $x=2$, que recibe el nombre de **asíntota vertical**."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-ML04-0",
+     "block": {
+      "id": "TH-ML04-0B",
+      "type": "connection",
+      "title": "No todo denominador que se anula da una asíntota",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-ML05"
+      ],
+      "objective_ids": [
+       "LO-ML04-1",
+       "LO-ML04-2"
+      ],
+      "body": "El gasto por unidad y la función que acabas de estudiar se disparan por el mismo motivo: un denominador que se va haciendo pequeño mientras el numerador no. Conviene fijar ya esa condición doble, porque es la que distingue una asíntota vertical de verdad de un simple hueco en la gráfica.\n\nSi al sustituir el punto el denominador se anula y el numerador no, el cociente crece sin cota y hay asíntota vertical. Es el caso de $\\dfrac{1}{(x-2)^2}$ en $x=2$: arriba queda $1$ y abajo un número minúsculo, y dividir entre algo minúsculo da algo enorme.\n\nSi se anulan los dos a la vez, no se puede concluir nada sin trabajar un poco más. En $\\dfrac{x^2-4}{x-2}$, al sustituir $x=2$ salen $0$ arriba y $0$ abajo; pero simplificando, $\\dfrac{x^2-4}{x-2}=\\dfrac{(x-2)(x+2)}{x-2}=x+2$, y entonces $\\lim_{x\\to2}\\dfrac{x^2-4}{x-2}=4$. No hay asíntota: lo que hay es un punto suelto que le falta a la gráfica.\n\nY queda una tercera cuestión, que es la del bloque siguiente. Decir que el cociente se dispara no dice todavía hacia dónde: al acercarse por la izquierda o por la derecha, el denominador puede llegar a cero siendo negativo o siendo positivo, y el resultado se va a $-\\infty$ o a $+\\infty$ según el caso. Por eso los límites infinitos se estudian siempre lado a lado."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML04-2",
+     "body": "Falta entonces decidir el signo, y para eso basta la regla de los signos aplicada a cada lado del punto. Recuerda la condición del bloque anterior: el numerador no se anula ahí, así que su signo es fijo; el que cambia al cruzar el punto es el signo del denominador.\n\nPara una función racional con denominador que se anula en $a$ (y numerador que no), el signo del límite infinito se decide con la **regla de los signos**: signo del numerador en $a$ (que es un número $\\neq0$) por signo del denominador a cada lado de $a$.\n\nCon $f(x)=\\dfrac{1}{x-2}$ (numerador positivo): para $x$ ligeramente menor que $2$ (por ejemplo $1{,}9$), $x-2<0$ y pequeño, así que $f(x)$ es un número negativo muy grande en valor absoluto: $\\lim_{x\\to2^-} f(x) = -\\infty$.\n\nPara $x$ ligeramente mayor que $2$, $x-2>0$ y pequeño, así que $f(x)$ es positivo y enorme: $\\lim_{x\\to2^+} f(x) = +\\infty$.\n\nComo los dos laterales son infinitos de **signo distinto**, $\\lim_{x\\to2} f(x)$ no existe (ni siquiera como infinito), por la misma condición de coincidencia de la lección 2.\n\nCon numerador negativo el resultado se invierte: para $f(x)=\\dfrac{-3}{x-4}$, cuando $x\\to4^-$ el denominador es negativo y pequeño, así que $\\dfrac{-3}{(\\text{negativo pequeño})}=+\\infty$; cuando $x\\to4^+$ el denominador es positivo y pequeño, así que $\\dfrac{-3}{(\\text{positivo pequeño})}=-\\infty$.\n\nLa figura recoge un caso con esta misma estructura, $f(x)=\\dfrac{3x+1}{x-2}$: en $x=2$ el denominador se anula y el numerador vale $7$, de modo que la curva baja hacia $-\\infty$ por la izquierda de la recta $x=2$ y sube hacia $+\\infty$ por su derecha, igual que en el ejemplo de $\\dfrac{1}{x-2}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML04-4",
+     "body": "La regla de los signos resolvía el comportamiento cerca de un punto, donde el denominador se anulaba. Lejos del origen el problema es otro: allí no se anula nada, sino que crecen las dos partes del cociente a la vez, y lo único que hay que decidir es cuál de las dos crece más deprisa. Eso lo dice el grado de cada polinomio.\n\nPara $f(x)=\\dfrac{p(x)}{q(x)}$ con $x\\to\\pm\\infty$:\n\n- **grado$(p)$ < grado$(q)$**: el límite es $0$ (el denominador crece más deprisa).\n- **grado$(p)$ = grado$(q)$**: el límite es el cociente de los coeficientes líderes (finito, no nulo).\n- **grado$(p)$ > grado$(q)$**: el límite es $\\pm\\infty$ (el numerador crece más deprisa; el signo depende de los coeficientes líderes y de si $x\\to+\\infty$ o $x\\to-\\infty$).\n\nEn esa clasificación, $p$ es el polinomio del numerador y $q$ el del denominador; el grado de cada uno es su exponente más alto, y el coeficiente líder es el número que multiplica a ese término de mayor grado. Fíjate en que no se evalúa nada: los dos polinomios solo se comparan.\n\nEsta comparación es una forma de **comparación de infinitos**: no hace falta calcular nada más preciso que quién gana en velocidad de crecimiento."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-AUTOTEST",
+     "body": "Antes de pasar a los ejercicios, tres preguntas sobre lo que más se confunde aquí: operar con el infinito como si fuera un número, dar por hecha una asíntota vertical en cuanto se anula el denominador, y olvidar qué límite es el que da la asíntota horizontal.\n\n**1. ¿Cuánto vale $\\infty-\\infty$?**\n\n> **Nada**: es una indeterminación. $\\infty$ no es un número y no se cancela ni se resta. Igual con $\\frac{\\infty}{\\infty}$, que no es 1.\n\n**2. El denominador se anula en $x=4$. ¿Hay asíntota vertical?**\n\n> No necesariamente: hay que mirar el **numerador**. Si también se anula, puede simplificarse y dar un hueco en lugar de una asíntota. Solo hay asíntota si el límite se va a $\\pm\\infty$.\n\n**3. ¿Qué límite da la asíntota horizontal?**\n\n> $\\lim_{x\\to\\pm\\infty}f(x)$. Si da un número finito $L$, la asíntota es $y=L$, y en un modelo económico se lee como el **valor de saturación** a largo plazo."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_matrices.json",
+   "lesson_key": "03_El_producto_de_matrices_y_por_qué_no_conmuta.json",
+   "diagnostico_propio": "El ejemplo de los muebles es excelente y ya contiene toda la definición, pero el bloque siguiente entra en negrita y en símbolos sin recoger nada de él, y la fórmula de $c_{ij}$ no dice qué es cada índice. A partir de ahí el hilo se rompe tres veces: la no conmutatividad, el bloque de aplicaciones y el autotest empiezan sin traer nada del bloque anterior. Además hay una frase cortada por la mitad en el bloque de las reglas que fallan, y ese bloque es el más denso de la lección.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM03-1",
+     "body": "Lo anterior ya era el producto de matrices, con muebles en lugar de letras. Recorrer una fila de la primera tabla emparejándola con una columna de la segunda es exactamente la definición general: solo hay que cambiar los nombres concretos —modelos, recursos, precios— por índices, y las dos tablas por dos matrices cualesquiera. La figura de este bloque resume la parte de las dimensiones con la imagen de las fichas de dominó.\n\n**Sean $A$ de dimensión $m \\times n$ y $B$ de dimensión $n \\times p$ —es decir, el número de columnas de $A$ coincide con el número de filas de $B$. Se define el producto $A \\cdot B$ como la matriz $C$ de dimensión $m \\times p$ cuyos elementos son**\n\n$$c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \\cdots + a_{in}b_{nj} = \\sum_{k=1}^{n} a_{ik}\\,b_{kj}$$\n\ndonde $a_{ik}$ es el elemento que ocupa la fila $i$ y la columna $k$ de la primera matriz, $b_{kj}$ el de la fila $k$ y la columna $j$ de la segunda, y $c_{ij}$ el que se va a escribir en la fila $i$ y la columna $j$ del resultado. El índice $k$ es el que recorre a la vez la fila y la columna —el papel que tenían los recursos en el ejemplo de los muebles— y va de $1$ hasta $n$. Si los números de $A$ fueran horas y los de $B$ euros por hora, cada producto $a_{ik}b_{kj}$ saldría en euros, y la suma también: las unidades del índice que desaparece se cancelan.\n\nEn palabras: **el elemento $c_{ij}$ se obtiene recorriendo la fila $i$ de $A$ y la columna $j$ de $B$ a la vez, multiplicando los elementos que se van encontrando y sumando todos los productos.**\n\nTres consecuencias que hay que tener presentes antes de hacer una sola cuenta:\n\n- **La condición de compatibilidad.** Las dimensiones han de encajar como $(m \\times \\mathbf{n}) \\cdot (\\mathbf{n} \\times p)$. Si no coinciden las dos del centro, el producto **no está definido**.\n- **La dimensión del resultado** la dan las dos de los extremos: tantas filas como $A$ y tantas columnas como $B$.\n- **El número $n$ desaparece** del resultado. Es el índice por el que se ha encadenado, y es también el número de productos que hay que sumar en cada casilla.\n\nEl producto se escribe $A \\cdot B$ o simplemente $AB$, y **el orden forma parte de la notación**: $AB$ y $BA$ son expresiones distintas."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM03-2",
+     "body": "La definición dice qué tiene que salir en cada casilla, pero en la práctica el problema es otro: organizarse para no dejarse ninguna casilla ni emparejar una fila con la columna equivocada. Estos cuatro pasos son el guion de cualquier producto de matrices, y el tercero es la regla fila por columna puesta a trabajar. La figura señala, para una casilla concreta, de qué fila y de qué columna procede.\n\n1. **Comprobar la compatibilidad y anotar la dimensión del resultado.** Escribir $(2 \\times 3) \\cdot (3 \\times 2) = (2 \\times 2)$ al margen cuesta tres segundos y evita rehacerlo todo.\n2. **Dibujar la cuadrícula vacía del resultado**, con sus $m \\cdot p$ huecos. Así se sabe cuántas cuentas hay que hacer y no se olvida ninguna.\n3. **Llenar hueco a hueco.** Para el hueco $(i,j)$: tapar todo menos la fila $i$ de $A$ y la columna $j$ de $B$, recorrerlas a la vez y sumar los productos. Conviene ir por filas completas del resultado.\n4. **Controlar la longitud.** Cada casilla es una suma de exactamente $n$ productos. Si en alguna salen más o menos, hay un error de emparejamiento.\n\nUn apoyo útil al principio: colocar $B$ **arriba a la derecha** y $A$ **abajo a la izquierda**, de modo que cada hueco del resultado quede justo en el cruce de su fila y su columna.\n\nCon esa disposición no hay que acordarse de nada: la casilla indica qué fila y qué columna le corresponden."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM03-3",
+     "body": "Con el guion de los cuatro pasos ya se puede calcular cualquier producto que esté definido. Pero fíjate en lo que exige la condición de compatibilidad: que las dimensiones encajen en el orden en el que se escriben los dos factores. Cambiar ese orden no es un detalle de notación, y de ahí sale la propiedad que de verdad distingue a las matrices de los números.\n\nLa falta de conmutatividad es la propiedad más característica del producto de matrices y la causa habitual de la mitad de los errores del tema.\n\nA diferencia de la suma, donde $A+B=B+A$ siempre, con el producto de matrices hay que distinguir tres situaciones.\n\n**Caso 1: $AB$ existe y $BA$ no.** Si $A$ es $2\\times3$ y $B$ es $3\\times1$, el producto $AB$ está definido (las interiores, 3 y 3, coinciden) y da una matriz $2\\times1$. En cambio $BA$ exigiría que las columnas de $B$ (1) coincidieran con las filas de $A$ (2), y no coinciden: $BA$ ni siquiera existe.\n\n**Caso 2: existen los dos, pero con dimensiones distintas.** Si $A$ es $2\\times3$ y $B$ es $3\\times2$, tanto $AB$ como $BA$ están definidos, pero $AB$ es $2\\times2$ y $BA$ es $3\\times3$: ni siquiera se pueden comparar, porque no tienen la misma dimensión.\n\n**Caso 3: $A$ y $B$ son cuadradas del mismo orden, y $AB\\neq BA$.** Aquí sí tiene sentido comparar, y lo habitual es que salgan matrices distintas. Con $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ y $B=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$: $AB=\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$ y $BA=\\begin{pmatrix}3&4\\\\1&2\\end{pmatrix}$. Son matrices distintas, luego $AB\\neq BA$.\n\nConmutar, por tanto, no es la norma: es una propiedad particular de cada par de matrices, que hay que comprobar caso por caso.\n\nHay pares que sí conmutan: la matriz unidad $I$ y sus múltiplos $kI$ conmutan con cualquier matriz del mismo orden, y una matriz siempre conmuta con sus propias potencias (por ejemplo, $A\\cdot A^2=A^2\\cdot A$)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM03-4",
+     "body": "Con la conmutativa ya fuera de juego, caen con ella otras dos reglas que en los números se usan sin pensar: la del producto nulo y la de cancelar un factor repetido. Las dos fallan por el mismo motivo de fondo, que entre matrices no existe la división, y las dos tienen una consecuencia muy visible al desarrollar cuadrados.\n\n**No vale la regla del producto nulo.** En los números, si $xy = 0$ entonces $x=0$ o $y=0$. Entre matrices es falso:\n\n$$\\begin{pmatrix} 2 & -1 \\\\ -4 & 2 \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 2 & 2 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}$$\n\nNinguno de los dos factores es la matriz nula. Y conviene notar que en el otro orden el producto **no** es nulo: $\\begin{pmatrix} 1 & 1 \\\\ 2 & 2 \\end{pmatrix}\\begin{pmatrix} 2 & -1 \\\\ -4 & 2 \\end{pmatrix} = \\begin{pmatrix} -2 & 1 \\\\ -4 & 2 \\end{pmatrix}$.\n\nUn par de matrices así, las dos distintas de la nula pero con producto nulo, son lo que se llama divisores de cero. Su existencia es la que impide trasladar a las matrices la regla del producto nulo, y conviene insistir en que no hay ningún error de cálculo detrás: las dos matrices son perfectamente normales, y el cero aparece porque cada fila de la primera empareja con cada columna de la segunda de forma que los productos se compensan.\n\n**No se puede cancelar.** De $AB = AC$ **no** se sigue $B = C$, aunque $A$ no sea nula. La razón es la misma: cancelar equivale a multiplicar por un inverso, y no toda matriz tiene inverso. Esa es la pregunta que abre la lección siguiente.\n\nLa consecuencia práctica más importante aparece al desarrollar cuadrados. Lo correcto es\n\n$$(A+B)^2 = (A+B)(A+B) = A^2 + AB + BA + B^2$$\n\ny **no** se puede agrupar $AB + BA$ como $2AB$ salvo que se haya comprobado que $A$ y $B$ conmutan. Igualmente, $(A+B)(A-B) = A^2 - AB + BA - B^2$, que no es $A^2 - B^2$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM03-6",
+     "body": "Con la asociativa, el elemento neutro y las potencias ya en la mano, conviene preguntarse para qué sirve todo esto. La definición del producto —fila por columna, con un índice que se encadena y desaparece— parecía arbitraria al principio; lo que viene son tres cosas que solo se pueden escribir gracias a ella.\n\nLa definición del producto parece arbitraria hasta que se ve lo que permite escribir.\n\n**Un sistema de ecuaciones lineales cabe en una igualdad.** El sistema $\\begin{cases} 2x + y = 5 \\\\ 3x - 4y = 1 \\end{cases}$ se escribe $A X = B$ con\n\n$$A = \\begin{pmatrix} 2 & 1 \\\\ 3 & -4 \\end{pmatrix}, \\quad X = \\begin{pmatrix} x \\\\ y \\end{pmatrix}, \\quad B = \\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$$\n\ndonde $A$ es la matriz de coeficientes (una fila por ecuación y una columna por incógnita), $X$ la columna de las incógnitas y $B$ la columna de los términos independientes. Las dimensiones encajan como tienen que encajar: $(2\\times2)\\cdot(2\\times1)=(2\\times1)$, que es justo la forma de $B$.\n\nY no es un truco de notación: al hacer el producto $AX$ reaparecen exactamente los dos miembros izquierdos del sistema. Esto convierte resolver un sistema en despejar $X$, y para despejar hará falta algo parecido a dividir: la matriz inversa.\n\n**Encadenar relaciones.** Si una matriz recoge las conexiones de un grupo de ciudades y otra las de un segundo grupo con un tercero, el producto recoge las conexiones del primero con el tercero pasando por el segundo. El índice intermedio desaparece, igual que desapareció el recurso en el ejemplo de los muebles.\n\n**Encadenar procesos de producción por etapas.** Si una matriz recoge cuánto transforma cada fase de un proceso (por ejemplo, de materias primas a productos intermedios) y otra el paso siguiente (de productos intermedios a productos finales), el producto de las dos da directamente la relación de materias primas a productos finales, sin pasar por el paso intermedio. Y aquí la no conmutatividad deja de ser una rareza: hacer primero una etapa y luego otra no es, en general, intercambiable, igual que no da lo mismo encender el horno y luego añadir la masa que al revés."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-AUTOTEST",
+     "body": "Antes de practicar, estas tres preguntas recogen lo que más se falla en el producto de matrices: confundirlo con multiplicar casilla a casilla, dar por hecho que se puede cambiar el orden de los factores, y olvidar qué significa cada orden cuando las dos tablas vienen de un problema de empresa.\n\n**1. ¿Es $c_{ij}=a_{ij}\\cdot b_{ij}$?**\n\n> No: eso sería casilla a casilla. El producto es **fila por columna**: $c_{ij}$ es la suma de productos de la fila $i$ de $A$ por la columna $j$ de $B$. Y se empareja fila con **columna**, nunca fila con fila.\n\n**2. ¿Es $A\\cdot B=B\\cdot A$?**\n\n> **No** en general, y puede incluso existir uno y no el otro. Es lo que más distingue a las matrices de los números.\n\n**3. Por qué el orden tiene sentido económico.**\n\n> Si $A$ son unidades por producto y $B$ precios por producto, solo **uno** de los dos órdenes da euros. El producto que «significa algo» es el que respeta esa correspondencia, y comprobar las dimensiones es la forma de verificarlo."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_muestreo_inferencia.json",
+   "lesson_key": "02_El_teorema_central_del_límite_y_la_distribución.json",
+   "diagnostico_propio": "El teorema llega con la hipótesis técnica delante y sin traducir ninguno de sus cuatro símbolos, y la comprobación numérica va apelotonada en un párrafo de 611 caracteres. Falta además el escalón que hace concreto el $\\sigma/\\sqrt n$: el objetivo LO-02-3 (cuánto hay que aumentar $n$ para reducir la dispersión) solo aparece como respuesta suelta en el autotest. Y el intervalo característico, el bloque más denso de la lección, abre en símbolos y no dice qué distingue a ese intervalo del de confianza.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-02-1",
+     "body": "La colección de todas las medias posibles del bloque anterior tiene, entonces, nombre y forma conocidas. Conviene leer el enunciado en dos tiempos: primero las condiciones que se le piden a la muestra, y después lo que se afirma sobre la media muestral. La figura acompaña esa segunda parte con tres campanas cada vez más estrechas.\n\nSea una población con media $\\mu$ y desviación típica $\\sigma$, ambas finitas, de la que se extraen muestras aleatorias de tamaño $n$, de forma que las $n$ observaciones sean independientes (lo que ocurre siempre que se muestrea con reemplazamiento, o sin reemplazamiento cuando la población es muy grande frente a $n$).\n\nLa variable aleatoria **media muestral** $\\bar X$ cumple:\n\n$$\\bar X \\sim N\\!\\left(\\mu,\\ \\dfrac{\\sigma}{\\sqrt n}\\right)$$\n\nes decir: su media es la misma $\\mu$ de la población, y su desviación típica es $\\sigma/\\sqrt n$.\n\nConviene traducir los símbolos antes de seguir, porque todo el bloque se apoya en ellos. $\\mu$ es la media de la población y $\\sigma$ su desviación típica: las dos son fijas y van en las unidades de la variable (euros, centímetros, kilos). $n$ es el tamaño de la muestra, un recuento sin unidades. $\\bar X$ es la media muestral vista como variable aleatoria, es decir, antes de elegir la muestra. Y $\\sigma/\\sqrt n$ es la desviación típica de $\\bar X$, en las mismas unidades que $\\sigma$. El símbolo $\\sim$ se lee «se distribuye según».\n\nEsta afirmación es:\n\n- **Exacta**, para cualquier $n$, si la población de partida ya es normal.\n- **Aproximada**, y tanto mejor cuanto mayor sea $n$, si la población de partida no es normal. En este curso se considera que $n$ es suficientemente grande cuando $n\\ge 30$. Es una **regla práctica (heurística)**, no una frontera universal: con fuerte asimetría o colas pesadas puede hacer falta un $n$ mayor, y si la población ya es normal la igualdad es exacta para cualquier $n$.\n\nFíjate en la clave del resultado: la media $\\mu$ **no cambia** al pasar de $X$ a $\\bar X$ —promediar no desplaza el centro, pero la dispersión sí: se divide entre $\\sqrt n$.\n\nCuanto más grande es la muestra, más se compensan los valores extremos al promediarlos, y más se concentra $\\bar X$ alrededor de $\\mu$.\n\n*Comprobación con una población pequeña dada por extensión*: sea la población $\\{2,4,6\\}$, con $\\mu=4$ y $\\sigma^2=\\frac{(2-4)^2+(4-4)^2+(6-4)^2}{3}=\\frac{8}{3}$.\n\nTomando muestras de tamaño $n=2$ **con reemplazamiento** hay $3^2=9$ muestras igual de probables: (2,2), (2,4), (2,6), (4,2), (4,4), (4,6), (6,2), (6,4), (6,6), con medias $2,\\,3,\\,4,\\,3,\\,4,\\,5,\\,4,\\,5,\\,6$.\n\nLa media de esas 9 medias es $\\frac{2+3+4+3+4+5+4+5+6}{9}=4=\\mu$, y su varianza es $\\frac{(2-4)^2+(3-4)^2+\\cdots+(6-4)^2}{9}=\\frac{4}{3}=\\dfrac{\\sigma^2}{2}$: se cumple exactamente $E(\\bar X)=\\mu$ y $\\operatorname{Var}(\\bar X)=\\sigma^2/n$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-02-2",
+     "body": "Con la desviación típica de la media muestral ya calculada, las preguntas de probabilidad sobre $\\bar X$ se resuelven como las de cualquier otra normal. Fíjate en que lo único que cambia respecto de los ejercicios de la lección de la distribución normal es el número que va debajo al tipificar: ya no $\\sigma$, sino $\\sigma/\\sqrt n$.\n\nEl procedimiento es el mismo que para cualquier variable normal, cambiando únicamente la desviación típica que se usa al tipificar:\n\n1. Identifica $\\mu$, $\\sigma$ y $n$ en el enunciado.\n2. Calcula $\\sigma/\\sqrt n$, la desviación típica de $\\bar X$.\n3. Tipifica: $z=\\dfrac{\\bar x-\\mu}{\\sigma/\\sqrt n}$.\n4. Calcula la probabilidad pedida con la curva normal estándar, usando estas cuatro reglas con la tabla $N(0,1)$ (que solo da valores de $z\\ge0$):\n\n$$P(Z\\le z)=\\Phi(z)\\qquad P(Z>z)=1-\\Phi(z)$$\n\n$$\\Phi(-z)=1-\\Phi(z)\\qquad P(a<Z<b)=\\Phi(b)-\\Phi(a)$$\n\n$$P(-z<Z<z)=2\\Phi(z)-1$$\n\n*Ejemplo*: si $z=1$, $\\Phi(-1)=1-\\Phi(1)=1-0{,}8413=0{,}1587$, y $P(-1<Z<1)=2\\cdot0{,}8413-1=0{,}6826$.\n\nEl paso que más se olvida es el 2: usar $\\sigma$ directamente en la tipificación (en vez de $\\sigma/\\sqrt n$) produce probabilidades completamente equivocadas."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-02-1",
+     "block": {
+      "id": "TH-02-1B",
+      "type": "worked_rule",
+      "title": "Cuánto estrecha la muestra: la regla de la raíz de n",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-MU05"
+      ],
+      "objective_ids": [
+       "LO-02-3"
+      ],
+      "body": "El resultado anterior se entiende mucho mejor con números que con letras. Supongamos una población con desviación típica $\\sigma=10$ y veamos qué desviación típica le corresponde a la media muestral según el tamaño de la muestra, calculando $\\sigma/\\sqrt n$ en cada caso.\n\n| Tamaño de la muestra | Desviación típica de la media muestral |\n|---|---|\n| $n=1$ | $10/\\sqrt{1}=10$ |\n| $n=4$ | $10/\\sqrt{4}=5$ |\n| $n=25$ | $10/\\sqrt{25}=2$ |\n| $n=100$ | $10/\\sqrt{100}=1$ |\n\nCon una sola observación la dispersión es la de la población entera, y es razonable: una muestra de tamaño uno es un individuo suelto. Con cuatro individuos la dispersión se reduce a la mitad, y con cien, a la décima parte.\n\nFíjate en que la relación no es proporcional, y ahí está el aviso práctico. Para dividir la dispersión entre $2$ hay que multiplicar el tamaño de la muestra por $4$; para dividirla entre $3$, multiplicarlo por $9$; para dividirla entre $10$, por $100$. La precisión se paga cara, porque mejora con la raíz del tamaño y no con el tamaño.\n\nPor eso, en los problemas que preguntan qué tamaño de muestra hace falta para que la media no se desvíe más de una cantidad dada, el tamaño aparece siempre dentro de una raíz, y al despejarlo hay que elevar al cuadrado."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-02-2B",
+     "body": "La tipificación del bloque anterior responde a preguntas del tipo «¿qué probabilidad hay de que la media muestral se quede por debajo de tal valor?». Ahora bien, muchas veces interesa la pregunta al revés: fijada de antemano una probabilidad alta, ¿entre qué dos valores va a caer la media muestral? La respuesta es un intervalo centrado en $\\mu$, y se construye con la misma $\\sigma/\\sqrt n$.\n\nComo $\\bar X\\sim N(\\mu,\\sigma/\\sqrt n)$, se puede acotar en qué rango caerá $\\bar X$ con una probabilidad fijada de antemano. El **intervalo característico** centrado en $\\mu$ con probabilidad $1-\\alpha$ es:\n\n$$P\\left(\\mu-z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}<\\bar X<\\mu+z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\right)=1-\\alpha$$\n\ndonde $z_{\\alpha/2}$ es el valor crítico que deja una probabilidad $\\alpha/2$ en cada cola, es decir, $\\Phi(z_{\\alpha/2})=1-\\alpha/2$.\n\nPara buscarlo en la tabla $N(0,1)$ se calcula $1-\\alpha/2$ y se busca ese valor entre los $\\Phi(z)$. Los más usados son:\n\n- $90\\,\\%$ de confianza ($\\alpha=0{,}10$): $z_{\\alpha/2}=1{,}645$.\n- $95\\,\\%$ de confianza ($\\alpha=0{,}05$): $z_{\\alpha/2}=1{,}96$.\n- $99\\,\\%$ de confianza ($\\alpha=0{,}01$): $z_{\\alpha/2}=2{,}576$.\n\n*Ejemplo*: con $\\mu=50$, $\\sigma=4$ y $n=25$, el intervalo centrado en $\\mu$ con probabilidad $0{,}95$ es $50\\pm1{,}96\\cdot\\frac{4}{\\sqrt{25}}=50\\pm1{,}568$, es decir, $(48{,}432;\\,51{,}568)$: el 95\\,\\% de las muestras de tamaño 25 darán una media en ese rango.\n\nMerece la pena fijar qué dice y qué no dice este intervalo. Lo conocido aquí es la media de la población, $\\mu$, y lo que se acota es la media de una muestra que todavía no se ha elegido; por eso el intervalo está centrado en $\\mu$. No es aún un intervalo de confianza: ese se construye más adelante al revés, alrededor de una media muestral ya calculada, para acotar una $\\mu$ que no se conoce.\n\nY una última lectura, la del semiancho. La cantidad $z_{\\alpha/2}\\,\\sigma/\\sqrt n$ es el error máximo que se admite con esa probabilidad: crece con la confianza que se exige (de $1{,}96$ a $2{,}576$ al pasar del 95 % al 99 %) y disminuye con el tamaño de la muestra, otra vez dividido entre la raíz de $n$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-02-3",
+     "body": "El intervalo característico acotaba la media de la muestra. Pero a veces lo que pregunta el enunciado no tiene forma de media, sino de total, y conviene saber que la distribución del total sale de la de $\\bar X$ sin ningún trabajo nuevo.\n\nA veces no interesa la media de la muestra, sino el **total**: por ejemplo, el peso conjunto de $n$ paquetes, o la suma de $n$ medidas. Como $\\bar X = \\dfrac{1}{n}\\sum X_i$, despejando se obtiene $\\sum X_i = n\\bar X$.\n\nAl multiplicar por $n$ una variable normal, su media y su desviación típica quedan multiplicadas por $n$: como $\\bar X\\sim N(\\mu,\\sigma/\\sqrt n)$, su media queda multiplicada por $n$ (dando $n\\mu$) y su desviación típica también se multiplica por $n$ (dando $n\\cdot\\dfrac{\\sigma}{\\sqrt n}=\\sigma\\sqrt n$).\n\nDe ahí:\n\n$$\\sum_{i=1}^n X_i \\sim N\\!\\left(n\\mu,\\ \\sigma\\sqrt n\\right)$$\n\nFíjate en que la media del total se multiplica por $n$ (sumar $n$ cantidades parecidas a $\\mu$ da, en total, aproximadamente $n\\mu$), pero la desviación típica **no** se multiplica por $n$: se multiplica solo por $\\sqrt n$, porque al sumar variables independientes las desviaciones no se suman directamente, sino 'en cuadratura'.\n\nIgual que con la media, este resultado es **exacto** si las $X_i$ son normales independientes, y **aproximado** (por el teorema central del límite, con $n$ grande) en los demás casos.\n\n*Ejemplo*: en el control de calidad de una fábrica de conservas se envasan latas de $\\mu=100$ g con $\\sigma=2$ g. Se empaquetan cajas de $n=400$ latas. El peso total de una caja sigue $N(400\\cdot 100,\\ 2\\sqrt{400})=N(40\\,000,\\ 40)$ gramos. La probabilidad de que una caja pese más de 40\\,100 g es $P(Z>\\frac{40\\,100-40\\,000}{40})=P(Z>2{,}5)\\approx 0{,}0062$: poco más de 6 cajas de cada 1000 superarían ese peso."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-02-5",
+     "body": "Hasta aquí, todo se ha dicho de la media muestral y de su desviación típica $\\sigma/\\sqrt n$. Conviene cerrar señalando a dónde se traslada el mismo esquema, porque la próxima lección lo repite casi palabra por palabra.\n\nTodo lo visto aquí para la media vale, con un cambio de ropa, para una proporción: en vez de promediar números, se promedia 'éxito/no éxito', y la proporción muestral $\\hat p$ tendrá también su propia distribución, centrada en $p$ y cada vez más estrecha según crezca $n$.\n\nEs el contenido de la próxima lección."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-AUTOTEST",
+     "body": "Antes de seguir conviene asegurar lo esencial de esta lección: qué desviación típica le corresponde a la media muestral, qué le exige de verdad el teorema central del límite a la población de partida, y qué precio tiene en tamaño de muestra ganar precisión.\n\n**1. ¿Tiene $\\bar X$ la misma desviación típica que la población?**\n\n> No: **menor**, $\\sigma_{\\bar X}=\\dfrac{\\sigma}{\\sqrt n}$. Y es intuitivo: una media de 100 individuos es mucho más estable que un individuo suelto, porque los valores extremos se compensan entre sí. Usar $\\sigma$ sin dividir es el error central del bloque.\n\n**2. ¿Exige el teorema central del límite que la población sea normal?**\n\n> **No**, y ahí está su potencia. Para $n$ suficientemente grande (en la práctica $n\\geq30$), $\\bar X$ es aproximadamente normal **sea cual sea** la distribución de partida. Si la población ya es normal, vale para cualquier $n$.\n\n**3. Consecuencia práctica.**\n\n> Para reducir el error a la mitad hay que **cuadruplicar** la muestra, por el $\\sqrt n$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_sistemas.json",
+   "lesson_key": "07_Regla_de_Cramer.json",
+   "diagnostico_propio": "La lección enuncia la fórmula en general dos veces, para $2\\times2$ y para $3\\times3$, y no la aplica ni una sola vez a un sistema con números: el alumno de CCSS sale sabiendo qué columna se sustituye pero sin haber visto nunca el cálculo completo, que es justo lo que le van a pedir. Las dos entradas formales abren además con un sistema en símbolos y no dicen qué es cada letra.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MS07-1",
+     "body": "La idea anterior se escribe en símbolos con mucha comodidad en el caso más pequeño. En un sistema de dos ecuaciones con dos incógnitas hay cuatro coeficientes y dos términos independientes, y la regla dice que cada incógnita sale de dividir dos determinantes de tamaño dos por dos. La figura lo resume en una línea: cada incógnita es el cociente entre un determinante modificado y el determinante del sistema.\n\nDado el sistema $\\begin{cases}a_{11}x+a_{12}y=b_1\\\\a_{21}x+a_{22}y=b_2\\end{cases}$, con $|A|=\\begin{vmatrix}a_{11}&a_{12}\\\\a_{21}&a_{22}\\end{vmatrix}\\neq0$, la solución es:\n\n$$x=\\frac{|A_x|}{|A|}=\\frac{\\begin{vmatrix}b_1&a_{12}\\\\b_2&a_{22}\\end{vmatrix}}{\\begin{vmatrix}a_{11}&a_{12}\\\\a_{21}&a_{22}\\end{vmatrix}},\\qquad y=\\frac{|A_y|}{|A|}=\\frac{\\begin{vmatrix}a_{11}&b_1\\\\a_{21}&b_2\\end{vmatrix}}{\\begin{vmatrix}a_{11}&a_{12}\\\\a_{21}&a_{22}\\end{vmatrix}}$$\n\ndonde $|A_x|$ se obtiene sustituyendo la **primera columna** (la de $x$) de $A$ por la columna de términos independientes $b$, y $|A_y|$ sustituyendo la **segunda columna** (la de $y$).\n\nConviene identificar las piezas una a una. Los $a_{11},a_{12},a_{21},a_{22}$ son los coeficientes del sistema, y en cada uno el primer índice dice de qué ecuación viene y el segundo a qué incógnita acompaña; $b_1$ y $b_2$ son los términos independientes; y $|A|$ es el determinante de la matriz de coeficientes, el mismo denominador para las dos incógnitas. Las barras verticales no son un valor absoluto: indican determinante, y su valor puede ser perfectamente negativo.\n\n[[blue:Regla mnemotécnica]]: para la incógnita $x$, se tapa la columna de $x$ y se pone $b$ en su lugar; para $y$, se tapa la de $y$."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-MS07-1",
+     "block": {
+      "id": "TH-MS07-1B",
+      "type": "worked_rule",
+      "title": "Un sistema 2x2 resuelto con Cramer, de principio a fin",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-MS14"
+      ],
+      "objective_ids": [
+       "LO-MS07-2"
+      ],
+      "body": "Conviene ver la fórmula funcionando con números antes de pasar a los sistemas de tres incógnitas. Un cine vende 500 entradas en una sesión y recauda 1.300 euros; la entrada de adulto cuesta 3 euros y la de niño, 2 euros. ¿Cuántas entradas se han vendido de cada tipo?\n\nLlamando $x$ a las entradas de adulto e $y$ a las de niño, el enunciado da dos condiciones: el recuento de entradas y la recaudación. El sistema es $\\begin{cases}3x+2y=1300\\\\x+y=500\\end{cases}$, ya escrito en forma estándar.\n\n**El determinante del sistema.** $|A|=\\begin{vmatrix}3&2\\\\1&1\\end{vmatrix}=3\\cdot1-2\\cdot1=1$. Como no es cero, el sistema es compatible determinado y Cramer se puede aplicar.\n\n**La primera incógnita.** Se sustituye la columna de $x$, que es la primera, por la de términos independientes: $|A_x|=\\begin{vmatrix}1300&2\\\\500&1\\end{vmatrix}=1300\\cdot1-2\\cdot500=300$, y por tanto $x=\\dfrac{300}{1}=300$.\n\n**La segunda.** Ahora se sustituye la columna de $y$, la segunda, dejando intacta la primera: $|A_y|=\\begin{vmatrix}3&1300\\\\1&500\\end{vmatrix}=3\\cdot500-1300\\cdot1=200$, y por tanto $y=\\dfrac{200}{1}=200$.\n\n**La comprobación, que nunca se salta.** $300+200=500$ entradas y $3\\cdot300+2\\cdot200=900+400=1300$ euros: las dos ecuaciones se cumplen. Se han vendido 300 entradas de adulto y 200 de niño."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MS07-2",
+     "body": "Con esto, el salto a tres incógnitas no cambia nada de fondo: la misma receta, con determinantes de tamaño tres por tres y una columna más que se puede sustituir.\n\nDado $\\begin{cases}a_{11}x+a_{12}y+a_{13}z=b_1\\\\a_{21}x+a_{22}y+a_{23}z=b_2\\\\a_{31}x+a_{32}y+a_{33}z=b_3\\end{cases}$ con $|A|\\neq0$:\n\n$$x=\\frac{|A_x|}{|A|},\\quad y=\\frac{|A_y|}{|A|},\\quad z=\\frac{|A_z|}{|A|}$$\n\ndonde cada numerador es el determinante de la matriz de coeficientes con una sola columna cambiada —la de la incógnita que se está calculando— por la columna $b$ de los términos independientes, y el denominador $|A|$ es el determinante del sistema, sin tocar ninguna columna.\n\ndonde:\n\n- $|A_x|$: determinante de $A$ sustituyendo la **columna 1** por $b$.\n- $|A_y|$: determinante de $A$ sustituyendo la **columna 2** por $b$.\n- $|A_z|$: determinante de $A$ sustituyendo la **columna 3** por $b$.\n\n[[orange:Importante]]: el denominador $|A|$ es el mismo para las tres incógnitas, así que **solo se calcula una vez**. Se necesitan en total **cuatro** determinantes $3\\times3$: $|A|$, $|A_x|$, $|A_y|$ y $|A_z|$."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-MS07-2",
+     "block": {
+      "id": "TH-MS07-2B",
+      "type": "worked_rule",
+      "title": "Cuando solo piden una incógnita: dos determinantes bastan",
+      "scope": "CORE",
+      "concept_ids": [
+       "C-MS14",
+       "C-MS15"
+      ],
+      "objective_ids": [
+       "LO-MS07-3",
+       "LO-MS07-4"
+      ],
+      "body": "Aquí está la situación en la que Cramer gana de calle, y que el bloque anterior anunciaba al contar los determinantes. Dado el sistema $\\begin{cases}x+y+z=6\\\\2x-y+z=3\\\\x+2y-z=2\\end{cases}$, supongamos que el enunciado pide únicamente el valor de $z$.\n\n**Primero, el determinante del sistema.** Hay que calcular $|A|=\\begin{vmatrix}1&1&1\\\\2&-1&1\\\\1&2&-1\\end{vmatrix}$. Con la regla de Sarrus, los tres productos que entran con signo más suman $1\\cdot(-1)\\cdot(-1)+2\\cdot2\\cdot1+1\\cdot1\\cdot1=1+4+1=6$, y los tres que entran con signo menos suman $1\\cdot(-1)\\cdot1+1\\cdot1\\cdot2+1\\cdot2\\cdot(-1)=-1+2-2=-1$. Así que $|A|=6-(-1)=7\\neq0$: el sistema es compatible determinado.\n\n**Después, solo el determinante de la incógnita pedida.** Como se busca $z$, se sustituye la tercera columna por la de términos independientes: $|A_z|=\\begin{vmatrix}1&1&6\\\\2&-1&3\\\\1&2&2\\end{vmatrix}$. Con la misma regla, los productos de signo más dan $1\\cdot(-1)\\cdot2+2\\cdot2\\cdot6+1\\cdot1\\cdot3=-2+24+3=25$, y los de signo menos, $6\\cdot(-1)\\cdot1+1\\cdot3\\cdot2+1\\cdot2\\cdot2=-6+6+4=4$. De donde $|A_z|=25-4=21$.\n\n**Y la división.** $z=\\dfrac{|A_z|}{|A|}=\\dfrac{21}{7}=3$. Dos determinantes y una división: por Gauss habría que escalonar el sistema completo para llegar a ese mismo número.\n\nSi el enunciado pidiera las tres incógnitas, el trabajo serían los cuatro determinantes del bloque anterior. Saldrían $|A_x|=7$ y $|A_y|=14$, es decir $x=\\dfrac77=1$ e $y=\\dfrac{14}{7}=2$, y la comprobación en la primera ecuación cierra el problema: $1+2+3=6$."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-AUTOTEST",
+     "body": "Antes de aplicar Cramer a un sistema de examen, conviene tener claras estas tres cosas: cuándo el método no sirve, qué columna se sustituye y en qué situación ahorra de verdad trabajo frente a Gauss.\n\n**1. ¿Funciona Cramer con $|A|=0$?**\n\n> No: habría que **dividir entre cero**. Si el determinante se anula hay que pasar a Gauss o Rouché. Es una limitación del método, no una conclusión sobre el sistema.\n\n**2. ¿Qué columna se sustituye por $b$?**\n\n> La de la **incógnita que estás calculando**: la primera para $x$, la segunda para $y$, la tercera para $z$. Sustituir siempre la primera es el error mecánico del tema.\n\n**3. Cuándo conviene.**\n\n> Cuando el sistema es cuadrado, $|A|\\neq0$ y piden **una sola** incógnita: se obtiene directamente sin resolver el resto. Para el sistema completo, Gauss suele ser más rápido."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_derivadas.json",
+   "lesson_key": "09_Problemas_de_optimización.json",
+   "diagnostico_propio": "El procedimiento de cinco pasos es un único párrafo de 760 caracteres, y el ejemplo guía entra en símbolos y va comprimido en dos párrafos que mezclan restricción, función objetivo, derivada, clasificación y respuesta sin separar ningún paso: el alumno no puede ver qué paso del procedimiento está leyendo. Hay además una frase cortada por la mitad en el bloque de comprobaciones y el autotest llega sin recoger nada del bloque anterior.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MD11-1",
+     "body": "El bloque anterior describía la estrategia con palabras; estos cinco pasos son la forma concreta de aplicarla, y conviene recorrerlos siempre en el mismo orden para no dejarse ninguno. La figura anterior recuerda el caso típico: un beneficio que sube, alcanza su máximo donde la derivada se anula y luego baja.\n\n**Paso 1.** **Identifica** la magnitud que hay que maximizar o minimizar (función objetivo) y la condición que la limita (restricción).\n\n**Paso 2.** **Escribe** ambas como ecuaciones, usando las variables que haga falta (normalmente dos).\n\n**Paso 3.** **Despeja** una variable de la restricción y **sustitúyela** en la función objetivo, dejándola en función de una sola variable.\n\n**Paso 4.** **Deriva** la función objetivo (ya de una variable), resuelve $f'(x)=0$ y **clasifica** el punto crítico (máximo o mínimo) con el criterio de la primera o la segunda derivada.\n\n**Paso 5.** **Comprueba** que el valor hallado tiene sentido en el contexto del problema (dominio físico razonable) y **traduce** la respuesta completa (valor de $x$, de las demás magnitudes pedidas, y de la función objetivo en ese punto)."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MD11-2",
+     "body": "Conviene ver los cinco pasos funcionando en el problema más clásico de todos: de todos los rectángulos que tienen el mismo perímetro, ¿cuál es el que encierra más área? Merece la pena intentar adivinar la respuesta antes de calcularla.\n\n**Pasos 1 y 2: la función objetivo y la restricción.** Un rectángulo tiene perímetro $20$ m. Si un lado mide $x$, el otro mide $10-x$ (de $2x+2y=20\\Rightarrow x+y=10$, la restricción).\n\n**Paso 3: dejarlo todo en una sola variable.** La restricción ya permite escribir el segundo lado en función del primero, así que el área se puede expresar usando solo $x$. Función objetivo (área): $A(x)=x(10-x)=10x-x^2$, con $x\\in(0,10)$ (dominio físico: los dos lados deben ser positivos).\n\n**Paso 4: derivar y clasificar el punto crítico.** $A'(x)=10-2x=0\\Rightarrow x=5$. $A''(x)=-2<0$: máximo.\n\n**Paso 5: traducir la respuesta al enunciado.** El rectángulo de área máxima es un cuadrado de lado $5$ m, con área $A(5)=25\\,\\mathrm{m}^2$.\n\nFíjate en que la respuesta final no es el valor de la derivada ni el de la variable a secas, sino una frase sobre el rectángulo: entre todos los de perímetro $20$ m, el de área máxima es el cuadrado. Esos dos últimos pasos, el del dominio y el de la traducción, son justo los que más puntos cuestan, y el bloque siguiente insiste en ellos."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD11-3",
+     "body": "Dos comprobaciones imprescindibles al final de cualquier problema: (1) que el valor de $x$ hallado **caiga dentro del dominio físico** razonable (en el ejemplo anterior, $5\\in(0,10)$, correcto); y (2) que la respuesta final **responda realmente a la pregunta**, traduciendo el valor de $x$ a las magnitudes pedidas (en el ejemplo, no basta con decir \"$x=5$\": hay que decir que el rectángulo es un cuadrado de lado $5$ m y área $25$ m²).\n\n**Extremos absolutos en un intervalo cerrado.** Cuando la variable está en un intervalo cerrado $[a,b]$ (muy habitual en la PAU de CCSS: 'la producción diaria está entre $0$ y $50$ unidades'), el máximo o mínimo absoluto puede estar en un extremo del intervalo, no solo en un punto crítico interior.\n\nSi $f$ es continua en $[a,b]$, sus extremos absolutos están entre $f(a)$, $f(b)$ y los valores de $f$ en los puntos críticos de $(a,b)$: se calculan todos y se comparan.\n\nEjemplo: el beneficio $B(x)=-x^2+12x-20$ con $x\\in[0,4]$ (miles de unidades). $B'(x)=-2x+12=0\\Rightarrow x=6\\notin[0,4]$: no hay punto crítico dentro del intervalo.\n\nComparando los extremos, $B(0)=-20$ y $B(4)=-16+48-20=12$: el beneficio máximo es $12$ y se alcanza en $x=4$, un extremo del intervalo.\n\nSi, en cambio, el intervalo es abierto y hay un único punto crítico que resulta ser máximo (o mínimo) relativo, ese punto es directamente el máximo (o mínimo) absoluto."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD11-4",
+     "body": "El mismo guion de cinco pasos sirve cuando la magnitud que se optimiza es un volumen y la restricción está escondida en la geometría de la figura. Observa sobre todo el papel del dominio: aquí es lo que descarta una de las dos soluciones que da la derivada.\n\nDe una lámina cuadrada de lado $12$ cm se recortan cuadrados de lado $x$ en cada esquina y se doblan los bordes hacia arriba para formar una caja sin tapa.\n\nEl volumen es $V(x)=x(12-2x)^2$, con $x\\in(0,6)$ (el lado recortado no puede ser negativo ni superar la mitad del lado de la lámina).\n\nDesarrollando: $V(x)=144x-48x^2+4x^3$. $V'(x)=144-96x+12x^2=12(x-2)(x-6)$, raíces $x=2$ y $x=6$ (esta última queda fuera del dominio abierto $(0,6)$, así que se descarta). $V''(2)=24(2)-96=-48<0$: máximo.\n\nEl volumen máximo se obtiene recortando cuadrados de lado $2$ cm, con $V(2)=2\\cdot8^2=128$ cm³."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-AUTOTEST",
+     "body": "Antes de practicar conviene repasar los tres finales que más puntos cuestan en estos problemas: quedarse en el valor de $x$ sin traducirlo, no justificar que el extremo encontrado es máximo o mínimo, y olvidar que el dominio tiene sentido económico.\n\n**1. Obtienes $x=25$ al resolver $f'(x)=0$. ¿Has terminado?**\n\n> Casi nunca. El enunciado suele pedir el **beneficio máximo**, el **coste mínimo** o las dimensiones, no el valor de $x$. Hay que sustituir y dar la magnitud pedida **con unidades**.\n\n**2. ¿Hace falta comprobar que es máximo?**\n\n> Sí: con el signo de $f'$ o con $f''(x_0)<0$. Sin esa justificación el ejercicio está incompleto aunque el número sea correcto.\n\n**3. ¿Es el dominio todo $\\mathbb{R}$?**\n\n> No: hay un **dominio con sentido económico**. No existen producciones negativas, y a veces hay un tope de capacidad. Conviene comprobar también los **extremos** del intervalo, porque el óptimo puede estar ahí y no en un punto crítico."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "mat_limites / 04_Límites_infinitos: el bloque TH-ML04-3 dice «(como en la figura: $3/1=3$)», pero tiene `tiene_figura: false`; la figura AS-ML04-1 (la de $f(x)=(3x+1)/(x-2)$, con asíntota horizontal $y=3$) está colgada del bloque anterior, TH-ML04-2. La referencia no es falsa pero apunta un bloque más arriba. No lo he cambiado: he añadido en TH-ML04-2 una referencia explícita a esa figura para que el alumno sepa de qué figura se habla.",
+  "mat_limites / 04_Límites_infinitos: el bloque de ampliación TH-ML04-1 (scope EXTENSION) está colocado al final de la lección, después del caveat TH-ML04-5, pero su texto dice «la idea principal es la intuitiva del bloque anterior», y el bloque anterior ya no es el de la intuición. La referencia cruzada quedó rota al reordenar. No he tocado ni el texto ni el orden.",
+  "mat_integrales / 02_Integrales_inmediatas: la tabla de primitivas aparece dos veces, como figura (AS-INT02-1, en TH-02-0) y como tabla markdown (en TH-02-1). Es redundante, pero no he quitado ninguna de las dos: borrar contenido no entra en el encargo.",
+  "mat_sistemas / 07_Regla_de_Cramer: TH-MS07-0 marca la lección entera como ampliación «no estrictamente exigible en la PAU de CCSS», y en cambio TH-MS07-5 cierra con un «consejo de examen» que la da por exigible. Los dos encuadres conviven en la misma lección. No he tocado ninguno.",
+  "mat_sistemas / 07_Regla_de_Cramer: los bloques TH-MS07-1 y TH-MS07-2 usan `type: \"formalization\"` (con z) y TH-MS07-3 usa `type: \"procedure\"`, mientras el resto del paquete usa `formalisation`. No he tocado los tipos de los bloques existentes; mis bloques nuevos usan los tipos del briefing.",
+  "mat_matrices / 03_El_producto_de_matrices: en TH-MM03-5, la frase «Al aplicarlas, el factor de fuera del paréntesis conserva su lado» es correcta pero queda muy telegráfica y suelta entre dos párrafos. No la he tocado porque el bloque no estaba marcado y preferí no abrir más frentes en la lección más larga del paquete.",
+  "mat_muestreo_inferencia / 02_El_teorema_central: en el ejemplo de TH-02-2B hay un «el 95\\,\\%» con comandos de LaTeX fuera de los $...$. El visor los convierte (\\, pasa a espacio y \\% a %), así que renderiza bien; lo dejo tal cual y solo lo señalo.",
+  "mat_derivadas / 09_Problemas_de_optimización: el procedimiento de TH-MD11-1 era una lista numerada de un solo párrafo de 760 caracteres. Partirla en dos listas no vale, porque el visor genera un <ol> por párrafo y la segunda lista volvería a numerar desde 1; la he convertido en cinco párrafos con el formato «**Paso N.**» que ya usa TH-MS07-3 en este mismo paquete, conservando el texto de cada paso palabra por palabra.",
+  "He respetado el convenio del paquete en los bloques nuevos: `scope: \"CORE\"` en mayúsculas, ids con sufijo B/C sobre el id del bloque anterior, y español en toda la lección (idioma del paquete: es)."
+ ]
+}

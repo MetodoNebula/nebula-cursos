@@ -1,0 +1,261 @@
+{
+ "paquete": "GCSE_MATES_03",
+ "patches": [
+  {
+   "bundle": "gcse_mates__U04_Geometry.json",
+   "lesson_key": "01_Geometrical_Vocabulary.json",
+   "diagnostico_propio": "El contenido es un diccionario correcto y bastante completo, pero esta escrito como diccionario: cada bloque define su familia y se detiene, sin decir que tiene que ver con el anterior. Los dos saltos de verdad son el de los angulos a las figuras (no hay ningun escalon entre clasificar un angulo y clasificar un cuadrilatero) y el de las figuras planas a los solidos y al circulo; ademas el bloque de Euler mete aviso de syllabus, formula, glosa y dos ejemplos en un unico parrafo, y el del vocabulario del circulo entra directamente en una lista de guiones sin una sola frase de entrada.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-GEO-01-2",
+     "body": "The block before this one named a pair of lines by the angle they make: perpendicular lines are the ones that meet at a right angle. Angles themselves are treated in exactly the same way, and for the same reason — each band of sizes gets its own word, and that word is what a reasoning mark is awarded for.\n\nAngles are named by their size: **acute** ($0^{\\circ}<x<90^{\\circ}$), **right angle** ($x=90^{\\circ}$), **obtuse** ($90^{\\circ}<x<180^{\\circ}$) and **reflex** ($180^{\\circ}<x<360^{\\circ}$).\n\nAn angle of exactly $180^{\\circ}$ is a **straight angle** (a straight line) and one of $360^{\\circ}$ is a full turn.\n\nSo classifying an angle is never a question of how it looks, only of which band its size falls into: below a right angle, exactly a right angle, between a right angle and a straight line, or beyond a straight line."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-GEO-01-4",
+     "block": {
+      "id": "TH-GEO-01-4B",
+      "type": "connection",
+      "title": "From naming an angle to naming a shape",
+      "scope": "CORE",
+      "body": "Acute, right, obtuse, reflex: every word so far has described one angle, measured on its own. A shape is never one angle, though. It is several sides and several angles held together in a fixed arrangement, and no single measurement can pin that down.\n\nSo the same trick is used again, one level up: instead of recording one measurement, a shape's name records a whole checklist. How many sides? Which of them are equal? Which are parallel? Which angles are right angles, and which are equal to each other?\n\nThat is why the blocks that follow are not a new topic but the same dictionary continued. Read each name as the short way of quoting its checklist, and read them in the order a checklist grows: triangles first, with only three sides to describe, then the quadrilaterals, then the polygons with more sides than that."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-GEO-01-9",
+     "body": "The trapezium and the parallelogram were told apart by counting pairs of parallel sides. Counting is also what carries the vocabulary past four sides: from five sides upwards, a name stops reporting parallel sides or diagonals and simply reports how many sides there are.\n\nA **polygon** is a closed shape with straight sides. A **regular** polygon has all sides equal and all angles equal; otherwise it is **irregular**.\n\nThe names come from Greek numbers: *penta* (5), *hexa* (6), *octa* (8), *deca* (10). A triangle and a quadrilateral are the polygons with $3$ and $4$ sides.\n\nThe name only counts sides, so an irregular hexagon is still a hexagon even though it does not look like the regular one."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-GEO-01-10",
+     "body": "Polygons, regular or irregular, are flat: every one of them is drawn on the page. The vocabulary now leaves the page, so the checklist has to grow — a solid is described not by its sides but by its flat surfaces, by the lines where those surfaces meet, and by its corners.\n\nA **solid** is a three-dimensional shape. Its flat surfaces are **faces**, the lines where two faces meet are **edges**, and the corners are **vertices**. Curved solids also have a curved surface.\n\nA **prism** has the same cross-section all the way through (a triangular prism has triangles at both ends). A **pyramid** has a polygon base and triangular faces meeting at one vertex (the apex).\n\nA cylinder and a cone have a circular base and a curved surface."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-GEO-01-11",
+     "body": "Counting the faces, edges and vertices of a solid is easy to get wrong, because the parts at the back are hidden and the eye tends to forget them. There is one piece of arithmetic that catches almost every miscount.\n\n*(Euler's formula is not part of the Cambridge 0580 syllabus, but it is a quick, reliable self-check.)* For any solid with only flat faces, $V-E+F=2$ (Euler's formula, with $V$ vertices, $E$ edges, $F$ faces).\n\nCuboid: $8-12+6=2$. Pentagonal pyramid: $6-10+6=2$.\n\nUse it to check your counts of faces, edges and vertices before moving on.\n\nIf the three counts do not come to two, something has been missed or counted twice; recount before using those numbers in anything else."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-GEO-01-12",
+     "body": "Solids, and the counting check that goes with them, were the three-dimensional end of this dictionary. One family is left, and it is the one with no straight sides at all and therefore nothing to count: the circle. Its parts are named by where they sit instead — at the centre, across the circle, along the curve, or just touching it.\n\n- **Circumference**: the distance round the circle (also the name of the curve itself).\n- **Radius** (plural **radii**): a line from the centre to the circumference. **Diameter**: a chord through the centre; it equals two radii.\n- **Chord**: a straight line joining two points on the circumference. **Tangent**: a straight line that touches the circle at exactly one point.\n- **Arc**: part of the circumference. **Sector**: the region between two radii and an arc. **Segment**: the region between a chord and an arc. **Semicircle**: half a circle, cut by a diameter.\n\nThese are the names to learn properly rather than merely recognise. Every circle-theorem argument later in the unit is stated in them, so a sector mistaken for a segment there is not a vocabulary slip but a lost answer."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-GEO-01-14",
+     "body": "Major and minor arc told two parts of one circle apart by size. The last pair of words in this dictionary does the same job for two whole shapes: it separates shapes that match each other exactly from shapes that match only in form.\n\n**Congruent** shapes are identical copies (they may be turned over or rotated): same shape, same size.\n\n**Similar** shapes are enlargements of each other: all angles are equal and all lengths are multiplied by the same number, the **scale factor**. If a rectangle $3\\times5$ is enlarged to $6\\times10$, the scale factor is $2$.\n\nYou are never asked to *prove* congruence in this course, but you must use the words correctly; similarity (including the scale factor's effect on area and volume, and proving triangles similar) is developed fully in lesson 4.4.\n\nSeen that way the two words are not rivals. Congruent is the special case of similar in which the scale factor is $1$: multiply every length by one and the shape keeps its size, which is exactly what 'same shape, same size' means."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U05_Mensuration.json",
+   "lesson_key": "01_Units_of_Measure.json",
+   "diagnostico_propio": "La leccion tiene una idea central excelente (el factor de longitud, su cuadrado y su cubo) pero arranca en frio: el primer bloque abre con notacion y con numeros antes de que el alumno tenga la imagen de la losa en la cabeza. Luego los bloques van sueltos, cada uno con su regla: la tabla de factores, la regla de direccion, el area y el volumen no se recogen unos a otros, y el bloque de capacidad encadena texto, formula destacada y justificacion con saltos de linea simples y sin glosa de simbolos. El ultimo bloque tiene una frase cortada en dos por una linea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-01-0",
+     "body": "A square paving slab, one metre each way, is being taken up and replaced with small square tiles. Guess how many tiles it takes before reading on. Almost everyone's first guess is the number of tiles that fit along one edge of the slab — and that is the one answer that is certainly wrong, because the tiles have to fill the width of the slab as well as its length.\n\nA $1\\,\\text{m}^2$ paving slab is being replaced by $10\\,\\text{cm}$ tiles. How many tiles? Not $10$, and not $100$ — you need $100$ of them along each edge, so $10\\,000$ tiles cover one slab. Areas do not scale the way lengths do, and this lesson is that fact made systematic.\n\nA length conversion multiplies by the scale factor $k$ between two units. An area conversion multiplies by [[blue:$k^2$]] and a volume conversion by [[blue:$k^3$]], because area counts squares and volume counts cubes.\n\nSince $1\\,\\text{m}=100\\,\\text{cm}$, that one idea gives $1\\,\\text{m}^2=100^2=10\\,000\\,\\text{cm}^2$ and $1\\,\\text{m}^3=100^3=1\\,000\\,000\\,\\text{cm}^3$. Every conversion fact in this lesson comes from applying it consistently — so if an answer looks a hundred or a million times off, the exponent on $k$ is the first place to look."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-01-1",
+     "body": "Before any of that squaring and cubing can be used, the plain length factors have to be to hand: one factor for each pair of units. The metric system makes them easy to hold in your head, because every one of them is a power of ten.\n\nThe metric system is based on powers of 10. The prefixes are worth knowing: *kilo* $=1000$, *centi* $=\\tfrac1{100}$, *milli* $=\\tfrac1{1000}$.\n\nThe three quantities you are asked to convert — length, mass and capacity — are collected here, each with the factors that take one of its units into the next:\n\n| Quantity | Units | Conversions |\n|---|---|---|\n| Length | mm, cm, m, km | $1\\,\\text{cm}=10\\,\\text{mm}$, $1\\,\\text{m}=100\\,\\text{cm}$, $1\\,\\text{km}=1000\\,\\text{m}$ |\n| Mass | g, kg (and tonne) | $1\\,\\text{kg}=1000\\,\\text{g}$, $1\\,\\text{tonne}=1000\\,\\text{kg}$ |\n| Capacity | ml, L | $1\\,\\ell=1000\\,\\text{ml}$ |\n\nEvery factor in that table is a length-type factor: it converts a unit into another unit of the same quantity, and nothing in it has been squared or cubed yet. That step comes two blocks further on."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-01-2",
+     "body": "The table gives the size of every factor but not the direction, and the direction is where most of the marks go. Knowing that a metre is a hundred centimetres does not by itself say whether to multiply or to divide by a hundred.\n\nGoing to a SMALLER unit? You need MORE of them, so multiply. Going to a LARGER unit? You need FEWER, so divide. Ask yourself first: 'should my number get bigger or smaller?' — decide this before doing any arithmetic.\n\nNotice that the test is about the units, not about the number you happen to be holding. Three hundred centimetres becoming three metres is a smaller number, exactly as it should be, because the metre is the larger of the two units."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-01-3",
+     "body": "Deciding the direction is only half of a conversion. The other half is the size of the factor, and for an area the factor is not the one in the table: it is that one multiplied by itself.\n\nArea counts *squares*, so the conversion factor is the length factor **squared**. A square of side 1 m, measured in centimetres, has sides of 100 cm, so it contains $100\\times100=10\\,000$ squares of side 1 cm: $1\\,\\text{m}^2=10\\,000\\,\\text{cm}^2$.\n\nChaining the length factors gives every area factor: $1\\,\\text{km}^2=1000^2=1\\,000\\,000\\,\\text{m}^2$, $1\\,\\text{m}^2=100^2=10\\,000\\,\\text{cm}^2$, $1\\,\\text{cm}^2=10^2=100\\,\\text{mm}^2$.\n\nThe direction rule from the previous block is untouched by this. Going from a larger unit to a smaller one the number still grows; it simply grows by the squared factor instead of the plain one."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MEN-01-5",
+     "body": "The error the last block warns about is the same error one power further on, so the rule has to be restated for volume before the units of capacity can be brought in.\n\nVolume counts *cubes*, so the factor is the length factor **cubed**: $1\\,\\text{cm}^3=10^3=1000\\,\\text{mm}^3$ and $1\\,\\text{m}^3=100^3=1\\,000\\,000\\,\\text{cm}^3$.\n\n**Capacity** (how much a container holds) is measured in millilitres and litres. The single most useful fact linking the two systems: a cube of side 10 cm holds exactly one litre, because $10\\times10\\times10=1000\\,\\text{cm}^3$.\n\n$$1\\,\\text{ml}=1\\,\\text{cm}^3,\\qquad 1\\,\\ell=1000\\,\\text{cm}^3,\\qquad 1\\,\\text{m}^3=1000\\,\\ell.$$\n\nwhere ml is a millilitre and $\\ell$ a litre, both measures of capacity, while $\\text{cm}^3$ and $\\text{m}^3$ are measures of volume. These three equations are the bridge between the two systems, and the first of them is the one worth memorising: a millilitre and a cubic centimetre are the same amount of space.\n\nThe last equation follows because $1\\,\\text{m}^3=1\\,000\\,000\\,\\text{cm}^3$ and $1\\,000\\,000\\div1000=1000$ litres."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-01-7",
+     "body": "Putting every length into the same unit removes one kind of error but not the other: a conversion can be carried out perfectly consistently and still be carried out with the wrong power of the factor. The only defence against that is a rough sense of how big everyday things are.\n\nKeep a few everyday sizes in mind to catch an obviously wrong conversion: a door is about 2 m high; a cup holds about 250 ml; a can of drink has a mass of about 350 g; a classroom floor is about $50\\,\\text{m}^2$. If an answer says a cup holds 250 litres, the wrong conversion factor has been used somewhere."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U05_Mensuration.json",
+   "lesson_key": "02_Area_and_Perimeter.json",
+   "diagnostico_propio": "La idea rectora (todo sale del rectangulo) esta enunciada pero no se usa como hilo: el bloque de rectangulos entra directamente con notacion y suelta las dos formulas destacadas sin decir que es $P$, que es $A$ ni en que unidades van, y el del triangulo hace lo mismo con el area. El bloque de la media aritmetica empieza literalmente por una formula. Hay dos frases cortadas por una linea en blanco (bloque de entrada y bloque de la media) que el visor convierte en parrafos huerfanos, y la estrategia final entra en una lista numerada sin frase de entrada.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-02-0",
+     "body": "Ask anyone for the area of a rectangular rug and they multiply the two sides without thinking twice. Ask for the area of a triangular flag, or of a field with one pair of parallel edges, and the hand goes up for a formula sheet. The useful part of this lesson is that the second two questions are the first one in disguise.\n\nEvery formula in this lesson comes from [[blue:the rectangle]]. A parallelogram can be cut and moved to make a rectangle of the same base and height; a triangle is exactly half of a rectangle or parallelogram with the same base and height; a trapezium is exactly half of a parallelogram made from two copies of itself. If a formula is ever forgotten, it can always be rebuilt from this one picture."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MEN-02-1",
+     "body": "The rectangle is the shape everything else in the lesson is rebuilt from, so it goes first. Both of its formulas can be read off the picture rather than remembered: the perimeter walks all the way round the four sides, and the area counts the unit squares that fit inside.\n\nRectangle with length $l$ and width $w$:\n\n$$P=2(l+w),\\qquad A=lw.$$\n\nwhere $P$ is the perimeter, measured in the same unit as the sides (cm, m), and $A$ is the area, measured in that unit squared ($\\text{cm}^2$, $\\text{m}^2$); $l$ is the length and $w$ the width. The doubling appears because the walk round the shape covers the length twice and the width twice, once on each of the opposite sides.\n\nSquare of side $a$: $P=4a$ and $A=a^2$. None of these formulas is given in the exam."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-02-2",
+     "body": "A rectangle's height is one of its own sides, so there was nothing to choose and nothing to go wrong. A triangle has no side already playing that role, and choosing the wrong one is the commonest way of losing these marks.\n\nAny side of a triangle can be chosen as the **base**. The **height** is the PERPENDICULAR distance from that base to the opposite vertex — it is not a slanted side, unless the triangle happens to be right-angled.\n\n$$A=\\tfrac12\\,bh\\qquad\\text{(given in the List of formulas)}.$$\n\nwhere $A$ is the area in square units, $b$ is the length of whichever side has been chosen as the base, and $h$ is the perpendicular height onto that base, with $b$ and $h$ in the same length unit. The halving is the rectangle again: $bh$ is the area of the rectangle built on that base, and the triangle is exactly half of it.\n\nThe perimeter is simply the sum of the three sides. In an obtuse triangle, the perpendicular foot can fall OUTSIDE the triangle; the base line is then extended with a dashed line, but the formula is unchanged."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-02-7",
+     "body": "The trapezium formula can be memorised as a half, two letters and a height, or it can be read. Read it, and the two parallel sides stop being two separate numbers and become one.\n\n$\\tfrac12(a+b)$ is the AVERAGE of the two parallel sides. So a trapezium's area is (average parallel side) $\\times$ (height) — exactly like a rectangle whose width is that average, which is why its area must lie strictly between the two rectangles $a\\times h$ and $b\\times h$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MEN-02-9",
+     "body": "That sense check assumes there is already an answer to check. Every area and perimeter question in this lesson arrives at one by the same four moves, whichever of the shapes is on the page:\n\n1. Draw (or redraw) the shape and label every known length; mark the perpendicular height with a right-angle sign.\n2. Write the formula, then substitute, keeping every length in the SAME unit.\n3. For a missing side: write 'formula $=$ known area (or perimeter)' and solve the resulting equation.\n4. State the units: cm for a perimeter, $\\text{cm}^2$ for an area.\n\nStep 2 is where mixed units quietly ruin a correct method, and step 4 is where a correct number still loses its mark by arriving without a unit."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U06_Trigonometry.json",
+   "lesson_key": "02_Right-Angled_Triangle_Trigonometry.json",
+   "diagnostico_propio": "El bloque de intuicion es de los mejores del paquete, asi que el problema no es la entrada de la leccion sino un salto muy concreto: del bloque que nombra los lados se pasa a las tres razones destacadas sin una frase de transicion y sin glosa de simbolos, justo donde la densidad de notacion se multiplica por diez. El otro punto flojo es la entrada de los rumbos, que aparecen como tema nuevo sin recoger nada de la trigonometria que se acaba de hacer.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-02-2",
+     "body": "With the three sides named relative to the angle you are working with, the ratios can finally be written down. There are only three of them, because three sides can be paired up in only three ways, and each of those pairs has been given a name.\n\nFor an acute angle $\\theta$ in a right-angled triangle,\n\n$$\\sin\\theta=\\frac{\\text{opposite}}{\\text{hypotenuse}},\\qquad\\cos\\theta=\\frac{\\text{adjacent}}{\\text{hypotenuse}},\\qquad\\tan\\theta=\\frac{\\text{opposite}}{\\text{adjacent}}.$$\n\nwhere $\\theta$ is the acute angle you have chosen, and *opposite*, *adjacent* and *hypotenuse* are the lengths of the three sides exactly as the previous block labelled them, all measured in the same unit. Each ratio is a length divided by a length, so it carries no unit at all: $\\sin\\theta$ is a pure number, never a number of centimetres.\n\nThe memory aid is **SOH-CAH-TOA**: **S**in $=$ **O**pp$/$**H**yp, **C**os $=$ **A**dj$/$**H**yp, **T**an $=$ **O**pp$/$**A**dj."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-02-6",
+     "body": "Those checks were for a side that came out of a ratio. The traffic runs the other way just as often: when both sides are known and it is the angle that is missing, the ratio is the part you can work out and the angle has to be recovered from it.\n\nIf two sides are known and the angle is unknown, form the ratio, then use the **inverse** function. If $\\sin\\theta=k$ then $\\theta=\\sin^{-1}k$ (the 'shift' or '2nd' key above the sin button), and similarly for cosine and tangent.\n\nGive angles correct to **1 decimal place** and lengths to **3 significant figures**, unless the question states otherwise."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-02-7",
+     "body": "Finding a side, and finding an angle with the inverse keys, both started from a triangle that was already drawn with its angle marked. Exam questions are rarely that generous: they give a direction and a distance, and the right-angled triangle has to be your own work. The word that carries the direction is *bearing*.\n\nA **bearing** is an angle measured *clockwise from north*, written with three figures (for example $065^{\\circ}$).\n\nTo use trigonometry with a bearing, draw a north line at the start point, and drop horizontal and vertical lines to make a right-angled triangle. The angle in the triangle is usually measured from the north line."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U06_Trigonometry.json",
+   "lesson_key": "04_Exact_Trigonometric_Values.json",
+   "diagnostico_propio": "Las dos derivaciones estan muy bien tratadas, pero a partir de ahi la leccion se convierte en una sucesion de piezas sueltas: la tabla de valores exactos es un bloque que no contiene ni una frase (solo la tabla), el truco para recordarla entra directamente en lista, y los bloques de los angulos extremos y de las exigencias de Cambridge empiezan sin recoger nada de lo anterior. Las dos formulas destacadas sin glosa son la del triangulo de 45 grados y la identidad final; esta ultima tiene ademas la frase de cierre partida en dos por una linea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-04-1",
+     "body": "The first of the two promised figures costs nothing to remember, because it is half of a square.\n\nTake a square of side $1$ and cut it along a diagonal. The result is a right-angled triangle with two equal shorter sides of length $1$ and two equal acute angles of $45^{\\circ}$. By Pythagoras, the hypotenuse is $\\sqrt{1^2+1^2}=\\sqrt2$.\n\nFrom this triangle, taking the $45^{\\circ}$ angle:\n\n$$\\sin45^{\\circ}=\\frac1{\\sqrt2}=\\frac{\\sqrt2}2,\\qquad\\cos45^{\\circ}=\\frac1{\\sqrt2}=\\frac{\\sqrt2}2,\\qquad\\tan45^{\\circ}=\\frac11=1.$$\n\nwhere the angle used is $45^{\\circ}$, the side opposite it and the side adjacent to it are both of length $1$, and the hypotenuse is $\\sqrt2$. Because those two shorter sides are equal, $\\sin45^{\\circ}$ and $\\cos45^{\\circ}$ are bound to come out the same, and $\\tan45^{\\circ}$ is bound to be $1$. The second form given for the sine and the cosine is the rationalised one, produced by the technique at the end of the lesson."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-04-4",
+     "body": "Read the two triangles at every angle they contain, add the two extreme cases that are not triangles at all, and the whole of what has to be known fits into one table.\n\n| $\\theta$ | $0^{\\circ}$ | $30^{\\circ}$ | $45^{\\circ}$ | $60^{\\circ}$ | $90^{\\circ}$ |\n|---|---|---|---|---|---|\n| $\\sin\\theta$ | $0$ | $\\tfrac12$ | $\\tfrac{\\sqrt2}2$ | $\\tfrac{\\sqrt3}2$ | $1$ |\n| $\\cos\\theta$ | $1$ | $\\tfrac{\\sqrt3}2$ | $\\tfrac{\\sqrt2}2$ | $\\tfrac12$ | $0$ |\n| $\\tan\\theta$ | $0$ | $\\tfrac{\\sqrt3}3$ | $1$ | $\\sqrt3$ | undefined |\n\nNothing in it is new. Every entry in the three middle columns was read off one of the two figures above, and the two outer columns are explained in a block below. The table is a record of the figures, not a substitute for them: if a row is ever in doubt in an exam, redraw the triangle and read it again."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-04-5",
+     "body": "A table of that size is better rebuilt than stored. Three patterns run through it, one to a row, and together they let the whole thing be written out from memory in under a minute:\n\n- **Sine:** write $\\tfrac{\\sqrt0}2,\\tfrac{\\sqrt1}2,\\tfrac{\\sqrt2}2,\\tfrac{\\sqrt3}2,\\tfrac{\\sqrt4}2$ for $0^{\\circ},30^{\\circ},45^{\\circ},60^{\\circ},90^{\\circ}$. Simplifying gives $0,\\tfrac12,\\tfrac{\\sqrt2}2,\\tfrac{\\sqrt3}2,1$.\n- **Cosine:** the same list in reverse order (because $\\cos\\theta=\\sin(90^{\\circ}-\\theta)$).\n- **Tangent:** divide, $\\tan\\theta=\\tfrac{\\sin\\theta}{\\cos\\theta}$; for example $\\tan30^{\\circ}=\\tfrac{1/2}{\\sqrt3/2}=\\tfrac1{\\sqrt3}$.\n- If in doubt in an exam, sketch the two triangles (it takes 20 seconds) and read the ratio directly."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-04-6",
+     "body": "Two columns of that table were left unexplained, and for a good reason: neither of the two extreme angles belongs to a real triangle, since a triangle with an angle of zero is flat and one with two right angles never closes. They are read instead as the values a triangle heads towards as it is squashed.\n\nImagine a right-angled triangle with hypotenuse $1$ and a very small angle $\\theta$: the opposite side is almost $0$ and the adjacent side almost $1$.\n\nAs $\\theta\\to0^{\\circ}$: $\\sin0^{\\circ}=0$, $\\cos0^{\\circ}=1$, $\\tan0^{\\circ}=0$. When the angle is nearly $90^{\\circ}$, the opposite side is nearly $1$ and the adjacent almost $0$: $\\sin90^{\\circ}=1$, $\\cos90^{\\circ}=0$.\n\nThen $\\tan90^{\\circ}=\\tfrac10$, which cannot be calculated, so it is **undefined**."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-04-7",
+     "body": "Zero, one and *undefined* are easy to accept once the squashed triangle is in mind. What the squashing does not tell you is how much of the table the syllabus insists on, and in what form the answers have to be left.\n\nCambridge requires exact $\\sin$ and $\\cos$ of $0^{\\circ},30^{\\circ},45^{\\circ},60^{\\circ},90^{\\circ}$ and exact $\\tan$ of $0^{\\circ},30^{\\circ},45^{\\circ},60^{\\circ}$.\n\nThese values are *not* given in the formula list, so they must be learnt. On Paper 2 and Paper 4 they appear in 'show that' or 'write in surd form / exact form' questions; using a calculator decimal there can lose the accuracy mark."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-04-11",
+     "body": "One of the most useful identities in all of trigonometry follows directly from Pythagoras' theorem, which opened this unit.\n\nTake a right-angled triangle with hypotenuse $1$ and an angle $\\theta$. By the definitions of sine and cosine, the side opposite $\\theta$ has length $\\sin\\theta$ and the side adjacent to it has length $\\cos\\theta$ (since $\\text{opposite}=\\text{hypotenuse}\\times\\sin\\theta=1\\times\\sin\\theta$, and similarly for cosine).\n\nApplying Pythagoras' theorem to this triangle:\n\n$$(\\sin\\theta)^2+(\\cos\\theta)^2=1^2,$$\n\nusually written $\\sin^2\\theta+\\cos^2\\theta=1$.\n\nHere $\\theta$ is the acute angle of that triangle, and $\\sin\\theta$ and $\\cos\\theta$ are doing double duty: they are the ratios defined earlier and, because the hypotenuse was chosen to be $1$, they are also the actual lengths of the two shorter sides. The notation $\\sin^2\\theta$ is shorthand for $(\\sin\\theta)^2$, the square of the ratio, not the sine of a squared angle.\n\nChecking it against the exact values from this lesson confirms it: for $\\theta=30^{\\circ}$, $\\sin^2 30^{\\circ}+\\cos^2 30^{\\circ}=\\left(\\tfrac12\\right)^2+\\left(\\tfrac{\\sqrt3}2\\right)^2=\\tfrac14+\\tfrac34=1$.\n\n[[blue:This identity holds for every angle $\\theta$]], not just the exact ones in this lesson's table, and it is the foundation for solving a huge range of trigonometric equations and proving further identities at A-level — all of it tracing back to the same right-angled triangle met at the very start of this unit."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U07_Transformations_and_Vectors.json",
+   "lesson_key": "04_Vector_Geometry.json",
+   "diagnostico_propio": "El bloque de entrada dice el metodo (buscar una ruta y simplificar) pero no da ninguna imagen concreta ni explica por que hace falta un origen, asi que del primer bloque al segundo se pasa de dos frases sin notacion a vectores de posicion, columnas y flechas de golpe: falta el escalon entero de que es un vector y por que necesita un punto fijo desde el que medirse. Ademas las dos formulas destacadas (la de AB y la de la razon m:n) van sin glosa de simbolos, el bloque de la razon empieza por notacion y el resumen operativo entra directamente en lista.",
+   "ops": [
+    {
+     "op": "insert_block",
+     "after": "TH-VGEO-04-0",
+     "block": {
+      "id": "TH-VGEO-04-0B",
+      "type": "intuition",
+      "title": "Why a route needs a fixed corner to start from",
+      "scope": "ADVANCED",
+      "body": "Picture a rectangular park with paths only along its edges. You are standing at one corner and you want to tell someone, over the phone, how to reach the opposite corner. You cannot point, so all you can say is: walk the length of this edge, then the length of that one. The instruction works perfectly, and you never mentioned a single coordinate.\n\nA vector is that instruction and nothing more: a length together with a direction. It says how far and which way, but it does not say where you started, which is why the same instruction can be reused anywhere in the diagram, and why two opposite edges of the park carry the same vector even though they are in different places.\n\nThat freedom is also the difficulty. An instruction that does not know where it begins cannot, on its own, say where a point *is*. The fix is to agree on one corner of the park and measure everything from it; then each point acquires a vector of its own, the instruction that reaches it from the agreed corner. That is what the next block sets up, and it is what turns a ROUTE between two points into something you can calculate instead of walk."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VGEO-04-1",
+     "body": "The agreed corner that everything is measured from has a name in the notation, and so does the instruction that reaches each point from it.\n\nChoose a fixed point $O$, the **origin**. The **position vector** of a point $A$ is $\\overrightarrow{OA}$, usually written $\\mathbf a$; likewise $\\overrightarrow{OB}=\\mathbf b$.\n\nFor a point with coordinates $(x,y)$, the position vector is the column $\\begin{pmatrix}x\\\\y\\end{pmatrix}$.\n\nTo go from $A$ to $B$ you can go via the origin: back from $A$ to $O$, then out to $B$.\n\n$$\\overrightarrow{AB}=\\overrightarrow{AO}+\\overrightarrow{OB}=-\\mathbf a+\\mathbf b=\\mathbf b-\\mathbf a.$$\n\nwhere $\\mathbf a$ and $\\mathbf b$ are the position vectors of $A$ and $B$, both measured from the origin $O$, and $\\overrightarrow{AB}$ is the vector that goes from $A$ straight to $B$. The minus sign in front of $\\mathbf a$ is the leg of the route travelled backwards, from $A$ back to $O$.\n\nIn words: the vector from $A$ to $B$ is *position vector of the end minus position vector of the start*. In the figure, $\\overrightarrow{AB}=\\begin{pmatrix}5\\\\1\\end{pmatrix}-\\begin{pmatrix}2\\\\3\\end{pmatrix}=\\begin{pmatrix}3\\\\-2\\end{pmatrix}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VGEO-04-4",
+     "body": "The routes so far have run from one named point to another along whole vectors. Most exam diagrams also mark a point part of the way along a line, and reading that fraction correctly is where the ratio has to be handled with care.\n\nIf a point $P$ lies on $AB$ with $AP:PB=m:n$, then $P$ is $\\tfrac{m}{m+n}$ of the way from $A$ to $B$, so\n\n$$\\overrightarrow{AP}=\\dfrac{m}{m+n}\\overrightarrow{AB}.$$\n\nwhere $P$ is the point on the line, $m:n$ is the ratio in which it divides $AB$ with $m$ the part on the side of $A$, and $m+n$ is therefore the number of equal parts the whole of $AB$ has been cut into. The fraction $\\tfrac{m}{m+n}$ is a plain number multiplying a vector, so it changes the length of $\\overrightarrow{AB}$ and not its direction.\n\nThe ratio $AP:PB=2:1$ means $AP=\\tfrac23AB$, NOT $\\tfrac12AB$ and NOT $2AB$. Always ADD the parts of the ratio to get the denominator: $2+1=3$.\n\nAlso check whether the ratio given is $AP:PB$ (part to part) or $AP:AB$ (part to whole) — they need a different fraction."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VGEO-04-8",
+     "body": "The previous block asked for the conclusion to be written out in words; this one gathers the algebra those conclusions are drawn from. Four lines hold the whole lesson, and they are worth copying onto one side of a revision card:\n\n- $\\overrightarrow{AB}=\\mathbf b-\\mathbf a$ (end minus start); $\\overrightarrow{BA}=-\\overrightarrow{AB}$; $\\overrightarrow{XY}+\\overrightarrow{YZ}=\\overrightarrow{XZ}$.\n- Midpoint of $AB$: $\\tfrac12(\\mathbf a+\\mathbf b)$. If $AP:PB=m:n$, then $\\overrightarrow{AP}=\\tfrac{m}{m+n}\\overrightarrow{AB}$.\n- Parallel: one vector is a scalar multiple of the other. Collinear: parallel AND share a point.\n- If $\\overrightarrow{PQ}=k\\overrightarrow{AB}$, then $PQ=|k|\\,AB$; a line parallel to a triangle's side cuts off a similar triangle (areas in ratio $k^2$)."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U08_Probability.json",
+   "lesson_key": "01_Introduction_to_Probability.json",
+   "diagnostico_propio": "La leccion razona bien pero empieza por la definicion (\"una probabilidad es una medida del azar\") en lugar de por un caso concreto, y el aviso mas valioso que tiene (una probabilidad no dice nada de la proxima tirada) llega como corolario en vez de como anclaje. Despues, las tres formulas destacadas (probabilidad de un suceso, complementario y frecuencias) van pegadas al texto con saltos de linea simples y sin glosa, y los bloques se suceden sin recoger el vocabulario del anterior. El bloque de Venn tiene una frase partida por una linea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-PROB-01-0",
+     "body": "A forecast says there is a four-in-ten chance of rain tomorrow. It stays dry all day. Was the forecast wrong? Most people say yes, and most people are wrong: the forecast never promised anything about tomorrow. It said how often days that look like tomorrow turn out wet.\n\nA probability is a fair measure of *chance*, with [[red:$0$ meaning “cannot happen”]] and [[green:$1$ meaning “certain to happen”]].\n\nIf a random experiment is repeated many times, an event with probability $\\tfrac14$ will happen about a quarter of the time.\n\nProbability never tells you what will happen on the very next attempt — only how likely each result is, on average, over many repeats.\n\nThat distinction (one attempt vs. many repeats) runs through the whole topic, from a single die roll in this lesson to relative frequency in the next one."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-PROB-01-3",
+     "body": "All three of those invalid answers come from guessing at a probability instead of counting one. Counting is the entire method, and it needs just two numbers: how many outcomes the experiment has altogether, and how many of them are the ones you are interested in.\n\nWhen all outcomes are equally likely,\n\n$$\\text{probability of an event}=\\frac{\\text{number of outcomes that give the event}}{\\text{total number of possible outcomes}}.$$\n\nwhere the denominator counts *every* outcome the experiment can produce, and the numerator counts only those outcomes that make the event happen. Both are counts of items on the same list, so the fraction has no units, and it can never come out greater than $1$ because the numerator is part of the denominator.\n\nThe spinner below has $8$ equal sectors: $3$ red, $4$ blue, $1$ green. Because the sectors are equal in size, each colour's probability is its number of sectors out of $8$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-PROB-01-4",
+     "body": "The spinner was easy because its eight equal sectors were already drawn and countable. When the outcomes are not laid out like that, the counting has to be organised, and in this order:\n\n1. Decide what ALL the possible outcomes are and count them: this is the denominator.\n2. Count the outcomes that fit the event carefully, listing them if it helps: this is the numerator.\n3. Write the fraction and cancel to simplest form (or convert to a decimal or percentage if the question asks).\n4. Check the answer is between $0$ and $1$.\n\nStep 1 really does come before step 2: it is the full list of outcomes that decides what counts as one outcome, and a numerator counted against the wrong list is wrong however carefully it was counted."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-PROB-01-6",
+     "body": "Counting outcomes the way the last blocks describe is sometimes far harder for the event in the question than for its opposite: 'at least one' against 'none at all', for instance. When that happens the question can be turned round, because between them the two events use up the whole list of outcomes.\n\nEither an event happens or it does not, and exactly one of the two must occur, so the two probabilities add up to $1$:\n\n$$\\text{probability that an event does not happen}=1-\\text{probability that it happens}.$$\n\nwhere both probabilities are about the same event in the same experiment, and the $1$ on the right is certainty: one of the two, happening or not happening, is bound to occur.\n\nMore generally, the probabilities of ALL the possible outcomes of an experiment add up to $1$ — not just a pair of complementary outcomes."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-PROB-01-8",
+     "body": "Adding up to one is a check that can be run on any set of probabilities, whatever shape the data arrived in. Often it arrives already counted, as frequencies in a table or as the heights of bars, and then the counting step of the method has been done for you.\n\nInformation is often given as a table or a bar chart of frequencies. The rule does not change: probability is still a relevant total over the overall total,\n\n$$P(\\text{event})=\\frac{\\text{sum of the frequencies that fit the event}}{\\text{sum of ALL the frequencies}}.$$\n\nwhere $P(\\text{event})$ is read as 'the probability of the event', the numerator adds up the frequencies of just those categories that make the event happen, and the denominator adds up every frequency in the table — that is, the total number of people or objects surveyed, not the number of rows or of bars.\n\nThe bar chart below shows the number of pets owned by $20$ students."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-PROB-01-9",
+     "body": "A frequency table sorts things into separate columns, each object counted once in one of them. A Venn diagram is for the awkward case a table cannot show: objects that belong to two groups at the same time, and objects that belong to neither.\n\nA Venn diagram sorts the same people or objects into overlapping groups. The rectangle contains *everything* under discussion (the universal set); each circle is a group; the overlap holds the objects in *both* groups; the space outside both circles (but inside the rectangle) holds the objects in *neither*.\n\nOf $30$ students asked about football and tennis, $18$ like football, $12$ like tennis and $5$ like both."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "POSIBLE ERRATA DE CONTENIDO, no corregida: gcse_mates__U05_Mensuration.json / 01_Units_of_Measure.json, bloque TH-MEN-01-0. Con baldosas de 10 cm sobre una losa de 1 m2 caben 10 por arista y 100 en total, no \"100 of them along each edge, so 10 000 tiles\"; esas cifras corresponderian a baldosas de 1 cm. El resto del bloque (factor k, k^2, k^3, 1 m2 = 10 000 cm2) es correcto. He escrito la nueva entrada del bloque sin ninguna cifra para no contradecir el texto original ni taparlo, pero la frase sigue ahi y conviene arreglarla a mano.",
+  "gcse_mates__U08_Probability.json / 01_Introduction_to_Probability.json, bloque TH-PROB-01-8: \"probability is still a relevant total over the overall total\" parece una errata de redaccion por \"the relevant total\". No la he tocado; la frase se conserva literal y la glosa que he anadido detras de la formula aclara que es cada total.",
+  "gcse_mates__U04_Geometry.json / 01_Geometrical_Vocabulary.json: el objetivo LO-GEO-01-5 exige el vocabulario Extended \"hemisphere\" y \"frustum\", y ninguno de los 16 bloques de teoria los define (si aparecen plane, perpendicular bisector, major arc y minor arc). Es un hueco de cobertura, no de andamiaje, asi que no lo he rellenado: haria falta contenido nuevo, no reescritura.",
+  "gcse_mates__U04_Geometry.json / 01_Geometrical_Vocabulary.json: el orden del array no sigue el orden de los ids (TH-GEO-01-5, -13 y -14 van al final, despues de TH-GEO-01-15, porque son ADVANCED). He escrito los enlaces siguiendo el orden del array, que entiendo que es el de lectura; si el visor reordenase por id, el enlace de TH-GEO-01-14 con el bloque de arco mayor y menor dejaria de encajar.",
+  "gcse_mates__U05_Mensuration.json / 01_Units_of_Measure.json, bloque TH-MEN-01-1: la tabla llama a los litros \"L\" en la columna de unidades y \"$\\ell$\" en la de conversiones. No lo he unificado por no tocar notacion, pero conviene decidir un simbolo unico para todo el curso.",
+  "gcse_mates__U06_Trigonometry.json / 04_Exact_Trigonometric_Values.json, bloque TH-TRIG-04-4: era un bloque sin una sola frase de texto, solo la tabla de valores exactos. Le he puesto entrada y cierre, pero conviene mirar si hay mas bloques-tabla asi en otros paquetes: el visor los renderiza, pero pedagogicamente son un muro.",
+  "Los 7 bloques de la leccion de vocabulario geometrico, los 8 de unidades y los 13 de probabilidad arrancaban varias veces en listas o tablas sin frase de entrada; donde no he tocado el bloque es porque la lista ya venia precedida de texto. No he anadido mas inserciones de las dos imprescindibles (angulos->figuras y que es un vector) para no inflar las lecciones.",
+  "No he tocado ninguna formula, ningun valor numerico ni ningun convenio: todos los parrafos originales de los bloques reescritos se reutilizan literalmente y lo anadido son parrafos de anclaje, de enlace con el bloque anterior y de glosa de simbolos. Donde habia una frase partida por una linea en blanco (TH-MEN-01-7, TH-MEN-02-0, TH-MEN-02-7, TH-TRIG-04-11, TH-PROB-01-9) la he recompuesto sin cambiar ni una palabra."
+ ]
+}

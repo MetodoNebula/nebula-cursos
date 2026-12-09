@@ -1,0 +1,225 @@
+{
+ "paquete": "SEL_MAT_II_01",
+ "patches": [
+  {
+   "bundle": "selectividad_matematicas__mat_representacion.json",
+   "lesson_key": "10_Representar_funciones_trigonométricas.json",
+   "diagnostico_propio": "El andamiaje está todo en el primer bloque y luego desaparece: desde TH-10-1 cada bloque abre con notación y ninguno dice qué trae del anterior, de modo que periodo, criterio de signos, transformaciones, derivadas, tangente y no-periodicidad se leen como seis fichas sueltas en vez de como un guion. Además TH-10-3 tiene una única frase partida en dos párrafos por una línea en blanco y la fórmula del periodo no glosa sus símbolos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-10-0",
+     "body": "Imagina una tira de papel milimetrado con una onda dibujada encima. En cuanto has dibujado un tramo, el resto de la tira ya no tiene misterio: es ese mismo tramo calcado una y otra vez, hacia la derecha y hacia la izquierda. Representar una función trigonométrica es exactamente eso, y por eso el trabajo de verdad consiste en decidir cuánto mide el tramo que hay que dibujar.\n\nRepresentar $f(x)=2\\,\\mathrm{sen}(3x)$ en todo $\\mathbb{R}$ parece un trabajo infinito. En realidad es el trabajo de un intervalo de longitud $\\tfrac{2\\pi}{3}$, repetido con copia y pega.\n\nLa gran ventaja de las funciones trigonométricas periódicas es que basta con aplicar el guion completo de representación en **un único intervalo de longitud igual al periodo** $T$; todo lo que ocurre fuera de ese intervalo es una copia exacta, trasladada $T$ unidades.\n\nPor eso el primer paso no es derivar, sino **calcular el periodo**: para $\\mathrm{sen}(kx)$ y $\\cos(kx)$ vale $T=\\tfrac{2\\pi}{k}$, y para $\\mathrm{tg}(kx)$, $T=\\tfrac{\\pi}{k}$. Equivócate ahí y harás el estudio impecable sobre el intervalo equivocado.\n\nY una consecuencia que conviene decir en voz alta en el examen: los máximos, los mínimos y los puntos de inflexión de estas funciones son **infinitos**, así que la respuesta correcta no es un punto, sino una familia de puntos con un $k\\in\\mathbb{Z}$ dentro."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-10-1",
+     "body": "Ese tramo que se repite tiene nombre —el **periodo**— y, para las dos funciones que más aparecen, se calcula sin derivar nada: solo hay que mirar el número que multiplica a la variable.\n\nSi $f(x)=a\\,\\operatorname{sen}(kx)$ o $f(x)=a\\cos(kx)$, con $k\\ne0$, el periodo es\n$$T=\\frac{2\\pi}{|k|}$$\nEl factor $a$ (amplitud) solo estira o comprime verticalmente la gráfica (el máximo pasa a valer $|a|$ y el mínimo $-|a|$); no afecta al periodo, que depende únicamente de $k$.\n\ndonde $T$ es la longitud del tramo que se repite, medida en las mismas unidades que $x$ (normalmente radianes); $k$ es el factor que multiplica a la variable dentro del seno o del coseno, y $a$ es la amplitud. El valor absoluto $|k|$ aparece porque un periodo es una longitud y nunca puede salir negativo."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-10-2",
+     "body": "El periodo dice **dónde** hay que estudiar la función: en un tramo de longitud $T$ y no más. Lo que se estudia dentro de ese tramo es lo de siempre, sin ninguna regla nueva.\n\nComo en el resto de la unidad: si $f'(x)>0$ en un intervalo, $f$ es creciente ahí; si $f'(x)<0$, es decreciente. Si $f''(x)>0$, $f$ es convexa; si $f''(x)<0$, es cóncava.\n\nEn una función periódica, basta con aplicar este criterio dentro de un periodo: los intervalos de monotonía y curvatura obtenidos se repiten, trasladados $T$ unidades, en cada periodo siguiente o anterior."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-10-3",
+     "body": "Hasta aquí la onda estaba centrada en el eje horizontal y empezaba en el origen. En los exámenes casi nunca es así: viene corrida hacia un lado y subida o bajada. Los dos adornos se leen directamente de la expresión, y conviene saber de entrada que ninguno cambia el periodo ni, por tanto, el intervalo donde se estudian la monotonía y la curvatura.\n\nPara $f(x)=a\\operatorname{sen}(kx+\\varphi)+d$ (o con $\\cos$ en vez de $\\operatorname{sen}$): la **amplitud** es $|a|$; el **período** es $T=\\dfrac{2\\pi}{|k|}$ (no depende de $\\varphi$ ni de $d$); $\\varphi$ es el **desfase** (desplaza la gráfica horizontalmente); $d$ es la **línea media** $y=d$ (desplazamiento vertical).\n\nEl máximo vale $d+|a|$ y el mínimo $d-|a|$. Ejemplo: $f(x)=2\\operatorname{sen}x-1$ tiene amplitud $2$, $T=2\\pi$, línea media $y=-1$, máximo $1$ y mínimo $-3$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-10-4",
+     "body": "La amplitud, el desfase y la línea media dicen qué forma tiene la onda, pero no dónde crece ni dónde se curva: para eso hay que derivar. En este tema las derivadas que hacen falta son siempre las mismas tres, así que conviene tenerlas a mano antes de empezar.\n\nCon la regla de la cadena: $(\\operatorname{sen}u)'=u'\\cos u$; $(\\cos u)'=-u'\\operatorname{sen}u$; $(\\operatorname{tg}u)'=u'(1+\\operatorname{tg}^2u)=\\dfrac{u'}{\\cos^2u}$.\n\nEstas derivadas son las que permiten estudiar la monotonía y la curvatura de cualquier función trigonométrica, periódica o no."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-10-5",
+     "body": "De las tres derivadas anteriores, la de la tangente era la rara, y no por casualidad: el seno y el coseno están definidos en todos los puntos y no se salen de la franja que marca su amplitud, mientras que la tangente se escapa hacia el infinito y hay valores donde ni existe. Por eso su guion de representación tiene dos pasos propios: el dominio y un periodo más corto.\n\n$f(x)=\\operatorname{tg}(kx+\\varphi)$ no está definida donde $\\cos(kx+\\varphi)=0$: su dominio excluye esos puntos, que son asíntotas verticales. Para $\\operatorname{tg}x$, eso ocurre en $x=\\dfrac{\\pi}{2}+n\\pi$.\n\nSu período es $T=\\dfrac{\\pi}{|k|}$ (la mitad que el del seno o el coseno, porque $\\operatorname{tg}$ se repite cada $\\pi$, no cada $2\\pi$), y dentro de cada período es siempre creciente, con una rama que va de $-\\infty$ a $+\\infty$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-10-6",
+     "body": "Seno, coseno y tangente se repiten cada periodo, y en eso se basa todo el ahorro de trabajo de la lección: estudiar un tramo y copiarlo. Antes de usar ese atajo hay que comprobar la condición que lo sostiene, porque no siempre se cumple.\n\nNo toda función con senos o cosenos es periódica. Si se suma un término no periódico, como en $f(x)=x+2\\operatorname{sen}x$, la función deja de repetirse: hay que estudiarla en todo el dominio pedido (p. ej. $[0,2\\pi]$), sin poder limitarse a un período.\n\nCuando se suman o multiplican dos funciones periódicas de períodos distintos $T_1$ y $T_2$, el resultado es periódico solo si existe un período común, que es el mínimo común múltiplo de $T_1$ y $T_2$ (si ese mcm existe); por ejemplo, $\\operatorname{sen}x+\\operatorname{sen}(2x)$ tiene período $2\\pi$ (el mcm de $2\\pi$ y $\\pi$)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_derivadas.json",
+   "lesson_key": "01_La_derivada_en_un_punto_tasa_de_variación_y_límite.json",
+   "diagnostico_propio": "La escalera está bien construida hasta la definición de derivada; lo que falla son los acabados. La TVM aparece con su fórmula destacada pero sin decir qué es cada letra ni en qué unidades va, y los tres bloques finales (procedimiento, derivadas laterales y el caso $|x|$) entran directamente en notación sin anunciar qué problema vienen a resolver.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD01-1",
+     "body": "El cociente que acabas de usar para la recta secante es la primera magnitud del tema con nombre y notación propios, y merece la pena fijar las dos cosas antes de pasar al límite.\n\nLa **tasa de variación media** de $f$ en el intervalo $[a,a+h]$ es $$\\mathrm{TVM}(a,h)=\\dfrac{f(a+h)-f(a)}{h}.$$ Es un cociente entre cuánto cambia $f$ y cuánto cambia $x$: resume en un solo número el comportamiento de $f$ en todo ese intervalo, pero no dice nada sobre lo que ocurre en un instante concreto dentro de él.\n\ndonde $a$ es el punto en el que empieza el intervalo, $h\\neq0$ es su longitud (el incremento de la variable: positivo si se mira a la derecha de $a$, negativo si se mira a la izquierda) y $f(a+h)-f(a)$ es el incremento que experimenta la función. Si $x$ e $y$ llevan unidades, la TVM se mide en unidades de $y$ por unidad de $x$: metros por segundo, por ejemplo, si $f$ es una posición en metros y $x$ un tiempo en segundos.\n\nSi el intervalo se da como $[a,b]$, entonces $h=b-a$ y $\\mathrm{TVM}[a,b]=\\dfrac{f(b)-f(a)}{b-a}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD01-3",
+     "body": "La definición ya está escrita; lo que falta es una rutina que la convierta en un número sin tropezar con el $0/0$ del que avisa el bloque anterior. Son cuatro pasos, y el tercero es precisamente el que deshace esa indeterminación.\n\n1. Escribe $\\dfrac{f(a+h)-f(a)}{h}$.\n2. Desarrolla $f(a+h)$ y simplifica el numerador.\n3. Al sustituir $h=0$ aparece $0/0$: saca factor común $h$ en el numerador (o racionaliza, si hay raíces) y cancélala con la $h$ del denominador.\n4. Ahora sí, sustituye $h=0$ en lo que quede.\n\nEjemplo con raíz: $f(x)=\\sqrt{x}$ en $a=4$: $\\dfrac{\\sqrt{4+h}-2}{h}$. Multiplicando por el conjugado $\\sqrt{4+h}+2$: $\\dfrac{(4+h)-4}{h(\\sqrt{4+h}+2)}=\\dfrac{h}{h(\\sqrt{4+h}+2)}=\\dfrac{1}{\\sqrt{4+h}+2}\\to\\dfrac{1}{4}$ cuando $h\\to0$.\n\nAsí, $f'(4)=\\dfrac14$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD01-4",
+     "body": "En el ejemplo de la raíz, una vez racionalizado y cancelada la $h$, el límite salía limpio. Eso no está garantizado: puede ocurrir que el cociente tienda a un valor cuando $h$ se acerca a $0$ por la izquierda y a otro distinto por la derecha. Para detectarlo hay que calcular cada lado por separado, igual que con los límites laterales.\n\nIgual que con los límites, se definen las **derivadas laterales**: $f'(a^-)=\\lim_{h\\to0^-}\\dfrac{f(a+h)-f(a)}{h}$ y $f'(a^+)=\\lim_{h\\to0^+}\\dfrac{f(a+h)-f(a)}{h}$.\n\nLa derivada $f'(a)$ **existe** si y solo si existen las dos laterales **y coinciden**; en ese caso, $f'(a)$ es ese valor común."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD01-5",
+     "body": "Conviene ver ese cálculo de las dos laterales en el ejemplo más citado del tema, porque deja claro que estar definida en un punto no basta para ser derivable en él.\n\n$f(x)=|x|$ está perfectamente definida en $x=0$ ($f(0)=0$), pero no es derivable ahí: $f'(0^-)=\\lim_{h\\to0^-}\\dfrac{|h|}{h}=\\lim_{h\\to0^-}\\dfrac{-h}{h}=-1$, mientras que $f'(0^+)=\\lim_{h\\to0^+}\\dfrac{|h|}{h}=\\lim_{h\\to0^+}\\dfrac{h}{h}=1$.\n\nComo $-1\\neq1$, $f'(0)$ no existe: la gráfica tiene un \"pico\" en $x=0$, y no hay una única recta tangente ahí. $|x|$ es incluso continua en $0$ y aun así no es derivable: continuidad no implica derivabilidad (lección 6)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_geometria_metrica.json",
+   "lesson_key": "01_Ángulos_entre_rectas_entre_planos_y_entre_recta_y_plano.json",
+   "diagnostico_propio": "La lección está bien hilada —cada bloque es una variante del mismo cociente, y así lo anuncia el primero—, por lo que las tres marcas de ENTRADA_SECA no se sostienen: los tres bloques abren con prosa y presentan los vectores antes de la fórmula. Lo único que falta de verdad es un anclaje sin notación, porque la lección arranca con la fórmula del coseno dentro de su primera frase.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MG01-0",
+     "body": "Medir con un transportador un ángulo en el espacio es imposible: no hay dos líneas dibujadas sobre un papel, sino dos direcciones que a lo mejor ni se cruzan. Lo que sí se puede hacer es comparar las flechas que marcan esas direcciones, y de esa comparación sale el ángulo, siempre con la misma cuenta.\n\nToda esta lección gira en torno a una sola idea: el coseno del ángulo entre dos vectores es $\\dfrac{\\vec a\\cdot\\vec b}{|\\vec a||\\vec b|}$.\n\nLo único que cambia, de un caso a otro, es QUÉ DOS VECTORES se comparan y si al final se usa el coseno directamente o su complementario (el seno):\n\n- **Recta-recta:** se comparan los dos vectores DIRECTORES. Coseno directo.\n- **Plano-plano:** se comparan los dos vectores NORMALES. Coseno directo.\n- **Recta-plano:** se comparan el director de la recta y el NORMAL del plano — pero como el normal es perpendicular al plano, no paralelo a él, el resultado hay que leerlo 'al revés': con seno, no coseno (ver el bloque 'Ángulo entre recta y plano')."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_probabilidad.json",
+   "lesson_key": "06_El_teorema_de_Bayes.json",
+   "diagnostico_propio": "El contenido está completo, pero los dos escalones centrales se suben a pulso: la fórmula destacada llega sin decir qué es cada probabilidad —ni los nombres a priori/a posteriori que el bloque siguiente da por sabidos— y la paradoja del falso positivo entra sin enlazar con el denominador que se acaba de explicar. El bloque de repaso de reglas tiene además una lista de 890 caracteres de un tirón.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MP06-0",
+     "body": "Te dan un resultado y quieres saber de dónde viene. El test ha salido positivo, y lo que de verdad te preguntas no es si el test funciona bien, sino si estás enfermo. Son dos preguntas distintas, y casi todo este tema consiste en no confundirlas.\n\nHasta ahora, dado un suceso $A$ (una causa), sabíamos calcular $P(B/A)$ (el efecto, conocida la causa).\n\nEl teorema de Bayes responde a la pregunta inversa: **conocido el efecto $B$, ¿cuál es la probabilidad de cada causa $A_k$?** Es decir, calcula $P(A_k/B)$ a partir de las $P(B/A_k)$ y las $P(A_k)$.\n\nEsta inversión es exactamente lo que se necesita en diagnóstico médico (conocido un test positivo, ¿cuál es la probabilidad real de enfermedad?), en control de calidad (conocida una pieza defectuosa, ¿de qué máquina vino?) o en peritaje (conocida una prueba, ¿cuál es la probabilidad de cada hipótesis?)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MP06-1",
+     "body": "El bloque anterior deja la pregunta planteada en palabras. Escrita con símbolos ocupa una línea, y conviene leerla despacio, porque cada factor tiene un nombre que luego aparece en los enunciados.\n\nSi $\\{A_1,\\dots,A_n\\}$ es un sistema completo de sucesos y $B$ es un suceso con $P(B)>0$, entonces para cada $A_k$:\n$$P(A_k/B)=\\dfrac{P(B/A_k)\\cdot P(A_k)}{P(B)}=\\dfrac{P(B/A_k)\\cdot P(A_k)}{\\displaystyle\\sum_{i=1}^n P(B/A_i)\\cdot P(A_i)}$$\nEl numerador es la misma hoja de árbol que ya se calculaba en la lección 5; el denominador es exactamente $P(B)$ según el teorema de la probabilidad total.\n\ndonde $P(A_k)$ es la probabilidad de la causa **antes** de observar nada (probabilidad a priori), $P(B/A_k)$ la del efecto suponiendo esa causa, $P(A_k/B)$ la de la causa una vez observado el efecto (probabilidad a posteriori) y $P(B)$ la probabilidad total del efecto. Todas son probabilidades: números sin unidades, entre $0$ y $1$.\n\nPor eso Bayes no es una fórmula nueva que aprender de memoria, sino el teorema de la probabilidad total reorganizado: se divide la hoja de interés entre la suma de todas las hojas que terminan en $B$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MP06-2",
+     "body": "Ese denominador, la probabilidad total del efecto, reúne los positivos que llegan por todas las causas a la vez. Cuando una de las causas es muy rara, esa suma produce el resultado más contraintuitivo del tema.\n\nUn test con sensibilidad muy alta (detecta casi siempre la enfermedad cuando está presente) puede, aún así, dar una probabilidad a posteriori baja de enfermedad, si la enfermedad es rara.\n\nLa razón: con una población sana mucho más grande que la enferma, incluso una tasa pequeña de falsos positivos entre los sanos genera, en número absoluto, muchos más falsos positivos que verdaderos positivos entre los pocos enfermos.\n\nEsto no es un fallo del teorema: es una propiedad real e importante de los tests de cribado en enfermedades poco frecuentes, y es la razón por la que un resultado positivo aislado suele confirmarse con una segunda prueba (véase el reto de esta lección)."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MP06-SEL",
+     "body": "El teorema, con su paradoja incluida, cierra el repertorio de reglas de probabilidad de la unidad. Y con tantas reglas disponibles, el problema en el examen deja de ser calcular y pasa a ser elegir cuál toca.\n\nCasi todos los ejercicios de probabilidad se resuelven identificando **qué conecta los sucesos**. Palabras clave y la regla que disparan:\n\n- **Casos igualmente probables** («una carta al azar», «un dado»): **regla de Laplace**, $P=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}$.\n- **«al menos uno», «alguno», «no»**: suele salir mejor por el **suceso contrario**, $P(A)=1-P(\\overline{A})$.\n- **«A o B» (unión)**: $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$ (si son incompatibles, el último término es $0$).\n\nY cuando los sucesos se encadenan, o uno condiciona al otro:\n\n- **«A y B», o una secuencia de pasos**: **producto**. Si son **independientes**, $P(A\\cap B)=P(A)\\,P(B)$; si no, $P(A\\cap B)=P(A)\\,P(B\\mid A)$ (extracciones sin reemplazo, etapas encadenadas).\n- **«sabiendo que», «si ha ocurrido…»**: **condicionada**, $P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}$.\n- **El resultado llega por varias «fuentes» o causas** (máquinas, urnas, grupos): **probabilidad total**; y si piden **la causa a partir del efecto** («ha salido defectuosa, ¿de qué máquina es más probable?»): **teorema de Bayes**.\n\n[[blue:Consejo]]: dibuja un **diagrama de árbol** en cuanto haya etapas o fuentes. Cada rama es un producto y la probabilidad total es la suma de las ramas que llevan al suceso."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_limites.json",
+   "lesson_key": "02_Límites_laterales_y_existencia_del_límite.json",
+   "diagnostico_propio": "Dos arreglos de fontanería y uno de fondo: el bloque de apertura tiene una frase cortada en dos por una línea en blanco (el visor la muestra como dos párrafos, el segundo empezando en minúscula) y entra directamente con una función a trozos escrita en símbolos. Y el bloque de la condición de existencia empieza literalmente con la fórmula destacada, sin una línea de prosa que diga qué se va a leer en ella.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML02-0",
+     "body": "Hay escaleras en las que el último escalón no queda a la misma altura por un lado que por el otro: subes desde la izquierda y te quedas a un nivel, llegas desde la derecha y estás en otro. Algunas funciones hacen exactamente eso en un punto, y ahí es donde preguntar «¿a qué valor se acerca?» deja de tener una sola respuesta.\n\nConsidera la función $f(x)=x+1$ si $x<1$, y $f(x)=4-x$ si $x\\geq1$. Si te acercas a $x=1$ por la izquierda, usas la primera rama: $f(0{,}9)=1{,}9$, $f(0{,}99)=1{,}99$... los valores se acercan a $2$. Si te acercas por la derecha, usas la segunda rama: $f(1{,}1)=2{,}9$, $f(1{,}01)=2{,}99$... los valores se acercan a $3$.\n\nDos tendencias distintas según el lado por el que se mire. Para describir esto con precisión hacen falta los **límites laterales**."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML02-1",
+     "body": "Para decir «me acerco por la izquierda» sin depender de una tabla de valores hay que nombrar primero la mitad del entorno que mira hacia ese lado. Con eso, la definición de límite de la lección anterior se repite palabra por palabra, cambiando solo el conjunto donde se pide que esté $x$.\n\nSe llama **entorno lateral izquierdo** de $a$ y radio $\\delta$ al intervalo $E^-(a,\\delta)=(a-\\delta,\\ a)$, y **entorno lateral derecho** a $E^+(a,\\delta)=(a,\\ a+\\delta)$: cada uno es la mitad del entorno completo, sin incluir el propio punto $a$.\n\nSe dice que $f$ tiene **límite por la izquierda** $L$ en $a$, y se escribe $\\lim_{x\\to a^-} f(x)=L$, si para todo $\\varepsilon>0$ existe $\\delta>0$ tal que, si $x\\in E^-(a,\\delta)$ (es decir, $a-\\delta<x<a$), entonces $|f(x)-L|<\\varepsilon$.\n\nEl **límite por la derecha**, $\\lim_{x\\to a^+} f(x)$, se define igual con $E^+(a,\\delta)$.\n\nEn el ejemplo anterior: $\\lim_{x\\to 1^-} f(x) = 2$ y $\\lim_{x\\to 1^+} f(x) = 3$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML02-2",
+     "body": "Con los dos laterales ya calculados, la pregunta que da título a la lección —¿existe el límite?— se responde comparándolos, y la respuesta cabe en una línea.\n\n$$\\lim_{x\\to a} f(x) = L \\iff \\lim_{x\\to a^-} f(x) = \\lim_{x\\to a^+} f(x) = L.$$\n\nEs decir: el límite global existe **exactamente cuando** los dos límites laterales existen y además **coinciden**; en ese caso el límite global es ese valor común.\n\nSi existen pero son distintos, o si alguno de los dos no existe, el límite global **no existe**.\n\nEn el ejemplo: como $2\\neq3$, $\\lim_{x\\to1} f(x)$ no existe, aunque los dos laterales sí existan por separado y sean finitos.\n\nHay un caso especial: si $a$ es un extremo del dominio y la función solo está definida a un lado de $a$ (por ejemplo $f(x)=\\sqrt{x}$ en $a=0$, donde no hay ningún $x<0$ en el dominio), solo tiene sentido calcular el límite lateral de ese lado; no existe el otro lateral porque la función no está definida cerca de $a$ por esa parte, y se dice directamente $\\lim_{x\\to a} f(x) = \\lim_{x\\to a^+} f(x)$ (o el lateral que corresponda), sin que esto sea una «discontinuidad» ni un caso dudoso."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_geometria_metrica.json",
+   "lesson_key": "05_Distancia_de_un_punto_a_una_recta_y_a_un_plano.json",
+   "diagnostico_propio": "Los cuatro bloques de fórmula están escritos como fichas de formulario —línea de datos, fórmula destacada y aviso entre paréntesis—, sin glosa de los símbolos que aparecen ($p_i$, $q_i$, $A$, $B$, $C$, $D$, $\\vec n$) y, en el segundo método punto-plano, sin decir para qué sirve tener dos fórmulas. El contenido es correcto y no sobra nada: lo que falta es el escalón de lectura, y en TH-MG05-3 recomponer una frase partida por una línea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MG05-1",
+     "body": "El camino geométrico que el bloque anterior describía con palabras —proyectar y después medir— se escribe así en coordenadas.\n\nPara hallar $d(P,r)$: se calcula la proyección ortogonal $Q$ de $P$ sobre $r$ (lección 3), y después:\n\n$$d(P,r)=|PQ|=\\sqrt{(p_1-q_1)^2+(p_2-q_2)^2+(p_3-q_3)^2}$$\n\ndonde $Q$ es el pie de la perpendicular, es decir, la proyección ortogonal de $P$ sobre la recta $r$; $(p_1,p_2,p_3)$ son las coordenadas de $P$ y $(q_1,q_2,q_3)$ las de $Q$. El resultado es una longitud, en las mismas unidades que los ejes, y por tanto nunca negativa.\n\n(cuidado: $Q$ por sí solo NO es la distancia, hay que completar el cálculo del módulo)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MG05-3",
+     "body": "Con un plano el razonamiento no cambia —sigue siendo el pie de la perpendicular—, pero la cuenta sale mucho más corta: no hace falta proyectar, basta sustituir el punto en la ecuación del plano.\n\nDado $P(x_0,y_0,z_0)$ y $\\pi:Ax+By+Cz+D=0$:\n\n$$d(P,\\pi)=\\dfrac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}$$\n\ndonde $(x_0,y_0,z_0)$ son las coordenadas del punto $P$ y $A$, $B$, $C$, $D$ son los coeficientes de la ecuación general del plano; los tres primeros son, además, las componentes del vector normal $\\vec n=(A,B,C)$, de modo que el denominador es $|\\vec n|$. El cociente es una longitud, en las unidades de los ejes.\n\nSe demuestra igual que la proyección de la lección 3: se corta $\\pi$ con la recta perpendicular a $\\pi$ por $P$, se obtiene $t=-\\dfrac{Ax_0+By_0+Cz_0+D}{A^2+B^2+C^2}$, y la distancia es $|PQ|=|t|\\cdot\\sqrt{A^2+B^2+C^2}$, que al sustituir $t$ da la fórmula de arriba (cuidado: el valor absoluto es imprescindible, una distancia nunca es negativa)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MG05-4",
+     "body": "La misma distancia se puede obtener sin pasar por la ecuación general, y conviene conocer esta versión porque es la que encaja cuando del plano te dan un punto y su vector normal.\n\nAlternativamente, tomando un punto cualquiera $A$ del plano y su normal $\\vec n$:\n\n$$d(P,\\pi)=\\dfrac{|\\overrightarrow{PA}\\cdot\\vec n|}{|\\vec n|}$$\n\ndonde $P$ es el punto exterior, $A$ cualquier punto del plano, $\\overrightarrow{PA}$ el vector que los une y $\\vec n$ el vector normal del plano. Al dividir entre $|\\vec n|$, lo que queda es la longitud de la proyección de $\\overrightarrow{PA}$ sobre la dirección normal: de nuevo una distancia, medida en las unidades de los ejes.\n\nque es, de hecho, la misma fórmula anterior escrita de otra forma (la proyección del vector $\\overrightarrow{PA}$ sobre la dirección normal): ambos métodos dan siempre el mismo resultado (comprobado en el ejemplo WE4)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_vectores.json",
+   "lesson_key": "01_Vectores_en_el_espacio_operaciones_y_bases.json",
+   "diagnostico_propio": "El problema es más mecánico que conceptual: tres bloques tienen frases cortadas en dos por una línea en blanco (TH-MV01-1, TH-MV01-3 y TH-MV01-4), de modo que el visor muestra medias frases sueltas y la fórmula destacada queda separada de la frase que la explica. Además los tres bloques centrales abren con la línea de datos («Dados $u=(u_1,u_2,u_3)$…») sin decir antes qué se va a hacer con ellos, y el módulo no tiene glosa de símbolos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV01-1",
+     "body": "El «destino menos origen» del bloque anterior se escribe en coordenadas sin ninguna sorpresa, y de ahí sale también la longitud de la flecha.\n\nDados $A=(a_1,a_2,a_3)$ y $B=(b_1,b_2,b_3)$, el vector $\\vec{AB}$ tiene componentes\n$$\\vec{AB}=(b_1-a_1,\\ b_2-a_2,\\ b_3-a_3)$$\n(coordenadas del punto final menos las del punto inicial; el error típico es invertir este orden).\n\nSu **módulo** (longitud) es\n$$|\\vec{AB}|=\\sqrt{(b_1-a_1)^2+(b_2-a_2)^2+(b_3-a_3)^2}$$\ngeneralización de Pitágoras a tres dimensiones: primero se elevan al cuadrado las componentes, después se suman, y solo al final se extrae la raíz (el error típico es saltarse los dos primeros pasos y hacer la raíz de la suma de las componentes sin elevarlas antes al cuadrado).\n\ndonde $(a_1,a_2,a_3)$ y $(b_1,b_2,b_3)$ son las coordenadas de los puntos $A$ y $B$, y $|\\vec{AB}|$ es la longitud del vector, medida en las mismas unidades que los ejes; por ser una longitud, nunca es negativa.\n\n**Vector unitario:** dado $v\\neq\\vec0$, su vector unitario es $u=\\dfrac{v}{|v|}$; tiene la misma dirección y sentido que $v$, y módulo $1$. El vector $-\\dfrac{v}{|v|}$ es el unitario con la misma dirección pero sentido contrario. Por ejemplo, si $v=(3,4,0)$, $|v|=5$ y su unitario es $u=\\left(\\dfrac35,\\dfrac45,0\\right)$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV01-2",
+     "body": "Las componentes no sirven solo para describir un vector: son las que permiten operar con vectores usando únicamente sumas y productos de números, sin dibujar nada.\n\nDados $u=(u_1,u_2,u_3)$, $v=(v_1,v_2,v_3)$ y un escalar $\\lambda\\in\\mathbb{R}$:\n$$u+v=(u_1+v_1,\\ u_2+v_2,\\ u_3+v_3), \\qquad u-v=(u_1-v_1,\\ u_2-v_2,\\ u_3-v_3), \\qquad \\lambda\\,u=(\\lambda u_1,\\ \\lambda u_2,\\ \\lambda u_3)$$\n\nTodas estas operaciones se hacen **componente a componente**: cada coordenada se opera por separado con la coordenada correspondiente del otro vector, sin mezclar unas con otras.\n\nCombinando sumas, restas y productos por escalares se obtienen expresiones como $2u-3v+w$, que se calculan aplicando cada operación en el orden indicado."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV01-3",
+     "body": "Mezclar varios vectores sumándolos y multiplicándolos por números, como en la expresión $2u-3v+w$ del bloque anterior, tiene nombre propio. Con él empieza la segunda mitad de la lección: en vez de operar con vectores dados, se trata de reconstruir uno a partir de otros.\n\nUn vector $v$ es **combinación lineal** de $u_1,u_2,\\dots,u_k$ si existen escalares $\\lambda_1,\\dots,\\lambda_k$ tales que $v=\\lambda_1u_1+\\lambda_2u_2+\\cdots+\\lambda_ku_k$.\n\nHallar esos escalares, dados $v$ y los $u_i$, es resolver un sistema de ecuaciones lineales (tantas ecuaciones como componentes tenga $v$).\n\nLa **base canónica** del espacio es $\\{i,j,k\\}=\\{(1,0,0),(0,1,0),(0,0,1)\\}$: todo vector $v=(v_1,v_2,v_3)$ se escribe, de forma inmediata, como $v=v_1i+v_2j+v_3k$, sin necesidad de resolver ningún sistema (los propios componentes son ya los coeficientes)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV01-4",
+     "body": "La base canónica es cómoda porque los coeficientes de la combinación lineal se leen solos, pero no es la única base posible. Para saber qué tríos de vectores sirven y qué tríos no, hace falta precisar una condición.\n\nTres vectores $u_1,u_2,u_3$ del espacio son **linealmente independientes** si la única combinación lineal $\\lambda_1u_1+\\lambda_2u_2+\\lambda_3u_3=\\vec0$ es la trivial ($\\lambda_1=\\lambda_2=\\lambda_3=0$); intuitivamente, ninguno de los tres se puede escribir como combinación de los otros dos, o, geométricamente, no son coplanarios.\n\nForman una **base** del espacio si son linealmente independientes: equivalentemente (como se precisará en la lección 2), si el determinante de la matriz que forman sus componentes es distinto de cero.\n\nCuando lo son, **cualquier** vector del espacio se puede escribir como combinación lineal de ellos, y de una única manera.\n\nSi no lo son (es decir, si son linealmente dependientes), hay vectores del espacio que no se pueden expresar como combinación de esos tres, y los que sí se pueden expresar admiten más de una forma de hacerlo."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_limites.json",
+   "lesson_key": "01_La_idea_de_límite_y_su_definición.json",
+   "diagnostico_propio": "El material es bueno y la tabla de valores es un anclaje excelente, pero tres bloques tienen frases partidas por líneas en blanco (TH-ML01-1, y dos veces TH-ML01-2), lo que separa la fórmula destacada de la frase que la define y deja párrafos que empiezan en minúscula. Y la lección abre sustituyendo en una función racional antes de decir qué pregunta se está haciendo.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML01-0",
+     "body": "Un límite responde a una pregunta muy concreta: ¿hacia qué número se dirigen los valores de una función cuando nos acercamos a un punto, sin llegar a pisarlo? La pregunta tiene sentido incluso cuando la función no existe en ese punto, y el ejemplo que viene es justo de ese tipo.\n\nEstudia la función $f(x)=\\dfrac{x^2-9}{x-3}$. Para $x=3$ el denominador se anula, así que **$f$ no está definida en $x=3$**: el punto $x=3$ ni siquiera pertenece al dominio.\n\nPero nada impide preguntarse qué les ocurre a los valores de $f(x)$ cuando $x$ se acerca a 3 sin llegar a serlo. Con la calculadora:\n\n| $x$ | 2,9 | 2,99 | 2,999 |... | 3,001 | 3,01 | 3,1 |\n|---|---|---|---|---|---|---|---|\n| $f(x)$ | 5,9 | 5,99 | 5,999 |... | 6,001 | 6,01 | 6,1 |\n\nPor los dos lados, $f(x)$ se acerca a $6$ cuanto más se acerca $x$ a $3$. Esa tendencia es lo que llamamos **límite**, y se escribe:\n\n$$\\lim_{x\\to 3} f(x) = 6.$$\n\nFíjate en que $6$ no es un valor aproximado ni redondeado: es el número exacto al que se acerca $f(x)$, y en el ejemplo resuelto 3 se verá por qué, factorizando, sin necesidad de ninguna tabla."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML01-1",
+     "body": "La tabla anterior deja ver la tendencia, pero una tabla no demuestra nada por sí sola. Hace falta decir qué significa exactamente «acercarse», con una frase que valga para cualquier función y no solo para este ejemplo.\n\nDecimos que el **límite de $f(x)$ cuando $x$ tiende a $a$ es $L$**, y se escribe\n$$\\lim_{x\\to a} f(x) = L,$$\nsi los valores de $f(x)$ se acercan a $L$ tanto como se quiera, con solo exigir que $x$ esté suficientemente cerca de $a$ (sin que $x$ llegue a valer $a$).\n\nDos ideas quedan ya fijadas en esta frase:\n\n- **No importa qué pasa exactamente en $a$.** Solo importa qué pasa **alrededor** de $a$.\n- **\"Tanto como se quiera\"** no es una frase vaga: en el bloque siguiente se convierte en una condición matemática precisa, con un margen de error $\\varepsilon$ y una distancia $\\delta$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML01-2",
+     "body": "«Tanto como se quiera» y «suficientemente cerca» hablan en realidad de distancias. Para convertirlas en una condición comprobable basta ponerle nombre al conjunto de puntos que están a menos de una distancia dada de $a$.\n\nSe llama **entorno de centro $a$ y radio $\\delta$**, y se representa por $E(a,\\delta)$, al intervalo abierto $(a-\\delta,\\ a+\\delta)$, es decir, al conjunto de puntos $x$ que cumplen $|x-a|<\\delta$.\n\nCon esta notación, la definición de límite se escribe así:\n\n$$\\lim_{x\\to a} f(x) = L \\iff \\text{para todo } \\varepsilon>0 \\text{ existe } \\delta>0 \\text{ tal que, si } 0<|x-a|<\\delta, \\text{ entonces } |f(x)-L|<\\varepsilon.$$\n\nLéela como un juego de retos: alguien propone un margen de error $\\varepsilon$ tan pequeño como quiera sobre el valor de $f(x)$ respecto de $L$; para que el límite exista, **siempre** tiene que poder encontrarse una distancia $\\delta$ alrededor de $a$ que garantice ese margen.\n\nLa condición $0<|x-a|$ (y no solo $|x-a|$) es la que excluye expresamente el propio punto $x=a$: lo que ocurra allí es irrelevante para el límite.\n\nEn la figura, con $\\varepsilon=1$ alrededor de $L=6$ basta tomar $\\delta=1$ alrededor de $a=3$: todo punto de la gráfica cuya abscisa está en la franja vertical ($2<x<4$, $x\\neq3$) tiene su ordenada dentro de la franja horizontal ($5<y<7$), porque $|f(x)-6|=|x-3|<1$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML01-3B",
+     "body": "El bloque anterior deja vivo el único caso incómodo: que el denominador se anule en el punto. Ahí la sustitución directa no decide nada, y lo primero que hay que mirar es qué hace el numerador en ese mismo punto.\n\nSi $f(x)=\\dfrac{p(x)}{q(x)}$ y $q(a)=0$, la sustitución directa da una fracción con denominador cero, pero hay que distinguir dos situaciones:\n\n- **Si $p(a)\\neq 0$** (forma $\\dfrac{k}{0}$, con $k\\neq0$): el límite no es finito; hay que estudiar los límites laterales por separado (se verá en las lecciones 2 y 4).\n- **Si $p(a)=0$** (forma $\\dfrac{0}{0}$): por el **teorema del factor**, como $p(a)=0$, el polinomio $(x-a)$ divide a $p(x)$, y como $q(a)=0$, $(x-a)$ también divide a $q(x)$. Se factorizan numerador y denominador —con **Ruffini** (dividiendo entre $(x-a)$), con identidades notables como la diferencia de cuadrados $a^2-b^2=(a-b)(a+b)$ o la diferencia de cubos $a^3-b^3=(a-b)(a^2+ab+b^2)$, o hallando las raíces de una ecuación de segundo grado— y se cancela el factor $(x-a)$ **escribiendo «para $x\\neq a$»**. Al sustituir de nuevo, ya no aparece $0/0$.\n\nPor ejemplo, en $\\lim_{x\\to3}\\dfrac{x^2-9}{x-3}$: $p(3)=0$ y $q(3)=0$ (forma $0/0$). Como $x^2-9=(x-3)(x+3)$, para $x\\neq3$ se simplifica a $x+3$, y $\\lim_{x\\to3}\\dfrac{x^2-9}{x-3}=\\lim_{x\\to3}(x+3)=6$: el mismo resultado que daba la tabla."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "Trigonométricas (TH-10-0): escribe $T=\\tfrac{2\\pi}{k}$ y $T=\\tfrac{\\pi}{k}$ sin valor absoluto, mientras TH-10-1 y TH-10-3 escriben $T=2\\pi/|k|$. Con $k<0$ la versión sin valor absoluto daría un periodo negativo. Posible errata de contenido: NO la he corregido.",
+  "Trigonométricas: alternan las grafías «periodo» (TH-10-0, TH-10-1, TH-10-2, TH-AUTOTEST) y «período» (TH-10-3, TH-10-5, TH-10-6). Las dos son correctas en español, así que no he unificado nada para no reescribir texto original; si se quiere homogeneizar, es una decisión de estilo del curso.",
+  "TH-AUTOTEST aparece marcado (ENTRADA_SECA y/o SALTO_SIN_ENLACE) en trigonométricas, ángulos y Bayes. No he tocado ninguno: formato fijo de autotest, el enlace con el bloque anterior es la propia pregunta y el texto está bien escrito.",
+  "Ángulos (TH-MG01-1, TH-MG01-2, TH-MG01-3): las tres marcas de ENTRADA_SECA no se sostienen. Los tres bloques abren con prosa («El ángulo entre dos rectas…», «El ángulo entre una recta…», «El ángulo entre dos planos…») y presentan los vectores antes de la fórmula destacada; el porcentaje de notación viene de la fórmula, no de la entrada. Sin cambios.",
+  "Ángulos (TH-MG01-5): SALTO_SIN_ENLACE no se sostiene. El bloque abre con «Ninguna de las tres fórmulas se puede aplicar directamente si antes no se tiene…», que es precisamente el enlace con los tres bloques de fórmula anteriores. Sin cambios.",
+  "Derivada en un punto (TH-MD01-2 y TH-MD01-2B): ENTRADA_SECA y SALTO_SIN_ENLACE descartados. TH-MD01-2 abre nombrando la TVM del bloque anterior, y TH-MD01-2B abre con «también se llama», que remite al $f'(a)$ recién definido. Añadir ahí una frase de enlace solo habría repetido lo que ya dicen. Sin cambios.",
+  "Límites laterales: el último párrafo de TH-ML02-2 y los dos últimos de TH-ML02-3 dicen casi lo mismo (funciones definidas solo a un lado del punto, con el ejemplo $f(x)=\\sqrt{x}$ en $a=0$). No he borrado nada, pero es contenido duplicado y sería candidato a consolidación editorial, con criterio de contenido y no pedagógico.",
+  "Bayes: los campos summary, objectives y keywords de esa lección van sin acentos («por que», «diagnostico», «Fenomeno») y la definición de «Paradoja del falso positivo» dice «si está es rara» donde debería decir «si esta es rara». Quedan fuera del alcance de las ops de bloque; no los he tocado.",
+  "Bayes: TH-MP06-0 y TH-MP06-1 tienen objective_ids a null, mientras los demás bloques del paquete los llevan poblados. Es un campo que no puedo tocar; lo dejo anotado.",
+  "Distancias (TH-MG05-1): el texto escribe la distancia como $|PQ|$ y el autotest de la misma lección como $|\\overrightarrow{PQ}|$. Inconsistencia de notación menor, no corregida.",
+  "Idea de límite (TH-ML01-3B): el párrafo de los dos casos mide 725 caracteres, justo por debajo del límite de 750. No lo he partido porque es una lista de dos ítems que contrapone la forma $k/0$ con la forma $0/0$, y separarlos rompería la comparación; queda avisado como párrafo al borde.",
+  "Bloques no listados en las ops (entre otros TH-MG05-2, TH-ML02-3, TH-ML02-4, TH-ML02-5, TH-MD01-0, TH-MV01-0, TH-MV01-5, TH-ML01-3, TH-ML01-4, TH-ML01-5): se quedan como estaban porque abren con prosa, enlazan de verdad con el bloque anterior y definen sus símbolos en el propio texto. Tocarlos habría sido rellenar."
+ ]
+}

@@ -1,0 +1,1588 @@
+{
+ "paquete": "SEL_MAT_II_02",
+ "area": "SEL_MAT_II",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas__mat_integrales.json",
+   "lesson_key": "02_Integrales_inmediatas_y_propiedades.json",
+   "title": "Integrales inmediatas y propiedades",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 2 'formalisation' 1271 car, densidad 0.66"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "media",
+     "det": "2 formulas destacadas sin explicar sus simbolos"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.022)"
+    }
+   ],
+   "prioridad": 16.2,
+   "objectives": [
+    {
+     "id": "LO-02-1",
+     "statement": "Memorizar y aplicar la tabla de integrales inmediatas (potencias, exponencial, logaritmo, trigonométricas básicas, arcotangente, arcoseno).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-2",
+     "statement": "Aplicar la linealidad de la integral para descomponer una suma o un múltiplo constante en integrales más simples.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-3",
+     "statement": "Distinguir el caso especial $\\int x^{-1}dx$ del resto de potencias, por no poder aplicarles la regla general.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT02",
+     "statement": "Definición de primitiva e integral indefinida (L01), y la tabla de derivadas de las funciones elementales (potencias, exponencial, logaritmo, seno, coseno, tangente, arcotangente, arcoseno).",
+     "blocking": true,
+     "why_it_matters": "Cada integral inmediata es, literalmente, la tabla de derivadas leída al revés; sin recordar qué función deriva a qué, no se puede reconstruir la tabla de integrales inmediatas."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Integral inmediata",
+     "definition": "Integral que se resuelve reconociendo directamente una fila de la tabla de derivadas elementales, sin ninguna técnica adicional.",
+     "concept_id": "C-INT02"
+    },
+    {
+     "term": "Linealidad",
+     "definition": "Propiedad que permite integrar una suma término a término y sacar constantes multiplicativas fuera de la integral.",
+     "concept_id": "C-INT02"
+    }
+   ],
+   "summary": {
+    "big_idea": "La tabla de integrales inmediatas es la tabla de derivadas leída al revés, y la linealidad permite descomponer cualquier suma o múltiplo constante en esas filas básicas; el único cuidado especial es el caso $n=-1$ de la regla de la potencia, que se resuelve con el logaritmo.",
+    "key_points": [
+     "$\\int x^ndx=\\frac{x^{n+1}}{n+1}+C$ solo si $n\\ne-1$; si $n=-1$, se usa $\\int\\frac1xdx=\\ln|x|+C$.",
+     "La integral de una suma es la suma de integrales, y las constantes salen fuera de la integral (linealidad).",
+     "Solo se añade una constante $C$ al final de todo el cálculo, nunca una por cada término."
+    ],
+    "formulas": [
+     "\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C\\ (n\\ne-1)",
+     "\\int \\frac1x\\,dx=\\ln|x|+C"
+    ],
+    "what_to_remember_if_nothing_else": "Cada integral inmediata es una derivada conocida leída al revés; descompón siempre por linealidad, vigila el caso especial $n=-1$, y añade una sola constante $C$ al final."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-02-0",
+     "type": "intuition",
+     "title": "La tabla de integrales inmediatas es la tabla de derivadas, al revés",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cada fila de la tabla siguiente se obtiene leyendo una derivada conocida en sentido inverso: si se sabe que $F'=f$, entonces $\\int f\\,dx=F+C$.\n\nNo hace falta memorizar la tabla como algo nuevo, sino reconocerla como un reflejo de la tabla de derivadas ya aprendida.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-02-1",
+     "type": "formalisation",
+     "title": "Tabla de integrales inmediatas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "objective_ids": [
+      "LO-02-1",
+      "LO-02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Esta es la tabla básica (forma simple) que conviene memorizar, con cada fila derivada directamente de la tabla de derivadas ya conocida:\n$$\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C \\ (n\\ne-1) \\qquad \\int \\frac1x\\,dx=\\ln|x|+C$$\n$$\\int e^x\\,dx=e^x+C \\qquad \\int a^x\\,dx=\\frac{a^x}{\\ln a}+C \\ (a>0,\\,a\\ne1)$$\n$$\\int \\operatorname{sen}(x)\\,dx=-\\cos(x)+C \\qquad \\int \\cos(x)\\,dx=\\operatorname{sen}(x)+C$$\n$$\\int \\frac{dx}{\\cos^2 x}=\\int(1+\\operatorname{tg}^2x)\\,dx=\\operatorname{tg}(x)+C$$\n$$\\int \\frac{dx}{1+x^2}=\\operatorname{arctg}(x)+C \\qquad \\int \\frac{dx}{\\sqrt{1-x^2}}=\\operatorname{arcsen}(x)+C$$\n\nCada fila tiene también una **forma compuesta**, sustituyendo $x$ por una función $f=f(x)$ y añadiendo el factor $f'$ (derivada de $f$), muy útil cuando se combina con el cambio de variable (lección siguiente):\n$$\\int f'f^n\\,dx=\\frac{f^{n+1}}{n+1}+C \\ (n\\ne-1) \\qquad \\int \\frac{f'}{f}\\,dx=\\ln|f|+C \\qquad \\int f'e^f\\,dx=e^f+C$$\n$$\\int f'\\cos f\\,dx=\\operatorname{sen}f+C \\qquad \\int \\frac{f'}{1+f^2}\\,dx=\\operatorname{arctg}f+C$$\n\nAntes de aplicar la tabla conviene reescribir raíces y cocientes como potencias: $\\sqrt[3]{x^2}=x^{2/3}$, $\\dfrac{x^2+1}{x}=x+\\dfrac1x$. Por ejemplo, $\\displaystyle\\int\\left(\\sqrt x+\\frac{1}{\\sqrt[3]{x}}\\right)dx=\\frac23x^{3/2}+\\frac32x^{2/3}+C$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-2",
+     "type": "formalisation",
+     "title": "Linealidad de la integral",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "objective_ids": [
+      "LO-02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para cualquier constante $k$ y funciones $f,g$:\n$$\\int k\\,f(x)\\,dx = k\\int f(x)\\,dx \\qquad \\int\\big[f(x)+g(x)\\big]\\,dx = \\int f(x)\\,dx + \\int g(x)\\,dx$$\nEsto permite descomponer cualquier suma de términos en integrales inmediatas por separado, sumando los resultados (y añadiendo una única constante $C$ final, no una por cada término).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "La excepción de la regla de la potencia",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**¿Vale $\\displaystyle\\int x^{n}\\,dx=\\dfrac{x^{n+1}}{n+1}+C$ para todo $n$?**\n\n> Para todo $n$ **salvo $n=-1$**. Con $n=-1$ el denominador $n+1$ se anula: estarías dividiendo entre cero. Ese caso tiene su propia fórmula, $\\displaystyle\\int\\dfrac{1}{x}\\,dx=\\ln|x|+C$, con valor absoluto.\n\n**Dos detalles que cuestan puntos:**\n\n> En una suma se escribe **una sola** constante al final, no una por término: la suma de constantes es otra constante.\n> Y en $\\displaystyle\\int a^{x}\\,dx=\\dfrac{a^{x}}{\\ln a}+C$ el denominador $\\ln a$ solo desaparece si $a=e$, porque $\\ln e=1$. Es el mismo $\\ln a$ que aparecía al derivar exponenciales, ahora dividiendo en vez de multiplicando.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_integrales.json",
+   "lesson_key": "06_Integrales_trigonométricas_y_otros_métodos.json",
+   "title": "Integrales trigonométricas y otros métodos",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "sev": "media",
+     "det": "primer bloque 'intuition' densidad 0.20"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 5 'worked_rule' 1099 car, densidad 0.42"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "alta",
+     "det": "parrafo de 1125 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 16.2,
+   "objectives": [
+    {
+     "id": "LO-06-1",
+     "statement": "Integrar potencias pares de seno o coseno usando las fórmulas del ángulo doble para rebajar el grado.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-2",
+     "statement": "Integrar potencias impares de seno o coseno separando un factor y aplicando un cambio de variable.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-3",
+     "statement": "Reconocer y aplicar identidades trigonométricas auxiliares (como las del ángulo mitad) para resolver integrales que no encajan en los dos casos anteriores.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT06"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT06",
+     "statement": "Identidades trigonométricas básicas ($\\operatorname{sen}^2x+\\cos^2x=1$, fórmulas del ángulo doble) y la técnica de cambio de variable (lección de integración por cambio de variable).",
+     "blocking": true,
+     "why_it_matters": "Todas las integrales trigonométricas no inmediatas de esta lección se resuelven reescribiendo el integrando con una identidad trigonométrica para luego aplicar, casi siempre, un cambio de variable ya conocido."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Fórmula del ángulo doble",
+     "definition": "Identidad $\\cos(2x)=1-2\\operatorname{sen}^2x=2\\cos^2x-1$, usada para rebajar el grado de potencias pares de seno o coseno.",
+     "concept_id": "C-INT06"
+    },
+    {
+     "term": "Identidad pitagórica",
+     "definition": "La relación $\\operatorname{sen}^2x+\\cos^2x=1$, usada para reescribir potencias impares antes de un cambio de variable.",
+     "concept_id": "C-INT06"
+    }
+   ],
+   "summary": {
+    "big_idea": "Ninguna potencia de exponente $\\ge2$ de seno o coseno, sola, es una integral inmediata (sí lo es $\\operatorname{sen}^nx\\cos x$, de tipo potencia): las potencias pares se resuelven rebajando el grado con la fórmula del ángulo doble, las impares separando un factor y aplicando un cambio de variable con la identidad pitagórica, y los casos que no encajan en ninguno de los dos, reconociendo otra identidad trigonométrica auxiliar.",
+    "key_points": [
+     "Potencia par: usar $\\operatorname{sen}^2x=\\frac{1-\\cos2x}2$ o $\\cos^2x=\\frac{1+\\cos2x}2$ para rebajar el grado.",
+     "Potencia impar: separar un factor, reescribir el resto con $\\operatorname{sen}^2x=1-\\cos^2x$ (o viceversa) y cambiar de variable.",
+     "Si no encaja ninguno de los dos casos, buscar una identidad auxiliar (por ejemplo, la del ángulo mitad)."
+    ],
+    "formulas": [
+     "\\operatorname{sen}^2(x) = \\frac{1-\\cos(2x)}2,\\quad \\cos^2(x)=\\frac{1+\\cos(2x)}2"
+    ],
+    "what_to_remember_if_nothing_else": "Comprueba primero si el exponente de seno o coseno es par o impar: par exige ángulo doble, impar exige separar un factor y cambiar de variable; si no encaja ninguno, busca otra identidad trigonométrica."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-06-0",
+     "type": "intuition",
+     "title": "Ninguna potencia de exponente 2 o mayor de seno o coseno es inmediata",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT06"
+     ],
+     "objective_ids": [
+      "LO-06-1",
+      "LO-06-2"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Derivar $\\operatorname{sen}^{2}x$ es inmediato; integrarlo, no. Y no es un despiste de la tabla: no hay ninguna función elemental cuya derivada sea $\\operatorname{sen}^{2}x$ de forma directa, así que hay que cambiar la expresión antes de integrar.\n\nNi $\\operatorname{sen}^2(x)$ ni $\\operatorname{sen}^3(x)$ (ni ninguna potencia de exponente $\\ge2$) aparecen en la tabla de integrales inmediatas; para integrarlas hace falta primero **reescribirlas** con una identidad trigonométrica, de forma que el resultado sí encaje con una técnica ya conocida (tabla inmediata o cambio de variable).\n\nLa excepción es el exponente $1$: $\\operatorname{sen}^nx\\cos x$ (con $\\cos x$ a la primera) sí es ya una integral de tipo potencia, inmediata por cambio de variable.\n\nEn la práctica son dos identidades las que resuelven casi todo: para exponente **par**, el ángulo doble ($\\operatorname{sen}^{2}x=\\tfrac{1-\\cos 2x}{2}$); para exponente **impar**, apartar un factor y usar $\\operatorname{sen}^{2}x+\\cos^{2}x=1$ con el resto. Así que la primera pregunta ante una potencia trigonométrica no es *qué técnica aplico*, sino *¿el exponente es par o impar?*",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-06-1",
+     "type": "formalisation",
+     "title": "Potencias pares: rebajar el grado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT06"
+     ],
+     "objective_ids": [
+      "LO-06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A partir de $\\cos(2x)=1-2\\operatorname{sen}^2(x)=2\\cos^2(x)-1$, se despeja:\n$$\\operatorname{sen}^2(x)=\\frac{1-\\cos(2x)}2 \\qquad \\cos^2(x)=\\frac{1+\\cos(2x)}2$$\nSustituyendo esta identidad, la potencia de grado $2$ se convierte en una suma de términos ya inmediatos (una constante y un coseno de $2x$, que se integra con un cambio de variable trivial).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-2",
+     "type": "formalisation",
+     "title": "Potencias impares: separar un factor",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT06"
+     ],
+     "objective_ids": [
+      "LO-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para $\\operatorname{sen}^{2k+1}(x)$ (exponente impar), se separa un factor $\\operatorname{sen}(x)$ y se reescribe el resto, de exponente par, usando $\\operatorname{sen}^2(x)=1-\\cos^2(x)$:\n$$\\operatorname{sen}^{2k+1}(x) = \\big(1-\\cos^2(x)\\big)^k \\cdot \\operatorname{sen}(x)$$\nAhora el factor suelto $\\operatorname{sen}(x)\\,dx$ es, salvo el signo, la derivada de $\\cos(x)$: se resuelve con el cambio de variable $u=\\cos(x)$.\n\n(De forma simétrica, una potencia impar de $\\cos(x)$ se trata separando un factor $\\cos(x)$ y usando $u=\\operatorname{sen}(x)$.)",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-4",
+     "type": "worked_rule",
+     "title": "Productos de potencias de seno y coseno",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT06"
+     ],
+     "objective_ids": [
+      "LO-06-1",
+      "LO-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para integrales del tipo $\\int\\operatorname{sen}^mx\\cos^nx\\,dx$: si **alguno** de los exponentes $m,n$ es impar, se separa ese factor y se procede como en el caso de potencia impar (identidad pitagórica + cambio de variable), igual que si el otro factor no estuviera.\n\nEjemplo: $\\int\\operatorname{sen}^4x\\cos x\\,dx$, con $u=\\operatorname{sen}x$, da $\\dfrac{\\operatorname{sen}^5x}5+C$.\n\nSi **ambos** exponentes son pares, se usa $\\operatorname{sen}x\\cos x=\\frac12\\operatorname{sen}(2x)$ (y, si hace falta, de nuevo el ángulo doble sobre $\\operatorname{sen}(2x)$ o $\\cos(2x)$): por ejemplo, $\\operatorname{sen}^2x\\cos^2x=\\frac14\\operatorname{sen}^2(2x)=\\frac18-\\frac{\\cos(4x)}8$,\n\nque se integra término a término.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-3",
+     "type": "worked_rule",
+     "title": "Otros métodos: identidades auxiliares",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-INT06"
+     ],
+     "objective_ids": [
+      "LO-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nAlgunas integrales trigonométricas no encajan directamente en los casos anteriores, pero se resuelven reconociendo una identidad auxiliar adecuada:\n\n- **Identidad del ángulo mitad.** $1+\\cos(x)=2\\cos^2\\!\\left(\\frac x2\\right)$ convierte un denominador $1+\\cos(x)$ en una potencia de coseno, mucho más manejable.\n- **Potencias de la tangente.** Usando $1+\\operatorname{tg}^2x=\\dfrac1{\\cos^2x}$: $\\displaystyle\\int\\operatorname{tg}^2x\\,dx=\\int(1+\\operatorname{tg}^2x)\\,dx-\\int dx=\\operatorname{tg}x-x+C$.\n- **Productos $\\operatorname{sen}(ax)\\cos(bx)$.** Se transforman en sumas con $\\operatorname{sen}A\\cos B=\\tfrac12[\\operatorname{sen}(A+B)+\\operatorname{sen}(A-B)]$, que se integran término a término.\n- **Cambio general $t=\\operatorname{tg}(x/2)$.** Permite resolver cualquier integral racional en $\\operatorname{sen}x,\\cos x$ cuando nada de lo anterior funciona, usando $\\operatorname{sen}x=\\dfrac{2t}{1+t^2}$, $\\cos x=\\dfrac{1-t^2}{1+t^2}$, $dx=\\dfrac{2\\,dt}{1+t^2}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-5",
+     "type": "connection",
+     "title": "Cómo elegir el método de integración",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT06"
+     ],
+     "objective_ids": [
+      "LO-06-1",
+      "LO-06-2",
+      "LO-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ante una integral $\\displaystyle\\int f(x)\\,dx$ que no es inmediata, el grueso del trabajo es **elegir el método**. Un orden de preguntas que casi nunca falla:\n\n1. **¿Es inmediata o casi inmediata?** Mira si el integrando es una derivada conocida o un múltiplo constante de ella; en particular, si aparece una función junto a **su propia derivada**, como $\\dfrac{f'}{f}$ o $f'\\cdot e^{f}$. Si es así, ajusta la constante y termina.\n2. **¿Hay una función compuesta por la derivada de su parte interior?** Entonces **cambio de variable** $u=$ (parte interior): es el método por defecto cuando ves $g\\big(h(x)\\big)\\cdot h'(x)$.\n3. **¿Es un producto de dos funciones de tipo distinto** (polinomio por exponencial, polinomio por trigonométrica, o un logaritmo o un arco sueltos)? Entonces **integración por partes**, con la regla **ALPES** (Arco, Logaritmo, Polinomio, Exponencial, Seno/coseno: lo que aparezca antes se toma como $u$).\n4. **¿Es un cociente de polinomios?** Entonces **funciones racionales**: divide si el grado del numerador no es menor, factoriza el denominador y descompón en fracciones simples.\n5. **¿Es trigonométrica** (potencias de seno o coseno, etc.)? Usa las identidades de esta lección: ángulo doble para potencias pares y separar un factor para potencias impares.\n\n[[blue:Regla de oro]]: si un método se atasca, vuelve a esta lista. Muchas integrales admiten más de un camino, pero casi siempre hay uno que es claramente el más corto.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: $\\operatorname{sen}^{2}x$ no está en la tabla",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es $\\displaystyle\\int\\operatorname{sen}^{2}x\\,dx$ inmediata?**\n\n> No. La tabla tiene $\\int\\operatorname{sen}x\\,dx=-\\cos x+C$, pero el cuadrado cambia todo. Se resuelve bajando el exponente con la identidad del ángulo doble: $\\operatorname{sen}^{2}x=\\dfrac{1-\\cos 2x}{2}$.\n\n**2. ¿Cuándo usas el ángulo doble y cuándo separas un factor?**\n\n> Depende de la **paridad** del exponente. Potencia **par**: ángulo doble para bajar el grado. Potencia **impar**: se separa un factor y el resto se convierte con $\\operatorname{sen}^{2}+\\cos^{2}=1$, dejando el integrando listo para un cambio de variable. Aplicar el método del par a una potencia impar no lleva a ningún sitio.\n\n> Esa pregunta —¿el exponente es par o impar?— es lo primero que hay que mirar en cualquier integral trigonométrica de este bloque.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_representacion.json",
+   "lesson_key": "02_Dominio_recorrido_y_puntos_de_corte.json",
+   "title": "Dominio, recorrido y puntos de corte",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Representación de funciones",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.10→0.48"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 2 'formalisation' 1028 car, densidad 0.48"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "2 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.029), bloque 4→5 (coh 0.055)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 1043 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 14.4,
+   "objectives": [
+    {
+     "id": "LO-02-1",
+     "statement": "Calcular el dominio de funciones polinómicas, racionales, irracionales, exponenciales y logarítmicas aplicando la restricción propia de cada tipo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-2",
+     "statement": "Determinar el recorrido de una función a partir de su forma algebraica o de su gráfica en los casos sencillos (cuadráticas, raíces, exponenciales).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-3",
+     "statement": "Calcular los puntos de corte de una función con los ejes OX y OY.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP04"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-REP03",
+     "statement": "Resolver ecuaciones e inecuaciones polinómicas sencillas (factorización, fórmula de segundo grado).",
+     "blocking": true,
+     "why_it_matters": "El dominio de raíces y logaritmos se obtiene resolviendo una inecuación sobre el radicando o el argumento."
+    },
+    {
+     "id": "P-REP04",
+     "statement": "Saber que la raíz de índice par de un número negativo no es un número real, y que no se puede dividir entre cero.",
+     "blocking": true,
+     "why_it_matters": "Son las dos restricciones que generan casi todas las exclusiones de dominio de este bloque."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Dominio",
+     "definition": "Conjunto de valores de $x$ para los que existe $f(x)$ dentro de los números reales.",
+     "concept_id": "C-REP03"
+    },
+    {
+     "term": "Recorrido (o imagen)",
+     "definition": "Conjunto de valores que toma realmente la variable dependiente $y=f(x)$.",
+     "concept_id": "C-REP03"
+    },
+    {
+     "term": "Punto de corte con OX",
+     "definition": "Punto $(x_i,0)$ en el que la gráfica corta o toca el eje de abscisas; se halla resolviendo $f(x)=0$.",
+     "concept_id": "C-REP04"
+    },
+    {
+     "term": "Punto de corte con OY",
+     "definition": "Punto $(0,f(0))$ donde la gráfica corta el eje de ordenadas; como mucho hay uno.",
+     "concept_id": "C-REP04"
+    },
+    {
+     "term": "Radicando",
+     "definition": "Expresión que queda dentro del símbolo de raíz.",
+     "concept_id": "C-REP03"
+    }
+   ],
+   "summary": {
+    "big_idea": "El dominio se calcula mirando qué operaciones restringen la expresión de $f$ (dividir, raíz par, logaritmo) y combinando todas sus condiciones; el recorrido y los cortes con los ejes se obtienen con un razonamiento directo sobre esa misma expresión.",
+    "key_points": [
+     "Racional: se excluyen las raíces del denominador.",
+     "Raíz de índice par: el radicando debe ser $\\ge0$.",
+     "Logaritmo: el argumento debe ser $>0$ (estricto).",
+     "Corte OY: se sustituye $x=0$ (como mucho uno). Corte OX: se resuelve $f(x)=0$ (puede haber varios)."
+    ],
+    "formulas": [
+     "\\sqrt[n]{g(x)}: g(x)\\ge0 \\ (n \\text{ par})",
+     "\\log_a[g(x)]: g(x)>0"
+    ],
+    "what_to_remember_if_nothing_else": "Raíz par exige $\\ge0$, logaritmo exige $>0$; y el recorrido nunca se da por supuesto igual al dominio."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-02-0",
+     "type": "intuition",
+     "title": "¿Qué pregunta responde el dominio?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP03"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El **dominio** de $f$ responde a una única pregunta: ¿para qué valores de $x$ tiene sentido calcular $f(x)$ dentro de los números reales?\n\nNo es una propiedad misteriosa de la función: basta con mirar qué operaciones aparecen en su expresión y preguntarse cuáles de ellas tienen restricciones.\n\nSolo cuatro operaciones elementales restringen el dominio en el nivel de Selectividad: dividir (el denominador no puede ser cero), extraer una raíz de índice par (el radicando no puede ser negativo), tomar un logaritmo (el argumento tiene que ser positivo) y, mucho menos frecuente, una potencia de exponente no entero con base negativa;\n\ny, en trigonometría, la tangente: $\\operatorname{tg} g(x)$ exige $\\cos g(x)\\ne0$, es decir $g(x)\\ne\\tfrac{\\pi}{2}+k\\pi$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-02-1",
+     "type": "formalisation",
+     "title": "Dominio según el tipo de función",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP03"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- **Polinómica** $f(x)=P(x)$: $\\operatorname{Dom} f = \\mathbb{R}$, sin excepción.\n- **Racional** $f(x)=\\dfrac{P(x)}{Q(x)}$: $\\operatorname{Dom} f = \\mathbb{R} - \\{x: Q(x)=0\\}$. Se calcula hallando las raíces del denominador.\n- **Irracional** $f(x)=\\sqrt[n]{g(x)}$: si $n$ es impar, $\\operatorname{Dom} f = \\operatorname{Dom} g$ (la raíz impar existe para cualquier signo); si $n$ es par, $\\operatorname{Dom} f = \\{x: g(x) \\ge 0\\}$.\n- **Exponencial** $f(x)=a^{g(x)}$ con $a>0$: $\\operatorname{Dom} f = \\operatorname{Dom} g$, porque una potencia de base positiva existe para cualquier exponente real.\n- **Logarítmica** $f(x)=\\log_a[g(x)]$ con $a>0$, $a\\ne 1$: $\\operatorname{Dom} f = \\{x: g(x) > 0\\}$, con desigualdad **estricta**.\n- **Tangente** $f(x)=\\operatorname{tg}[g(x)]$: exige $\\cos g(x)\\ne0$, es decir $\\operatorname{Dom} f = \\{x: g(x)\\ne\\tfrac{\\pi}{2}+k\\pi,\\ k\\in\\mathbb Z\\}$.\n\nEn una función que combina varias de estas operaciones, el dominio final es la **intersección** de todas las condiciones que imponga cada una.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-2",
+     "type": "worked_rule",
+     "title": "Cómo estimar el recorrido",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP03"
+     ],
+     "objective_ids": [
+      "LO-02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "No existe una fórmula única para el recorrido: se razona caso por caso, apoyándose en lo que ya se sabe de cada familia.\n\n- En una **parábola** $f(x)=ax^2+bx+c$, el recorrido es $[f(x_v),+\\infty)$ si $a>0$ (el vértice es un mínimo) o $(-\\infty,f(x_v)]$ si $a<0$ (el vértice es un máximo), siendo $x_v=-b/(2a)$.\n- En una **raíz cuadrada** $f(x)=\\sqrt{g(x)}$, como toda raíz cuadrada es $\\ge 0$, el recorrido está contenido en $[0,+\\infty)$; el valor mínimo se alcanza donde $g(x)$ es mínimo dentro del dominio.\n- En una **exponencial** $f(x)=a^{x}$ con $a>0$, $a \\ne 1$, el recorrido es siempre $(0,+\\infty)$: una potencia de base positiva nunca es cero ni negativa.\n- En una **racional** $f(x)=\\dfrac{ax+b}{cx+d}$: despejando $x$ en $y=f(x)$ se ve que todos los $y$ salvo $y=\\tfrac{a}{c}$ se alcanzan: $\\operatorname{Im} f=\\mathbb R-\\{\\tfrac{a}{c}\\}$ (ese valor excluido es la asíntota horizontal). Por ejemplo, para $\\dfrac{x-3}{x+2}$ se obtiene $\\operatorname{Im} f=\\mathbb R-\\{1\\}$.\n- En general, el recorrido se termina de precisar con la información de monotonía y de asíntotas que darán las próximas lecciones; aquí basta con la estimación algebraica directa.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-3",
+     "type": "formalisation",
+     "title": "Puntos de corte con los ejes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP04"
+     ],
+     "objective_ids": [
+      "LO-02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- **Corte con OX**: se impone $f(x)=0$ y se resuelve la ecuación resultante. Cada solución $x_i$ da un punto de corte $(x_i,0)$. Puede haber ninguno, uno o varios.\n- **Corte con OY**: se sustituye $x=0$ en $f$, si $0$ pertenece al dominio. Como mucho hay **un** corte con OY, porque $f(0)$ es un único número (si existe).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: raíz y logaritmo no piden lo mismo",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. $\\sqrt{g(x)}$. ¿Qué condición impone al dominio?**\n\n> $g(x)\\geq 0$, con el **igual incluido**: la raíz de cero vale cero y está perfectamente definida. La condición estricta $>0$ es la del **logaritmo**, donde el argumento no puede ser cero. Aplicar la estricta a la raíz recorta el dominio y pierde puntos de la gráfica.\n\n**2. ¿Coinciden dominio y recorrido?**\n\n> Casi nunca, y son preguntas distintas: el dominio son las $x$ admisibles, el recorrido los valores de $y$ que efectivamente se alcanzan. $f(x)=x^{2}$ tiene dominio $\\mathbb{R}$ y recorrido $[0,+\\infty)$.\n\n> El recorrido suele deducirse al final, cuando ya tienes extremos y asíntotas: es una lectura de la gráfica, no un cálculo de partida.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_determinantes.json",
+   "lesson_key": "02_Propiedades_de_los_determinantes.json",
+   "title": "Propiedades de los determinantes",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Determinantes",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 3 'formalisation' 1960 car, densidad 0.39"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "media",
+     "det": "2 formulas destacadas sin explicar sus simbolos"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 6→7 (coh 0.041)"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-MD02-1",
+     "statement": "Enunciar las propiedades de los determinantes relativas a una línea (multiplicar por un escalar, descomponer en suma, línea nula, permutar, líneas iguales o proporcionales, combinación lineal) y reconocer cuál se aplica en un caso dado.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD02-2",
+     "statement": "Justificar que un determinante es nulo **sin desarrollarlo**, identificando una línea nula, dos líneas proporcionales o una línea que es combinación lineal de las demás.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD02-3",
+     "statement": "Usar $|k\\,A| = k^{n}|A|$, $|A^{t}|=|A|$ y $|A\\cdot B| = |A|\\,|B|$ para calcular determinantes de matrices construidas a partir de otras, sin conocer sus entradas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD02-4",
+     "statement": "Simplificar un determinante haciendo ceros en una línea mediante la propiedad que permite sumar a una línea una combinación lineal de las paralelas, comprobando que el valor no cambia.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD-04",
+     "statement": "Calcular determinantes de orden 2 y de orden 3 con la regla de Sarrus.",
+     "blocking": true,
+     "why_it_matters": "Cada propiedad se comprueba aquí en un caso concreto; sin saber calcular, las comprobaciones son afirmaciones que hay que creer."
+    },
+    {
+     "id": "P-MD-05",
+     "statement": "Reconocer cuándo un vector es combinación lineal de otros, al menos en casos sencillos como $F_3 = 2F_1 - F_2$.",
+     "blocking": true,
+     "why_it_matters": "La propiedad más rentable del tema —el determinante se anula si una línea es combinación de las paralelas— es inútil si no se detecta la combinación."
+    },
+    {
+     "id": "P-MD-06",
+     "statement": "Saber qué es la matriz traspuesta $A^{t}$ y cómo se obtiene.",
+     "blocking": false,
+     "why_it_matters": "La primera propiedad, $|A^{t}|=|A|$, es la que permite decir «línea» en vez de «fila o columna» en todas las demás."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Línea de un determinante",
+     "definition": "Una fila o una columna, indistintamente; se puede hablar así porque $|A^{t}| = |A|$.",
+     "concept_id": "C-MD05"
+    },
+    {
+     "term": "Transformación elemental",
+     "definition": "Permutar dos líneas, multiplicar una línea por un escalar no nulo, o sumar a una línea un múltiplo de otra.",
+     "concept_id": "C-MD08"
+    },
+    {
+     "term": "Líneas proporcionales",
+     "definition": "Dos líneas paralelas en las que una es múltiplo de la otra; fuerzan determinante nulo.",
+     "concept_id": "C-MD06"
+    },
+    {
+     "term": "Combinación lineal de líneas",
+     "definition": "Línea que se obtiene sumando múltiplos de otras líneas paralelas; si existe, el determinante es nulo.",
+     "concept_id": "C-MD06"
+    },
+    {
+     "term": "Propiedad multiplicativa",
+     "definition": "$|A\\cdot B| = |A|\\cdot|B|$: el determinante de un producto es el producto de los determinantes.",
+     "concept_id": "C-MD07"
+    },
+    {
+     "term": "Sacar factor común de una línea",
+     "definition": "Lectura inversa de la propiedad del escalar: si todos los elementos de una línea tienen un factor común, se extrae fuera del determinante.",
+     "concept_id": "C-MD05"
+    },
+    {
+     "term": "Hacer ceros",
+     "definition": "Sumar a una línea combinaciones lineales de las paralelas para que casi todos sus elementos sean 0, sin alterar el valor del determinante.",
+     "concept_id": "C-MD08"
+    },
+    {
+     "term": "Fila pivote",
+     "definition": "Fila que se usa para fabricar ceros en las demás y que no se modifica durante el proceso.",
+     "concept_id": "C-MD08"
+    },
+    {
+     "term": "Matriz ortogonal",
+     "definition": "Matriz cuadrada que cumple $A\\cdot A^{t} = I$; su determinante vale $1$ o $-1$.",
+     "concept_id": "C-MD07"
+    }
+   ],
+   "summary": {
+    "big_idea": "El determinante reacciona de forma predecible a los cambios en la matriz. Conociendo esas reacciones se puede transformar la matriz hasta dejarla fácil, arrastrando el efecto de cada paso, y se puede decidir que un determinante es nulo sin calcularlo.",
+    "key_points": [
+     "**$|A^{t}| = |A|$**: filas y columnas juegan el mismo papel, de modo que toda propiedad vale para ambas.",
+     "**Escalar en una línea:** multiplica el determinante por ese escalar. Consecuencia: $|kA| = k^{n}|A|$ para una matriz de orden $n$.",
+     "**Permutar dos líneas** cambia el signo. **Sumar a una línea una combinación de las paralelas** no cambia nada: es la herramienta para fabricar ceros.",
+     "**Tres formas de valer 0:** línea nula, dos líneas iguales o proporcionales, una línea combinación lineal de las paralelas. La última engloba a las demás.",
+     "**$|A\\cdot B| = |A|\\,|B|$**, de donde $|A^{-1}| = 1/|A|$ y $|A^{p}| = |A|^{p}$. En cambio $|A+B| \\ne |A|+|B|$ en general.",
+     "**Escalonar no conserva el determinante**, aunque conserve el rango: hay que anotar permutaciones y factores."
+    ],
+    "formulas": [
+     "|A^{t}| = |A|",
+     "|k\\,A| = k^{n}\\,|A|",
+     "|A\\cdot B| = |A|\\cdot|B| \\quad\\Longrightarrow\\quad |A^{-1}| = \\frac{1}{|A|}",
+     "F_i \\to F_i + k\\,F_j \\;\\Longrightarrow\\; |A| \\text{ no cambia}"
+    ],
+    "what_to_remember_if_nothing_else": "Sumar a una línea un múltiplo de otra no cambia el determinante; permutar lo cambia de signo; multiplicar una línea lo multiplica. Y una línea que depende de las demás lo anula."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD02-0",
+     "type": "intuition",
+     "title": "Por qué nadie calcula determinantes a la fuerza",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD02-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Un determinante de orden 3 son seis productos. Uno de orden 4, veinticuatro. Uno de orden 5, ciento veinte. Si la única herramienta fuera la definición, calcular determinantes sería un trabajo de resistencia y los exámenes no los pedirían.\n\nLo que hace el tema manejable es que el determinante **reacciona de forma predecible a los cambios en la matriz**.\n\nSi se sabe cómo cambia al permutar dos filas, al multiplicar una por un número o al sumarle otra, entonces se puede transformar la matriz hasta dejarla fácil y arrastrar el efecto de cada paso.\n\nEsta lección es, entonces, el catálogo de esas reacciones. De las propiedades que siguen, dos son las que de verdad se usan a diario:\n\n- la que dice que un determinante **vale 0** cuando una línea depende de las demás, porque permite responder sin calcular nada;\n- la que dice que sumar a una línea una combinación de las otras **no cambia el valor**, porque permite fabricar ceros gratis y reducir el orden del cálculo.\n\nLas demás son el andamio que sostiene esas dos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD02-1",
+     "type": "formalisation",
+     "title": "Filas y columnas juegan el mismo papel",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05"
+     ],
+     "objective_ids": [
+      "LO-MD02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Propiedad 1.** El determinante de una matriz coincide con el de su traspuesta:\n$$|A^{t}| = |A|.$$\n\nSe comprueba directamente en orden 2: $\\begin{vmatrix} a_{11} & a_{21} \\\\ a_{12} & a_{22} \\end{vmatrix} = a_{11}a_{22}-a_{21}a_{12}$, que es lo mismo que $|A|$.\n\nEn orden 3, los seis productos de $|A^{t}|$ son los seis de $|A|$ reordenados, y con los mismos signos.\n\nLa consecuencia es la que importa: **todo lo que se diga de las filas vale igual para las columnas**. Por eso a partir de aquí se habla de *líneas* de un determinante, sin especificar.\n\nEsto duplica la utilidad de cada propiedad siguiente: si en un ejercicio no hay una fila cómoda, puede haber una columna.\n\nY conviene retenerlo también para el futuro: cuando haya que hacer ceros, se podrá elegir entre trabajar por filas o por columnas, lo que casi siempre deja un camino más corto que el otro.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD02-2",
+     "type": "formalisation",
+     "title": "Las propiedades de una línea",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD05",
+      "C-MD07"
+     ],
+     "objective_ids": [
+      "LO-MD02-1",
+      "LO-MD02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Las propiedades 2, 3 y 4 hablan de **una** línea, con las demás intactas; la 5, de intercambiar dos. Esa palabra, *una*, es donde se concentran los errores.\n\n**Propiedad 2 (escalar en una línea).** Si todos los elementos de una línea se multiplican por $k$, el determinante queda multiplicado por $k$:\n$$\\begin{vmatrix} k\\,a_{11} & a_{12} & a_{13} \\\\ k\\,a_{21} & a_{22} & a_{23} \\\\ k\\,a_{31} & a_{32} & a_{33} \\end{vmatrix} = k\\begin{vmatrix} a_{11} & a_{12} & a_{13} \\\\ a_{21} & a_{22} & a_{23} \\\\ a_{31} & a_{32} & a_{33} \\end{vmatrix}.$$\n\nLeída al revés, esta propiedad permite **sacar factores comunes** de una línea, que es como se usa en la práctica.\n\n**Consecuencia importante.** Si se multiplica la matriz entera por $k$, se está multiplicando por $k$ cada una de sus $n$ líneas, y el factor sale $n$ veces:\n$$|k\\,A| = k^{n}\\,|A|.$$\n\n**Propiedad 3 (descomposición de una línea).** Si los elementos de una línea son sumas, el determinante se descompone en dos determinantes que solo difieren en esa línea:\n$$\\begin{vmatrix} a_{11}+b_{11} & a_{12} & a_{13} \\\\ a_{21}+b_{21} & a_{22} & a_{23} \\\\ a_{31}+b_{31} & a_{32} & a_{33} \\end{vmatrix} = \\begin{vmatrix} a_{11} & a_{12} & a_{13} \\\\ a_{21} & a_{22} & a_{23} \\\\ a_{31} & a_{32} & a_{33} \\end{vmatrix} + \\begin{vmatrix} b_{11} & a_{12} & a_{13} \\\\ b_{21} & a_{22} & a_{23} \\\\ b_{31} & a_{32} & a_{33} \\end{vmatrix}.$$\n\nObserva que las otras dos columnas se repiten idénticas en los dos determinantes. **Esto no dice que $|A+B| = |A|+|B|$**: ahí cambiarían todas las líneas a la vez, y entonces la igualdad es falsa.\n\n**Propiedad 4 (línea nula).** Si una línea es toda de ceros, el determinante es 0. Inmediato: cada uno de los $n!$ productos contiene un elemento de esa línea.\n\n**Propiedad 5 (permutar).** Si se permutan dos líneas, el determinante **cambia de signo**. En orden 2 se ve de un golpe: $\\begin{vmatrix} a_{21} & a_{22} \\\\ a_{11} & a_{12} \\end{vmatrix} = a_{21}a_{12}-a_{22}a_{11} = -|A|$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD02-3",
+     "type": "formalisation",
+     "title": "Las tres formas de valer cero",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD06"
+     ],
+     "objective_ids": [
+      "LO-MD02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Estas tres propiedades son consecuencia de las anteriores y son, con diferencia, las más rentables en un examen: permiten **responder sin calcular**.\n\n**Propiedad 6 (líneas iguales).** Si dos líneas paralelas son iguales, el determinante es 0.\n\n*Por qué:* al permutar esas dos líneas iguales la matriz no cambia, así que su determinante tampoco; pero por la propiedad 5 el determinante ha cambiado de signo. Un número que es igual a su opuesto solo puede ser 0.\n\n**Propiedad 7 (líneas proporcionales).** Si dos líneas paralelas son proporcionales, el determinante es 0. Basta sacar la constante de proporcionalidad con la propiedad 2 y aplicar la 6.\n\n**Propiedad 8 (combinación lineal).** Si una línea es combinación lineal de las paralelas, el determinante es 0.\n\n*Por qué:* si $C_3 = r\\,C_1 + s\\,C_2$, la propiedad 3 parte el determinante en dos, la propiedad 2 saca $r$ de uno y $s$ del otro, y los dos determinantes resultantes tienen dos columnas iguales, luego son nulos por la propiedad 6. En total, $r\\cdot 0 + s\\cdot 0 = 0$.\n\nLa propiedad 8 contiene a las otras dos como casos particulares, y es la que hay que entrenar a detectar: **mirar las líneas antes de multiplicar nada**.\n\nLas sumas de columnas son la pista más frecuente: si $C_3 = C_1+C_2$ o si todas las filas suman lo mismo, hay algo que explotar.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD02-4",
+     "type": "worked_rule",
+     "title": "La propiedad que fabrica ceros",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "objective_ids": [
+      "LO-MD02-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Propiedad 9.** Si a una línea se le suma una combinación lineal de las líneas paralelas, **el determinante no varía**:\n$$\\begin{vmatrix} a_{11} & a_{12} & a_{13}+r\\,a_{11}+s\\,a_{12} \\\\ a_{21} & a_{22} & a_{23}+r\\,a_{21}+s\\,a_{22} \\\\ a_{31} & a_{32} & a_{33}+r\\,a_{31}+s\\,a_{32} \\end{vmatrix} = |A|.$$\n\n*Por qué:* la propiedad 3 parte el determinante en el original más otro cuya columna modificada es $r\\,C_1+s\\,C_2$; ese segundo es nulo por la propiedad 8. Queda $|A|+0$.\n\nEsta es la herramienta de trabajo de todo el tema. Permite cambiar la matriz **sin pagar nada** hasta dejarla con una línea casi toda de ceros, y entonces el cálculo se desploma.\n\nLas tres transformaciones elementales se comportan de forma distinta, y conviene tenerlas juntas:\n\n| transformación | efecto sobre $\\lvert A\\rvert $ |\n|---|---|\n| $F_i \\leftrightarrow F_j$ (permutar) | cambia de signo |\n| $F_i \\to k\\,F_i$ (escalar) | se multiplica por $k$ |\n| $F_i \\to F_i + k\\,F_j$ (sumar otra línea) | **no cambia** |\n\nLas tres se usan en el método de Gauss sin consecuencias, porque Gauss persigue el rango y el rango no nota la diferencia. El determinante sí la nota.\n\nSi se escalona una matriz y se quiere su determinante, hay que llevar la cuenta de cada permutación y de cada factor.\n\n**El determinante de una matriz triangular (o escalonada cuadrada) es el producto de los elementos de su diagonal principal**: en Sarrus, todos los productos salvo el de la diagonal contienen algún cero, así que se anulan. Por ejemplo, al escalonar $\\begin{pmatrix} 1 & 2 & 3 \\\\ -2 & 1 & 5 \\\\ 1 & 4 & 2 \\end{pmatrix}$ se llega a $\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 5 & 11 \\\\ 0 & 0 & -27/5 \\end{pmatrix}$, cuyo determinante es $1\\cdot 5\\cdot(-27/5)=-27$.\n\nUn aviso práctico: para hacer ceros conviene sumar múltiplos **de la fila pivote a las demás**;\n\nconviene no dividir la fila pivote: introduce fracciones y divide el determinante, así que habría que multiplicar por ese factor al final (es sacar factor común, propiedad 2).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD02-5",
+     "type": "formalisation",
+     "title": "Determinante de un producto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "objective_ids": [
+      "LO-MD02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Propiedad 10.** Para dos matrices cuadradas del mismo orden,\n$$|A\\cdot B| = |A|\\cdot|B|.$$\n\nEs una propiedad sorprendente: el producto de matrices es una operación complicada, no conmutativa, y aun así el determinante la convierte en un producto de números. De ella salen varias consecuencias que se usan muchísimo:\n\n- **$|A\\cdot B| = |B\\cdot A|$** aunque $A\\cdot B \\ne B\\cdot A$. Las dos matrices producto suelen ser distintas, pero su determinante coincide porque es el mismo producto de números.\n- **Si $A$ tiene inversa, $|A^{-1}| = \\dfrac{1}{|A|}$.** En efecto, de $A\\cdot A^{-1} = I$ y $|I| = 1$ se sigue $|A|\\cdot|A^{-1}| = 1$. Nótese que esto exige $|A|\\ne 0$, lo cual es coherente: si $|A| = 0$ no hay inversa que medir.\n- **$|A^{p}| = |A|^{p}$**, aplicando la propiedad repetidamente.\n\nEn cambio, **para la suma no hay nada parecido**: $|A+B|$ no tiene por qué ser $|A|+|B|$ ni guardar ninguna relación sencilla con los dos determinantes. Con $A=B=I_2$: $|A|+|B|=2$, pero $|A+B|=|2I_2|=4$.\n\nCon $A=I_2$, $B=-I_2$: $|A|+|B|=2$ y $|A+B|=|0|=0$ (ver también el ejercicio de $A$ y $B$, EX-MD02-S3).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Autotest de propiedades: dos falsas muy tentadoras",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Di si cada igualdad es verdadera o falsa, y corrige las falsas. No mires la lista de propiedades.\n\n1. $|k\\,A| = k\\,|A|$\n2. $|A+B| = |A|+|B|$\n3. $|A\\cdot B| = |A|\\cdot|B|$\n\n> 1. **Falsa.** $|k\\,A| = k^{n}|A|$ para una matriz de orden $n$, porque el escalar multiplica **las $n$ líneas**, no una sola. La propiedad «si se multiplica una línea por $k$, el determinante queda multiplicado por $k$» es la que se confunde con esta.\n> 2. **Falsa**, y no hay fórmula que la sustituya: hay que sumar las matrices y calcular el determinante del resultado.\n> 3. **Verdadera.** Es la única de las tres que se comporta como uno esperaría, y de ahí viene la tentación de inventar las otras dos.\n\n**Y una de método:** al hacer ceros para simplificar un determinante, ¿puedes usar las mismas transformaciones que al escalonar un sistema?\n\n> No todas. Sumar a una fila un múltiplo de otra **no cambia** el valor. Pero permutar dos filas **cambia el signo**, y dividir una fila entre $k$ divide el determinante entre $k$. En un sistema esas operaciones son inocuas; en un determinante hay que compensarlas.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_matrices.json",
+   "lesson_key": "03_El_producto_de_matrices_y_por_qué_no_conmuta.json",
+   "title": "El producto de matrices y por qué no conmuta",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 5 'caveat' 1384 car, densidad 0.48"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "media",
+     "det": "3 formulas destacadas sin explicar sus simbolos"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "2 salto(s) sin enlace ni vocabulario comun: bloque 6→7 (coh 0.037), bloque 7→8 (coh 0.039)"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-MM03-1",
+     "statement": "Decidir si el producto $A \\cdot B$ está definido comparando las dimensiones, y predecir la dimensión del resultado antes de calcularlo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM03-2",
+     "statement": "Calcular el producto de dos matrices aplicando la regla fila por columna, y localizar de qué fila y de qué columna procede cada elemento del resultado.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM03-3",
+     "statement": "Justificar con ejemplos que el producto de matrices no es conmutativo, que puede existir en un orden y no en el otro, y que un producto nulo no obliga a que un factor sea nulo.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MM09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM03-4",
+     "statement": "Usar las propiedades que sí tiene el producto (asociativa, distributiva, elemento neutro) para simplificar expresiones y calcular potencias de una matriz cuadrada.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM10"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-07",
+     "statement": "Conocer la dimensión de una matriz y saber identificar su fila $i$ y su columna $j$.",
+     "blocking": true,
+     "why_it_matters": "La definición del producto se formula en términos de filas y columnas: sin ellas no hay regla que seguir."
+    },
+    {
+     "id": "P-MM-08",
+     "statement": "Calcular una suma de productos del tipo $4 \\cdot 2 + 5 \\cdot 3 + 6 \\cdot 4$ con soltura y con signos.",
+     "blocking": true,
+     "why_it_matters": "Cada elemento del producto es exactamente una de estas sumas, y en un producto de matrices $3 \\times 3$ hay que hacer nueve."
+    },
+    {
+     "id": "P-MM-09",
+     "statement": "Saber qué es la matriz unidad $I_n$ y qué es la matriz nula.",
+     "blocking": false,
+     "why_it_matters": "Son los dos casos especiales con los que se comprueban las propiedades del producto, y aparecen en casi todos los ejercicios."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Producto de matrices",
+     "definition": "Operación que a $A$ de dimensión $m \\times n$ y $B$ de dimensión $n \\times p$ asocia la matriz $m \\times p$ de elementos $c_{ij} = \\sum_k a_{ik}b_{kj}$.",
+     "concept_id": "C-MM08"
+    },
+    {
+     "term": "Condición de compatibilidad",
+     "definition": "Requisito para que exista $A \\cdot B$: el número de columnas de $A$ debe coincidir con el número de filas de $B$.",
+     "concept_id": "C-MM08"
+    },
+    {
+     "term": "Regla fila por columna",
+     "definition": "Procedimiento para calcular $c_{ij}$: recorrer la fila $i$ del primer factor y la columna $j$ del segundo, multiplicar los elementos emparejados y sumar.",
+     "concept_id": "C-MM08"
+    },
+    {
+     "term": "Matrices que conmutan",
+     "definition": "Par de matrices cuadradas que cumplen $AB = BA$. Es una propiedad particular del par, no una regla general.",
+     "concept_id": "C-MM09"
+    },
+    {
+     "term": "Divisores de cero",
+     "definition": "Matrices no nulas cuyo producto es la matriz nula. Su existencia impide trasladar a las matrices la regla del producto nulo.",
+     "concept_id": "C-MM09"
+    },
+    {
+     "term": "Elemento neutro del producto",
+     "definition": "La matriz unidad $I$, que cumple $AI = IA = A$. Es una de las pocas matrices que conmuta con todas.",
+     "concept_id": "C-MM10"
+    },
+    {
+     "term": "Potencia de una matriz",
+     "definition": "Producto repetido de una matriz cuadrada por sí misma: $A^2 = A \\cdot A$, $A^{k+1} = A^k A$, con $A^0 = I$.",
+     "concept_id": "C-MM10"
+    },
+    {
+     "term": "Propiedad asociativa del producto",
+     "definition": "$A(BC) = (AB)C$: los paréntesis se pueden mover, aunque el orden de los factores no.",
+     "concept_id": "C-MM10"
+    },
+    {
+     "term": "Forma matricial de un sistema",
+     "definition": "Escritura $AX = B$ de un sistema de ecuaciones lineales, en la que $A$ es la matriz de coeficientes, $X$ la columna de incógnitas y $B$ la de términos independientes.",
+     "concept_id": "C-MM08"
+    }
+   ],
+   "summary": {
+    "big_idea": "El producto de matrices no multiplica casillas: encadena dos relaciones a través de un índice común, que desaparece en el resultado. De ahí sale la condición de compatibilidad, la dimensión del producto y la pérdida de la conmutatividad.",
+    "key_points": [
+     "**Condición de compatibilidad:** $(m \\times \\mathbf{n})(\\mathbf{n} \\times p) = (m \\times p)$. Las interiores coinciden y desaparecen; las exteriores dan la dimensión del resultado.",
+     "**Cada casilla es fila por columna:** $c_{ij} = \\sum_k a_{ik}b_{kj}$, una suma de $n$ productos. El recuento de sumandos es el mejor control de errores.",
+     "**No conmuta, y de tres formas distintas:** puede que $BA$ no exista, que exista con otra dimensión, o que exista igual de grande y sea otra matriz.",
+     "**Tampoco vale la regla del producto nulo ni la cancelación:** hay matrices no nulas con $AB = 0$, y de $AB=AC$ no se sigue $B=C$.",
+     "**Sí hay asociativa, neutro ($AI=IA=A$), distributiva por los dos lados y potencias** $A^k$ para matrices cuadradas. Lo único que falta es conmutar, y es justo donde se concentran los errores."
+    ],
+    "formulas": [
+     "c_{ij} = \\sum_{k=1}^{n} a_{ik}\\,b_{kj} \\qquad (A \\text{ es } m\\times n, \\ B \\text{ es } n \\times p)",
+     "(A+B)^2 = A^2 + AB + BA + B^2",
+     "A(B+C) = AB+AC, \\qquad (B+C)A = BA+CA, \\qquad A\\,I = I\\,A = A"
+    ],
+    "what_to_remember_if_nothing_else": "Fila por columna, las dimensiones interiores deben coincidir, y nunca se supone que $AB$ sea $BA$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM03-0",
+     "type": "intuition",
+     "title": "Cuando hay que combinar dos tablas distintas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "objective_ids": [
+      "LO-MM03-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Una fábrica monta dos modelos de mueble. Cada unidad del modelo 1 consume 20 horas de trabajo y 15 kg de madera; cada unidad del modelo 2, 30 horas y 10 kg. Eso es una tabla, **modelos por recursos**:\n\n$$U = \\begin{pmatrix} 20 & 15 \\\\ 30 & 10 \\end{pmatrix}$$\n\nPor otro lado, la hora de trabajo cuesta 12 euros y el kilo de madera 3 euros. Eso es otra tabla, **recursos por precio**:\n\n$$P = \\begin{pmatrix} 12 \\\\ 3 \\end{pmatrix}$$\n\n¿Cuánto cuesta fabricar una unidad del modelo 1? Hay que recorrer su fila de $U$ emparejándola con la columna de precios: $20 \\cdot 12 + 15 \\cdot 3 = 240 + 45 = 285$ euros. Y para el modelo 2: $30 \\cdot 12 + 10 \\cdot 3 = 360 + 30 = 390$ euros.\n\nMírese bien lo que se ha hecho, porque **es** la definición del producto de matrices:\n\n- Se ha emparejado una **fila** de la primera tabla con una **columna** de la segunda.\n- Para que el emparejamiento funcione, la fila y la columna han de tener la misma longitud: lo que indexa las columnas de $U$ (los recursos) es lo mismo que indexa las filas de $P$.\n- El resultado, $\\begin{pmatrix} 285 \\\\ 390 \\end{pmatrix}$, es una tabla **modelos por precio**: se ha eliminado el índice intermedio.\n\nEsa última frase explica todo lo que viene. El producto de matrices existe para **encadenar** dos relaciones a través de un índice común, y al hacerlo ese índice desaparece.\n\nDe ahí la condición de compatibilidad, la dimensión del resultado y, en el fondo, también la falta de conmutatividad: encadenar «modelos → recursos → precio» tiene sentido, y encadenar «recursos → precio → modelos» no.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM03-1",
+     "type": "formalisation",
+     "title": "Definición del producto y condición de compatibilidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "objective_ids": [
+      "LO-MM03-1",
+      "LO-MM03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Sean $A$ de dimensión $m \\times n$ y $B$ de dimensión $n \\times p$ —es decir, el número de columnas de $A$ coincide con el número de filas de $B$—. Se define el **producto $A \\cdot B$** como la matriz $C$ de dimensión $m \\times p$ cuyos elementos son\n\n$$c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \\cdots + a_{in}b_{nj} = \\sum_{k=1}^{n} a_{ik}\\,b_{kj}$$\n\nEn palabras: **el elemento $c_{ij}$ se obtiene recorriendo la fila $i$ de $A$ y la columna $j$ de $B$ a la vez, multiplicando los elementos que se van encontrando y sumando todos los productos.**\n\nTres consecuencias que hay que tener presentes antes de hacer una sola cuenta:\n\n- **La condición de compatibilidad.** Las dimensiones han de encajar como $(m \\times \\mathbf{n}) \\cdot (\\mathbf{n} \\times p)$. Si no coinciden las dos del centro, el producto **no está definido**.\n- **La dimensión del resultado** la dan las dos de los extremos: tantas filas como $A$ y tantas columnas como $B$.\n- **El número $n$ desaparece** del resultado. Es el índice por el que se ha encadenado, y es también el número de productos que hay que sumar en cada casilla.\n\nEl producto se escribe $A \\cdot B$ o simplemente $AB$, y **el orden forma parte de la notación**: $AB$ y $BA$ son expresiones distintas.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM03-2",
+     "type": "worked_rule",
+     "title": "Cómo se calcula en la práctica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "objective_ids": [
+      "LO-MM03-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "1. **Comprobar la compatibilidad y anotar la dimensión del resultado.** Escribir $(2 \\times 3) \\cdot (3 \\times 2) = (2 \\times 2)$ al margen cuesta tres segundos y evita rehacerlo todo.\n2. **Dibujar la cuadrícula vacía del resultado**, con sus $m \\cdot p$ huecos. Así se sabe cuántas cuentas hay que hacer y no se olvida ninguna.\n3. **Llenar hueco a hueco.** Para el hueco $(i,j)$: tapar todo menos la fila $i$ de $A$ y la columna $j$ de $B$, recorrerlas a la vez y sumar los productos. Conviene ir por filas completas del resultado.\n4. **Controlar la longitud.** Cada casilla es una suma de exactamente $n$ productos. Si en alguna salen más o menos, hay un error de emparejamiento.\n\nUn apoyo útil al principio: colocar $B$ **arriba a la derecha** y $A$ **abajo a la izquierda**, de modo que cada hueco del resultado quede justo en el cruce de su fila y su columna.\n\nCon esa disposición no hay que acordarse de nada: la casilla indica qué fila y qué columna le corresponden.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM03-3",
+     "type": "caveat",
+     "title": "Por qué no conmuta: tres situaciones distintas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM09"
+     ],
+     "objective_ids": [
+      "LO-MM03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El producto matricial no es conmutativo en general, y eso ocurre por tres motivos distintos:\n\n1. **$AB$ existe y $BA$ no.** Con $A$ de dimensión $2\\times3$ y $B$ de $3\\times1$: $AB$ existe (es $2\\times1$), pero $BA$ no, porque $1\\ne2$.\n2. **Ambos existen pero tienen dimensiones distintas.** Con $A$ de $2\\times3$ y $B$ de $3\\times2$: $AB$ es $2\\times2$ y $BA$ es $3\\times3$; ni siquiera se puede comparar si son iguales.\n3. **Ambos son del mismo tamaño pero $AB\\ne BA$.** Con $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ y $B=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$: $AB=\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$ y $BA=\\begin{pmatrix}3&4\\\\1&2\\end{pmatrix}$, claramente distintas.\n\nConmutar no es una propiedad del producto de matrices en general, sino de cada pareja concreta: $I$, $kI$ y las potencias de $A$ siempre conmutan con $A$.\n\nLa consecuencia práctica es conservar siempre el orden de los factores (hablar de multiplicar «por la izquierda» o «por la derecha») y comprobar dimensiones antes de operar.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM03-4",
+     "type": "caveat",
+     "title": "Otras dos reglas de los números que aquí fallan",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM09"
+     ],
+     "objective_ids": [
+      "LO-MM03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**No vale la regla del producto nulo.** En los números, si $xy = 0$ entonces $x=0$ o $y=0$. Entre matrices es falso:\n\n$$\\begin{pmatrix} 2 & -1 \\\\ -4 & 2 \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 2 & 2 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}$$\n\nNinguno de los dos factores es la matriz nula. Y conviene notar que en el otro orden el producto **no** es\n\nnulo: $\\begin{pmatrix} 1 & 1 \\\\ 2 & 2 \\end{pmatrix}\\begin{pmatrix} 2 & -1 \\\\ -4 & 2 \\end{pmatrix} = \\begin{pmatrix} -2 & 1 \\\\ -4 & 2 \\end{pmatrix}$.\n\n**No se puede cancelar.** De $AB = AC$ **no** se sigue $B = C$, aunque $A$ no sea nula. Contraejemplo: con $A = \\begin{pmatrix} 1 & 1 \\\\ 2 & 2 \\end{pmatrix}$, $B = \\begin{pmatrix} 1 & 0 \\\\ 0 & 0 \\end{pmatrix}$ y $C = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$ se tiene $AB = AC = \\begin{pmatrix} 1 & 0 \\\\ 2 & 0 \\end{pmatrix}$ con $B \\neq C$. La razón es la misma: cancelar equivale a multiplicar por un inverso, y no toda matriz tiene inverso; si $A$ tiene inversa, multiplicando por $A^{-1}$ por la izquierda sí se obtiene $B = C$ (lección siguiente).\n\nLa consecuencia práctica más importante aparece al desarrollar cuadrados. Lo correcto es\n\n$$(A+B)^2 = (A+B)(A+B) = A^2 + AB + BA + B^2$$\n\ny **no** se puede agrupar $AB + BA$ como $2AB$ salvo que se haya comprobado que $A$ y $B$ conmutan. Igualmente, $(A+B)(A-B) = A^2 - AB + BA - B^2$, que no es $A^2 - B^2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM03-5",
+     "type": "formalisation",
+     "title": "Las propiedades que sí tiene",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM10"
+     ],
+     "objective_ids": [
+      "LO-MM03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Perdida la conmutativa, el producto conserva lo demás. Para matrices de dimensiones compatibles:\n\n| Propiedad | Enunciado |\n|---|---|\n| Asociativa | $A(BC) = (AB)C$ |\n| Elemento neutro | $A \\, I_n = I_m \\, A = A$ si $A$ es $m \\times n$ |\n| Distributiva por la izquierda | $A(B+C) = AB + AC$ |\n| Distributiva por la derecha | $(B+C)A = BA + CA$ |\n| Con escalares | $k(AB) = (kA)B = A(kB)$ |\n\nHay que fijarse en que la distributiva aparece **dos veces**, una por cada lado, y que son enunciados independientes: justamente porque no hay conmutativa, de una no se deduce la otra.\n\nAl aplicarlas, el factor de fuera del paréntesis conserva su lado.\n\nComo hay asociativa y neutro, en una matriz **cuadrada** tienen sentido las potencias:\n\n$$A^1 = A, \\qquad A^2 = A \\cdot A, \\qquad A^{k+1} = A^k \\cdot A, \\qquad A^0 = I$$\n\nY se cumple $A^r A^s = A^{r+s}$, porque todos los factores son la misma matriz y el orden entre ellos no plantea ningún problema. En cambio $(AB)^2 = ABAB$, que en general **no** es $A^2B^2$.\n\n**Cómo calcular $A^n$.** Para potencias altas conviene detectar un patrón en los primeros términos y comprobar el paso de $n$ a $n+1$. Hay tres situaciones típicas:\n\n1. **Patrón lineal.** $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}^n = \\begin{pmatrix} 1 & n \\\\ 0 & 1 \\end{pmatrix}$ (se comprueba multiplicando por $A$ una vez más: $\\begin{pmatrix} 1 & n \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & n+1 \\\\ 0 & 1 \\end{pmatrix}$).\n2. **$A^2 = kA$.** Si se cumple esta relación, entonces $A^n = k^{n-1}A$ para todo $n \\ge 1$.\n3. **Potencias periódicas.** Por ejemplo, con $A = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ se tiene $A^2 = -I$ y $A^4 = I$, así que las potencias se repiten cada 4 y $A^{2025} = A^{4 \\cdot 506+1} = A$.\n\nTambién son clásicas las matrices **nilpotentes** ($A^k = 0$ para algún $k$) y las **idempotentes** ($A^2 = A$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM03-6",
+     "type": "connection",
+     "title": "Para qué servirá este producto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "objective_ids": [
+      "LO-MM03-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La definición del producto parece arbitraria hasta que se ve lo que permite escribir.\n\n**Un sistema de ecuaciones lineales cabe en una igualdad.** El sistema $\\begin{cases} 2x + y = 5 \\\\ 3x - 4y = 1 \\end{cases}$ se escribe $A X = B$ con\n\n$$A = \\begin{pmatrix} 2 & 1 \\\\ 3 & -4 \\end{pmatrix}, \\quad X = \\begin{pmatrix} x \\\\ y \\end{pmatrix}, \\quad B = \\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$$\n\nY no es un truco de notación: al hacer el producto $AX$ reaparecen exactamente los dos miembros izquierdos del sistema. Esto convierte «resolver un sistema» en «despejar $X$», y para despejar hará falta algo parecido a dividir: la matriz inversa.\n\n**Encadenar relaciones.** Si una matriz recoge las conexiones de un grupo de ciudades y otra las de un segundo grupo con un tercero, el producto recoge las conexiones del primero con el tercero pasando por el segundo. El índice intermedio desaparece, igual que desapareció el recurso en el ejemplo de los muebles.\n\n**Componer transformaciones.** Un giro del plano y una simetría son matrices; aplicar uno después de otro es multiplicarlas. Y aquí la no conmutatividad deja de ser una rareza: girar y luego reflejar no da lo mismo que reflejar y luego girar, como cualquiera puede comprobar con la mano.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: fila por columna, y no conmuta",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es $c_{ij}=a_{ij}\\cdot b_{ij}$?**\n\n> No. Ese sería un producto casilla a casilla, que no es el producto de matrices. El correcto es **fila por columna**: $c_{ij}$ es la suma de los productos de la fila $i$ de $A$ por la columna $j$ de $B$. Y se empareja fila de $A$ con **columna** de $B$, nunca fila con fila.\n\n**2. ¿Es $A\\cdot B=B\\cdot A$?**\n\n> **No**, en general. Puede incluso ocurrir que $A\\cdot B$ exista y $B\\cdot A$ no, si las dimensiones solo encajan en un orden. Esta es la propiedad que más distingue a las matrices de los números, y de ella depende por qué lado hay que multiplicar al resolver una ecuación matricial.\n\n> Comprobación previa obligatoria: columnas de $A$ = filas de $B$. Y la dimensión del resultado es filas de $A$ por columnas de $B$.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_probabilidad.json",
+   "lesson_key": "09_El_binomio_de_Newton.json",
+   "title": "El binomio de Newton",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Probabilidad",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.14→0.53"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "media",
+     "det": "2 formulas destacadas sin explicar sus simbolos"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.023)"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-MP09-1",
+     "statement": "Enunciar y aplicar la fórmula del binomio de Newton para desarrollar $(a+b)^n$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MP19"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MP09-2",
+     "statement": "Calcular el término general del desarrollo y usarlo para hallar un término o coeficiente concreto sin desarrollar todo el binomio.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MP20"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MP09-3",
+     "statement": "Relacionar los coeficientes del binomio con el triángulo de Pascal y aplicar correctamente la alternancia de signos en $(a-b)^n$.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MP19"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MP12",
+     "statement": "Número combinatorio y sus propiedades, en particular el triángulo de Pascal (lección 8).",
+     "blocking": true,
+     "why_it_matters": "Los coeficientes del binomio de Newton SON los números combinatorios de la lección 8; sin ellos, la fórmula no tiene de donde salir."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Binomio de Newton",
+     "definition": "Fórmula $(a+b)^n=\\sum_k\\binom{n}{k}a^{n-k}b^k$ para desarrollar una potencia de un binomio.",
+     "concept_id": "C-MP19"
+    },
+    {
+     "term": "Termino general",
+     "definition": "$T_{k+1}=\\binom{n}{k}a^{n-k}b^k$: permite hallar un término concreto del desarrollo sin expandirlo entero.",
+     "concept_id": "C-MP20"
+    }
+   ],
+   "summary": {
+    "big_idea": "El binomio de Newton da una fórmula directa para desarrollar $(a+b)^n$, con los números combinatorios de la lección 8 como coeficientes.",
+    "key_points": [
+     "**Fórmula:** $(a+b)^n=\\sum_{k=0}^n\\binom{n}{k}a^{n-k}b^k$, con $n+1$ terminos.",
+     "**Coeficientes:** la fila $n$ del triangulo de Pascal.",
+     "**Termino general:** $T_{k+1}=\\binom{n}{k}a^{n-k}b^k$, para hallar un termino sin desarrollar todo.",
+     "**Signos alternos en $(a-b)^n$:** factor $(-1)^k$ en cada termino."
+    ],
+    "formulas": [
+     "(a+b)^n=\\sum_{k=0}^n\\binom{n}{k}a^{n-k}b^k",
+     "T_{k+1}=\\binom{n}{k}a^{n-k}b^k"
+    ],
+    "what_to_remember_if_nothing_else": "Los coeficientes del binomio son los números combinatorios; los exponentes de a y b siempre suman n."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MP09-0",
+     "type": "intuition",
+     "title": "De multiplicar a mano a una fórmula general",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MP19"
+     ],
+     "objective_ids": [
+      "LO-MP09-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Desarrollar $(a+b)^2=a^2+2ab+b^2$ o $(a+b)^3=a^3+3a^2b+3ab^2+b^3$ a base de multiplicar factor a factor es manejable.\n\nPero $(a+b)^7$ ya supondría multiplicar siete factores y agrupar términos semejantes a mano: un trabajo largo y con muchas ocasiones de error.\n\nEl **binomio de Newton** da una fórmula directa para cualquier exponente $n$, sin multiplicar nada: los coeficientes son, ni más ni menos, los números combinatorios de la lección anterior.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MP09-1",
+     "type": "formalisation",
+     "title": "La fórmula del binomio de Newton",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MP19"
+     ],
+     "objective_ids": [
+      "LO-MP09-1",
+      "LO-MP09-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para cualquier número natural $n$: $$(a+b)^n=\\sum_{k=0}^{n}\\binom{n}{k}a^{n-k}b^k=\\binom{n}{0}a^n+\\binom{n}{1}a^{n-1}b+\\cdots+\\binom{n}{n}b^n$$ Los coeficientes $\\binom{n}{0},\\binom{n}{1},\\dots,\\binom{n}{n}$ son exactamente la fila $n$ del triángulo de Pascal (lección 8). Para $(a-b)^n$, basta escribir $b'=-b$ y aplicar la misma fórmula: como $(-b)^k=(-1)^k b^k$, los signos de los términos **alternan** empezando en $+$: $$(a-b)^n=\\sum_{k=0}^{n}\\binom{n}{k}a^{n-k}(-1)^k b^k$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MP09-2",
+     "type": "worked_rule",
+     "title": "El término general",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MP20"
+     ],
+     "objective_ids": [
+      "LO-MP09-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para hallar UN término concreto del desarrollo sin escribirlo entero, se usa el **término general**: $$T_{k+1}=\\binom{n}{k}a^{n-k}b^k$$ (se llama $T_{k+1}$, y no $T_k$, porque el primer término del desarrollo corresponde a $k=0$).\n\nLos dos exponentes siempre suman $n$: el de $a$ empieza en $n$ y BAJA según crece $k$; el de $b$ empieza en 0 y SUBE según crece $k$.\n\nEsto permite, por ejemplo, hallar el coeficiente de una potencia concreta de $x$ en un desarrollo sin calcular los demás términos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: los signos y los exponentes",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. En el desarrollo de $(a-b)^{n}$, ¿son todos los términos positivos?**\n\n> No: los signos **alternan**, porque $(-b)^{k}$ es negativo cuando $k$ es impar. Conviene escribir el binomio como $(a+(-b))^{n}$ y arrastrar el signo dentro de la potencia; así no se olvida.\n\n**2. En $T_{k+1}=\\dbinom{n}{k}a^{n-k}b^{k}$, ¿qué exponente lleva cada letra?**\n\n> $a$ lleva $n-k$ y $b$ lleva $k$. Invertirlos es un error frecuente. Comprobación inmediata: los dos exponentes deben **sumar $n$**, y el término debe tener grado total $n$.\n\n**3. ¿Qué valor de $k$ corresponde al tercer término?**\n\n> $k=2$, porque la numeración empieza en $T_1$ con $k=0$. Ese desfase de uno es responsable de muchos «término pedido» equivocados.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_matrices.json",
+   "lesson_key": "04_La_matriz_inversa_por_Gauss-Jordan.json",
+   "title": "La matriz inversa por Gauss-Jordan",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 3 'formalisation' 1317 car, densidad 0.39"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.046)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "alta",
+     "det": "parrafo de 1116 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 12.2,
+   "objectives": [
+    {
+     "id": "LO-MM04-1",
+     "statement": "Enunciar qué es la matriz inversa de una matriz cuadrada y distinguir una matriz regular de una singular, comprobando por multiplicación si una matriz dada es la inversa de otra.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MM11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM04-2",
+     "statement": "Aplicar las tres transformaciones elementales por filas y justificar por qué cada una es reversible.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM04-3",
+     "statement": "Calcular la inversa de una matriz de orden 2 y de orden 3 por el método de Gauss-Jordan, y reconocer en el propio proceso cuándo la matriz no tiene inversa.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM12",
+      "C-MM13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM04-4",
+     "statement": "Usar la matriz inversa para resolver ecuaciones matriciales del tipo $AX = B$ y $XA = B$, respetando el lado por el que se multiplica.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM14"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-10",
+     "statement": "Multiplicar dos matrices con la regla fila por columna.",
+     "blocking": true,
+     "why_it_matters": "La definición de inversa es una igualdad entre productos: sin saber multiplicar no se puede ni comprobar un resultado."
+    },
+    {
+     "id": "P-MM-11",
+     "statement": "Saber que el producto de matrices no es conmutativo y que la matriz unidad cumple $AI = IA = A$.",
+     "blocking": true,
+     "why_it_matters": "La inversa se define exigiendo el producto por los dos lados, y al despejar una ecuación matricial hay que elegir el lado correcto."
+    },
+    {
+     "id": "P-MM-12",
+     "statement": "Operar con fracciones: sumar, multiplicar y simplificar.",
+     "blocking": false,
+     "why_it_matters": "Las inversas suelen tener entradas fraccionarias, y arrastrar fracciones a lo largo de seis u ocho transformaciones es donde se pierden los puntos."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Matriz inversa",
+     "definition": "Matriz $A^{-1}$ que cumple $AA^{-1} = A^{-1}A = I$. Si existe, es única.",
+     "concept_id": "C-MM11"
+    },
+    {
+     "term": "Matriz regular o inversible",
+     "definition": "Matriz cuadrada que tiene inversa.",
+     "concept_id": "C-MM11"
+    },
+    {
+     "term": "Matriz singular",
+     "definition": "Matriz cuadrada que no tiene inversa. Hay muchas, y no solo la nula.",
+     "concept_id": "C-MM13"
+    },
+    {
+     "term": "Transformación elemental por filas",
+     "definition": "Cualquiera de las tres operaciones reversibles: intercambiar dos filas, multiplicar una fila por un número no nulo, o sumar a una fila un múltiplo de otra.",
+     "concept_id": "C-MM12"
+    },
+    {
+     "term": "Matriz ampliada $(A \\mid I)$",
+     "definition": "Disposición en la que se escribe la matriz unidad a la derecha de $A$ para aplicar el método de Gauss-Jordan.",
+     "concept_id": "C-MM12"
+    },
+    {
+     "term": "Método de Gauss-Jordan",
+     "definition": "Procedimiento que transforma $(A \\mid I)$ en $(I \\mid A^{-1})$ mediante transformaciones elementales por filas.",
+     "concept_id": "C-MM12"
+    },
+    {
+     "term": "Pivote",
+     "definition": "Elemento de la diagonal que se lleva a 1 y que se usa para anular el resto de su columna.",
+     "concept_id": "C-MM12"
+    },
+    {
+     "term": "Ecuación matricial",
+     "definition": "Igualdad en la que la incógnita es una matriz. Se resuelve multiplicando por la inversa conservando el lado.",
+     "concept_id": "C-MM14"
+    },
+    {
+     "term": "Matriz involutiva",
+     "definition": "Matriz que cumple $A^2 = I$; es regular y coincide con su propia inversa.",
+     "concept_id": "C-MM11"
+    }
+   ],
+   "summary": {
+    "big_idea": "La matriz inversa es lo que permite «deshacer» una multiplicación de matrices, y el método de Gauss-Jordan la calcula y, al mismo tiempo, decide si existe: basta registrar en una mitad todo lo que se le hace a la otra.",
+    "key_points": [
+     "**$A^{-1}$ se define por $AA^{-1} = A^{-1}A = I$**, no por una receta sobre los elementos. Solo las matrices cuadradas pueden tenerla, y si existe es única.",
+     "**No toda matriz cuadrada no nula tiene inversa.** Las que no la tienen se llaman singulares, y el propio método las detecta.",
+     "**Gauss-Jordan:** se escribe $(A \\mid I)$, se opera **por filas completas** hasta que la izquierda sea $I$, y entonces la derecha es $A^{-1}$.",
+     "**Criterio de parada:** una fila nula en la mitad **izquierda** significa que no hay inversa, porque ninguna fila de $I$ es nula.",
+     "**Al despejar, el lado importa:** $AX=B$ da $X=A^{-1}B$ y $XA=B$ da $X=BA^{-1}$. Y $(AB)^{-1} = B^{-1}A^{-1}$, con el orden invertido."
+    ],
+    "formulas": [
+     "A \\cdot A^{-1} = A^{-1} \\cdot A = I",
+     "(A^{-1})^{-1} = A, \\qquad (A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}",
+     "AX = B \\ \\Rightarrow \\ X = A^{-1}B \\qquad; \\qquad XA = B \\ \\Rightarrow \\ X = BA^{-1}"
+    ],
+    "what_to_remember_if_nothing_else": "$(A \\mid I)$ se transforma por filas en $(I \\mid A^{-1})$; y si aparece una fila nula a la izquierda, no hay inversa."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM04-0",
+     "type": "intuition",
+     "title": "La operación que falta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM11"
+     ],
+     "objective_ids": [
+      "LO-MM04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Con las matrices se puede sumar, restar, multiplicar por un número y multiplicar entre sí. Falta **deshacer** un producto.\n\nLa necesidad aparece en cuanto se escribe un sistema de ecuaciones en forma matricial, $A X = B$. Si $A$, $X$ y $B$ fueran números, se despejaría dividiendo: $x = b/a$, siempre que $a \\neq 0$.\n\nPero entre matrices no hay división, y no se puede inventar: lo que hay que buscar es una matriz que **anule el efecto** de $A$ al multiplicar.\n\nCon los números, ese papel lo juega el inverso: $a^{-1}a = 1$. Y es exactamente el mismo guion el que se va a seguir aquí, con la matriz unidad $I$ en el papel del 1.\n\nHay dos avisos desde el principio, y los dos marcan la lección:\n\n- **Con los números, todos salvo el 0 tienen inverso. Con las matrices no.** Hay muchas matrices cuadradas no nulas que no tienen inversa, y saber distinguirlas es parte del trabajo.\n- **El producto de matrices no conmuta**, así que habrá que precisar por qué lado se multiplica. Esa precisión, que con números es invisible, aquí decide el resultado.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM04-1",
+     "type": "formalisation",
+     "title": "Definición de matriz inversa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM11"
+     ],
+     "objective_ids": [
+      "LO-MM04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Dada una matriz cuadrada $A$ de orden $n$, si existe otra matriz cuadrada $A^{-1}$ del mismo orden tal que**\n\n$$A \\cdot A^{-1} = A^{-1} \\cdot A = I_n$$\n\n**se dice que $A$ es regular o inversible, y $A^{-1}$ se llama matriz inversa de $A$. Si no existe tal matriz, $A$ se llama singular.**\n\nCuatro observaciones que conviene fijar:\n\n- **Solo las matrices cuadradas pueden tener inversa.** Si $A$ fuera $m \\times n$ con $m \\neq n$, los productos $AX$ y $XA$ no podrían ser los dos la misma matriz unidad.\n- **Se exige el producto por los dos lados.** Como el producto no conmuta, en principio podrían ser dos condiciones distintas; para matrices cuadradas resulta que una implica la otra, pero la definición las pide juntas y conviene no saltarse ninguna al comprobar.\n- **La inversa, si existe, es única.** Si $B$ y $C$ fueran dos inversas de $A$, entonces $B = BI = B(AC) = (BA)C = IC = C$. La demostración cabe en una línea y solo usa la asociativa y el neutro.\n- **La notación $A^{-1}$ es un nombre, no una potencia de exponente negativo que haya que calcular.** No significa «uno partido por $A$»: entre matrices no hay cocientes.\n\nPropiedades inmediatas, que se demuestran comprobando la definición:\n\n- $(A^{-1})^{-1} = A$. La inversa de la inversa es la original, porque la igualdad $A A^{-1} = A^{-1}A = I$ se lee igual en los dos sentidos.\n- $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$, con **el orden cambiado**. En efecto, $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = AA^{-1} = I$. Escribirlo como $A^{-1}B^{-1}$ es el error típico, y la comprobación muestra por qué no funciona: los factores interiores no se encuentran.\n- $(A^n)^{-1} = (A^{-1})^n$, para $n$ natural: se comprueba multiplicando $A^n$ por $(A^{-1})^n$ y cancelando por parejas desde el centro, $A \\cdot A^{-1} = I$, hasta que solo queda $I$.\n- $(kA)^{-1} = \\dfrac{1}{k}A^{-1}$, para $k \\neq 0$: en efecto, $(kA)\\left(\\dfrac{1}{k}A^{-1}\\right) = \\left(k \\cdot \\dfrac{1}{k}\\right)(AA^{-1}) = 1 \\cdot I = I$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM04-2",
+     "type": "formalisation",
+     "title": "Las transformaciones elementales por filas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM12"
+     ],
+     "objective_ids": [
+      "LO-MM04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Las operaciones elementales por filas son tres, y cada una es reversible (se puede deshacer con otra operación elemental del mismo tipo):\n\n| Operación | Notación | Cómo deshacerla |\n|---|---|---|\n| Intercambiar dos filas | $F_i \\leftrightarrow F_j$ | Repitiéndola: $F_i \\leftrightarrow F_j$ otra vez |\n| Multiplicar una fila por un escalar no nulo | $F_i \\to kF_i$, con $k \\neq 0$ | $F_i \\to \\dfrac{1}{k}F_i$ |\n| Sumar a una fila un múltiplo de otra | $F_i \\to F_i + kF_j$ | $F_i \\to F_i - kF_j$ |\n\nUn ejemplo de cada una, partiendo de $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$: $F_1 \\leftrightarrow F_2$ da $\\begin{pmatrix} 3 & 4 \\\\ 1 & 2 \\end{pmatrix}$; $F_1 \\to 2F_1$\n\nda $\\begin{pmatrix} 2 & 4 \\\\ 3 & 4 \\end{pmatrix}$; $F_2 \\to F_2 - 3F_1$ da $\\begin{pmatrix} 1 & 2 \\\\ 0 & -2 \\end{pmatrix}$.\n\nEn Gauss-Jordan se aplican a la matriz ampliada $(A \\mid I)$ hasta obtener $(I \\mid A^{-1})$, y el motivo por el que funciona es este: cada transformación elemental equivale a multiplicar por la izquierda por una **matriz elemental** $E$.\n\nSi tras aplicar $E_1, \\dots, E_k$ se llega a $E_k \\cdots E_1 A = I$, entonces, llamando $P = E_k \\cdots E_1$, se tiene $PA = I$, es decir $P = A^{-1}$.\n\nY como las mismas transformaciones se han aplicado también a $I$, la mitad derecha contiene exactamente $PI = P = A^{-1}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM04-3",
+     "type": "worked_rule",
+     "title": "El método de Gauss-Jordan, paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM12",
+      "C-MM13"
+     ],
+     "objective_ids": [
+      "LO-MM04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La idea es la siguiente. Se escribe la matriz $A$ y, a su derecha, la matriz unidad del mismo orden, formando la **matriz ampliada** $(A \\mid I)$.\n\nDespués se aplican transformaciones elementales **por filas a toda la fila**, mitad izquierda y mitad derecha a la vez, con un único objetivo: convertir la mitad izquierda en $I$. Cuando se consigue, **la mitad derecha es $A^{-1}$**.\n\nEl procedimiento recomendado:\n\n1. **Escribir $(A \\mid I)$** con una raya vertical separando las dos mitades. Toda transformación afecta a la fila completa, de lado a lado.\n2. **Conseguir un 1 en la posición $(1,1)$**, intercambiando filas si hace falta. Es preferible un intercambio a una división que introduzca fracciones desde el primer paso.\n3. **Anular el resto de la columna 1**, restando a cada fila el múltiplo adecuado de la primera.\n4. **Repetir con la columna 2**, usando el pivote de la posición $(2,2)$, y así sucesivamente hasta la última columna. Si el pivote es 0, intercambiar con una fila de más abajo que tenga un elemento no nulo en esa columna; si no hay ninguna, seguir eliminando: aparecerá una fila nula y la matriz es singular. Al terminar esta fase, la mitad izquierda es triangular superior con unos en la diagonal.\n5. **Volver hacia arriba**: anular ahora los elementos **por encima** de cada pivote, empezando por la última columna. Al terminar, la mitad izquierda es $I$.\n6. **Leer la mitad derecha** y, obligatoriamente, **comprobar** multiplicando $A \\cdot A^{-1}$. Es la única verificación que cierra el ejercicio.\n\n**Y el criterio de parada que hay que conocer:** si en algún momento una fila de la **mitad izquierda** queda entera de ceros, el proceso se detiene y la respuesta es que **$A$ no tiene inversa**. La razón es la siguiente: si una matriz $M$ tiene una fila $i$ nula, la fila $i$ de $MX$ es nula para cualquier $X$, así que $MX \\neq I$ y $M$ no puede tener inversa. Y como cada transformación elemental es reversible (se puede deshacer), la matriz transformada tiene inversa si y solo si la tenía $A$. Por tanto, si aparece una fila nula en la mitad izquierda, $A$ es singular. No es un fracaso del método, es su respuesta.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM04-4",
+     "type": "worked_rule",
+     "title": "Resolver ecuaciones matriciales con la inversa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM14"
+     ],
+     "objective_ids": [
+      "LO-MM04-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Aquí está la aplicación que justifica todo lo anterior. Con $A$ regular:\n\n**Caso $A X = B$.** La incógnita está multiplicada **por la izquierda** por $A$, así que se multiplica por $A^{-1}$ por la izquierda en los dos miembros:\n\n$$A^{-1}(AX) = A^{-1}B \\ \\Longrightarrow \\ (A^{-1}A)X = A^{-1}B \\ \\Longrightarrow \\ IX = A^{-1}B \\ \\Longrightarrow \\ X = A^{-1}B$$\n\n**Caso $X A = B$.** Ahora $A$ multiplica por la derecha, luego se multiplica por $A^{-1}$ **por la derecha**:\n\n$$(XA)A^{-1} = BA^{-1} \\ \\Longrightarrow \\ X(AA^{-1}) = BA^{-1} \\ \\Longrightarrow \\ X = BA^{-1}$$\n\n**Las dos soluciones son distintas en general**, porque $A^{-1}B \\neq BA^{-1}$. La regla práctica: $A^{-1}$ entra **por el mismo lado por el que $A$ está pegada a la incógnita**, y así los dos factores se encuentran y se cancelan. Si entra por el otro lado, $A^{-1}$ y $A$ quedan separados por $X$ y no se cancela nada.\n\nUn caso mixto que aparece en examen: $AXB = C$ con $A$ y $B$ regulares. Se despeja por los dos lados, cada uno con el suyo: $X = A^{-1}CB^{-1}$.\n\n**Ecuaciones con varios términos.** Cuando aparecen términos sumados, primero se agrupan y, si es necesario, se saca $X$ factor común antes de despejar. Dos ejemplos:\n\n- $AX + B = C \\Rightarrow AX = C - B \\Rightarrow X = A^{-1}(C-B)$ (pasando $B$ al otro miembro y multiplicando después por $A^{-1}$ por la izquierda).\n- $XA + 2X = B$: aquí $X$ aparece dos veces y hay que sacarla factor común. Escribiendo $2X = X(2I)$, queda $XA + X(2I) = X(A+2I) = B$, de donde $X = B(A+2I)^{-1}$, siempre que $A+2I$ sea regular. El error típico es escribir $X(A+2)$ en vez de $X(A+2I)$: no se puede sumar un escalar a una matriz.\n\n> Y un detalle de método: para resolver $AX=B$ **no** hace falta la inversa si lo único que se pide es $X$; también se puede plantear el sistema casilla por casilla. Pero con la inversa se resuelve una sola vez y sirve para cualquier $B$, y eso es lo que la hace valiosa.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM04-5",
+     "type": "caveat",
+     "title": "Cinco avisos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM13"
+     ],
+     "objective_ids": [
+      "LO-MM04-1",
+      "LO-MM04-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "- **$A^{-1}$ no se obtiene invirtiendo los elementos.** Es la primera idea que se le ocurre a cualquiera y es falsa. Se comprueba multiplicando.\n- **Que una matriz sea cuadrada no garantiza que tenga inversa.** La condición hay que verificarla, y el propio método de Gauss-Jordan la verifica mientras calcula.\n- **La fila nula debe buscarse en la mitad izquierda.** Que aparezca una fila de ceros en la mitad derecha no significa nada; de hecho no puede ocurrir si se parte de $I$ y se usan transformaciones reversibles.\n- **Todas las transformaciones son por filas y afectan a la fila completa.** Tocar solo la mitad izquierda rompe el método: lo que se está haciendo es registrar en la derecha todo lo que se hace en la izquierda.\n- **$(AB)^{-1} = B^{-1}A^{-1}$, con el orden invertido.** Es la propiedad que más se escribe mal.\n\nY una comprobación barata que conviene hacer siempre: multiplicar la inversa obtenida por la matriz original. Si no sale $I$, hay un error, y suele estar en el último paso.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: la inversa no se calcula elemento a elemento",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es la inversa la matriz con cada elemento invertido?**\n\n> No. La inversa es la matriz $A^{-1}$ que cumple $A\\cdot A^{-1}=I$, y se obtiene por Gauss-Jordan o por determinantes. Invertir las casillas una a una no da nada con sentido; compruébalo multiplicando y verás que no sale la identidad.\n\n**2. ¿Tiene inversa toda matriz cuadrada?**\n\n> No. Solo las que tienen $|A|\\neq0$ (equivalentemente, rango máximo). Si al escalonar te sale una fila de ceros, la matriz **no es invertible**: no es que hayas calculado mal, es la respuesta.\n\n**3. En la matriz ampliada $(A\\,|\\,I)$, ¿a qué parte aplicas cada transformación?**\n\n> A la **fila completa**, los dos lados a la vez. Si transformas solo la mitad izquierda, la derecha deja de registrar lo que has hecho y el resultado es falso.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__fundamentos.json",
+   "lesson_key": "MF03_Trigonometría.json",
+   "title": "Trigonometría básica",
+   "course_label": "Selectividad Matemáticas II",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.14→0.60"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "2 salto(s) sin enlace ni vocabulario comun: bloque 1→2 (coh 0.054), bloque 2→3 (coh 0.0)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-MF03-1",
+     "statement": "Usar seno, coseno y tangente en un triángulo rectángulo.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-MF-TRIG"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MF03-2",
+     "statement": "Manejar la identidad fundamental y los valores de los ángulos clave.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-MF-TRIG"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [],
+   "keywords": [
+    {
+     "term": "Identidad fundamental",
+     "definition": "$\\mathrm{sen}^2\\theta+\\cos^2\\theta=1$, válida para todo ángulo."
+    },
+    {
+     "term": "Radián",
+     "definition": "Unidad natural de ángulo: $\\pi$ rad $=180°$. Las fórmulas de análisis la suponen."
+    }
+   ],
+   "summary": {
+    "big_idea": "Tres razones, la identidad fundamental y los valores de los ángulos clave resuelven la trigonometría de Selectividad; en análisis, todo va en radianes.",
+    "key_points": [
+     "$\\mathrm{sen},\\cos,\\mathrm{tg}$ desde el triángulo rectángulo.",
+     "$\\mathrm{sen}^2\\theta+\\cos^2\\theta=1$ (despejar con cuidado del signo).",
+     "Valores clave de 30°, 45°, 60°.",
+     "Radianes en análisis: $180°=\\pi$."
+    ],
+    "formulas": [
+     "\\mathrm{sen}^2\\theta+\\cos^2\\theta=1",
+     "\\mathrm{tg}\\,\\theta=\\dfrac{\\mathrm{sen}\\,\\theta}{\\cos\\theta}"
+    ],
+    "what_to_remember_if_nothing_else": "$\\mathrm{sen}^2+\\cos^2=1$, los valores de 30/45/60, y radianes en análisis."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MF03-0",
+     "type": "intuition",
+     "title": "El triángulo rectángulo, otra vez",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MF-TRIG"
+     ],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Un triángulo rectángulo con un ángulo de $30^{\\circ}$ dibujado en una servilleta y otro del tamaño de un campo de fútbol tienen el mismo seno. El cociente entre dos de sus lados no sabe de tamaños, solo de ángulos — y de ahí sale todo lo demás.\n\nLa trigonometría aparece en geometría (ángulos entre rectas y planos), en derivadas e integrales de $\\mathrm{sen}$ y $\\cos$, y en los problemas de optimización con ángulos. La base es siempre el triángulo rectángulo y tres razones.\n\nLleva al examen tres cosas memorizadas de verdad, porque se usan sin avisar: los valores exactos de $30^{\\circ}$, $45^{\\circ}$ y $60^{\\circ}$; la identidad $\\mathrm{sen}^{2}\\alpha+\\cos^{2}\\alpha=1$; y que el ángulo entre dos rectas se toma siempre **agudo**, con valor absoluto en la fórmula.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MF03-1",
+     "type": "formalisation",
+     "title": "Las razones y la identidad fundamental",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MF-TRIG"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Con un ángulo $\\theta$: $\\mathrm{sen}\\,\\theta=\\dfrac{\\text{opuesto}}{\\text{hipotenusa}}$, $\\cos\\theta=\\dfrac{\\text{adyacente}}{\\text{hipotenusa}}$, $\\mathrm{tg}\\,\\theta=\\dfrac{\\mathrm{sen}\\,\\theta}{\\cos\\theta}$.\n\nLa **identidad fundamental** liga seno y coseno:\n\n$$\\mathrm{sen}^2\\theta+\\cos^2\\theta=1$$\n\nDe ella se despeja uno a partir del otro (cuidando el signo según el cuadrante).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MF03-2",
+     "type": "worked_rule",
+     "title": "Ángulos clave y radianes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MF-TRIG"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Hay que tener a mano: $\\mathrm{sen}\\,30°=\\cos60°=\\tfrac12$, $\\mathrm{sen}\\,45°=\\cos45°=\\tfrac{\\sqrt2}{2}$, $\\mathrm{sen}\\,60°=\\cos30°=\\tfrac{\\sqrt3}{2}$.\n\nEn análisis, los ángulos van casi siempre en **radianes**: $180°=\\pi$ rad, $90°=\\pi/2$, $360°=2\\pi$. Las fórmulas de derivadas e integrales de funciones trigonométricas suponen radianes.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MF03-3",
+     "type": "connection",
+     "title": "Ampliación — más allá de lo esencial",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-MF-TRIG"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "**— Con las razones, la identidad fundamental y los valores clave tienes lo esencial. —**\n\nLas **fórmulas del ángulo doble** $\\mathrm{sen}\\,2\\theta=2\\,\\mathrm{sen}\\,\\theta\\cos\\theta$ y $\\cos2\\theta=\\cos^2\\theta-\\mathrm{sen}^2\\theta$ aparecen al integrar $\\mathrm{sen}^2$ o $\\cos^2$.\n\nY para ángulos pequeños (en radianes), $\\mathrm{sen}\\,\\theta\\approx\\theta$ y $\\cos\\theta\\approx1$, lo que da límites como $\\lim_{x\\to0}\\tfrac{\\mathrm{sen}\\,x}{x}=1$, clave en la definición de la derivada del seno.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Autotest de trigonometría: la identidad y las unidades",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Tres preguntas rápidas antes de seguir.\n\n**1. ¿Es $\\operatorname{sen}\\theta+\\cos\\theta=1$?**\n\n> No. La identidad fundamental es $\\operatorname{sen}^{2}\\theta+\\cos^{2}\\theta=1$, **con los cuadrados**. Verifícalo con $\\theta=45^{\\circ}$: los dos valen $\\frac{\\sqrt2}{2}\\approx0{,}707$, y su suma es $1{,}41$, no $1$.\n\n**2. Sabes que $\\operatorname{sen}\\theta=0{,}6$ y despejas $\\cos\\theta$. ¿Qué valor das?**\n\n> $\\cos\\theta=\\pm0{,}8$. Al extraer la raíz cuadrada aparecen **dos signos**, y cuál se queda lo decide el cuadrante donde esté $\\theta$. Dar solo el positivo es el error más común del bloque.\n\n**3. ¿Da igual trabajar en grados o en radianes?**\n\n> No, y es un error caro: todas las fórmulas de derivadas e integrales de funciones trigonométricas ($(\\operatorname{sen}x)'=\\cos x$) son válidas **solo en radianes**. En cálculo, radianes siempre. Comprueba también el modo de la calculadora antes de empezar.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

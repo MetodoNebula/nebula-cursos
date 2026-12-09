@@ -1,0 +1,1498 @@
+{
+ "paquete": "SEL_MAT_II_03",
+ "area": "SEL_MAT_II",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas__fundamentos.json",
+   "lesson_key": "MF04_Vectores.json",
+   "title": "Vectores en el plano y el espacio",
+   "course_label": "Selectividad Matemáticas II",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.06→0.49"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.026)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-MF04-1",
+     "statement": "Operar con vectores por componentes: suma, resta y producto por un escalar.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-MF-VEC"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MF04-2",
+     "statement": "Calcular el módulo de un vector y el vector entre dos puntos.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-MF-VEC"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [],
+   "keywords": [
+    {
+     "term": "Componentes",
+     "definition": "Las proyecciones del vector sobre los ejes; se opera con ellas de forma independiente."
+    },
+    {
+     "term": "Módulo",
+     "definition": "$|\\vec u|=\\sqrt{u_1^2+u_2^2+u_3^2}$, la longitud del vector; la distancia entre $A$ y $B$ es $|\\vec{AB}|$."
+    }
+   ],
+   "summary": {
+    "big_idea": "Los vectores se manejan por componentes: sumar, restar y escalar es hacerlo coordenada a coordenada, el módulo sale de Pitágoras y el vector entre dos puntos es extremo menos origen. Es la base de toda la geometría del curso.",
+    "key_points": [
+     "Operaciones componente a componente; $|\\vec u|=\\sqrt{\\sum u_i^2}$.",
+     "$\\vec{AB}=B-A$; su módulo es la distancia $AB$.",
+     "El orden de la resta fija el sentido.",
+     "Los módulos no se suman; se suman componentes."
+    ],
+    "formulas": [
+     "|\\vec u|=\\sqrt{u_1^2+u_2^2+u_3^2}",
+     "\\vec{AB}=B-A"
+    ],
+    "what_to_remember_if_nothing_else": "Todo por componentes; $\\vec{AB}=B-A$; módulo con Pitágoras."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MF04-0",
+     "type": "intuition",
+     "title": "Flechas con coordenadas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MF-VEC"
+     ],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Dos aviones que vuelan a la misma velocidad, uno hacia el norte y otro hacia el sur, no están haciendo lo mismo. Para describirlos hace falta algo que lleve una dirección dentro, y no un número suelto.\n\nUn vector es una flecha: tiene módulo, dirección y sentido, pero se maneja por sus **componentes** $(v_1,v_2)$ en el plano o $(v_1,v_2,v_3)$ en el espacio.\n\nEse cambio de registro es el que lo hace útil. Toda la geometría de Selectividad (rectas, planos, distancias) se construye operando con vectores componente a componente: sumas, multiplicas por un número y comparas direcciones sin dibujar nada.\n\nUna advertencia que ahorra errores todo el curso: el vector $\\overrightarrow{AB}$ se calcula **restando** las coordenadas, $B-A$, y en ese orden. Al revés obtienes el vector opuesto, que apunta exactamente al lado contrario.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MF04-1",
+     "type": "formalisation",
+     "title": "Operaciones y módulo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MF-VEC"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Con $\\vec u=(u_1,u_2,u_3)$ y $\\vec v=(v_1,v_2,v_3)$:\n\n- **Suma/resta:** $\\vec u\\pm\\vec v=(u_1\\pm v_1,\\,u_2\\pm v_2,\\,u_3\\pm v_3)$, componente a componente.\n- **Por un escalar:** $k\\vec u=(ku_1,ku_2,ku_3)$.\n- **Módulo:** $|\\vec u|=\\sqrt{u_1^2+u_2^2+u_3^2}$ (Pitágoras).\n\nEl **vector que va de $A$ a $B$** es $\\vec{AB}=B-A$ (coordenadas del extremo menos las del origen).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MF04-2",
+     "type": "worked_rule",
+     "title": "El vector entre dos puntos, y por qué el orden importa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MF-VEC"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "$\\vec{AB}=B-A$ apunta **de $A$ hacia $B$**; $\\vec{BA}=A-B$ es el opuesto. El orden de la resta fija el sentido. Con $A(1,0,2)$ y $B(4,2,2)$: $\\vec{AB}=(3,2,0)$. Su módulo, $|\\vec{AB}|=\\sqrt{9+4+0}=\\sqrt{13}$, es la **distancia** entre los dos puntos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MF04-3",
+     "type": "connection",
+     "title": "Ampliación — más allá de lo esencial",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-MF-VEC"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "**— Con componentes, módulo y $\\vec{AB}=B-A$ tienes la base. Lo que sigue amplía. —**\n\nEl **producto escalar** $\\vec u\\cdot\\vec v=u_1v_1+u_2v_2+u_3v_3=|\\vec u||\\vec v|\\cos\\alpha$ mide el ángulo entre vectores y detecta perpendicularidad ($\\vec u\\cdot\\vec v=0$).\n\nEl **producto vectorial** $\\vec u\\times\\vec v$ da un vector perpendicular a ambos, cuyo módulo es el área del paralelogramo. Son las herramientas de ángulos, distancias y áreas en el espacio, que se estudian a fondo en las unidades de geometría.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "El orden de la resta y el módulo de una suma",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Dos preguntas que parecen de detalle y deciden ejercicios enteros de geometría.\n\n- **1.** ¿Cuál es el vector que va de $A$ a $B$?\n $\\overrightarrow{AB}=B-A$: **destino menos origen**. Si lo haces al revés obtienes el vector opuesto, y a partir de ahí el ángulo, la distancia con signo o el plano te saldrán mal. Una regla para no dudar: en $\\overrightarrow{AB}$ la letra que llega es $B$, y $B$ es la que va delante en la resta.\n\n- **2.** ¿Es $|\\vec u+\\vec v|=|\\vec u|+|\\vec v|$?\n No, salvo que los dos vectores tengan la misma dirección y sentido. Dos vectores de módulo $3$ y $4$ perpendiculares suman uno de módulo $5$, no de $7$. Primero se suman **componente a componente** y después se calcula el módulo del resultado; nunca al revés.\n\n> Si has fallado la primera, rehaz el cálculo de $\\overrightarrow{AB}$ con dos puntos concretos antes de pasar al bloque de matrices: en el tema de geometría del espacio esta resta aparece en casi todos los apartados.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_derivadas.json",
+   "lesson_key": "04_La_función_derivada_y_las_reglas_de_derivación.json",
+   "title": "La función derivada y las reglas de derivación",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Derivadas",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 5 'formalisation' 939 car, densidad 0.52"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 4→5 (coh 0.024)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-MD04-1",
+     "statement": "Definir la función derivada $f'(x)$ como la que asocia a cada $x$ la derivada de $f$ en ese punto (cuando existe).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD04-2",
+     "statement": "Aplicar las reglas básicas de derivación: constante, potencia, múltiplo constante, suma y resta.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD04-3",
+     "statement": "Aplicar la regla del producto y la regla del cociente para derivar funciones construidas a partir de otras más sencillas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD04-4",
+     "statement": "Aplicar las derivadas de las funciones elementales: exponencial, logarítmica y trigonométricas (seno, coseno, tangente).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD04-1",
+     "statement": "Definir y calcular la derivada en un punto mediante el límite de la definición (lección 1).",
+     "blocking": true,
+     "why_it_matters": "Todas las reglas de esta lección son, en el fondo, el mismo límite de la lección 1 aplicado de forma general y sistematizado en una fórmula reutilizable."
+    },
+    {
+     "id": "P-MD04-2",
+     "statement": "Operar con potencias, fracciones algebraicas y propiedades de logaritmos.",
+     "blocking": true,
+     "why_it_matters": "Aplicar correctamente las reglas de derivación exige simplificar después expresiones con potencias, fracciones y logaritmos."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Función derivada",
+     "definition": "La función $f'(x)$ que asigna a cada punto $x$ la derivada de $f$ ahí.",
+     "concept_id": "C-MD04"
+    },
+    {
+     "term": "Regla de la potencia",
+     "definition": "$(x^n)'=nx^{n-1}$.",
+     "concept_id": "C-MD04"
+    },
+    {
+     "term": "Regla del producto",
+     "definition": "$(fg)'=f'g+fg'$.",
+     "concept_id": "C-MD04"
+    },
+    {
+     "term": "Regla del cociente",
+     "definition": "$(f/g)'=\\dfrac{f'g-fg'}{g^2}$.",
+     "concept_id": "C-MD04"
+    }
+   ],
+   "summary": {
+    "big_idea": "La función derivada $f'(x)$ se calcula aplicando un catálogo de reglas (potencia, producto, cociente, funciones elementales) que son consecuencia de la definición por límite de la lección 1, pero que evitan repetir ese límite cada vez.",
+    "key_points": [
+     "$(x^n)'=nx^{n-1}$; $(kf)'=kf'$; $(f\\pm g)'=f'\\pm g'$.",
+     "$(fg)'=f'g+fg'$ (nunca $f'g'$); $(f/g)'=\\dfrac{f'g-fg'}{g^2}$ (nunca $f'/g'$).",
+     "$(e^x)'=e^x$, $(a^x)'=a^x\\ln a$; $(\\ln x)'=1/x$, $(\\log_ax)'=\\dfrac{1}{x\\ln a}$.",
+     "$(\\operatorname{sen}x)'=\\cos x$; $(\\cos x)'=-\\operatorname{sen}x$; $(\\operatorname{tg}x)'=1/\\cos^2x$."
+    ],
+    "formulas": [
+     "(x^n)'=nx^{n-1}",
+     "(fg)'=f'g+fg'",
+     "(f/g)'=\\dfrac{f'g-fg'}{g^2}"
+    ],
+    "what_to_remember_if_nothing_else": "Identifica siempre la operación más externa (producto, cociente o suma) antes de derivar, y nunca derives un producto o un cociente \"término a término\" como si fuera una suma."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD04-0",
+     "type": "intuition",
+     "title": "De un número a una función",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Calcular la derivada de $f(x)=x^{3}$ en $x=2$, luego en $x=5$, luego en $x=-1$, haciendo el límite las tres veces, es como medir la pendiente de una carretera metro a metro cuando podrías tener el perfil completo. Mejor hacer el límite **una vez**, con la $x$ sin fijar, y quedarte con la fórmula.\n\nEn la lección 1, $f'(a)$ era un número calculado para un punto $a$ fijo. Si se repite ese mismo cálculo dejando $a$ libre (llamándolo $x$), se obtiene una **nueva función**, $f'(x)$, la **función derivada**: para cada $x$ del dominio donde $f$ sea derivable, $f'(x)$ da la pendiente de la tangente en ese punto.\n\nCalcular $f'(x)$ una sola vez, de forma general, es mucho más práctico que repetir el límite de la lección 1 para cada punto por separado: para eso sirven las reglas de esta lección. Con $f'(x)=3x^{2}$ en la mano, las tres pendientes de antes son $12$, $75$ y $3$, sin un solo límite.\n\nY guarda la distinción, porque los enunciados la aprovechan: $f'(x)$ es una **función**; $f'(2)$ es un **número**. Cuando te piden la recta tangente en un punto, necesitas las dos cosas.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD04-0B",
+     "type": "worked_rule",
+     "title": "Ejemplo de f'(x) por definición, dominio y derivadas sucesivas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Ejemplo de cómo surge una regla: para $f(x)=x^2$, $\\dfrac{f(x+h)-f(x)}{h}=\\dfrac{(x+h)^2-x^2}{h}=\\dfrac{2xh+h^2}{h}=2x+h\\to2x$ cuando $h\\to0$.\n\nPor tanto $f'(x)=2x$, resultado que coincide con la regla de la potencia $(x^n)'=nx^{n-1}$ que verás a continuación (con $n=2$).\n\n**Dominio de $f'$:** $f'$ solo está definida en los puntos donde $f$ es derivable, que pueden ser menos que el dominio de $f$; por ejemplo, $f(x)=\\sqrt{x}$ tiene dominio $[0,+\\infty)$ pero $f'(x)=\\dfrac{1}{2\\sqrt{x}}$ solo existe en $(0,+\\infty)$ ($f$ no es derivable en $x=0$).\n\n**Derivadas sucesivas:** derivando $f'(x)$ se obtiene la **derivada segunda** $f''(x)$, y derivando otra vez, la **derivada tercera** $f'''(x)$ (y así sucesivamente). Ejemplo: si $f(x)=x^3$, $f'(x)=3x^2$, $f''(x)=6x$, $f'''(x)=6$. Estas derivadas sucesivas se usarán en las lecciones 3, 9 y 10.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD04-1",
+     "type": "formalisation",
+     "title": "Reglas básicas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Estas reglas se demuestran a partir de la definición de la lección 1, pero aquí nos centramos en su aplicación directa:\n\n- **Constante**: $(k)'=0$.\n- **Potencia**: $(x^n)'=n\\,x^{n-1}$, válida para cualquier exponente real $n$ (entero, negativo o fraccionario).\n- **Múltiplo constante**: $(k\\,f)'=k\\,f'$.\n- **Suma y resta**: $(f\\pm g)'=f'\\pm g'$.\n\nEjemplo: $f(x)=3x^4-5x^2+7$ tiene $f'(x)=12x^3-10x$ (la derivada de la constante $7$ es $0$, así que desaparece).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD04-2",
+     "type": "formalisation",
+     "title": "Regla del producto y del cociente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- **Producto**: $(f\\cdot g)'=f'g+fg'$ (nunca $f'g'$).\n- **Cociente**: $\\left(\\dfrac{f}{g}\\right)'=\\dfrac{f'g-fg'}{g^2}$ (nunca $f'/g'$).\n\nAmbas se pueden comprobar con un caso donde también se sepa derivar directamente: por ejemplo, $x^2\\cdot x^3=x^5$, cuya derivada directa es $5x^4$, y que la regla del producto reproduce exactamente: $f'g+fg'=2x\\cdot x^3+x^2\\cdot3x^2=2x^4+3x^4=5x^4$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD04-3",
+     "type": "formalisation",
+     "title": "Derivadas de las funciones elementales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- Exponencial natural: $(e^x)'=e^x$. Exponencial de base $a$: $(a^x)'=a^x\\ln a$ (coincide con la anterior cuando $a=e$, porque $\\ln e=1$).\n- Logaritmo natural: $(\\ln x)'=\\dfrac1x$. Logaritmo de base $a$: $(\\log_a x)'=\\dfrac{1}{x\\ln a}$.\n- Trigonométricas: $(\\operatorname{sen}x)'=\\cos x$; $(\\cos x)'=-\\operatorname{sen}x$; $(\\operatorname{tg}x)'=\\dfrac{1}{\\cos^2x}=1+\\operatorname{tg}^2x$.\n- Raíz cuadrada: $(\\sqrt{x})'=\\dfrac{1}{2\\sqrt{x}}$.\n- Inversas trigonométricas: $(\\operatorname{arcsen}x)'=\\dfrac{1}{\\sqrt{1-x^2}}$; $(\\arccos x)'=-\\dfrac{1}{\\sqrt{1-x^2}}$; $(\\operatorname{arctg}x)'=\\dfrac{1}{1+x^2}$.\n\nFíjate en la diferencia entre una potencia de $x$ (variable en la base: $x^n$) y una exponencial (variable en el exponente: $a^x$); tienen reglas de derivación completamente distintas, aunque se parezcan a primera vista.\n\n**Ejemplo:** deriva $f(x)=3\\sqrt{x}+\\operatorname{arctg}x$: $f'(x)=\\dfrac{3}{2\\sqrt{x}}+\\dfrac{1}{1+x^2}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD04-4",
+     "type": "worked_rule",
+     "title": "Combinando varias reglas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-3",
+      "LO-MD04-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando una función mezcla varias operaciones, se identifica primero la operación \"más externa\" (producto, cociente, suma) y se aplica su regla, derivando cada pieza por separado con las reglas que le correspondan.\n\nEjemplo: $f(x)=x^3e^x$ es un producto de $x^3$ (potencia) y $e^x$ (exponencial): $f'(x)=3x^2\\cdot e^x+x^3\\cdot e^x=x^2e^x(x+3)$, sacando factor común $x^2e^x$ al final.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Autotest de reglas: dónde se rompen",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Sin consultar la tabla, di si cada igualdad es verdadera o falsa y corrige las falsas.\n\n1. $(f\\cdot g)' = f'\\cdot g'$\n2. $\\left(\\dfrac{f}{g}\\right)' = \\dfrac{f'}{g'}$\n3. $(2^{x})' = x\\cdot 2^{x-1}$\n\n> Las tres son **falsas**, y son las tres que más puntos cuestan.\n> 1. $(fg)'=f'g+fg'$. La derivada no «reparte» sobre el producto.\n> 2. $\\left(\\dfrac{f}{g}\\right)'=\\dfrac{f'g-fg'}{g^{2}}$. Fíjate en el signo menos y en el cuadrado del denominador.\n> 3. $(2^{x})'=2^{x}\\ln 2$. La regla $x\\,a^{x-1}$ es para potencias de $x$ ($x^{n}$), donde la variable está en la **base**. En una exponencial la variable está en el **exponente**: son objetos distintos.\n\n**Y una pregunta de método:** antes de derivar $\\sqrt[3]{x^{2}}$ o $\\dfrac{1}{x^{4}}$, ¿qué conviene hacer?\n\n> Reescribirlas como potencias: $x^{2/3}$ y $x^{-4}$. Con la regla de la potencia salen en un paso; sin reescribir, invitan a usar la regla del cociente y a equivocarse.\n\nSi has marcado alguna como verdadera, no pases a los ejercicios: vuelve a «Reglas básicas» y a «Regla del producto y del cociente».",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "02_La_distribución_binomial.json",
+   "title": "La distribución binomial",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Distribuciones de probabilidad",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 3→4 (worked_rule→worked_rule) densidad 0.15→0.45"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "3 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.048), bloque 3→4 (coh 0.0), bloque 5→6 (coh 0.051)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-MN02-1",
+     "statement": "Reconocer cuándo un experimento sigue una distribución binomial $B(n,p)$: n repeticiones independientes de un experimento con dos resultados y probabilidad p constante.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MN03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MN02-2",
+     "statement": "Calcular $P(X=k)$ en una distribución binomial usando el número combinatorio.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MN02-3",
+     "statement": "Calcular la media, la varianza y la desviación típica de una binomial directamente con $np$, $npq$ y $\\sqrt{npq}$, sin sumar toda la tabla.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN04"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MN02",
+     "statement": "Número combinatorio y binomio de Newton (unidad de probabilidad, lecciones 8 y 9).",
+     "blocking": true,
+     "why_it_matters": "La fórmula de la binomial, $P(X=k)=\\binom{n}{k}p^kq^{n-k}$, es literalmente un término del desarrollo de $(p+q)^n$: sin el binomio de Newton no tiene de dónde salir."
+    },
+    {
+     "id": "P-MN03",
+     "statement": "Variable aleatoria discreta: esperanza, varianza y desviación típica (lección 1 de esta unidad).",
+     "blocking": true,
+     "why_it_matters": "La binomial es un caso particular de variable aleatoria discreta; sus fórmulas de media y varianza son atajos para lo que, en principio, podría calcularse sumando la tabla entera."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Distribución binomial",
+     "definition": "B(n,p): modelo del número de éxitos en n repeticiones independientes de un experimento con dos resultados y p constante.",
+     "concept_id": "C-MN03"
+    },
+    {
+     "term": "Fórmula de la binomial",
+     "definition": "$P(X=k)=\\binom{n}{k}p^kq^{n-k}$, con $q=1-p$.",
+     "concept_id": "C-MN04"
+    }
+   ],
+   "summary": {
+    "big_idea": "La distribución binomial modela el número de éxitos al repetir n veces, de forma independiente, un experimento con dos resultados y probabilidad p constante.",
+    "key_points": [
+     "**Condiciones:** n fijo, dos resultados, p constante, independencia.",
+     "**Fórmula:** $P(X=k)=\\binom{n}{k}p^kq^{n-k}$, término del binomio de Newton $(q+p)^n$.",
+     "**Atajos:** $E(X)=np$, $Var(X)=npq$, $\\sigma(X)=\\sqrt{npq}$, sin sumar la tabla.",
+     "**Sin reemplazo no es binomial:** la probabilidad cambiaría en cada repetición."
+    ],
+    "formulas": [
+     "P(X=k)=\\binom{n}{k}p^kq^{n-k}",
+     "E(X)=np",
+     "Var(X)=npq"
+    ],
+    "what_to_remember_if_nothing_else": "Comprobar las 4 condiciones antes de aplicar la fórmula; usar np y npq directamente para la media y la varianza."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MN02-0",
+     "type": "intuition",
+     "title": "De un único intento a repetirlo n veces",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN03"
+     ],
+     "objective_ids": [
+      "LO-MN02-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Un jugador de baloncesto acierta un tiro libre con probabilidad $p=0{,}7$. Un único tiro es un experimento con dos resultados (acierto/fallo): esto se llama un **experimento de Bernoulli**.\n\nPero lo interesante suele ser: de 8 tiros libres, ¿cuántos aciertos se esperan, y cuál es la probabilidad de acertar exactamente 5?\n\nRepetir un experimento de Bernoulli $n$ veces, de forma independiente y con la misma probabilidad $p$ en cada repetición, da lugar a una **distribución binomial** $B(n,p)$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MN02-1",
+     "type": "formalisation",
+     "title": "Condiciones y fórmula de la binomial",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN04"
+     ],
+     "objective_ids": [
+      "LO-MN02-1",
+      "LO-MN02-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Un experimento sigue una distribución binomial $B(n,p)$ si cumple CUATRO condiciones: (1) se repite un número fijo $n$ de veces; (2) cada repetición tiene solo dos resultados posibles (éxito/fracaso);\n\n(3) la probabilidad de éxito $p$ es la MISMA en todas las repeticiones; (4) las repeticiones son INDEPENDIENTES entre sí.\n\nSi $X$ cuenta el número de éxitos en las $n$ repeticiones: $$P(X=k)=\\binom{n}{k}\\,p^k\\,q^{n-k} \\qquad (q=1-p)$$ El número combinatorio $\\binom{n}{k}$ cuenta de cuántas formas distintas se pueden colocar los $k$ éxitos entre las $n$ repeticiones (por ejemplo, con $n=3$ y $k=2$ éxitos, hay $\\binom{3}{2}=3$ órdenes posibles: ÉÉF, ÉFÉ, FÉÉ).\n\nEsta fórmula es, literalmente, el término general del desarrollo de $(q+p)^n$ (binomio de Newton, lección 9 de la unidad de probabilidad).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN02-2",
+     "type": "worked_rule",
+     "title": "Media y varianza, sin sumar la tabla",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN04"
+     ],
+     "objective_ids": [
+      "LO-MN02-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para una binomial $B(n,p)$, la media y la varianza tienen fórmulas directas, mucho más rápidas que sumar la tabla de distribución completa (lección 1): $$E(X)=np \\qquad Var(X)=npq \\qquad \\sigma(X)=\\sqrt{npq}$$ Estos atajos son exclusivos de la binomial (y de alguna otra distribución con nombre propio): para una variable aleatoria discreta cualquiera,\n\nsin estructura conocida, no hay más remedio que sumar la tabla como en la lección 1.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN02-3",
+     "type": "worked_rule",
+     "title": "Probabilidades acumuladas y complementario",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN04"
+     ],
+     "objective_ids": [
+      "LO-MN02-2",
+      "LO-MN02-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Además de $P(X=k)$, a menudo se pide la probabilidad ACUMULADA hasta un valor, o la del complementario. $$P(X\\leq k)=\\sum_{i=0}^{k}P(X=i) \\qquad P(X\\geq k)=1-P(X\\leq k-1)$$ Cuidado con la diferencia entre $\\leq$ y $<$: para $X$ entera, $P(X<k)=P(X\\leq k-1)$, mientras que $P(X\\leq k)$ SÍ incluye el valor $k$.\n\nUn caso particular muy frecuente es 'al menos un éxito': $$P(X\\geq1)=1-P(X=0)=1-q^n$$ Ejemplo: para $B(8,0{,}7)$, $P(X\\geq7)=P(X=7)+P(X=8)=0{,}1977+0{,}0576=0{,}2553$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN02-4",
+     "type": "worked_rule",
+     "title": "Probabilidad acumulada y uso del complementario",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN04"
+     ],
+     "objective_ids": [
+      "LO-MN02-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "En muchos problemas de PAU no se pide $P(X=k)$, sino una probabilidad acumulada como $P(X\\leq k)$ o $P(X\\geq k)$. Para calcularlas:\n\n**Suma directa:** $P(X\\leq k)=P(X=0)+P(X=1)+\\cdots+P(X=k)$. Práctico cuando $k$ es pequeño (pocas sumas).\n\n**Complementario:** $P(X\\geq k)=1-P(X\\leq k-1)$. Imprescindible cuando $k$ está cerca de $n$, porque sumar $P(X=k)+\\cdots+P(X=n)$ obliga a calcular muchos términos, pero el complementario solo pide sumar de $0$ a $k-1$.\n\n**Regla práctica:** si piden $P(X\\geq k)$ y $k>n/2$, usa el complementario; si $k\\leq n/2$, suma directamente. Para $P(X>k)$, cuidado: en una distribución **discreta**, $P(X>k)=P(X\\geq k+1)=1-P(X\\leq k)$, no $1-P(X\\leq k-1)$, porque el punto $k$ no se incluye.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de los ejercicios: ¿es realmente binomial?",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Responde sin mirar atrás. La primera pregunta decide si el resto del ejercicio tiene sentido.\n\n- **1.** ¿Basta con repetir un experimento varias veces para que sea binomial?\n No. Hacen falta **cuatro** condiciones: número fijo de repeticiones, solo dos resultados por repetición, probabilidad $p$ **constante**, y repeticiones **independientes**. El caso que más se cuela en examen es la extracción **sin reemplazamiento**: ahí $p$ cambia en cada extracción y no es binomial.\n\n- **2.** Escribe $P(X=k)$.\n $P(X=k)=\\binom{n}{k}p^{k}q^{n-k}$. Los dos fallos típicos: olvidar el número combinatorio (que cuenta en cuántos órdenes distintos pueden salir los $k$ éxitos) e intercambiar los exponentes de $p$ y $q$. El exponente de $p$ es el número de éxitos, siempre.\n\n- **3.** Te piden la media de una $B(50;0{,}3)$. ¿Montas la tabla?\n No: $\\mu=np=15$ y $\\sigma^{2}=npq=10{,}5$. Sumar $\\sum x_ip_i$ con 51 valores es correcto pero absurdo; estas dos fórmulas existen precisamente para eso.\n\n> Si has dudado en la 1, relee las cuatro condiciones antes de seguir: en los problemas de PAU la mitad del mérito está en justificar que el modelo se puede aplicar.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_geometria_metrica.json",
+   "lesson_key": "06_Distancia_entre_rectas_que_se_cruzan.json",
+   "title": "Distancia entre rectas que se cruzan",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Geometría métrica en el espacio",
+   "lang": "es",
+   "estimated_difficulty": 5,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 5 'worked_rule' 1116 car, densidad 0.55"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 1063 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-MG06-1",
+     "statement": "Decidir, antes de calcular ninguna distancia, la posición relativa de dos rectas (coincidentes, paralelas, secantes o que se cruzan).",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MG06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG06-2",
+     "statement": "Calcular la distancia entre dos rectas paralelas, reduciéndola a una distancia de un punto a una recta.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG06-3",
+     "statement": "Calcular la distancia entre dos rectas que se cruzan con la fórmula del producto mixto, $d(r,s)=\\dfrac{|[\\overrightarrow{AB},\\vec u,\\vec v]|}{|\\vec u\\times\\vec v|}$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG06-4",
+     "statement": "Calcular la distancia entre dos planos y entre una recta y un plano, reduciéndolas siempre a una distancia de un punto a un plano tras comprobar el paralelismo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG06"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MG-14",
+     "statement": "Clasificar la posición relativa de dos rectas, dos planos, o una recta y un plano, usando rango o productos vectoriales (lecciones 4, 5 y 6 de la unidad de rectas y planos, y lección 2 de esta unidad).",
+     "blocking": true,
+     "why_it_matters": "Toda fórmula de distancia de esta lección exige saber ANTES si el resultado va a ser 0 (se cortan/coinciden) o un valor positivo (paralelas/se cruzan)."
+    },
+    {
+     "id": "P-MG-15",
+     "statement": "Calcular la distancia de un punto a una recta y de un punto a un plano (lección 5 de esta unidad).",
+     "blocking": true,
+     "why_it_matters": "La distancia entre dos rectas paralelas, entre dos planos paralelos, o entre una recta y un plano paralelos, se reduce siempre a una de estas dos distancias ya conocidas."
+    },
+    {
+     "id": "P-MG-16",
+     "statement": "Calcular el producto mixto (o triple) de tres vectores e interpretarlo como el volumen de un paralelepípedo.",
+     "blocking": true,
+     "why_it_matters": "La fórmula de distancia entre dos rectas que se cruzan se obtiene igualando dos expresiones del volumen de un paralelepípedo."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Rectas que se cruzan",
+     "definition": "Dos rectas que no son paralelas y no tienen ningún punto en común (no están en un mismo plano).",
+     "concept_id": "C-MG06"
+    },
+    {
+     "term": "Producto mixto (o triple)",
+     "definition": "$[\\vec a,\\vec b,\\vec c]=\\vec a\\cdot(\\vec b\\times\\vec c)$; su valor absoluto es el volumen del paralelepípedo que forman los tres vectores.",
+     "concept_id": "C-MG06"
+    }
+   ],
+   "summary": {
+    "big_idea": "Antes de calcular cualquier distancia entre dos rectas, dos planos, o una recta y un plano, hay que clasificar su posición relativa: coincidentes o secantes dan distancia 0 sin cálculo; paralelos se reducen a una distancia punto-recta/plano ya conocida (lección 5); y solo el caso 'rectas que se cruzan' necesita la fórmula nueva del producto mixto.",
+    "key_points": [
+     "**Rectas que se cruzan:** $d(r,s)=\\dfrac{|[\\overrightarrow{AB},\\vec u,\\vec v]|}{|\\vec u\\times\\vec v|}$, válida solo si $\\vec u\\times\\vec v\\neq\\vec0$.",
+     "**Rectas, planos, o recta-plano paralelos:** se reducen siempre a una distancia punto-recta o punto-plano (lección 5).",
+     "**Coincidentes o secantes:** distancia 0, sin ningún cálculo.",
+     "La distancia de una recta paralela a un plano no depende del punto de la recta que se elija (demostrado en el reto final)."
+    ],
+    "formulas": [
+     "d(r,s)=\\dfrac{|[\\overrightarrow{AB},\\vec u,\\vec v]|}{|\\vec u\\times\\vec v|}"
+    ],
+    "what_to_remember_if_nothing_else": "Clasificar primero, calcular después: la fórmula correcta depende por completo de si las rectas/planos se cortan, son paralelos, o se cruzan."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MG06-0",
+     "type": "intuition",
+     "title": "Antes de medir, hay que saber qué se mide",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG06"
+     ],
+     "objective_ids": [
+      "LO-MG06-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Te piden la distancia entre dos rectas y te lanzas a la fórmula del producto mixto. Si resulta que las rectas se cortan, has hecho un cálculo largo para obtener algo que era $0$ a simple vista.\n\nAntes de calcular CUALQUIER distancia entre dos rectas, dos planos, o una recta y un plano, hay que decidir su posición relativa: si coinciden o se cortan, la distancia es 0 sin ningún cálculo; si son paralelas, se reduce a una distancia de un punto a una recta o a un plano (lección 5); solo cuando dos rectas se cruzan hace falta una fórmula nueva, la del producto mixto.\n\nDicho de otro modo: en estos problemas la primera decisión no es *qué fórmula aplico*, sino *qué situación tengo delante*. Y hay una señal de alarma muy fiable: si aplicas la fórmula del producto mixto y el numerador sale $0$, las rectas no se cruzaban — son coplanarias, y estabas resolviendo otro problema.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MG06-1",
+     "type": "formalisation",
+     "title": "Distancia entre dos rectas, dos planos o recta y plano paralelos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG06"
+     ],
+     "objective_ids": [
+      "LO-MG06-2",
+      "LO-MG06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En los tres casos 'paralelos' (rectas, planos, o recta y plano), la distancia es siempre la de UN punto cualquiera de uno de los objetos al OTRO objeto, calculada con las fórmulas de la lección 5:\n\n$$d(r,s)=d(A,s)=\\dfrac{|\\vec v\\times\\overrightarrow{AB}|}{|\\vec v|}\\qquad\\quad d(\\pi,\\pi')=d(P,\\pi')\\qquad\\quad d(r,\\pi)=d(A,\\pi)$$\n\ncon $A\\in r$ (o $A\\in\\pi$), $B\\in s$, $P\\in\\pi$ (observa: NO hace falta ninguna fórmula nueva para estos tres casos).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG06-2",
+     "type": "formalisation",
+     "title": "Distancia entre dos rectas que se cruzan",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG06"
+     ],
+     "objective_ids": [
+      "LO-MG06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $\\vec u\\times\\vec v\\neq\\vec0$ y $[\\overrightarrow{AB},\\vec u,\\vec v]\\neq0$ (rectas que se cruzan), se considera el paralelepípedo determinado por $\\overrightarrow{AB},\\vec u,\\vec v$.\n\nSu volumen es, por un lado, $|[\\overrightarrow{AB},\\vec u,\\vec v]|$ (interpretación del producto mixto) y, por otro, área de la base por altura, $|\\vec u\\times\\vec v|\\cdot h$.\n\nLa base es el paralelogramo de lados $\\vec u$ y $\\vec v$ apoyado en $A$, contenido en el plano $\\pi$ que pasa por $A$ con direcciones $\\vec u$ y $\\vec v$ (el plano que contiene a $r$ y es paralelo a $s$).\n\nComo $s\\parallel\\pi$, todos los puntos de $s$ están a la misma distancia de $\\pi$, y esa distancia —medida sobre la perpendicular común, que es perpendicular a $\\pi$— es precisamente $d(r,s)$.\n\nPor eso la altura es $h=d(B,\\pi)=d(r,s)$. Igualando las dos expresiones del volumen:\n\n$$d(r,s)=\\dfrac{|[\\overrightarrow{AB},\\vec u,\\vec v]|}{|\\vec u\\times\\vec v|}$$\n\n(esta fórmula solo tiene sentido cuando $\\vec u\\times\\vec v\\neq\\vec0$, es decir, cuando las rectas NO son paralelas).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG06-25",
+     "type": "worked_rule",
+     "title": "Perpendicular común y puntos de mínima distancia",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG06"
+     ],
+     "objective_ids": [
+      "LO-MG06-3"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Cuando $r$ y $s$ se cruzan, además de la distancia se puede hallar la recta perpendicular común y los puntos de cada recta que están a distancia mínima (muy frecuente en PAU).\n\nMétodo: se toman puntos genéricos $P=A+t\\vec u\\in r$ y $Q=B+\\lambda\\vec v\\in s$; se impone que $\\overrightarrow{PQ}$ sea perpendicular a ambas direcciones, $\\overrightarrow{PQ}\\cdot\\vec u=0$ y $\\overrightarrow{PQ}\\cdot\\vec v=0$, y se resuelve el sistema de dos ecuaciones en $t,\\lambda$.\n\nLos puntos $P$ y $Q$ obtenidos son los más próximos de cada recta, la perpendicular común es la recta que pasa por $P$ y $Q$, y $d(r,s)=|PQ|$.\n\nMétodo alternativo: la perpendicular común tiene director $\\vec u\\times\\vec v$, y se obtiene como intersección del plano que contiene a $r$ con dirección $\\vec u\\times\\vec v$ y el plano que contiene a $s$ con esa misma dirección.\n\nEjemplo: $r$ (punto $A(1,2,0)$, director $\\vec u=(1,-1,2)$), $s$ (punto $B(0,1,3)$, director $\\vec v=(2,0,1)$);\n\nresolviendo el sistema sale $t=13/7$, $\\lambda=9/7$, $P=(20/7,1/7,26/7)$, $Q=(18/7,1,30/7)$, y $|PQ|=\\dfrac{2\\sqrt{14}}{7}$, que coincide con $d(r,s)$ calculada por la fórmula del producto mixto.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG06-3",
+     "type": "worked_rule",
+     "title": "Comprobaciones previas obligatorias",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG06"
+     ],
+     "objective_ids": [
+      "LO-MG06-1"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Antes de aplicar cualquier fórmula de esta lección:\n\n- **Dos rectas:** si $\\vec u\\times\\vec v=\\vec0$ y hay un punto común $\\Rightarrow$ coincidentes, $d=0$. Si $\\vec u\\times\\vec v=\\vec0$ sin punto común $\\Rightarrow$ paralelas, usar $d(r,s)=d(B,r)=\\dfrac{|\\vec u\\times\\overrightarrow{AB}|}{|\\vec u|}$. Si $\\vec u\\times\\vec v\\neq\\vec0$ y $[\\overrightarrow{AB},\\vec u,\\vec v]=0$ $\\Rightarrow$ secantes, $d=0$. Si $[\\overrightarrow{AB},\\vec u,\\vec v]\\neq0$ $\\Rightarrow$ se cruzan, usar $d(r,s)=\\dfrac{|[\\overrightarrow{AB},\\vec u,\\vec v]|}{|\\vec u\\times\\vec v|}$.\n- **Dos planos:** si los normales NO son proporcionales $\\Rightarrow$ secantes, $d=0$. Si son proporcionales y los planos coinciden $\\Rightarrow d=0$. Si son proporcionales y NO coinciden $\\Rightarrow$ paralelos, usar $d(\\pi,\\pi')=d(P,\\pi')$ con $P\\in\\pi$.\n- **Recta y plano:** si $\\vec v\\cdot\\vec n\\neq0$ $\\Rightarrow$ secantes, $d=0$. Si $\\vec v\\cdot\\vec n=0$ y $A\\in\\pi$ $\\Rightarrow$ contenida, $d=0$. Si $\\vec v\\cdot\\vec n=0$ y $A\\notin\\pi$ $\\Rightarrow$ paralelas, usar $d(r,\\pi)=d(A,\\pi)$ con $A\\in r$ (nunca calcules sin hacer esta comprobación).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG06-4",
+     "type": "connection",
+     "title": "Por qué cualquier punto de una recta paralela a un plano da la misma distancia",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG06"
+     ],
+     "objective_ids": [
+      "LO-MG06-4"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Si $r\\parallel\\pi$ (director $\\vec v$, normal $\\vec n=(a,b,c)$, $\\vec v\\cdot\\vec n=0$) y $\\pi:ax+by+cz+D=0$, la distancia $d(A,\\pi)$ NO depende de qué punto $A$ de $r$ se elija: para otro punto $A'=A+t\\vec v$ de $r$, el numerador de la fórmula de distancia es $\\vec n\\cdot\\overrightarrow{OA'}+D=\\vec n\\cdot\\overrightarrow{OA}+D+t(\\vec n\\cdot\\vec v)=\\vec n\\cdot\\overrightarrow{OA}+D$ (el mismo, porque $\\vec n\\cdot\\vec v=0$), para CUALQUIER $t$.\n\nPor eso tiene sentido hablar de 'la' distancia entre $r$ y $\\pi$, sin especificar qué punto de $r$ se usó.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Clasifica antes de aplicar la fórmula",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Todo este bloque depende de identificar primero la posición relativa. Responde.\n\n**1. ¿Puedes usar $d(r,s)=\\dfrac{|[\\overrightarrow{AB},\\vec u,\\vec v]|}{|\\vec u\\times\\vec v|}$ con dos rectas paralelas?**\n\n> No. Si son paralelas, $\\vec u\\times\\vec v=\\vec 0$ y el denominador se anula: la fórmula no está definida. Esa división por cero es precisamente la señal de que las rectas no se cruzan. Para paralelas se toma un punto de una y se calcula su distancia a la otra, que es más simple.\n\n**2. Te piden la distancia entre dos planos. ¿Aplicas directamente la fórmula punto-plano?**\n\n> Solo después de comprobar que son **paralelos**. Si se cortan, la distancia es $0$ y no hay nada que calcular. Si son paralelos, se toma un punto cualquiera de uno y se mide a otro. Lo mismo con recta y plano: si no son paralelos, la recta corta al plano y la distancia es cero.\n\n**3. ¿Cuál es entonces el primer paso de cualquier problema de distancias entre rectas o planos?**\n\n> **Clasificar la posición relativa.** La fórmula depende del caso, y aplicar la de «se cruzan» a dos rectas paralelas, o buscar distancia entre objetos que se cortan, son los dos errores que este bloque existe para evitar.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_geometria_metrica.json",
+   "lesson_key": "07_Áreas_y_volúmenes_con_herramientas_vectoriales.json",
+   "title": "Áreas y volúmenes con herramientas vectoriales",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Geometría métrica en el espacio",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.14→0.50"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "alta",
+     "det": "parrafo de 1519 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-MG07-1",
+     "statement": "Calcular el área de un paralelogramo y de un triángulo dados sus vértices, usando el producto vectorial.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG07-2",
+     "statement": "Calcular el volumen de un paralelepípedo y de un tetraedro dados sus vértices, usando el producto mixto.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG07-3",
+     "statement": "Reconocer que las fórmulas de área y volumen son la misma herramienta vectorial (producto vectorial y producto mixto) ya usada para distancias en las lecciones 5 y 6.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MG07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG07-4",
+     "statement": "Resolver problemas inversos: hallar una coordenada desconocida a partir de un área o un volumen dados.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG07"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MG-17",
+     "statement": "Calcular el producto vectorial de dos vectores y su módulo, e interpretarlo como el área de un paralelogramo.",
+     "blocking": true,
+     "why_it_matters": "Es, literalmente, la fórmula que se usa para el área de un paralelogramo y, dividida entre 2, la de un triángulo."
+    },
+    {
+     "id": "P-MG-18",
+     "statement": "Calcular el producto mixto de tres vectores, e interpretarlo como el volumen de un paralelepípedo.",
+     "blocking": true,
+     "why_it_matters": "Es, literalmente, la fórmula que se usa para el volumen de un paralelepípedo y, dividida entre 6, la de un tetraedro."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Paralelepípedo",
+     "definition": "Figura de 6 caras, todas paralelogramos, determinada por tres vectores no coplanarios desde un vértice común.",
+     "concept_id": "C-MG07"
+    },
+    {
+     "term": "Tetraedro",
+     "definition": "Pirámide de base triangular con 4 vértices y 4 caras triangulares; su volumen es un sexto del paralelepípedo formado por las mismas tres aristas desde un vértice.",
+     "concept_id": "C-MG07"
+    }
+   ],
+   "summary": {
+    "big_idea": "El producto vectorial y el producto mixto, ya usados para distancias en las lecciones 5 y 6, son también la herramienta directa para calcular áreas (paralelogramos y triángulos) y volúmenes (paralelepípedos y tetraedros), sin necesidad de hallar ninguna altura por separado.",
+    "key_points": [
+     "**Área del paralelogramo:** $|\\overrightarrow{AB}\\times\\overrightarrow{AC}|$; **triángulo:** la mitad.",
+     "**Volumen del paralelepípedo:** $|[\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AD}]|$; **tetraedro:** un sexto.",
+     "El factor $1/6$ del tetraedro combina el $1/3$ del volumen de una pirámide con el $1/2$ del área de su base triangular (demostrado en el bloque 'Aplicaciones: alineación, coplanaridad, alturas y cuarto vértice').",
+     "Con vértices dados por coordenadas, el primer paso es siempre formar los vectores desde un vértice común."
+    ],
+    "formulas": [
+     "\\text{Área}_{\\text{triángulo}}=\\dfrac12|\\overrightarrow{AB}\\times\\overrightarrow{AC}|",
+     "\\text{Volumen}_{\\text{tetraedro}}=\\dfrac16|[\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AD}]|"
+    ],
+    "what_to_remember_if_nothing_else": "Triángulo es la mitad del paralelogramo; tetraedro es un sexto del paralelepípedo: nunca confundir la figura completa con su fracción."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MG07-0",
+     "type": "intuition",
+     "title": "Las mismas herramientas, un objetivo distinto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG07"
+     ],
+     "objective_ids": [
+      "LO-MG07-3"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Hasta ahora el área de ese paralelogramo auxiliar era un medio para otra cosa; a partir de esta lección es la respuesta que te piden. Cambia la pregunta, no la herramienta.\n\nEl producto vectorial y el producto mixto ya aparecieron en las lecciones 5 y 6 para calcular DISTANCIAS: $|\\vec v\\times\\overrightarrow{AP}|$ era el área de un paralelogramo auxiliar, y $|[\\overrightarrow{AB},\\vec u,\\vec v]|$ el volumen de un paralelepípedo auxiliar, ambos usados solo como paso intermedio.\n\nEn esta lección, esa misma área y ese mismo volumen pasan a ser el objetivo final del problema, no un paso intermedio.\n\nLo único realmente nuevo son los dos factores que aparecen al pasar de la figura completa a la mitad: el área de un **triángulo** es $\\tfrac12|\\vec u\\times\\vec v|$ y el volumen de un **tetraedro**, $\\tfrac16$ del paralelepípedo. Olvidar ese $\\tfrac12$ o ese $\\tfrac16$ es el fallo más repetido del bloque, y es un fallo de factor, no de método.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MG07-1",
+     "type": "formalisation",
+     "title": "Área de un paralelogramo y de un triángulo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG07"
+     ],
+     "objective_ids": [
+      "LO-MG07-1"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Dados tres puntos $A,B,C$ (no alineados), con $\\overrightarrow{AB}$ y $\\overrightarrow{AC}$ dos de sus lados, el paralelogramo de lados $\\overrightarrow{AB}$ y $\\overrightarrow{AC}$ tiene como cuarto vértice $D=B+C-A$:\n\n$$\\text{Área}_{\\text{paralelogramo }ABDC}=|\\overrightarrow{AB}\\times\\overrightarrow{AC}|\\qquad\\quad \\text{Área}_{\\triangle ABC}=\\dfrac12|\\overrightarrow{AB}\\times\\overrightarrow{AC}|$$\n\n(cuidado: el triángulo es la MITAD del paralelogramo, no toda la figura; cualquier triángulo formado por tres vértices de un paralelogramo tiene la mitad de su área).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG07-2",
+     "type": "formalisation",
+     "title": "Volumen de un paralelepípedo y de un tetraedro",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG07"
+     ],
+     "objective_ids": [
+      "LO-MG07-2"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Dados cuatro puntos $A,B,C,D$ (no coplanarios), con $\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AD}$ tres de sus aristas desde $A$:\n\n$$\\text{Volumen}_{\\text{paralelepípedo}}=|[\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AD}]|\\qquad\\quad \\text{Volumen}_{\\text{tetraedro }ABCD}=\\dfrac16|[\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AD}]|$$\n\n(cuidado: el tetraedro es UN SEXTO del paralelepípedo, no toda la figura; se demuestra en el bloque 'Aplicaciones: alineación, coplanaridad, alturas y cuarto vértice').",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG07-3",
+     "type": "connection",
+     "title": "Por qué el producto vectorial basta, sin hallar ninguna altura",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG07"
+     ],
+     "objective_ids": [
+      "LO-MG07-1",
+      "LO-MG07-3"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "$|\\vec u\\times\\vec v|=|\\vec u||\\vec v|\\sin\\theta$, donde $\\theta$ es el ángulo entre $\\vec u$ y $\\vec v$.\n\nPero $|\\vec v|\\sin\\theta$ es exactamente la altura del paralelogramo (o del triángulo) relativa a la base $|\\vec u|$: el producto vectorial YA incorpora, automáticamente, esa altura.\n\nPor eso no hace falta calcularla aparte con una fórmula de distancia (a diferencia de las lecciones 5 y 6): el único trabajo extra, respecto del plano, es elevar el cálculo a tres coordenadas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG07-4",
+     "type": "worked_rule",
+     "title": "Puntos dados por coordenadas: primer paso siempre igual",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG07"
+     ],
+     "objective_ids": [
+      "LO-MG07-1",
+      "LO-MG07-2"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Cuando el problema da directamente las coordenadas de los vértices (y no ya los vectores), el primer paso es siempre el mismo: elegir UN vértice común (por ejemplo $A$) y calcular\n\nlos vectores $\\overrightarrow{AB}=B-A$, $\\overrightarrow{AC}=C-A$ (y $\\overrightarrow{AD}=D-A$, si hace falta un cuarto punto) ANTES de aplicar cualquier producto vectorial o mixto.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG07-5",
+     "type": "connection",
+     "title": "Aplicaciones: alineación, coplanaridad, alturas y cuarto vértice",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG07"
+     ],
+     "objective_ids": [
+      "LO-MG07-1",
+      "LO-MG07-2",
+      "LO-MG07-3",
+      "LO-MG07-4"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Además de las fórmulas de área y volumen, conviene conocer estas aplicaciones, muy habituales en PAU:\n\n- **Alineación y coplanaridad:** tres puntos $A,B,C$ están alineados si y solo si $\\overrightarrow{AB}\\times\\overrightarrow{AC}=\\vec0$ (el paralelogramo se degenera, área 0); cuatro puntos $A,B,C,D$ son coplanarios si y solo si $[\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AD}]=0$ (el paralelepípedo se degenera, volumen 0).\n- **Por qué el volumen es base por altura:** $|\\vec a\\cdot(\\vec b\\times\\vec c)|=|\\vec b\\times\\vec c|\\cdot|\\vec a|\\,|\\cos\\varphi|$, donde $\\varphi$ es el ángulo entre $\\vec a$ y la normal $\\vec b\\times\\vec c$ del plano de la base; como $|\\vec b\\times\\vec c|$ es el área de la base y $|\\vec a||\\cos\\varphi|$ es la altura respecto a ese plano, el producto mixto es exactamente área de la base por altura.\n- **Por qué el factor del tetraedro es $1/6$:** el tetraedro $ABCD$ es una pirámide de base el triángulo $ABC$ (mitad del paralelogramo base del paralelepípedo) y la misma altura que el paralelepípedo; $\\text{Volumen}=\\dfrac13\\cdot\\text{Área}_{\\text{base}}\\cdot h=\\dfrac13\\cdot\\dfrac12\\,\\text{Área}_{\\text{paralelogramo}}\\cdot h=\\dfrac16\\,\\text{Volumen}_{\\text{paralelepípedo}}$.\n- **Alturas a partir de área o volumen:** si se pide una altura, se despeja: altura de un triángulo $h=\\dfrac{2\\,\\text{Área}}{\\text{base}}$; altura de un tetraedro (respecto a una cara) $h=\\dfrac{3\\,\\text{Volumen}}{\\text{Área}_{\\text{base}}}$.\n- **Cuarto vértice de un paralelogramo:** dado un triángulo $ABC$, el cuarto vértice $D$ que completa el paralelogramo $ABDC$ (diagonal $BC$) es $D=B+C-A$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba los factores $\\tfrac12$ y $\\tfrac16$",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Tres preguntas. Las dos primeras son el mismo error en dos dimensiones distintas.\n\n**1. Área del triángulo de vértices $A$, $B$, $C$.**\n\n> $S=\\dfrac{1}{2}\\,|\\overrightarrow{AB}\\times\\overrightarrow{AC}|$. El producto vectorial da el área del **paralelogramo**; el triángulo es la mitad. Olvidar el $\\frac12$ duplica la respuesta.\n\n**2. Volumen del tetraedro de aristas $\\overrightarrow{AB}$, $\\overrightarrow{AC}$, $\\overrightarrow{AD}$.**\n\n> $V=\\dfrac{1}{6}\\,\\big|[\\overrightarrow{AB},\\overrightarrow{AC},\\overrightarrow{AD}]\\big|$. El producto mixto da el volumen del **paralelepípedo**, y el tetraedro es su sexta parte, no la mitad. Es el factor que más se confunde del tema.\n\n**3. Tienes un triángulo con vértices en el espacio. ¿Puedes usar $\\frac{1}{2}\\cdot\\text{base}\\cdot\\text{altura}$?**\n\n> Podrías, pero tendrías que calcular la altura aparte, que en el espacio es un problema de distancia punto-recta. El producto vectorial lo resuelve en un paso, y por eso es la herramienta del tema. Intentar la fórmula plana con coordenadas $(x,y,z)$ es el camino largo y propenso a errores.\n\n> Memoria con sentido: $\\frac12$ para áreas (triángulo frente a paralelogramo), $\\frac16$ para volúmenes (tetraedro frente a paralelepípedo). Si una respuesta sale «redonda» sospechosamente, revisa si te has comido el factor.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_integrales.json",
+   "lesson_key": "03_Integración_por_cambio_de_variable.json",
+   "title": "Integración por cambio de variable",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 4 'worked_rule' 1014 car, densidad 0.51"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 1→2 (coh 0.024)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-03-1",
+     "statement": "Reconocer cuándo un integrando contiene una función compuesta junto con (un múltiplo de) la derivada de su interior.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-2",
+     "statement": "Aplicar el cambio de variable $u=g(x)$, $du=g'(x)dx$ para transformar la integral en una inmediata en $u$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-3",
+     "statement": "Deshacer el cambio de variable al final, devolviendo el resultado en términos de $x$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT03",
+     "statement": "Tabla de integrales inmediatas y linealidad (L02), y la regla de la cadena para derivar funciones compuestas.",
+     "blocking": true,
+     "why_it_matters": "El cambio de variable es, en esencia, la regla de la cadena aplicada al revés: sin reconocer la estructura «función compuesta por su derivada interior», no se puede identificar cuándo usar esta técnica."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Cambio de variable",
+     "definition": "Técnica de integración que sustituye $u=g(x)$ para convertir una integral compuesta en una inmediata en $u$.",
+     "concept_id": "C-INT03"
+    },
+    {
+     "term": "Deshacer el cambio",
+     "definition": "Último paso del cambio de variable: sustituir de nuevo $u$ por $g(x)$ para expresar el resultado en la variable original.",
+     "concept_id": "C-INT03"
+    }
+   ],
+   "summary": {
+    "big_idea": "El cambio de variable deshace la regla de la cadena: si el integrando es una función compuesta multiplicada por (un múltiplo de) la derivada de su interior, llamar $u$ a esa parte interior convierte la integral en una inmediata en $u$, que luego hay que devolver a la variable $x$.",
+    "key_points": [
+     "Se necesita que el integrando contenga, multiplicando a la composición, un factor igual o proporcional a $g'(x)$.",
+     "Procedimiento: $u=g(x)$, $du=g'(x)dx$, sustituir todo en $u$, integrar, deshacer el cambio.",
+     "Si tras el cambio queda alguna $x$ que no se puede expresar en función de $u$ (despejándola de $u=g(x)$), ese cambio no sirve."
+    ],
+    "formulas": [
+     "\\int f(g(x))\\,g'(x)\\,dx = \\int f(u)\\,du,\\quad u=g(x)"
+    ],
+    "what_to_remember_if_nothing_else": "Busca siempre, antes de proponer un cambio de variable, el factor que sea (un múltiplo de) la derivada de la parte interior de la composición; sin ese factor, la técnica no funciona."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-03-0",
+     "type": "intuition",
+     "title": "Deshacer la regla de la cadena",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Al derivar una función compuesta $F(g(x))$, la regla de la cadena da $F'(g(x))\\cdot g'(x)$: aparece la derivada de la función exterior evaluada en $g(x)$, multiplicada por la derivada de la interior.\n\nEl cambio de variable consiste en reconocer esta estructura en un integrando y deshacerla, tratando $u=g(x)$ como una variable nueva.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-1",
+     "type": "formalisation",
+     "title": "Procedimiento del cambio de variable",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "objective_ids": [
+      "LO-03-2",
+      "LO-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para calcular $\\displaystyle\\int f(g(x))\\cdot g'(x)\\,dx$:\n\n1. Se llama $u=g(x)$.\n2. Se deriva: $du=g'(x)\\,dx$, y se despeja $dx$ si hace falta.\n3. Se sustituye en la integral, que debe quedar **completamente** en términos de $u$ (sin ninguna $x$ suelta): $\\displaystyle\\int f(u)\\,du$.\n4. Se resuelve esta integral en $u$ (suele ser ya inmediata).\n5. Se **deshace el cambio**, sustituyendo $u=g(x)$ de nuevo, para dar el resultado en términos de $x$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-2",
+     "type": "worked_rule",
+     "title": "Cuándo NO sirve el cambio de variable",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si, tras proponer $u=g(x)$, queda alguna $x$ suelta en la integral que no se puede expresar en términos de $u$, el cambio de variable **no simplifica nada** y hay que abandonarlo (o ajustar qué $g$ se elige).\n\nEs un error frecuente intentar forzar un cambio de variable cuando el integrando no contiene, ni siquiera salvo una constante, la derivada de la función interior.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-3",
+     "type": "worked_rule",
+     "title": "Otros cambios habituales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "objective_ids": [
+      "LO-03-2",
+      "LO-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "No todos los cambios de variable responden al patrón $f(g(x))g'(x)$ con el cambio «a simple vista». Otros tipos muy frecuentes en PAU son:\n\n**Cambios con despeje de $x$.** Si queda alguna $x$ suelta tras proponer $u=g(x)$, a veces se puede despejar $x$ en función de $u$ y sustituirla también. Ejemplo: $\\displaystyle\\int x\\sqrt{x+1}\\,dx$, con $u=x+1\\Rightarrow x=u-1$, $dx=du$: $\\int(u-1)\\sqrt u\\,du=\\int(u^{3/2}-u^{1/2})du=\\frac25u^{5/2}-\\frac23u^{3/2}+C=\\frac25(x+1)^{5/2}-\\frac23(x+1)^{3/2}+C$.\n\n**Cambios $t=\\sqrt x$ o $t=e^x$.** Ejemplo: $\\displaystyle\\int\\frac{dx}{1+\\sqrt x}$, con $x=t^2$, $dx=2t\\,dt$: $=2\\displaystyle\\int\\frac{t}{1+t}dt=2(t-\\ln|1+t|)=2\\sqrt x-2\\ln(1+\\sqrt x)+C$.\n\n**Tabla de inmediatas compuestas** (ver también L02): reconocer directamente $\\int f'f^n$, $\\int \\frac{f'}f$, $\\int f'e^f$, $\\int\\frac{f'}{1+f^2}$ evita tener que escribir el cambio de forma explícita. Ejemplo con arcotangente: $\\displaystyle\\int\\frac{e^x}{1+e^{2x}}dx=\\operatorname{arctg}(e^x)+C$ (aquí $f=e^x$, $f'=e^x$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de cambiar de variable: ¿está el factor?",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Basta con ver una función compuesta para hacer un cambio de variable?**\n\n> No. Hace falta que en el integrando esté también (salvo constante) la **derivada de la parte interior**. En $\\int 2x\\cos(x^{2})\\,dx$ el cambio $u=x^{2}$ funciona porque el $2x$ está ahí. En $\\int\\cos(x^{2})\\,dx$ no hay nada que hacer: esa integral no es elemental.\n\n**2. Resuelves, llegas a $\\operatorname{sen}(u)+C$. ¿Has terminado?**\n\n> No: hay que **deshacer el cambio** y dejar la respuesta en la variable original, $\\operatorname{sen}(x^{2})+C$. Entregar el resultado en $u$ es dejar el ejercicio sin acabar.\n\n> Si el factor está pero con otra constante (hay $x$ y necesitas $2x$), se ajusta multiplicando y dividiendo por el número. Lo que no se puede es inventar una $x$ que no esté.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_representacion.json",
+   "lesson_key": "08_Representar_funciones_con_radicales.json",
+   "title": "Representar funciones con radicales",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Representación de funciones",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 3 'worked_rule' 1039 car, densidad 0.44"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "alta",
+     "det": "parrafo de 1209 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-08-1",
+     "statement": "Aplicar el guion completo de representación a una función con un radical, apoyándose en las propiedades de la función que queda bajo la raíz.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP10"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-08-2",
+     "statement": "Calcular asíntotas oblicuas de funciones con radical cuadrático, racionalizando con el conjugado.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP10"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-08-3",
+     "statement": "Reconocer qué propiedades de la función bajo el radical se heredan directamente y cuáles cambian al aplicar la raíz.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-REP10"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-REP10",
+     "statement": "Calcular dominio de raíces de índice par e impar (L02) y asíntotas oblicuas mediante $m$ y $n$ (L03).",
+     "blocking": true,
+     "why_it_matters": "El dominio de una función con radical es la primera restricción del guion, y el cálculo de asíntotas oblicuas con radical exige dominar ya el procedimiento general."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Radicando",
+     "definition": "Expresión que queda bajo el símbolo de raíz.",
+     "concept_id": "C-REP10"
+    },
+    {
+     "term": "Conjugado",
+     "definition": "Expresión que, multiplicada por una diferencia con raíz, elimina esa raíz mediante la igualdad $(\\sqrt A-B)(\\sqrt A+B)=A-B^2$.",
+     "concept_id": "C-REP10"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una función con radical hereda gran parte de su comportamiento de la función que queda bajo la raíz; el trabajo consiste en identificar qué se hereda directamente (monotonía, cortes y la paridad) y qué exige un paso extra (el dominio con índice par, las asíntotas oblicuas con racionalización).",
+    "key_points": [
+     "Índice par: dominio restringido a $g(x)\\ge0$. Índice impar: mismo dominio que $g$.",
+     "Con índice par, $f=\\sqrt g$ nunca es negativa, y su monotonía coincide con la de $g$.",
+     "Las asíntotas oblicuas con radical cuadrático se calculan racionalizando con el conjugado."
+    ],
+    "formulas": [
+     "f(x)-mx = \\frac{g(x)-m^2x^2}{\\sqrt{g(x)}+mx}"
+    ],
+    "what_to_remember_if_nothing_else": "Con índice par, el dominio exige $g(x)\\ge0$ además del dominio de $g$; y el resto del comportamiento de $f=\\sqrt g$ se hereda directamente de $g$, sin recalcular desde cero."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-08-0",
+     "type": "intuition",
+     "title": "Lo que hereda una función con radical",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP10"
+     ],
+     "objective_ids": [
+      "LO-08-3"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "No tienes que estudiar $f(x)=\\sqrt{x^{2}-4}$ desde cero: casi todo lo que necesitas saber está ya en la parábola $x^{2}-4$, que conoces de memoria.\n\nUna función de la forma $f(x)=\\sqrt[n]{g(x)}$ no es una familia completamente nueva: su comportamiento está fuertemente condicionado por el de $g(x)$, la función que queda bajo la raíz.\n\nEl trabajo de esta lección consiste en identificar con precisión qué hereda $f$ de $g$ sin cambios, y qué cambia al aplicar la raíz.\n\nDos cosas se heredan sin discusión: los intervalos de **crecimiento y decrecimiento** (la raíz es creciente, así que no altera el sentido) y la posición de los **extremos**. Y dos cosas cambian: el **dominio** se recorta a $g(x)\\ge0$ si el índice es par, y la **derivabilidad** se pierde justo donde $g(x)=0$, porque ahí la tangente se vuelve vertical. Ese último punto es el que más veces se pasa por alto, y suele ser precisamente el extremo del dominio.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-08-1",
+     "type": "formalisation",
+     "title": "Qué se hereda y qué cambia",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP10"
+     ],
+     "objective_ids": [
+      "LO-08-1",
+      "LO-08-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para $f(x) = \\sqrt[n]{g(x)}$:\n\n- **Dominio**: si $n$ es impar, $\\operatorname{Dom} f = \\operatorname{Dom} g$; si $n$ es par, $\\operatorname{Dom} f = \\{x: g(x)\\ge0\\}$ (restringido).\n- **Cortes con OX**: se heredan los de $g$ que queden dentro del nuevo dominio ($g(x)=0 \\Leftrightarrow f(x)=0$).\n- **Signo**: con índice par, $f(x)\\ge0$ siempre que exista: nunca puede tomar valores negativos.\n- **Simetría**: si $g$ es par, $f$ es par (con cualquier índice, porque $\\{g\\ge0\\}$ es simétrico). Si $g$ es impar, $f$ es impar solo con índice impar ($\\sqrt[3]{-g}=-\\sqrt[3]{g}$); con índice par $f\\ge0$ y no puede ser impar (ej.: $\\sqrt{x^3}$ tiene dominio $[0,+\\infty)$).\n- **Monotonía**: con cualquier índice, $f$ **crece** donde $g$ crece y **decrece** donde $g$ decrece (la raíz es una función creciente de su argumento); no hay que recalcular desde cero, basta con estudiar el signo de $g'$. Como $f'=\\dfrac{g'}{n\\sqrt[n]{g^{n-1}}}$ (con índice par, $f'=\\dfrac{g'}{2\\sqrt g}$), en los puntos donde $g=0$ y $g'\\ne0$ la derivada no existe y la gráfica llega con **tangente vertical**.\n- **Curvatura**: NO se hereda de $g$: aunque $g$ sea convexa o cóncava, $f=\\sqrt[n]{g}$ puede tener distinta curvatura; hay que calcular $f''$ explícitamente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-08-2",
+     "type": "worked_rule",
+     "title": "Asíntotas oblicuas con radical: racionalizar con el conjugado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP10"
+     ],
+     "objective_ids": [
+      "LO-08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando $f(x)=\\sqrt{g(x)}$ con $g(x)=ax^2+bx+c$ ($a>0$), hay que tratar por separado $x\\to+\\infty$ y $x\\to-\\infty$, porque $\\sqrt{x^2}=|x|$: para $x>0$, $\\sqrt{x^2}=x$, pero para $x<0$, $\\sqrt{x^2}=-x$.\n\nEl cálculo de $m=\\lim\\frac{f(x)}{x}$ cambia de signo entre los dos sentidos del infinito; el de $n=\\lim[f(x)-mx]$ lleva a una indeterminación $\\infty-\\infty$ en ambos. Se resuelve multiplicando y dividiendo por el **conjugado**:\n$$f(x)-mx = \\big(\\sqrt{g(x)}-mx\\big)\\cdot\\frac{\\sqrt{g(x)}+mx}{\\sqrt{g(x)}+mx} = \\frac{g(x)-m^2x^2}{\\sqrt{g(x)}+mx}$$\nTras esta transformación, el numerador queda de grado menor que antes (los términos de grado 2 se cancelan si $m$ se eligió bien), y el límite se resuelve dividiendo entre la potencia de $x$ adecuada.\n\nEl resultado general: en $+\\infty$, $y=\\sqrt a\\,x+\\dfrac{b}{2\\sqrt a}$; en $-\\infty$, $y=-\\sqrt a\\,x-\\dfrac{b}{2\\sqrt a}$ (porque $\\sqrt{x^2}=-x$ cuando $x<0$, lo que invierte el signo de $m$ y del conjugado).\n\nEjemplo: $\\sqrt{x^2+2x}$ tiene $y=x+1$ en $+\\infty$ e $y=-x-1$ en $-\\infty$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-08-3",
+     "type": "worked_rule",
+     "title": "Puntos frontera y tangente vertical",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP10"
+     ],
+     "objective_ids": [
+      "LO-08-1",
+      "LO-08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En un extremo del dominio donde $g(a)=0$ y $g'(a)\\ne0$ (un punto «frontera», no interior), la función $f=\\sqrt[n]{g}$ sí está definida en $a$ (vale $0$), pero su derivada no existe ahí: $f'(x)=\\dfrac{g'(x)}{n\\sqrt[n]{g(x)^{n-1}}}$ tiene denominador que tiende a $0$, así que $f'(x)\\to\\pm\\infty$.\n\nLa gráfica llega a $(a,0)$ con **tangente vertical**. Ejemplo: $f(x)=\\sqrt{x-1}$ tiene dominio $[1,+\\infty)$; en $x=1$, $f'(x)=\\dfrac{1}{2\\sqrt{x-1}}\\to+\\infty$ cuando $x\\to1^+$: la gráfica arranca en $(1,0)$ subiendo casi verticalmente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: el radical restringe",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Tiene $\\sqrt{g(x)}$ el mismo dominio que $g$?**\n\n> No: hay que **añadir** la condición $g(x)\\geq0$ si el índice es par. El dominio del radical es, como mucho, el de $g$, y normalmente más pequeño. Olvidar esa restricción es representar una función en zonas donde no existe.\n\n**2. Buscas la asíntota oblicua de una función con radical y te atascas en $n=\\lim(f(x)-mx)$.**\n\n> Casi siempre aparece una indeterminación $\\infty-\\infty$ que se rompe **racionalizando** (multiplicando y dividiendo por el conjugado). Intentar el límite sin racionalizar no lleva a ningún sitio.\n\n> Y ojo con las ramas: una función con radical puede tener asíntotas oblicuas **distintas** en $+\\infty$ y en $-\\infty$, así que conviene calcular los dos lados por separado.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_derivadas.json",
+   "lesson_key": "07_Rolle_y_el_teorema_del_valor_medio.json",
+   "title": "Rolle y el teorema del valor medio",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Derivadas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.00→0.46"
+    }
+   ],
+   "prioridad": 9,
+   "objectives": [
+    {
+     "id": "LO-MD07-1",
+     "statement": "Enunciar el teorema de Rolle y comprobar sus tres hipótesis (continuidad en $[a,b]$, derivabilidad en $(a,b)$, $f(a)=f(b)$).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD07-2",
+     "statement": "Aplicar el teorema de Rolle para garantizar la existencia de un punto con derivada nula.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD07-3",
+     "statement": "Enunciar el teorema del valor medio (Lagrange) y aplicarlo para garantizar un punto donde la derivada iguala la tasa de variación media.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD07-4",
+     "statement": "Relacionar Rolle como caso particular del teorema del valor medio, reconociendo que cuando $f(a)=f(b)$ la TVM vale $0$.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD07-1",
+     "statement": "Calcular derivadas con las reglas de la lección 4 y, si es necesario, la regla de la cadena (lección 5).",
+     "blocking": true,
+     "why_it_matters": "Aplicar ambos teoremas exige calcular $f'(x)$ de la función dada y resolver la ecuación $f'(x)=k$ para el valor de $k$ que corresponda."
+    },
+    {
+     "id": "P-MD07-2",
+     "statement": "Calcular la tasa de variación media de una función en un intervalo (lección 1).",
+     "blocking": true,
+     "why_it_matters": "El teorema del valor medio garantiza, precisamente, que la derivada en algún punto intermedio iguala esa tasa de variación media."
+    },
+    {
+     "id": "P-MD07-3",
+     "statement": "Enunciar y aplicar el teorema de Bolzano (lección 8 de límites).",
+     "blocking": false,
+     "why_it_matters": "La idea de \"garantizar la existencia de un punto con cierta propiedad, sin calcularlo explícitamente\" es la misma estructura lógica que Bolzano, aplicada ahora a la derivada en vez de a la propia función."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Teorema de Rolle",
+     "definition": "Si $f$ es continua en $[a,b]$, derivable en $(a,b)$ y $f(a)=f(b)$, existe $c\\in(a,b)$ con $f'(c)=0$.",
+     "concept_id": "C-MD07"
+    },
+    {
+     "term": "Teorema del valor medio (Lagrange)",
+     "definition": "Si $f$ es continua en $[a,b]$ y derivable en $(a,b)$, existe $c\\in(a,b)$ con $f'(c)=\\mathrm{TVM}$.",
+     "concept_id": "C-MD07"
+    }
+   ],
+   "summary": {
+    "big_idea": "Rolle y el teorema del valor medio son teoremas de existencia (como Bolzano, pero sobre la derivada): garantizan un punto con derivada nula (Rolle) o con derivada igual a la TVM (valor medio), sin dar nunca una fórmula directa para hallarlo ni garantizar que sea único.",
+    "key_points": [
+     "Rolle: continua en $[a,b]$, derivable en $(a,b)$, $f(a)=f(b)$ ⇒ existe $c$ con $f'(c)=0$.",
+     "Valor medio: continua en $[a,b]$, derivable en $(a,b)$ ⇒ existe $c$ con $f'(c)=\\mathrm{TVM}$.",
+     "Rolle es el caso particular del valor medio cuando $f(a)=f(b)$ (TVM nula).",
+     "El punto $c$ se halla resolviendo una ecuación; no es necesariamente el punto medio del intervalo, y puede no ser único."
+    ],
+    "formulas": [
+     "f'(c)=0 \\ (\\text{Rolle})",
+     "f'(c)=\\dfrac{f(b)-f(a)}{b-a} \\ (\\text{valor medio})"
+    ],
+    "what_to_remember_if_nothing_else": "Comprueba siempre las tres hipótesis de Rolle (o las dos del valor medio) antes de aplicar la conclusión, y halla el punto $c$ resolviendo la ecuación correspondiente, nunca suponiéndolo."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD07-0",
+     "type": "intuition",
+     "title": "Ida y vuelta: en algún momento hay que pararse o volver con la misma pendiente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "objective_ids": [
+      "LO-MD07-1",
+      "LO-MD07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si sales de un punto y vuelves exactamente al mismo valor (como si subieras una montaña y bajaras hasta la misma altura de salida), en algún momento del camino tu trayectoria tuvo que detenerse, cambiar de sentido o, como mínimo, tener un instante de pendiente horizontal: esa es la idea de Rolle.\n\nEl teorema del valor medio generaliza esa idea: si recorres un camino cualquiera entre dos puntos, en algún instante tu velocidad instantánea tuvo que igualar exactamente tu velocidad media de todo el trayecto.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD07-1",
+     "type": "formalisation",
+     "title": "Teorema de Rolle",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "objective_ids": [
+      "LO-MD07-1",
+      "LO-MD07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $f$ es **continua en $[a,b]$**, **derivable en $(a,b)$**, y $f(a)=f(b)$, entonces existe al menos un $c\\in(a,b)$ tal que $f'(c)=0$.\n\nEjemplo: $f(x)=x^2-4x+3$ en $[1,3]$: $f(1)=1-4+3=0$, $f(3)=9-12+3=0$; $f(1)=f(3)$. Como $f$ es continua y derivable en todo $\\mathbb{R}$ (es un polinomio), por Rolle existe $c\\in(1,3)$ con $f'(c)=0$.\n\nResolviendo: $f'(x)=2x-4=0\\Rightarrow x=2$; en efecto, $c=2\\in(1,3)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD07-2",
+     "type": "formalisation",
+     "title": "Teorema del valor medio (Lagrange)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "objective_ids": [
+      "LO-MD07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $f$ es **continua en $[a,b]$** y **derivable en $(a,b)$**, entonces existe al menos un $c\\in(a,b)$ tal que $$f'(c)=\\dfrac{f(b)-f(a)}{b-a},$$ es decir,\n\nla derivada en $c$ iguala exactamente la tasa de variación media de $f$ en todo el intervalo $[a,b]$.\n\nEjemplo: $f(x)=x^3$ en $[0,2]$. $\\mathrm{TVM}=\\dfrac{f(2)-f(0)}{2-0}=\\dfrac{8-0}{2}=4$. Resolviendo $f'(x)=3x^2=4$: $x^2=\\dfrac43$, $x=\\dfrac{2}{\\sqrt3}\\approx1{,}15$, que cae dentro de $(0,2)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD07-3",
+     "type": "formalisation",
+     "title": "Rolle como caso particular del valor medio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "objective_ids": [
+      "LO-MD07-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si en el teorema del valor medio se da además que $f(a)=f(b)$, entonces $\\mathrm{TVM}=\\dfrac{f(b)-f(a)}{b-a}=\\dfrac{0}{b-a}=0$, y la conclusión del teorema se convierte exactamente en $f'(c)=0$: la misma conclusión de Rolle.\n\nEs decir, **Rolle es el caso particular del teorema del valor medio en el que la TVM vale $0$**; el teorema del valor medio es la versión general para cualquier TVM, no solo para TVM nula.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD07-4",
+     "type": "caveat",
+     "title": "Lo que estos teoremas NO garantizan",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "objective_ids": [
+      "LO-MD07-2",
+      "LO-MD07-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Igual que Bolzano, ambos teoremas son de **existencia**: garantizan que hay al menos un punto con la propiedad pedida, pero no dicen cuántos hay exactamente (puede haber más de uno) ni dan ninguna fórmula directa para encontrarlo: en la práctica, se halla resolviendo la ecuación $f'(x)=0$ (Rolle) o $f'(x)=\\mathrm{TVM}$ (valor medio) para la función concreta del problema.\n\nTampoco se puede suponer que ese punto sea el punto medio del intervalo: hay que resolver la ecuación en cada caso.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD07-5",
+     "type": "worked_rule",
+     "title": "Comprobar las hipótesis, siempre las tres",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "objective_ids": [
+      "LO-MD07-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Antes de aplicar cualquiera de los dos teoremas, comprueba explícitamente **todas** sus hipótesis: continuidad en el intervalo cerrado $[a,b]$, derivabilidad en el intervalo abierto $(a,b)$ (para Rolle, además, $f(a)=f(b)$).\n\nSi la función es un polinomio, una exponencial, un seno o un coseno, la continuidad y la derivabilidad en todo $\\mathbb{R}$ son automáticas y basta con mencionarlo;\n\nsi la función tiene algún punto conflictivo (un pico, una discontinuidad) dentro del intervalo, hay que comprobarlo con más cuidado, como en la lección 6.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD07-6",
+     "type": "worked_rule",
+     "title": "Rolle para contar o acotar raíces",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "objective_ids": [
+      "LO-MD07-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Combinando el teorema de Bolzano con el de Rolle se puede demostrar que una ecuación tiene exactamente una solución real (o, como mucho, un número dado de soluciones) sin necesidad de resolverla.\n\nLa idea clave: si $f$ tuviera dos raíces $r_1<r_2$ en un intervalo, por Rolle existiría un punto intermedio con $f'=0$; si $f'$ no se anula nunca en ese intervalo, $f$ no puede tener dos raíces ahí, así que tiene como mucho una.\n\n**Ejemplo.** Demuestra que $x^3+x-1=0$ tiene una única raíz real. Sea $f(x)=x^3+x-1$. Por Bolzano: $f$ es continua, $f(0)=-1<0$ y $f(1)=1>0$, luego existe al menos una raíz en $(0,1)$. Por Rolle: $f'(x)=3x^2+1>0$ para todo $x$ (nunca se anula), así que $f$ no puede tener dos raíces (si las tuviera, Rolle garantizaría un punto intermedio con $f'=0$, y no existe ninguno). Por tanto, $f$ tiene exactamente una raíz real.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD07-7",
+     "type": "concept",
+     "title": "Interpretación geométrica del teorema del valor medio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD07"
+     ],
+     "objective_ids": [
+      "LO-MD07-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El cociente $\\dfrac{f(b)-f(a)}{b-a}$ es la pendiente de la recta secante que une $(a,f(a))$ y $(b,f(b))$.\n\nEl teorema del valor medio garantiza que existe al menos un punto $c\\in(a,b)$ donde la recta tangente a la gráfica es paralela a esa secante, es decir, con la misma pendiente: $f'(c)=\\dfrac{f(b)-f(a)}{b-a}$.\n\n**Ejemplo.** Para $f(x)=x^3$ en $[0,2]$ (visto antes en esta lección), la secante entre $(0,0)$ y $(2,8)$ tiene pendiente $4$; el punto $c=\\dfrac{2}{\\sqrt3}$ es, precisamente, donde la tangente a la curva es paralela a esa secante.\n\n**Funciones a trozos con parámetros.** Si además la función tiene parámetros desconocidos, primero se imponen continuidad y derivabilidad en el punto de unión (como en la lección 6) para hallarlos, y después se aplica Rolle o el TVM a la función ya completamente determinada. Ejemplo: $f(x)=x^2+ax$ si $x<1$, $f(x)=3x+b$ si $x\\geq1$, en $[0,2]$. Continuidad en $x=1$: $1+a=3+b$. Derivabilidad en $x=1$: $2+a=3\\Rightarrow a=1$, y entonces $b=-1$. Con $f(x)=x^2+x$ si $x<1$ y $f(x)=3x-1$ si $x\\geq1$: $\\mathrm{TVM}=\\dfrac{f(2)-f(0)}{2}=\\dfrac{5-0}{2}=2{,}5$; resolviendo en la primera pieza, $2x+1=2{,}5\\Rightarrow x=0{,}75\\in(0,1)$, así que $c=0{,}75$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba las hipótesis antes de creerte la tesis",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Rolle y el valor medio son teoremas de **existencia**. Casi todos los fallos consisten en pedirles algo que no prometen. Responde de memoria.\n\n**1. Rolle garantiza que existe $c$ con $f'(c)=0$. ¿Te dice cuál es?**\n\n> No. Dice que existe al menos uno, no dónde está ni cuántos hay. Para localizarlo hay que resolver $f'(x)=0$ aparte; el teorema solo te asegura que la ecuación tiene solución en el intervalo.\n\n**2. ¿Basta con comprobar $f(a)=f(b)$ para aplicar Rolle?**\n\n> No: son **tres** hipótesis. Continuidad en el cerrado $[a,b]$, derivabilidad en el abierto $(a,b)$ y $f(a)=f(b)$. Aplicarlo sin verificar las dos primeras es el error clásico, y los enunciados de PAU suelen elegir funciones donde justamente falla una.\n\n**3. El valor medio dice que existe $c$ con $f'(c)=\\dfrac{f(b)-f(a)}{b-a}$. ¿Está $c$ en el punto medio del intervalo?**\n\n> No tiene por qué, y en general no lo está. El punto medio es $\\frac{a+b}{2}$; el $c$ del teorema es donde la tangente se vuelve paralela a la secante, y eso depende de la función.\n\n**4. ¿Cómo se obtiene Rolle a partir del valor medio?**\n\n> Imponiendo $f(a)=f(b)$: entonces la TVM vale $0$, y el teorema da $f'(c)=0$. Rolle es el caso particular, no un teorema independiente.\n\n> Para contar raíces, el combo es: Bolzano para asegurar que **hay al menos una**, Rolle para acotar que **no hay más de una**. Si no lo has dicho así, vuelve a «Rolle para contar o acotar raíces».",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

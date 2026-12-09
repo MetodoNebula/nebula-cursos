@@ -1,0 +1,145 @@
+{
+ "paquete": "SEL_MAT_II_04",
+ "patches": [
+  {
+   "bundle": "selectividad_matematicas__mat_vectores.json",
+   "lesson_key": "04_El_producto_vectorial_y_el_área_de_un_paralelogramo.json",
+   "diagnostico_propio": "La lección está bien ordenada (dos usos, definición, propiedades, módulo, área), pero los tres bloques centrales entran disparando notación y dejan huérfana la promesa del bloque 0: el alumno lee la fórmula del determinante sin saber todavía para qué sirve ese vector. Además, el ejemplo de puntos alineados del bloque de propiedades tiene una frase cortada en dos por una línea en blanco, que el visor muestra como dos párrafos sueltos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV04-1",
+     "body": "El bloque anterior ha prometido dos cosas sobre esa salida: que es un vector perpendicular a los dos de partida y que su tamaño mide un área. Para cobrar cualquiera de las dos hace falta antes una receta de cálculo, y la receta es un determinante en cuya primera fila van los vectores de la base.\n\nDados $u=(u_1,u_2,u_3)$ y $v=(v_1,v_2,v_3)$, su **producto vectorial** es\n\n$$u\\times v=\\det\\begin{pmatrix}i&j&k\\\\u_1&u_2&u_3\\\\v_1&v_2&v_3\\end{pmatrix}=(u_2v_3-u_3v_2,\\ u_3v_1-u_1v_3,\\ u_1v_2-u_2v_1),$$\n\ndonde $i,j,k$ son los vectores de la base canónica. Cada componente del resultado es, en efecto, un menor $2\\times2$ (análogo a los que aparecen al desarrollar un determinante $3\\times3$ por la primera fila). Las letras $u_1,u_2,u_3$ y $v_1,v_2,v_3$ son las tres componentes de cada vector en esa misma base, y el resultado vuelve a ser una terna de tres números, es decir, otro vector: nunca un número suelto."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV04-2",
+     "body": "La receta del determinante ya permite calcular el producto vectorial de cualquier pareja de vectores, pero todavía no se ha justificado por qué ese vector concreto es el que interesa. Su propiedad central es geométrica y se comprueba, como en la lección anterior, con un producto escalar.\n\nEl vector $u\\times v$ es siempre perpendicular tanto a $u$ como a $v$: $(u\\times v)\\cdot u=0$ y $(u\\times v)\\cdot v=0$.\n\nEsta propiedad (verificable con el producto escalar de la lección anterior) es lo que hace al producto vectorial tan útil para hallar un vector perpendicular a un plano dado por dos direcciones.\n\n$u\\times v$ tiene, además de esa dirección perpendicular, un **sentido** concreto, dado por la regla de la mano derecha: si los dedos de la mano derecha giran de $u$ hacia $v$ (por el camino más corto), el pulgar señala el sentido de $u\\times v$.\n\nPara los vectores de la base, esto da $i\\times j=k$, $j\\times k=i$, $k\\times i=j$ (y, por no ser conmutativo, $j\\times i=-k$, etc.).\n\nEl producto vectorial **no es conmutativo**: $v\\times u=-(u\\times v)$: invertir el orden cambia el signo de las tres componentes.\n\nEs, en cambio, distributivo respecto de la suma, $u\\times(v+w)=u\\times v+u\\times w$, y compatible con el producto por un número, $(\\lambda u)\\times v=\\lambda(u\\times v)$.\n\nUna propiedad clave para la práctica: $u\\times v=\\vec0$ si y solo si $u$ y $v$ son paralelos (o alguno de los dos es el vector cero).\n\nPor eso, tres puntos $A,B,C$ están alineados si y solo si $\\vec{AB}\\times\\vec{AC}=\\vec0$: por ejemplo, con $\\vec{AB}=(1,2,1)$ y $\\vec{AC}=(2,4,2)$ (proporcionales, $\\vec{AC}=2\\vec{AB}$), se obtiene $\\vec{AB}\\times\\vec{AC}=\\vec0$, luego $A,B,C$ están alineados."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV04-3",
+     "body": "De las dos promesas del principio queda pendiente la del tamaño. El módulo de ese vector perpendicular no es un número arbitrario: depende de lo largos que sean los dos factores y, sobre todo, de cuánto se abren entre sí.\n\nEl módulo del producto vectorial se relaciona con el ángulo $\\theta$ entre $u$ y $v$ mediante\n\n$$|u\\times v|=|u|\\,|v|\\,\\operatorname{sen}\\theta.$$\n\nAquí $|u|$ y $|v|$ son los módulos de los dos vectores y $\\theta$ es el ángulo que forman, medido entre $0°$ y $180°$; en ese intervalo $\\operatorname{sen}\\theta\\geq0$, así que el resultado nunca sale negativo, como corresponde a un módulo.\n\nEsta fórmula es la razón geométrica por la que $|u\\times v|$ coincide con el área de un paralelogramo: la fórmula «base por altura» de un paralelogramo de lados $|u|$ y $|v|$ con ángulo $\\theta$ entre ellos es, precisamente, $|u|\\,(|v|\\operatorname{sen}\\theta)$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__fundamentos.json",
+   "lesson_key": "MF06_Probabilidad.json",
+   "diagnostico_propio": "El contenido es correcto y la entrada intuitiva funciona, pero los dos bloques de método (Laplace y árbol) aparecen como dos recetas independientes: falta decir que Laplace cubre una sola tirada y que el árbol existe precisamente porque en varias etapas contar casos deja de funcionar. La fórmula de Laplace, además, se queda sin decir qué cuenta cada recuento, en una lección de dificultad 1 donde ese es justo el punto que se falla.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MF06-1",
+     "body": "Saber que la probabilidad es un número entre 0 y 1 todavía no dice de dónde sale ese número en un problema concreto. Hay un caso, el de los dados, las monedas y las bolas de una urna, en el que basta con contar.\n\n**Cuando todos los resultados elementales son equiprobables**, la probabilidad de un suceso $A$ es:\n\n$$P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}$$\n\ndonde los «casos favorables» son los resultados elementales en los que ocurre $A$ y los «casos posibles», todos los del experimento. Al ser un cociente de dos recuentos no lleva unidades, y nunca puede salir fuera del intervalo entre 0 y 1: si sale, el recuento está mal hecho.\n\nLa condición de equiprobabilidad es esencial: la regla de Laplace **no** vale para una chincheta o un dado trucado. Cuando no hay simetría, la probabilidad se estima por **frecuencias relativas** (a posteriori), no con Laplace."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MF06-2",
+     "body": "Contar favorables entre posibles funciona mientras el experimento sea una sola tirada. En cuanto hay dos o tres etapas seguidas —sacar una bola, no devolverla y sacar otra— el recuento directo engaña, porque lo que puede pasar en la segunda etapa depende de lo que haya salido en la primera.\n\nPara experimentos en varias etapas, un **árbol** organiza todo: cada rama lleva su probabilidad, se **multiplican** las probabilidades a lo largo de un camino y se **suman** los caminos que llevan al mismo resultado.\n\nLas hojas de un árbol completo **suman 1**, lo que permite hallar una probabilidad que falta."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "06_Aproximación_de_la_binomial_por_la_normal.json",
+   "diagnostico_propio": "La lección arranca con un cálculo simbólico en la primera línea, justo donde tocaba un anclaje sin notación, y los dos bloques centrales son párrafos únicos con fórmulas destacadas incrustadas en medio del texto: se leen como un muro y ninguna de las dos fórmulas dice qué es cada símbolo. El orden conceptual, en cambio, es correcto y no hace falta mover nada de sitio.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MN06-0",
+     "body": "Un control de calidad revisa doscientas piezas de un lote en el que, por experiencia, un treinta por ciento sale defectuoso, y se quiere la probabilidad de que aparezcan setenta piezas defectuosas o más. El modelo correcto es la binomial de siempre; el problema no es plantearlo, sino lo que cuesta calcularlo.\n\nCalcular $P(X\\geq70)$ en una binomial $B(200,0{,}3)$ exigiría sumar 131 términos con números combinatorios enormes y potencias con muchos decimales: es, en la práctica, inviable a mano.\n\nPero cuando $n$ es grande y $p$ no está muy cerca de 0 ni de 1, la forma de la distribución binomial se parece mucho a una campana de Gauss.\n\nLa idea central de esta lección es sustituir esa binomial 'complicada' por una normal con la MISMA media y la MISMA desviación típica, y trabajar con la tabla de la N(0,1) de la lección anterior en vez de con números combinatorios."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MN06-1",
+     "body": "Esa sustitución no vale siempre: una binomial muy escorada hacia uno de los extremos no se parece a ninguna campana, por grande que sea el número de repeticiones. La condición que decide si se puede aproximar se mira sobre dos productos, y los parámetros de la campana no se calculan aparte, se heredan.\n\nSi $X\\sim B(n,p)$ y se cumple $np\\geq5$ y $n(1-p)\\geq5$, entonces $X$ se puede aproximar por una variable normal $Y$ con los mismos momentos:\n\n$$Y\\sim N(\\mu,\\sigma) \\qquad \\mu=np \\qquad \\sigma=\\sqrt{np(1-p)}$$\n\ndonde $n$ es el número de repeticiones del experimento, $p$ la probabilidad de éxito en cada una, $\\mu$ la media de la normal aproximante y $\\sigma$ su desviación típica (ambas en las mismas unidades que la variable: número de éxitos). Las dos condiciones, $np\\geq5$ y $n(1-p)\\geq5$, son números sin unidades y tienen que cumplirse las dos a la vez.\n\nEstos son exactamente la media y la desviación típica de la binomial de partida (lección 2): la aproximación no inventa parámetros nuevos, solo cambia la forma de calcular las probabilidades."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MN06-2",
+     "body": "Las condiciones ya están comprobadas y los parámetros heredados, pero queda un desajuste de fondo entre las dos variables: la binomial cuenta piezas enteras y la normal reparte la probabilidad sobre intervalos. Si no se arregla ese desajuste, cada valor entero se queda sin anchura y su probabilidad saldría cero.\n\n$X$ es discreta (solo toma valores enteros) pero $Y$ es continua; para compensar este salto se aplica la **corrección de continuidad**, que reparte cada valor entero $k$ en el intervalo $(k-0{,}5,\\,k+0{,}5)$ antes de tipificar:\n\n$$P(X\\leq k)\\approx P(Y<k+0{,}5) \\qquad P(X<k)\\approx P(Y<k-0{,}5)$$\n\n$$P(X\\geq k)\\approx P(Y>k-0{,}5) \\qquad P(X>k)\\approx P(Y>k+0{,}5)$$\n\n$$P(X=k)\\approx P(k-0{,}5<Y<k+0{,}5)$$\n\ndonde $k$ es el valor entero que aparece en el enunciado de la binomial y $Y$ es la normal aproximante. El medio punto es siempre el mismo; lo único que cambia de una línea a otra es hacia qué lado se desplaza el límite.\n\nTras aplicar la corrección, el cálculo se reduce exactamente al de la lección anterior: tipificar con $z=(y-\\mu)/\\sigma$ y usar la tabla de la N(0,1)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MN06-3",
+     "body": "El medio punto acaba de usarse como regla de traducción; este bloque es el porqué de esa regla y la respuesta a cuándo su efecto se nota de verdad.\n\nLa binomial es discreta (solo toma valores enteros), pero la normal es continua. Al aproximar, un punto aislado $P(X=k)$ se convierte en el área de una barra de ancho 1 centrada en $k$, es decir, $P(k-0{,}5<Y<k+0{,}5)$ donde $Y\\sim N(np,\\sqrt{npq})$.\n\nEsto se llama **corrección por continuidad** (o corrección de Yates). Las reglas son:\n\n| Binomial | Con corrección |\n|---|---|\n| $P(X=k)$ | $P(k-0{,}5<Y<k+0{,}5)$ |\n| $P(X\\leq k)$ | $P(Y<k+0{,}5)$ |\n| $P(X\\geq k)$ | $P(Y>k-0{,}5)$ |\n| $P(X<k)$ | $P(Y<k-0{,}5)$ |\n| $P(X>k)$ | $P(Y>k+0{,}5)$ |\n\n¿Cuándo usarla? **Siempre mejora** la aproximación, pero la ganancia es más notable cuando $n$ es moderado (50–200). Para $n$ grande ($>500$), la diferencia es despreciable. En PAU, se recomienda aplicarla siempre que el enunciado no diga explícitamente lo contrario."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "05_La_distribución_normal_y_la_tipificación.json",
+   "diagnostico_propio": "El bloque de las reglas prácticas tiene el contenido correcto pero la maquetación revuelta: la regla (1) va pegada a la frase de entrada y la (2) y la (3) comparten párrafo, de modo que una lista de cinco casos se lee como un texto corrido lleno de símbolos. El bloque de la regla empírica entra directamente en porcentajes y desviaciones típicas sin decir para qué sirven, que es lo único que lo justifica.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MN05-2",
+     "body": "La tabla que acaba de describirse solo sabe contestar una pregunta: cuánta área queda a la izquierda de un valor positivo. Las preguntas de examen, en cambio, llegan de cinco formas distintas, y todas se resuelven con esa única lectura más un ajuste.\n\nCon $\\Phi(z)=P(Z<z)$ dado por la tabla (para $z\\geq0$), hay cinco reglas prácticas:\n\n- (1) **Menor que** ($z\\geq0$): se lee DIRECTO, $P(Z<z)=\\Phi(z)$.\n- (2) **Mayor que** ($z\\geq0$): se usa el complementario, $P(Z>z)=1-\\Phi(z)$.\n- (3) **Menor que un negativo** ($z\\geq0$): se usa la simetría, $P(Z<-z)=1-\\Phi(z)$.\n- (4) **Mayor que un negativo** ($z\\geq0$): también por simetría, $P(Z>-z)=\\Phi(z)$ (igual que 'menor que z').\n- (5) **Entre dos valores**: se restan las dos áreas acumuladas, $P(a<Z<b)=\\Phi(b)-\\Phi(a)$ (válido también si $a$ es negativo, usando la regla (3) para calcular $\\Phi(a)$).\n\nEn las cinco, $z$ es el valor ya tipificado (un número sin unidades, no el dato original) y $\\Phi(z)$ es el área a la izquierda de $z$ bajo la campana $N(0,1)$. De ahí la precaución que cierra el tema: a la tabla se entra siempre con $z$, nunca con el valor de $X$ del enunciado."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MN05-4",
+     "body": "Las reglas anteriores obligan a consultar la tabla para cada valor. Hay, sin embargo, tres anchuras alrededor de la media cuyas probabilidades conviene llevar memorizadas, porque permiten juzgar de un vistazo si un resultado es razonable antes de mirar nada.\n\nPara una distribución normal $N(\\mu,\\sigma)$:\n\n- El $68{,}27\\%$ de los datos cae en $(\\mu-\\sigma,\\,\\mu+\\sigma)$.\n- El $95{,}45\\%$ cae en $(\\mu-2\\sigma,\\,\\mu+2\\sigma)$.\n- El $99{,}73\\%$ cae en $(\\mu-3\\sigma,\\,\\mu+3\\sigma)$.\n\nEstas cifras (a veces llamadas regla empírica o regla 68-95-99,7) se leen directamente de la tabla: $\\Phi(1)\\approx0{,}8413$, luego $P(|Z|<1)=2\\cdot0{,}8413-1\\approx0{,}6827$. Sirven para comprobar rápidamente si un resultado tiene sentido: si un intervalo de un $\\sigma$ a cada lado da una probabilidad de 0,20, algo ha ido mal."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_representacion.json",
+   "lesson_key": "07_Representar_funciones_racionales.json",
+   "diagnostico_propio": "Los tres bloques técnicos son correctos y bien elegidos, pero están puestos uno detrás de otro sin decir qué los une: el alumno pasa de los grados a la paridad y de la paridad a los ceros del denominador sin que nadie le diga que los dos primeros son atajos y el tercero no lo es. Y en el bloque de simetría hay una frase partida por una línea en blanco que deja la explicación de las paridades convertida en dos párrafos inconexos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-07-1",
+     "body": "El atajo que cerraba el bloque anterior, mirar los grados antes de calcular ningún límite, conviene tenerlo escrito caso por caso, incluido el que allí solo se mencionó de pasada: cuando el numerador supera al denominador en dos grados o más.\n\nSea $f(x)=\\dfrac{P(x)}{Q(x)}$:\n\n- Si $\\operatorname{grado} P < \\operatorname{grado} Q$: asíntota horizontal $y=0$.\n- Si $\\operatorname{grado} P = \\operatorname{grado} Q$: asíntota horizontal $y=k$, con $k$ el cociente de los coeficientes principales ($k\\ne0$).\n- Si $\\operatorname{grado} P = \\operatorname{grado} Q + 1$: asíntota oblicua (se calcula dividiendo $P$ entre $Q$, o con $m$ y $n$ como en la lección de asíntotas).\n- Si $\\operatorname{grado} P \\ge \\operatorname{grado} Q + 2$: ni horizontal ni oblicua; rama parabólica.\n\nEsta comparación se hace **antes** de calcular ningún límite, y sirve para anticipar y comprobar el resultado."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-07-2",
+     "body": "La comparación de grados resuelve el comportamiento en el infinito. El otro atajo propio de esta familia es la simetría, y también se decide mirando el numerador y el denominador por separado, antes de sustituir nada en la función completa.\n\nSi $P$ y $Q$ tienen la **misma** paridad (ambos pares o ambos impares), el cociente $f=P/Q$ es **par**. Si tienen paridad **distinta**, el cociente es **impar**.\n\nSi alguno de los dos no es ni par ni impar, en general $f$ tampoco lo será. La razón es la misma que para el signo de un cociente de números: «par con par da par», «impar con impar da par» (porque los dos signos que cambian se cancelan) e «impar con par da impar»."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-07-3",
+     "body": "Los dos atajos anteriores, grados y paridad, se leen de los polinomios sin calcular nada. Para las asíntotas verticales no hay atajo equivalente: hay que ir a los puntos donde el denominador se anula y mirar qué hace el numerador en cada uno de ellos, porque no todos dan asíntota.\n\nEn cada punto $a$ donde $Q(a)=0$: si $P(a)\\ne0$, el límite es $\\frac{k}{0}=\\pm\\infty$ y hay asíntota vertical en $x=a$; el signo de cada lado se obtiene con el signo del denominador cerca de $a$ ($\\frac{k}{0^{+}}$, $\\frac{k}{0^{-}}$).\n\nSi $P(a)=Q(a)=0$ hay que simplificar el factor común y calcular el límite de la expresión simplificada: si resulta finito, no hay asíntota sino un «hueco» (discontinuidad evitable); si resulta infinito, sí hay asíntota vertical. Ejemplo: en $f(x)=\\dfrac{x^2-1}{x-1}$, simplificando queda $x+1$ y el límite en $x=1$ es $2$ (finito): hueco, no asíntota."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_vectores.json",
+   "lesson_key": "02_Dependencia_e_independencia_lineal.json",
+   "diagnostico_propio": "La escalera conceptual está completa y el bloque de intuición es bueno, pero los tres bloques marcados entran en frío: la definición formal empieza con un conjunto de subíndices sin recoger la pregunta de redundancia que la motiva, el de paralelismo no dice que es el caso de dos vectores del criterio que se acaba de ver, y el del parámetro abre un tema nuevo sin referirse al determinante. Son tres frases de enlace, no una reorganización.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV02-1",
+     "body": "La pregunta del bloque anterior, si algún vector del conjunto es redundante, se contesta con una definición que no habla de redundancia sino de combinaciones que dan el vector cero. Son la misma cosa dicha de dos maneras, y la segunda es la que se puede calcular.\n\nUn conjunto de vectores $u_1,u_2,\\dots,u_k$ es **linealmente dependiente** si existen escalares $\\lambda_1,\\dots,\\lambda_k$, **no todos nulos**, tales que $\\lambda_1u_1+\\lambda_2u_2+\\cdots+\\lambda_ku_k=\\vec{0}$.\n\nSi la única forma de conseguir esa igualdad es con todos los escalares nulos ($\\lambda_1=\\lambda_2=\\cdots=\\lambda_k=0$), el conjunto es **linealmente independiente**.\n\nEquivalentemente (y más útil en la práctica): son dependientes si y solo si **alguno** de ellos se puede escribir como combinación lineal de los demás."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV02-3",
+     "body": "El determinante decide de golpe el caso de tres vectores del espacio. Con solo dos el criterio se simplifica tanto que casi se ve a ojo, porque no hace falta ningún determinante: basta comparar sus componentes una a una.\n\nDos vectores no nulos $u=(u_1,u_2,u_3)$ y $v=(v_1,v_2,v_3)$ son **paralelos** (proporcionales) si $u=k\\,v$ para algún escalar $k$, lo que equivale a\n\n$$\\frac{u_1}{v_1}=\\frac{u_2}{v_2}=\\frac{u_3}{v_3}$$\n\n(cuando ninguna componente de $v$ es cero; si alguna lo es, basta con que la componente correspondiente de $u$ también lo sea, manteniendo la misma razón en las demás).\n\nDos vectores paralelos son siempre linealmente dependientes (uno es múltiplo escalar del otro); dos vectores no paralelos (y no nulos) son siempre linealmente independientes entre sí."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV02-5",
+     "body": "En todo lo anterior los vectores llegaban con sus componentes fijadas y el criterio del determinante devolvía un número: distinto de cero o cero, y asunto cerrado. En los ejercicios con parámetro ese número se convierte en una expresión, y la respuesta deja de ser una sola.\n\nCuando los vectores dependen de un parámetro, el determinante (o el rango) resulta ser una expresión en ese parámetro: sus raíces son los valores concretos en los que el conjunto, que en general es independiente, pasa a ser dependiente.\n\nEl procedimiento es el mismo que la discusión con parámetro de la unidad anterior: se calcula el determinante simbólicamente, se factoriza, y se estudian sus raíces por separado."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "FALSO POSITIVO (no tocado): MF06_Probabilidad.json, TH-MF06-3 marcado SALTO_SIN_ENLACE. Es el bloque de ampliación y su primera línea es el marcador fijo «— Con Laplace y el árbol resuelves lo esencial. Lo que sigue amplía. —»; además enlaza conceptualmente con el árbol en la segunda frase. Meterle una frase de transición rompería el marcador.",
+  "FALSO POSITIVO (no tocado): los bloques TH-AUTOTEST marcados SALTO_SIN_ENLACE en MF06_Probabilidad.json y en 02_Dependencia_e_independencia_lineal.json. Tienen formato fijo de autotest (pregunta en negrita + respuesta en cita) y están correctos; el enlace con el bloque anterior es por definición una ruptura buscada.",
+  "FALSO POSITIVO PARCIAL: 04_El_producto_vectorial..., TH-MV04-3 marcado ENTRADA_SECA al 35%. El bloque ya abría con prosa; el porcentaje lo provoca la fórmula destacada que viene justo después. Solo se le ha añadido una frase de anclaje y la glosa de símbolos que faltaba, sin reescribir el cuerpo.",
+  "FALSO POSITIVO PARCIAL: 07_Representar_funciones_racionales.json, TH-07-1 marcado ENTRADA_SECA al 62%. El cuerpo es deliberadamente un formulario de consulta (cuatro casos de grados), así que la lista se ha dejado intacta palabra por palabra y solo se ha añadido la entrada que la enlaza con el atajo anunciado en TH-07-0.",
+  "POSIBLE REDUNDANCIA DE CONTENIDO (no tocada): 06_Aproximación_de_la_binomial_por_la_normal.json. TH-MN06-2 («La corrección de continuidad») y TH-MN06-3 («La corrección por continuidad: cuándo y por qué») explican lo mismo y repiten las cinco traducciones, una en fórmulas y otra en tabla. No se ha borrado nada; solo se ha añadido en TH-MN06-3 una frase que avisa de que es el porqué de la regla ya enunciada, para que el alumno no crea que se ha perdido. Decidir si se fusionan es cosa de contenido, no de redacción.",
+  "POSIBLE ERRATA DE NOTACIÓN (no corregida): 06_Aproximación_de_la_binomial_por_la_normal.json, TH-MN06-3, primer párrafo: usa $Y\\sim N(np,\\sqrt{npq})$ con una $q$ que no se define en ninguna parte de la lección (el resto del material escribe siempre $1-p$). Conviene unificar.",
+  "POSIBLE INCOHERENCIA DE UMBRAL (no corregida): 06_Aproximación_de_la_binomial_por_la_normal.json. TH-MN06-1 y los objetivos piden $np\\geq5$ y $n(1-p)\\geq5$, mientras el TH-AUTOTEST dice «ambos mayores que 5». Con $np=5$ exacto, las dos formulaciones dan respuestas distintas.",
+  "TÍTULO INCOHERENTE CON EL CUERPO (no corregible con las ops permitidas): 05_La_distribución_normal_y_la_tipificación.json, TH-MN05-2 se titula «Las tres reglas prácticas con la tabla» pero el cuerpo enuncia cinco, y así se ha mantenido (la lista nueva tiene los cinco casos originales). Haría falta cambiar el título a «Las cinco reglas prácticas con la tabla».",
+  "CONVENIO DE SCOPE DESIGUAL EN EL PAQUETE (no tocado): los bloques de ampliación usan tres etiquetas distintas según la lección: ADVANCED en TH-MF06-3 y AMPLIATION en TH-MN05-4, mientras todo lo demás es CORE. No se han creado bloques nuevos, así que no he tenido que elegir ninguna.",
+  "NO TOCADOS por no mejorar nada: TH-MV04-0, TH-MV04-4, TH-MF06-0, TH-MN05-0, TH-MN05-1, TH-MN05-3, TH-07-0, TH-07-4, TH-MV02-0, TH-MV02-2, TH-MV02-4 y los cinco TH-AUTOTEST. Entran con prosa, enlazan con lo anterior y ningún párrafo llega a 750 caracteres (el más largo del paquete es el de rangos de TH-MV02-2, con 630).",
+  "FRASES PARTIDAS RECOMPUESTAS sin cambiar ni una palabra (el visor las mostraba como dos párrafos sueltos): TH-MV04-2, el ejemplo de los puntos alineados («...$\\vec{AC}=2\\vec{AB}$),» + «se obtiene...»), y TH-07-2, la explicación de las paridades («...«par con par da par»,» + ««impar con impar da par»...»)."
+ ]
+}

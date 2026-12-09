@@ -1,0 +1,2386 @@
+{
+ "paquete": "SEL_FISICA_03",
+ "area": "SEL_FISICA",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_fisica__nuclear.json",
+   "lesson_key": "06_La_ley_de_desintegración_periodo_y_vida_media.json",
+   "title": "La ley de desintegración: λ, periodo y vida media",
+   "course_label": "Física 2.º Bachillerato · Física nuclear",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-06-1",
+     "det": "los primeros 220 caracteres van al 27% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-06-2",
+     "det": "cohesion 0.050 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-06-5",
+     "det": "cohesion 0.054 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-06-7",
+     "det": "cohesion 0.047 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.051 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.6,
+   "objectives": [
+    {
+     "id": "LO-06-1",
+     "statement": "Enunciar la ley $N=N_0e^{-\\lambda t}$ e interpretar $\\lambda$ como **probabilidad de desintegración por unidad de tiempo**, con sus unidades.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-NU-21",
+      "C-NU-22"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-2",
+     "statement": "Justificar que la ley es un enunciado **poblacional** y que es imposible predecir cuándo se desintegrará un núcleo concreto.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-NU-21"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-3",
+     "statement": "**Deducir** $T_{1/2}=\\ln 2/\\lambda$ imponiendo $N=N_0/2$, sin memorizar la fórmula.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-NU-23"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-4",
+     "statement": "Distinguir la vida media $\\tau=1/\\lambda=T_{1/2}/\\ln 2$ del periodo de semidesintegración, calcular ambas para un mismo núclido y justificar que $\\tau>T_{1/2}$ siempre.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-NU-23",
+      "C-NU-24"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-5",
+     "statement": "Deducir la actividad $A=-\\mathrm{d}N/\\mathrm{d}t=\\lambda N$ y calcularla en becquerelios, controlando la conversión de unidades de tiempo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-NU-25"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-6",
+     "statement": "Explicar por qué $\\lambda$ no varía con el tiempo, la temperatura ni la cantidad de muestra, y por qué la actividad solo se anula para $t$ infinito.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-NU-22",
+      "C-NU-25"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-7",
+     "statement": "**[Transferencia]** Determinar $T_{1/2}$ a partir de medidas de actividad separadas por intervalos conocidos, sin conocer $N_0$ ni la masa de la muestra.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-NU-23",
+      "C-NU-25"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-NU-05",
+     "statement": "Manejar el logaritmo natural: $\\ln(e^{x})=x$, $\\ln(a/b)=\\ln a-\\ln b$, y **despejar $t$** de una ecuación del tipo $e^{-\\lambda t}=c$.",
+     "blocking": true,
+     "why_it_matters": "La mitad de los problemas de esta lección y de toda la segunda mitad de la unidad consisten en despejar un tiempo de una exponencial. Sin logaritmos no hay forma de hacerlo: no es una dificultad de Física, es un bloqueo total."
+    },
+    {
+     "id": "P-NU-04",
+     "statement": "Conocer la función exponencial decreciente $e^{-x}$: su forma, que decrece cada vez más despacio y que **nunca llega a cortar el eje horizontal**.",
+     "blocking": true,
+     "why_it_matters": "La forma de la gráfica contiene por sí sola dos de las ideas de la lección: que después de cada periodo queda la mitad de lo que había, y que la actividad nunca llega a ser exactamente cero."
+    },
+    {
+     "id": "P-NU-06",
+     "statement": "Derivar una exponencial: $\\dfrac{\\mathrm{d}}{\\mathrm{d}t}e^{-\\lambda t}=-\\lambda e^{-\\lambda t}$.",
+     "blocking": false,
+     "why_it_matters": "Permite **deducir** la actividad en lugar de aceptarla. Si todavía no se ha visto en Matemáticas, se puede admitir $A=\\lambda N$ como resultado y volver a la deducción más adelante: no bloquea nada."
+    },
+    {
+     "id": "P-NU-14",
+     "statement": "Convertir unidades de tiempo en el exponente y en la constante: años a segundos, días a horas, y el inverso de todas ellas.",
+     "blocking": true,
+     "why_it_matters": "El error más frecuente de toda la unidad es dar una actividad en becquerelios habiendo calculado con $\\lambda$ en años$^{-1}$. El becquerel es por **segundo**."
+    },
+    {
+     "id": "P-L04",
+     "statement": "Saber qué le ocurre a un núcleo cuando se desintegra (lección 4).",
+     "blocking": false,
+     "why_it_matters": "Esta lección no pregunta qué sale, sino **cuándo**. Conviene tener presente que lo que se cuenta son núcleos que se transforman, no que desaparecen."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Constante de desintegración $\\lambda$",
+     "definition": "Probabilidad de que un núcleo se desintegre por unidad de tiempo. Característica de cada núclido; unidades de inverso de tiempo.",
+     "concept_id": "C-NU-22"
+    },
+    {
+     "term": "Periodo de semidesintegración $T_{1/2}$",
+     "definition": "Tiempo que tardan en desintegrarse la mitad de los núcleos presentes. $T_{1/2}=\\ln 2/\\lambda$.",
+     "concept_id": "C-NU-23"
+    },
+    {
+     "term": "Vida media $\\tau$",
+     "definition": "Tiempo medio que vive un núcleo antes de desintegrarse. $\\tau=1/\\lambda=1{,}44\\,T_{1/2}$; al cabo de $\\tau$ queda el $36{,}8\\,\\%$.",
+     "concept_id": "C-NU-24"
+    },
+    {
+     "term": "Actividad $A$",
+     "definition": "Número de desintegraciones por unidad de tiempo: $A=-\\mathrm{d}N/\\mathrm{d}t=\\lambda N$.",
+     "concept_id": "C-NU-25"
+    },
+    {
+     "term": "Becquerel (Bq)",
+     "definition": "Unidad S.I. de actividad: una desintegración por segundo.",
+     "concept_id": "C-NU-25"
+    },
+    {
+     "term": "Curio (Ci)",
+     "definition": "Unidad histórica de actividad, igual a la de $1{,}00$ g de radio: $3{,}7\\cdot10^{10}$ Bq.",
+     "concept_id": "C-NU-25"
+    },
+    {
+     "term": "Ley de desintegración",
+     "definition": "$N=N_0e^{-\\lambda t}$. Enunciado poblacional: describe cuántos núcleos quedan, no qué le ocurre a uno concreto.",
+     "concept_id": "C-NU-21"
+    },
+    {
+     "term": "Escala semilogarítmica",
+     "definition": "Representación de $\\ln N$ frente a $t$, en la que la ley exponencial se convierte en una recta de pendiente $-\\lambda$.",
+     "concept_id": "C-NU-21"
+    }
+   ],
+   "summary": {
+    "big_idea": "No se puede saber cuándo se desintegrará un núcleo, pero sí con qué ritmo lo hará una población entera: una sola constante, $\\lambda$, lo gobierna todo, y de ella salen los dos tiempos característicos que todo el mundo confunde.",
+    "key_points": [
+     "$N=N_0e^{-\\lambda t}$ es un enunciado **poblacional**. $\\lambda$ es una probabilidad por unidad de tiempo, no una velocidad, y el núcleo no envejece.",
+     "$T_{1/2}=\\ln 2/\\lambda$ se **deduce** imponiendo $N=N_0/2$; no depende de la cantidad de muestra.",
+     "$\\tau=1/\\lambda=1{,}44\\,T_{1/2}$: la vida media es siempre mayor que el periodo, y al cabo de $\\tau$ queda el $36{,}8\\,\\%$, no la mitad.",
+     "$A=\\lambda N=A_0e^{-\\lambda t}$. En becquerelios **solo** si $\\lambda$ está en $\\mathrm{s}^{-1}$.",
+     "$\\lambda$ no cambia con nada; la actividad decae porque decae $N$, y nunca llega a ser exactamente cero.",
+     "Tras $n$ periodos queda $1/2^{n}$: las fracciones se multiplican.",
+     "En escala semilogarítmica la exponencial es una recta de pendiente $-\\lambda$: así se mide $\\lambda$ sin conocer $N_0$."
+    ],
+    "formulas": [
+     "N=N_0e^{-\\lambda t}",
+     "T_{1/2}=\\frac{\\ln 2}{\\lambda}",
+     "\\tau=\\frac{1}{\\lambda}=\\frac{T_{1/2}}{\\ln 2}",
+     "A=-\\frac{\\mathrm{d}N}{\\mathrm{d}t}=\\lambda N=A_0e^{-\\lambda t}",
+     "\\ln\\frac{N}{N_0}=-\\lambda t",
+     "\\lambda=\\frac{1}{t_2-t_1}\\ln\\frac{A_1}{A_2}"
+    ],
+    "what_to_remember_if_nothing_else": "Una sola constante, $\\lambda$. De ella salen $T_{1/2}=\\ln 2/\\lambda$ y $\\tau=1/\\lambda$, que **no** son el mismo número. Y si $\\lambda$ no está en $\\mathrm{s}^{-1}$, la actividad no está en becquerelios."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-06-0",
+     "type": "intuition",
+     "title": "Cambia el objeto de estudio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-21",
+      "C-NU-22"
+     ],
+     "objective_ids": [
+      "LO-06-1",
+      "LO-06-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Hasta ahora hemos seguido **un** núcleo: qué le pasa, qué emite, cuánta energía libera.\n\nHoy la pregunta parece la continuación natural —**¿cuándo lo hará?**— y resulta que no tiene respuesta.\n\nNo es que no la sepamos todavía: es que no existe. **Un núcleo concreto no tiene fecha.** Un núcleo de $^{238}$U que lleva cuatro mil millones de años sin desintegrarse no está «más maduro» que uno recién formado: tiene exactamente la misma probabilidad de desintegrarse en el próximo segundo.\n\n**El núcleo no envejece.**\n\nLo que sí se puede responder, y con una precisión extraordinaria, es la pregunta en plural: de un montón de núcleos iguales, **¿cuántos quedarán** dentro de un tiempo dado.\n\n> Es como las palomitas en el microondas. No puedes decir cuál va a estallar la siguiente, pero sabes muy bien cuánto tarda en estallar la mitad de la bolsa.\n\nEse cambio —de seguir un individuo a seguir una población— es el único cambio de naturaleza de objeto de toda la unidad, y es lo que hace que esta lección se sienta distinta.\n\nLa magnitud que lo gobierna, $\\lambda$, **no es una velocidad**: es una **probabilidad por unidad de tiempo**.\n\nY de ella salen, en una línea cada uno, los dos tiempos característicos que todo el mundo confunde.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-1",
+     "type": "formalisation",
+     "title": "La ley de desintegración radiactiva",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-21",
+      "C-NU-22"
+     ],
+     "objective_ids": [
+      "LO-06-1",
+      "LO-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si en el instante $t=0$ hay $N_0$ núcleos sin desintegrar de un núclido, al cabo de un tiempo $t$ quedarán\n\n$$\n\n\\boxed{\\,N=N_0\\,e^{-\\lambda t}\\,}\n\n$$\n\nSímbolo a símbolo:\n\n- $N_0$: número de núcleos **sin desintegrar** al principio.\n\n- $N$: los que siguen sin desintegrarse en el instante $t$. (No desaparecen: se han convertido en otro núclido.)\n\n- $\\lambda$: la **constante de desintegración**, característica de cada núclido. Es la **probabilidad de que un núcleo se desintegre por unidad de tiempo**.\n\n- Sus unidades son inversas de tiempo: $\\mathrm{s}^{-1}$, $\\mathrm{d}^{-1}$, $\\mathrm{a}^{-1}$… **Conviene escribirlas siempre**, por motivos que se verán enseguida.\n\n**Qué significa exactamente $\\lambda$.** Si $\\lambda=0{,}27\\ \\mathrm{a}^{-1}$, cada núcleo tiene una probabilidad $\\approx\\lambda\\,\\Delta t=0{,}27/365\\approx7{,}4\\cdot10^{-4}$ (un $0{,}074\\,\\%$) de desintegrarse en el próximo día, y esa probabilidad **es la misma hoy que dentro de un siglo** (para un año entero no vale multiplicar: la probabilidad exacta es $1-e^{-0{,}27}=23{,}7\\,\\%$).\n\nDe ahí sale la ley: en cada instante se desintegra una fracción fija $\\lambda\\,\\mathrm{d}t$ de los que quedan, $\\mathrm{d}N=-\\lambda N\\,\\mathrm{d}t$, y al integrar el número restante decae exponencialmente.\n\n> **La ley es un enunciado estadístico.** Describe una población, no un individuo. Con $10^{20}$ núcleos la predicción es prácticamente exacta, por el mismo motivo por el que una compañía de seguros no sabe quién tendrá un accidente pero sabe muy bien cuántos habrá. Con diez núcleos, en cambio, la ley solo da una media y hay que esperar fluctuaciones.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-2",
+     "type": "derivation",
+     "title": "De dónde sale el periodo de semidesintegración",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-23"
+     ],
+     "objective_ids": [
+      "LO-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Se llama **periodo de semidesintegración** $T_{1/2}$ al tiempo que tardan en desintegrarse **la mitad** de los núcleos presentes.\n\nNo es una fórmula nueva: es la ley de siempre con una condición impuesta.\n\nPartimos de la ley y escribimos la condición $N=N_0/2$ cuando $t=T_{1/2}$:\n\n$$\n\nN=N_0e^{-\\lambda t}\\ \\Longrightarrow\\ \\frac{N}{N_0}=e^{-\\lambda t}\\ \\Longrightarrow\\ \\frac{N_0/2}{N_0}=e^{-\\lambda T_{1/2}}\\ \\Longrightarrow\\ e^{-\\lambda T_{1/2}}=\\frac12\n\n$$\n\nTomamos logaritmo natural a los dos lados, que es la única manera de bajar $T_{1/2}$ del exponente:\n\n$$\n\n\\ln\\!\\left(e^{-\\lambda T_{1/2}}\\right)=\\ln\\!\\left(\\frac12\\right)\\ \\Longrightarrow\\ -\\lambda T_{1/2}=\\ln 1-\\ln 2=-\\ln 2\n\n$$\n\n$$\n\n\\boxed{\\,T_{1/2}=\\frac{\\ln 2}{\\lambda}=\\frac{0{,}693}{\\lambda}\\,}\n\n$$\n\n**Tres cosas que leer en este resultado:**\n\n1. $T_{1/2}$ y $\\lambda$ son **inversamente proporcionales**: cuanto mayor es la probabilidad de desintegrarse, menos se tarda en perder la mitad.\n\n2. **$N_0$ ha desaparecido.** El tiempo en que queda la mitad no depende de cuánta muestra haya: la mitad de un gramo y la mitad de una tonelada tardan lo mismo.\n\n3. El $\\ln 2$ **en el numerador, dividido entre $\\lambda$**, es la firma del periodo de semidesintegración: $T_{1/2}=\\ln 2/\\lambda$.\n\n(Ojo: $\\tau=1/\\lambda$ también puede escribirse con un $\\ln 2$ si se parte de $T_{1/2}$; la señal es la posición del $\\ln 2$, no su mera presencia.)",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-3",
+     "type": "formalisation",
+     "title": "Vida media: el otro tiempo característico",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-23",
+      "C-NU-24"
+     ],
+     "objective_ids": [
+      "LO-06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Se llama **vida media** $\\tau$ al **tiempo medio** que vive un núcleo antes de desintegrarse.\n\nEs una magnitud puramente estadística —la media de los tiempos de vida de todos los núcleos de la muestra— y vale el inverso de la constante de desintegración:\n\n$$\n\n\\boxed{\\,\\tau=\\frac{1}{\\lambda}=\\frac{T_{1/2}}{\\ln 2}\\approx 1{,}44\\,T_{1/2}\\,}\n\n$$\n\n**La vida media es siempre mayor que el periodo de semidesintegración**, siempre en la misma proporción, $1/\\ln 2\\approx1{,}443$: un $44\\,\\%$ mayor, para cualquier núclido.\n\nLa razón es intuitiva: la mitad de los núcleos se desintegra antes de $T_{1/2}$, pero la otra mitad se reparte en una cola larguísima que se extiende hacia tiempos muy grandes, y esa cola tira de la media hacia arriba.\n\nHay una segunda lectura de $\\tau$, muy útil para leerla en una gráfica: al cabo de una vida media queda\n\n$$\n\n\\frac{N}{N_0}=e^{-\\lambda\\tau}=e^{-1}=0{,}368=36{,}8\\,\\%\n\n$$\n\nes decir, algo más de un tercio, no la mitad.\n\n**Las tres magnitudes del $^{22}$Na, juntas:**\n\n| Magnitud | Qué es | Cómo se obtiene | Valor |\n|---|---|---|---|\n| $\\lambda$ | Probabilidad de desintegrarse por unidad de tiempo | dato o $\\ln 2/T_{1/2}$ | $0{,}267\\ \\mathrm{a}^{-1}$ |\n| $T_{1/2}$ | Tiempo en que queda la **mitad** | $\\ln 2/\\lambda$ | $2{,}60$ a |\n| $\\tau$ | Tiempo **medio** de vida; queda el $36{,}8\\,\\%$ | $1/\\lambda=T_{1/2}/\\ln 2$ | $3{,}75$ a |\n\n**Son la misma información escrita de tres maneras**: conocida una, las otras dos salen en una línea.\n\nPero **no son el mismo número**, y confundirlas es el error más frecuente de toda la unidad.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-06-4",
+     "type": "caveat",
+     "title": "Un aviso de vocabulario que hay que tomarse en serio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-23",
+      "C-NU-24"
+     ],
+     "objective_ids": [
+      "LO-06-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Es frecuente oír llamar «vida media» al periodo de semidesintegración.\n\nLa confusión viene del inglés *half-life*, que se traduce a veces por «vida media» cuando significa «semivida».\n\nEl resultado es que la misma expresión designa dos tiempos que se diferencian en un $44\\,\\%$.\n\n**En esta unidad el convenio es firme:**\n\n- **Periodo de semidesintegración, $T_{1/2}=\\ln 2/\\lambda$.** Queda la mitad.\n\n- **Vida media, $\\tau=1/\\lambda$.** Tiempo medio de vida; queda el $36{,}8\\,\\%$.\n\n**La señal: $T_{1/2}=\\ln 2/\\lambda$ (con $\\ln 2$ en el numerador, dividido entre $\\lambda$) y $\\tau=1/\\lambda$ (sin $\\ln 2$ en esa posición).** Si una expresión tiene $\\ln 2$ en el numerador dividido por $\\lambda$, es $T_{1/2}$; si es simplemente $1/\\lambda$, es $\\tau$.\n\n> Práctica recomendada en un examen: si el enunciado dice «vida media» y da un número, comprobar si los resultados tienen sentido con las dos interpretaciones y **declarar cuál se ha tomado**. Una respuesta que explica qué ha supuesto vale mucho más que una que acierta por casualidad.\n\nY un detalle más: el periodo de semidesintegración se llama a veces, abreviando, «periodo de desintegración».\n\nEl nombre completo es el que conviene usar, precisamente porque la palabra «semi» es la que lo distingue de la vida media.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-5",
+     "type": "derivation",
+     "title": "Actividad: cuántas desintegraciones por segundo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-25"
+     ],
+     "objective_ids": [
+      "LO-06-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Lo que un detector mide no es $N$ —no hay forma de contar los núcleos que **no** se han desintegrado— sino el ritmo al que se producen desintegraciones.\n\nEsa magnitud se llama **actividad**:\n\n$$\n\nA=-\\frac{\\mathrm{d}N}{\\mathrm{d}t}\n\n$$\n\nEl signo menos está para que $A$ salga **positiva**: $N$ disminuye, luego su derivada es negativa. Derivando la ley:\n\n$$\n\n\\frac{\\mathrm{d}N}{\\mathrm{d}t}=\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(N_0e^{-\\lambda t}\\right)=-\\lambda N_0e^{-\\lambda t}=-\\lambda N\n\n$$\n\n$$\n\n\\boxed{\\,A=\\lambda N=\\lambda N_0 e^{-\\lambda t}=A_0e^{-\\lambda t}\\,}\n\n$$\n\n**Tres lecturas:**\n\n- $A=\\lambda N$: la actividad es proporcional a cuántos núcleos quedan. Por eso **disminuye con el tiempo aunque $\\lambda$ no cambie**.\n\n- $A=A_0e^{-\\lambda t}$: la actividad decae **con el mismo exponente** que el número de núcleos. Las dos leyes son la misma.\n\n- $A_0=\\lambda N_0$ es la actividad inicial.\n\n**Unidades.** La unidad del S.I. es el **becquerel**:\n\n$$\n\n1\\ \\mathrm{Bq}=1\\ \\text{desintegración por segundo}=1\\ \\mathrm{s}^{-1}\n\n$$\n\nHistóricamente se usó como unidad la actividad de $1{,}00$ g de radio, $3{,}700\\cdot10^{10}$ desintegraciones por segundo, que recibe el nombre de **curio** (Ci).\n\nUn becquerel es una unidad diminuta y un curio, enorme: entre las dos hay más de diez órdenes de magnitud.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-6",
+     "type": "caveat",
+     "title": "La trampa de unidades que cuesta más exámenes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-25"
+     ],
+     "objective_ids": [
+      "LO-06-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La fórmula $A=\\lambda N$ no lleva unidades escritas, y ahí está el problema: **la actividad sale en las unidades inversas de tiempo que tenga $\\lambda$.**\n\nSi $\\lambda$ está en $\\mathrm{a}^{-1}$ y se multiplica por $N$, lo que se obtiene son **desintegraciones por año**. No son becquerelios.\n\nPara pasarlos hay que dividir por los segundos que tiene un año:\n\n$$\n\n1\\ \\text{año}=365\\cdot24\\cdot3600=3{,}1536\\cdot10^{7}\\ \\mathrm{s}\n\n$$\n\n**Ejemplo del tamaño del error.** Para una muestra con $\\lambda=0{,}267\\ \\mathrm{a}^{-1}$ y $N_0=4{,}3\\cdot10^{16}$ núcleos:\n\n$$\n\n\\lambda N_0=1{,}15\\cdot10^{16}\\ \\mathrm{a}^{-1}\\qquad\\text{frente a}\\qquad A_0=\\frac{1{,}15\\cdot10^{16}}{3{,}1536\\cdot10^{7}}=3{,}63\\cdot10^{8}\\ \\mathrm{Bq}\n\n$$\n\n**Ocho órdenes de magnitud de diferencia.** Y como en esta unidad todos los números son grandes, un $10^{16}$ no llama la atención por sí solo: no hay nada en el resultado que avise.\n\n> **Hábito que lo evita.** Escribir las unidades de $\\lambda$ **siempre**, pegadas al número, y arrastrarlas en la operación. Si al final no aparece $\\mathrm{s}^{-1}$, es que falta la conversión. Es el mismo hábito que en el resto de la Física, pero aquí el castigo por saltárselo es mayor.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-7",
+     "type": "worked_rule",
+     "title": "Cómo se mide $\\lambda$ en la práctica: la recta semilogarítmica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-21",
+      "C-NU-22",
+      "C-NU-25"
+     ],
+     "objective_ids": [
+      "LO-06-7"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Nadie conoce $\\lambda$ de antemano: hay que **medirla**. Y una exponencial es una curva incómoda de ajustar a ojo. El truco es tomar logaritmos en la ley:\n\n$$\n\nN=N_0e^{-\\lambda t}\\ \\Longrightarrow\\ \\ln N=\\ln N_0-\\lambda t\\ \\Longrightarrow\\ \\ln\\frac{N}{N_0}=-\\lambda t\n\n$$\n\n**La exponencial se convierte en una recta.** Representando $\\ln N$ (o $\\ln A$, que sirve igual porque $A=\\lambda N$) frente al tiempo:\n\n- la gráfica es una **línea recta**;\n\n- su **pendiente** es $-\\lambda$;\n\n- su ordenada en el origen es $\\ln N_0$.\n\nDe ahí sale el método experimental: se miden actividades en varios instantes, se representa $\\ln A$ frente a $t$, se traza la recta y se lee la pendiente.\n\n$\\lambda$ es su valor absoluto, y $T_{1/2}=\\ln 2/\\lambda$ sale en una línea más.\n\n**Con solo dos medidas** no hace falta ni dibujar. Si $A_1$ es la actividad en $t_1$ y $A_2$ en $t_2$:\n\n$$\n\n\\frac{A_2}{A_1}=e^{-\\lambda(t_2-t_1)}\\ \\Longrightarrow\\ \\boxed{\\,\\lambda=\\frac{1}{t_2-t_1}\\ln\\frac{A_1}{A_2}\\,}\n\n$$\n\n**Y obsérvese lo que ha desaparecido: $N_0$, la masa de la muestra y la eficiencia del detector.** Como solo interviene el **cociente** de dos medidas, todos los factores constantes se cancelan.\n\nPor eso se puede determinar el periodo de semidesintegración de una muestra sin saber cuánta sustancia hay.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-06-8",
+     "type": "caveat",
+     "title": "Tres cosas que la ley dice y conviene no malinterpretar",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-21",
+      "C-NU-22",
+      "C-NU-25"
+     ],
+     "objective_ids": [
+      "LO-06-6",
+      "LO-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**1 · $\\lambda$ no cambia (en la práctica).** Ni con el tiempo, ni con la temperatura, ni con la presión, ni con la cantidad de muestra; el entorno químico solo produce efectos minúsculos (del orden de un $0{,}1\\,\\%$ en algunos casos de captura electrónica), despreciables a este nivel.\n\nLa radiactividad es un fenómeno **nuclear**, y las energías de la química o del calor son millones de veces menores que las que gobiernan el núcleo.\n\nLo que sí disminuye es la **actividad**, porque $A=\\lambda N$ y $N$ baja.\n\n**2 · Según la ley, la actividad no se anula en ningún tiempo finito.** La exponencial tiende a cero sin alcanzarlo.\n\nEn la práctica, con $N_0\\approx10^{20}$ núcleos harían falta unos $\\log_2(10^{20})\\approx66$ periodos para que quedara del orden de un solo núcleo, y mucho antes la actividad es **prácticamente** indistinguible del fondo; pero eso no significa que exista un número fijo de periodos tras el cual la muestra «se acabe»: según el modelo continuo, no lo hay.\n\n**3 · Las fracciones se multiplican, no se suman.** Tras $n$ periodos queda\n\n$$\n\n\\frac{N}{N_0}=\\frac{1}{2^{n}}\n\n$$\n\nComo $\\lambda=\\ln2/T_{1/2}$, se cumple $e^{-\\lambda t}=e^{-\\ln2\\,(t/T_{1/2})}=2^{-t/T_{1/2}}$: la misma fórmula, con $n=t/T_{1/2}$, vale también si $n$ no es entero.\n\nPara despejar $n$: $n=\\log_2(N_0/N)=\\ln(N_0/N)/\\ln2$.\n\nTras tres periodos queda $1/8=12{,}5\\,\\%$, no cero. Cada periodo divide por dos **lo que queda en ese momento**, no la cantidad inicial.\n\nEsta es, con diferencia, la cuenta que peor se hace de memoria:\n\n| Periodos transcurridos | 1 | 2 | 3 | 4 | 10 | 20 |\n|---|---|---|---|---|---|---|\n| Fracción restante | $1/2$ | $1/4$ | $1/8$ | $1/16$ | $\\approx10^{-3}$ | $\\approx10^{-6}$ |\n\n> **La curva de energía de enlace dice si un núcleo puede desintegrarse (si $Q>0$), pero no con qué rapidez.** El $^{238}$U libera unos $4{,}3$ MeV en cada desintegración $\\alpha$ y aun así tiene $T_{1/2}=4{,}5\\cdot10^{9}$ años, porque la partícula $\\alpha$ tiene que atravesar la barrera de Coulomb. $\\lambda$ no se deduce de la curva $E_e/A$: se mide.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_mejora_2026-10-27",
+     "body": "Tápate las respuestas y respóndelas de memoria: es la forma más rápida de saber si ya puedes con los ejercicios.\n\n**1. ¿Qué relación hay entre lambda, el periodo de semidesintegración y la vida media, y qué unidades exige la actividad?**\n\n> Una sola constante, $\\lambda$. De ella salen $T_{1/2}=\\ln 2/\\lambda$ y $\\tau=1/\\lambda$, que **no** son el mismo número. Y si $\\lambda$ no está en $\\mathrm{s}^{-1}$, la actividad no está en becquerelios.\n\n**2. ¿Reconoces la trampa que más puntos cuesta?**\n\n> Confundir la vida media con el periodo de semidesintegración. Y, en la misma línea: Dar la actividad en becquerelios habiendo calculado con $\\lambda$ en $\\mathrm{a}^{-1}$ o en $\\mathrm{d}^{-1}$.\n\nSi las dos te salen solas, adelante con la práctica. Si alguna se resiste, relee la teoría de arriba antes de seguir.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__campo_gravitatorio.json",
+   "lesson_key": "05_Fuerzas_conservativas_y_energía_potencial_gravitatoria.json",
+   "title": "Fuerzas conservativas y energía potencial gravitatoria",
+   "course_label": "Física 2.º Bachillerato · Campo gravitatorio",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-05-7",
+     "det": "los primeros 220 caracteres van al 34% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-05-7",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-05-8",
+     "det": "los primeros 220 caracteres van al 63% de notacion"
+    }
+   ],
+   "prioridad": 5.4,
+   "objectives": [
+    {
+     "id": "LO-05-1",
+     "statement": "Definir **fuerza conservativa** por la nulidad del trabajo a lo largo de un camino cerrado, reconocer la formulación equivalente (el trabajo no depende del camino) y clasificar como conservativas o no conservativas las fuerzas gravitatoria, elástica, eléctrica, de rozamiento y magnética.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-F09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-2",
+     "statement": "Enunciar el teorema de la energía potencial, $W_1^{2}=-\\Delta E_p$, y **declarar su condición de validez**: solo es aplicable si la fuerza que realiza el trabajo es conservativa.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-F09",
+      "C-F10"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-3",
+     "statement": "Distinguir el teorema de la energía potencial del **teorema de las fuerzas vivas** ($W=\\Delta E_c$) por su ámbito de aplicación, y decidir cuál de los dos sirve para calcular el trabajo de una fuerza disipativa.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-F24",
+      "C-F09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-4",
+     "statement": "**Deducir** $E_p=-G\\dfrac{Mm}{r}$ integrando el trabajo de la fuerza gravitatoria desde la posición $r$ hasta el infinito, justificando por qué aquí no puede usarse $W=\\vec F\\cdot\\Delta\\vec r$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-F10"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-5",
+     "statement": "Interpretar el signo negativo de $E_p$ como **consecuencia de situar el origen de energías en el infinito**, leer $|E_p|$ como la energía necesaria para liberar el cuerpo cuando está en reposo, y saber que el carácter ligado lo decide la energía mecánica $E_m<0$ (no el signo de $E_p$, que es siempre negativo).",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-F11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-6",
+     "statement": "Justificar que $E_p=mgh$ es el **caso límite** $R_T\\gg h$ de la expresión general, cuantificar el error que se comete al usarla y decidir en un problema concreto cuál de las dos expresiones corresponde emplear.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-F25",
+      "C-F11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-7",
+     "statement": "Calcular el trabajo de la fuerza gravitatoria entre dos puntos cualesquiera y **predecir su signo** antes de calcularlo, distinguiendo alejamiento de acercamiento.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-F10",
+      "C-F11"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-F06",
+     "statement": "Calcular el trabajo de una fuerza constante, $W=\\vec F\\cdot\\Delta\\vec r = F\\,\\Delta r\\cos\\alpha$, y conocer el signo que resulta en los tres casos $\\alpha=0^\\circ$, $90^\\circ$ y $180^\\circ$.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección es una discusión de signos de trabajo. Sin el factor $\\cos\\alpha$ no se puede entender por qué el trabajo del peso es negativo al subir, ni por qué el del rozamiento nunca se compensa."
+    },
+    {
+     "id": "P-F09",
+     "statement": "Calcular una integral definida elemental de $r^{-2}$: $\\displaystyle\\int r^{-2}\\,dr = -\\dfrac{1}{r}+C$.",
+     "blocking": false,
+     "why_it_matters": "Es la herramienta con la que se **deduce** $E_p$. Si falla, puede aceptarse el resultado de la integración y posponer la deducción: no debe bloquearse la unidad por un prerrequisito de Matemáticas II, que se cursa en paralelo."
+    },
+    {
+     "id": "L04",
+     "statement": "Saber que $g$ depende del punto del espacio, $g=G\\dfrac{M_T}{(R_T+h)^{2}}$, y que **no** es constante con la altura.",
+     "blocking": true,
+     "why_it_matters": "La pregunta central de la lección —¿cuándo vale $E_p=mgh$?— se responde exactamente así: $mgh$ supone $g$ constante, y eso solo es admisible mientras $h\\ll R_T$. Quien crea que $g=9{,}8$ siempre no puede ver el problema."
+    },
+    {
+     "id": "L02",
+     "statement": "Manejar la ley de gravitación universal $F=G\\dfrac{Mm}{r^{2}}$ y tener presente que $r$ es la distancia **entre centros**, nunca entre superficies.",
+     "blocking": true,
+     "why_it_matters": "La fuerza que se va a integrar es esta. Un error en $r$ se propaga intacto a $E_p$, y en energía potencial el error es más difícil de detectar porque no hay un valor de referencia conocido con el que comparar."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Fuerza conservativa",
+     "definition": "Fuerza cuyo trabajo a lo largo de cualquier camino cerrado es nulo; equivalentemente, cuyo trabajo entre dos puntos no depende del camino.",
+     "concept_id": "C-F09"
+    },
+    {
+     "term": "Camino cerrado",
+     "definition": "Trayectoria que termina en el mismo punto en que empieza. Es el escenario en el que se comprueba si una fuerza es conservativa.",
+     "concept_id": "C-F09"
+    },
+    {
+     "term": "Energía potencial gravitatoria ($E_p$)",
+     "definition": "Función de la posición cuya variación cambiada de signo es el trabajo de la fuerza gravitatoria: $E_p=-GM_1m_2/r$ con el origen en el infinito.",
+     "concept_id": "C-F10"
+    },
+    {
+     "term": "Origen de energías",
+     "definition": "Punto al que se asigna arbitrariamente $E_p=0$. En gravitación se toma el infinito; en $mgh$, la superficie. Solo las diferencias de $E_p$ son físicamente significativas.",
+     "concept_id": "C-F11"
+    },
+    {
+     "term": "Estado ligado",
+     "definition": "Situación de un cuerpo cuya energía mecánica total $E_m=E_c+E_p$ es negativa (con el origen de $E_p$ en el infinito): no puede alejarse indefinidamente sin que se le aporte energía.",
+     "concept_id": "C-F11"
+    },
+    {
+     "term": "Teorema de la energía potencial",
+     "definition": "$W=-\\Delta E_p$. Válido únicamente para fuerzas conservativas.",
+     "concept_id": "C-F09"
+    },
+    {
+     "term": "Teorema de las fuerzas vivas",
+     "definition": "$W_{\\text{total}}=\\Delta E_c$. Válido para cualquier tipo de fuerza, conservativa o no.",
+     "concept_id": "C-F24"
+    },
+    {
+     "term": "Fuerza disipativa",
+     "definition": "Fuerza no conservativa que se opone al desplazamiento cuando desliza sobre una superficie fija, como el rozamiento cinético en el modelo habitual de este curso (si la superficie también se mueve, como en una cinta transportadora, el rozamiento estático puede llegar a realizar trabajo positivo); su trabajo es negativo en ambos sentidos y no admite energía potencial asociada.",
+     "concept_id": "C-F09"
+    },
+    {
+     "term": "Caso límite",
+     "definition": "Forma que adopta una expresión general cuando se cumple una condición restrictiva. $E_p=mgh$ es el caso límite de $-GM_Tm/r$ cuando $h\\ll R_T$.",
+     "concept_id": "C-F25"
+    }
+   ],
+   "summary": {
+    "big_idea": "Hay fuerzas que devuelven íntegro el trabajo que se hace contra ellas; a esas, y solo a esas, se les puede asociar una energía potencial. Para la gravedad, esa energía resulta ser negativa, y su signo no es un defecto: es consecuencia de poner el cero en el infinito.",
+    "key_points": [
+     "**Fuerza conservativa:** trabajo nulo en todo camino cerrado, o equivalentemente trabajo independiente del camino. Gravitatoria, elástica y eléctrica (electrostática) lo son; rozamiento, no. (La magnética no realiza trabajo, pero tampoco se la incluye entre las conservativas: no se le puede asociar una energía potencial función solo de la posición.)",
+     "**Teorema de la energía potencial:** $W=-\\Delta E_p$, **solo** para fuerzas conservativas. El de las fuerzas vivas, $W=\\Delta E_c$, vale para todas.",
+     "**$E_p$ se deduce, no se postula:** integrando $dW=-GMm\\,dr/r^{2}$ desde $r$ hasta el infinito se obtiene $E_p=-GMm/r$. El límite $\\lim_{r'\\to\\infty}1/r'=0$ es lo que hace que la integral converja.",
+     "**El origen está en el infinito**, por convenio ($E_p(\\infty)=0$). De ahí el signo negativo a cualquier distancia finita; $|E_p|$ es la energía para liberar, en reposo, un cuerpo situado ahí (el carácter ligado o libre lo decide $E_m<0$, no el signo de $E_p$).",
+     "**Convenio de la unidad, sin excepciones:** $\\Delta E_p=E_p(\\text{final})-E_p(\\text{inicial})$. El signo del trabajo se deduce de ahí, no se decide.",
+     "**$mgh$ es el caso límite $R_T\\gg h$** de $-GMm/r$, con el cero puesto en la superficie. El error relativo que comete vale exactamente $h/R_T$. Las dos expresiones no se contradicen y no se mezclan."
+    ],
+    "formulas": [
+     "W_a^{b}=-\\Delta E_p\\qquad \\Delta E_p = E_p(\\text{final})-E_p(\\text{inicial})",
+     "E_p=-G\\frac{M_1m_2}{r}\\qquad E_p=-g_0\\,m\\,R_T\\ \\ (\\text{superficie terrestre})",
+     "W_A^{B}=GM_1m_2\\left(\\frac{1}{r_B}-\\frac{1}{r_A}\\right)",
+     "\\Delta E_p=\\frac{GM_Tm\\,h}{R_T(R_T+h)}\\ \\xrightarrow{\\ R_T\\gg h\\ }\\ mgh\\qquad \\varepsilon_{\\text{rel}}=\\frac{h}{R_T}"
+    ],
+    "what_to_remember_if_nothing_else": "El cero está en el infinito, así que $E_p<0$ a cualquier distancia finita; $|E_p|$ es lo que cuesta liberar, en reposo, un cuerpo situado ahí; y $mgh$ es esa misma fórmula vista de cerca, válida mientras $h\\ll R_T$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-05-0",
+     "type": "intuition",
+     "title": "Qué problema resuelve la energía potencial",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F09",
+      "C-F10"
+     ],
+     "objective_ids": [
+      "LO-05-1",
+      "LO-05-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Hasta ahora, para saber qué le pasa a un cuerpo en un campo gravitatorio había que seguirlo: conocer la fuerza en cada punto, integrar el movimiento, mirar la trayectoria.\n\nEs un trabajo considerable para una pregunta tan simple como «¿con qué velocidad llegará?».\n\nLa energía potencial es un **atajo contable**. La idea es esta: hay fuerzas que *devuelven* el trabajo que se hace contra ellas.\n\nSi levantas una piedra, gastas energía; si la sueltas, la recuperas íntegra en forma de velocidad.\n\nNada se ha perdido por el camino, y —esto es lo decisivo— **no importa por dónde la hayas subido**: por una escalera, por una rampa o lanzándola.\n\nCuando una fuerza se comporta así, se le puede asociar un **número que depende solo de la posición**, no de la historia.\n\nEse número es la energía potencial. Y entonces el problema se vuelve trivial: en lugar de integrar una trayectoria, se restan dos números.\n\n> El objetivo de esta lección es construir ese número para la fuerza gravitatoria. No lo vamos a postular: lo vamos a **deducir**, y en el camino descubriremos que sale **negativo**. Esa es la parte incómoda, y la que más vale la pena entender.\n\nDos advertencias para empezar. Primera: no todas las fuerzas admiten este truco —el rozamiento no, y la lección empieza precisamente por averiguar cuáles sí.\n\nSegunda: en 1.º de Bachillerato ya usaste $E_p=mgh$. No la vamos a sustituir; vamos a descubrir **de dónde sale** y **hasta dónde vale**.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-1",
+     "type": "formalisation",
+     "title": "Fuerza conservativa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F09"
+     ],
+     "objective_ids": [
+      "LO-05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Partimos del experimento mental más simple posible. Se lanza un objeto verticalmente hacia arriba desde el punto $a$; alcanza el punto $b$, a una altura $h$ sobre $a$, y vuelve a caer hasta $a$.\n\nCalculemos el trabajo que realiza **el peso** en cada tramo.\n\n**Subiendo.** El peso $\\vec P$ apunta hacia abajo y el desplazamiento hacia arriba: forman $180^\\circ$.\n\n$$\n\nW_a^{b}=\\vec P\\cdot\\Delta\\vec r = P\\,\\Delta r\\cos 180^\\circ = -\\,mg\\,(y_b-y_a) = -mgh\n\n$$\n\n**Bajando.** Ahora el peso y el desplazamiento tienen el mismo sentido: forman $0^\\circ$.\n\n$$\n\nW_b^{a}=P\\,\\Delta r\\cos 0^\\circ = +\\,mg\\,(y_b-y_a) = +mgh\n\n$$\n\n**En todo el recorrido** —que empieza y acaba en el mismo punto, es decir, es un **camino cerrado**:\n\n$$\n\nW_{\\text{total}}=W_a^{b}+W_b^{a}=-mgh+mgh=0\n\n$$\n\nLo que el peso «quita» a la subida lo «devuelve» exacto en la bajada. Esta propiedad merece un nombre:\n\n> **Una fuerza es conservativa si el trabajo que realiza a lo largo de cualquier línea cerrada es nulo.**\n\nY tiene una formulación equivalente, que es la que de verdad se usa al resolver problemas:\n\n> **El trabajo que una fuerza conservativa realiza entre dos puntos es el mismo cualquiera que sea el camino seguido.**\n\n$$\n\n(W_a^{b})_1=(W_a^{b})_2=(W_a^{b})_3\n\n$$\n\nLas dos formulaciones dicen lo mismo. Si el trabajo dependiera del camino, podrías ir de $a$ a $b$ por el camino «barato» y volver por el «caro», y el circuito cerrado no daría cero.\n\n**Clasificación.**\n\n| Conservativas | No conservativas |\n|---|---|\n| gravitatoria · elástica · eléctrica | rozamiento · magnética |\n\nEl rozamiento es el contraejemplo que conviene tener siempre a mano: **se opone siempre al desplazamiento**, forme el que forme.\n\nSu trabajo es negativo tanto a la ida como a la vuelta, de modo que en un camino cerrado no se compensa nada: se acumula.\n\nPor eso al rozamiento **no se le puede asociar ninguna energía potencial**.\n\n> **La energía potencial se define salvo una constante aditiva; en gravitación se toma habitualmente cero en el infinito.**",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-2",
+     "type": "formalisation",
+     "title": "Teorema de la energía potencial",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F09",
+      "C-F10"
+     ],
+     "objective_ids": [
+      "LO-05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una vez sabemos que el trabajo de una fuerza conservativa **no depende del camino**, podemos definir una función que dependa solo de la posición.\n\nSe llama energía potencial, $E_p$ (o $U$), y se define de modo que cumpla:\n\n$$\n\n\\boxed{\\ W_1^{2}=\\int_1^{2}\\vec F\\cdot d\\vec r=-\\left(E_{p,2}-E_{p,1}\\right)=-\\Delta E_p\\ }\n\n$$\n\n**Leamos la fórmula símbolo a símbolo.**\n\n- $W_1^{2}$ es el trabajo que realiza **la fuerza conservativa** (no el que hacemos nosotros) al llevar el cuerpo del punto 1 al punto 2.\n\n- $E_{p,1}$ y $E_{p,2}$ son los valores de la energía potencial en esos dos puntos.\n\n- El **signo menos** es toda la física del enunciado: si la fuerza hace trabajo positivo, la energía potencial **disminuye**; la «reserva» se gasta. Si la fuerza hace trabajo negativo —porque alguien está empujando en contra—, la energía potencial **aumenta**: la reserva se recarga.\n\n- En la resta, el **minuendo es el punto de llegada**. Esto no es un detalle: es el origen de la mitad de los errores de signo de la unidad, y lo fijamos como convenio en el bloque siguiente.\n\n> **Condición de validez.** Este teorema **solo es aplicable si $\\vec F$ es conservativa**. Para el rozamiento la igualdad carece de sentido, porque no existe ninguna función $E_p$ de la posición que la satisfaga: el trabajo del rozamiento depende del camino recorrido, no de los extremos.\n\n**Consecuencia inmediata y muy útil:** en un camino cerrado, el punto de llegada coincide con el de partida, luego $\\Delta E_p=0$ y por tanto $W=0$.\n\nHemos recuperado la definición del bloque anterior. El teorema y la definición de fuerza conservativa son dos formas de decir lo mismo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-3",
+     "type": "caveat",
+     "title": "Convenio de signos de esta unidad (léelo antes de hacer un solo ejercicio)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F10",
+      "C-F11"
+     ],
+     "objective_ids": [
+      "LO-05-2",
+      "LO-05-7"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Hay una trampa de notación que conviene cerrar desde el principio. Es habitual escribir, para el mismo lanzamiento vertical de antes:\n\n- al subir, $W_a^{b}=-\\Delta E_p<0$;\n\n- al bajar, $W_b^{a}=-\\Delta E_p>0$.\n\nLas dos expresiones son **formalmente correctas**, pero usan el mismo símbolo $\\Delta E_p$ para dos cosas distintas: en la primera significa $E_p(b)-E_p(a)$ y en la segunda $E_p(a)-E_p(b)$.\n\nQuien lea deprisa concluirá que «el signo de $\\Delta E_p$ se pone según convenga», que es exactamente la forma de no entender nada y de equivocarse en el examen.\n\n> **Convenio de esta unidad, sin excepciones:**\n\n>\n\n$$\n\n\\boxed{\\ \\Delta E_p \\;=\\; E_p(\\text{final})\\;-\\;E_p(\\text{inicial})\\ }\n\n$$\n\n> El signo del trabajo **no se decide: se deduce** de ahí, mediante $W=-\\Delta E_p$.\n\n**Comprobemos que funciona en los dos casos, sin pensar en signos.**\n\n*Subida* ($a\\to b$, con $b$ más alto). Inicial $=a$, final $=b$.\n\nComo arriba la energía potencial es mayor, $\\Delta E_p = E_p(b)-E_p(a)>0$, luego $W=-\\Delta E_p<0$. El trabajo del peso es negativo. ✓\n\n*Bajada* ($b\\to a$). Ahora inicial $=b$ y final $=a$: $\\Delta E_p = E_p(a)-E_p(b)<0$, luego $W=-\\Delta E_p>0$. El trabajo del peso es positivo. ✓\n\nNo ha hecho falta decidir nada: basta identificar cuál es el punto final y restar en ese orden.\n\n> **Regla de bolsillo:** antes de escribir ningún número, señala en el enunciado cuál es el estado **inicial** y cuál el **final**. Si al terminar el signo te sorprende, el error casi nunca está en el álgebra: está en haber intercambiado esos dos puntos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-4",
+     "type": "connection",
+     "title": "Dos teoremas que parecen el mismo y no lo son",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F24",
+      "C-F09"
+     ],
+     "objective_ids": [
+      "LO-05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Junto al teorema de la energía potencial conviene colocar el **teorema de las fuerzas vivas** (o teorema trabajo-energía cinética):\n\n$$\n\nW_a^{b}=\\Delta E_c = E_{c,b}-E_{c,a}\n\n$$\n\nLos dos relacionan un trabajo con la variación de una energía. La diferencia está en **qué trabajo** y **para qué fuerzas**:\n\n| | Teorema de la energía potencial | Teorema de las fuerzas vivas |\n|---|---|---|\n| Expresión | $W=-\\Delta E_p$ | $W_{\\text{total}}=\\Delta E_c$ |\n| ¿Qué trabajo? | El de **una** fuerza conservativa | El de **todas** las fuerzas, sumadas |\n| ¿Para qué fuerzas vale? | **Solo** conservativas | **Todas**: conservativas y no conservativas |\n| Qué permite calcular | La energía «almacenada» por la posición | El cambio de velocidad |\n\nLa fila «¿Para qué fuerzas vale?» de la tercera columna es la que hay que recordar: **el teorema de las fuerzas vivas no tiene restricciones**.\n\nPor eso es la herramienta correcta cuando hay disipación.\n\n> **Ejemplo clásico:** para calcular el trabajo de los frenos de un coche no sirve el teorema de la energía potencial —los frenos no son conservativos y no hay ninguna «energía potencial de frenado», pero sí el de las fuerzas vivas: el trabajo de los frenos es lo que ha cambiado la energía cinética.\n\nEn la lección 7 se juntarán los dos para obtener la conservación de la energía mecánica. Aquí basta con tenerlos separados y saber cuál se puede usar en cada caso.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-5",
+     "type": "derivation",
+     "title": "Deducción de la energía potencial gravitatoria",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F10"
+     ],
+     "objective_ids": [
+      "LO-05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Esta es la pieza central de la lección. No vamos a postular $E_p$: la vamos a obtener.\n\n**Planteamiento.** Dos masas, $M_1$ y $m_2$, con $M_1\\gg m_2$, de modo que podemos considerar $M_1$ fija.\n\nLa masa $m_2$ está en un punto $P$ a distancia $r$ de $M_1$ y la alejamos **hasta el infinito**. Queremos el trabajo que realiza la fuerza gravitatoria en ese recorrido.\n\n**Paso 1 — por qué no sirve $W=\\vec F\\cdot\\Delta\\vec r$.** Esa expresión vale para fuerzas **constantes**.\n\nAquí la fuerza es $F=G\\dfrac{M_1m_2}{r^{2}}$: cambia en cada punto del recorrido, y además cambia muchísimo (se divide por cuatro cada vez que se duplica la distancia).\n\nNo hay un único valor de $F$ que poner en la fórmula.\n\n**Paso 2 — trocear el camino.** La salida es considerar desplazamientos **infinitesimales** $d\\vec r$, tan pequeños que durante cada uno la fuerza pueda tratarse como constante, y sumarlos todos.\n\nEsa suma de infinitos términos infinitamente pequeños es una integral.\n\n**Paso 3 — el trabajo elemental.** En cada tramo, el desplazamiento $d\\vec r$ apunta hacia fuera (nos alejamos) y la fuerza gravitatoria hacia dentro (es atractiva): forman $180^\\circ$.\n\n$$\n\ndW=\\vec F\\cdot d\\vec r = F\\,dr\\cos 180^\\circ = -\\,G\\frac{M_1m_2}{r^{2}}\\,dr\n\n$$\n\nEl signo menos **no es un convenio**: es el $\\cos 180^\\circ$. Nos estamos alejando en contra de una fuerza atractiva.\n\n**Paso 4 — integrar desde $r$ hasta el infinito.**\n\n$$\n\nW_P^{\\infty}=\\int_{r}^{\\infty}-\\,G\\frac{M_1m_2}{r'^{2}}\\,dr' = -\\,GM_1m_2\\int_{r}^{\\infty}\\frac{dr'}{r'^{2}}\n\n$$\n\nLa primitiva de $r'^{-2}$ es $-1/r'$:\n\n$$\n\nW_P^{\\infty}= -\\,GM_1m_2\\left[\\frac{-1}{r'}\\right]_{r}^{\\infty} = -\\,GM_1m_2\\left[\\frac{1}{r}-\\frac{1}{\\infty}\\right]\n\n$$\n\n**Paso 5 — el término del infinito se anula.** $1/\\infty = 0$: ese es el hecho matemático del que depende todo.\n\nSi la fuerza decreciera como $1/r$ en vez de como $1/r^{2}$, la integral divergería y **no existiría** energía potencial gravitatoria.\n\n$$\n\nW_P^{\\infty}= -\\,G\\frac{M_1m_2}{r}\n\n$$\n\n**Paso 6 — de ahí a $E_p$.** Por el teorema de la energía potencial, $W_P^{\\infty}=-\\Delta E_p = -\\left(E_p(\\infty)-E_p(r)\\right)$.\n\nConviniendo $E_p(\\infty)=0$ —es decir, eligiendo el infinito como origen de energías— queda $W_P^{\\infty}=E_p(r)$, y por tanto:\n\n$$\n\n\\boxed{\\ E_p=-\\,G\\,\\frac{M_1 m_2}{r}\\ }\n\n$$\n\n**¿Qué representa este número?** Literalmente lo que acabamos de calcular:\n\n> Es el trabajo que realiza la fuerza gravitatoria al llevar la masa $m_2$ **desde donde está hasta el infinito**, en presencia de $M_1$.\n\nY como ese trabajo es negativo —la gravedad se opone a que nos marchemos, el que **nosotros** tendríamos que aportar es $+G\\dfrac{M_1m_2}{r}$: justamente $|E_p|$.\n\n**Tres lecturas de la expresión que conviene fijar ahora:**\n\n- **$M_1$ y $m_2$ aparecen de forma simétrica.** Intercambiarlas no cambia nada. $E_p$ es la energía potencial **del par de masas**, no de una de ellas; decimos «la $E_p$ del satélite» como abreviatura, legítima solo porque $M_1\\gg m_2$.\n\n- **Depende de $1/r$, no de $1/r^{2}$.** La fuerza va con $1/r^{2}$; la energía potencial, con $1/r$. Al duplicar la distancia la fuerza se divide por 4 y $|E_p|$ solo por 2.\n\n- **$r$ es la distancia entre centros.** Como siempre en esta unidad: para un satélite a altura $h$, $r=R_T+h$, nunca $h$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-6",
+     "type": "formalisation",
+     "title": "Por qué la energía potencial sale negativa: el origen está en el infinito",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F11",
+      "C-F10"
+     ],
+     "objective_ids": [
+      "LO-05-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Este es el punto donde más alumnos se caen de la unidad, así que vale la pena ir despacio.\n\n**La energía potencial no tiene valor absoluto.** Lo único que tiene significado físico son sus **diferencias**, porque es lo único que aparece en las ecuaciones: $W=-\\Delta E_p$.\n\nDónde se ponga el cero es una **elección libre**, igual que elegir dónde está el kilómetro 0 de una carretera.\n\n**Qué elección hemos hecho.** Al escribir $E_p(\\infty)=0$ hemos colocado el cero en «infinitamente lejos y en reposo», es decir, en el estado de un cuerpo **completamente libre** de la influencia de $M_1$.\n\nHecha esa elección, el signo deja de ser opcional:\n\n- Para acercar un cuerpo desde el infinito, la gravedad hace trabajo **positivo**; la energía potencial, por tanto, **disminuye** y se hace negativa.\n\n- Todo cuerpo que esté a distancia finita está, por tanto, **por debajo** del cero.\n\nCon el cero en el infinito, todo cuerpo a distancia finita tiene $E_p<0$.\n\nQue esté **ligado** o no depende de la energía mecánica total: ligado $\\iff$ $E_m=E_c+E_p<0$ (se estudia en las lecciones 7 y 9).\n\nSi el cuerpo está **en reposo** ($E_c=0$), $E_p<0$ implica que está ligado y $|E_p|$ es la energía mínima para liberarlo.\n\n**La lectura operativa, que es la que hay que llevarse:**\n\n> Si el cuerpo está **en reposo** en ese punto, $|E_p|$ es exactamente la energía mínima que hay que aportarle para liberarlo: para llevarlo al infinito y dejarlo allí en reposo. Si ya se mueve (un satélite en órbita), parte de esa energía ya la tiene como cinética y basta aportar $|E_m|$ (lección 9).\n\nUn cuerpo de 1 kg sobre la superficie terrestre tiene $E_p=-6{,}25\\cdot10^{7}$ J: está «en un pozo» de esa profundidad.\n\nPara sacarlo del pozo hay que darle esos $6{,}25\\cdot10^{7}$ J por kilogramo. Ni uno más ni uno menos.\n\n**Y la respuesta a «la energía no puede ser negativa»:** claro que puede, igual que una altitud puede ser negativa. El Mar Muerto está a $-430$ m.\n\nEso no significa que tenga «menos altura que nada»; significa que está por debajo del nivel que alguien eligió como cero.\n\nSi mañana acordamos medir las altitudes desde la cima del Everest, **todas** las altitudes del planeta serán negativas y no habrá cambiado ni una piedra de sitio.\n\nLo que sí es físicamente invariante es la diferencia: entre el Mar Muerto y la cima del Everest hay 9 279 m, elijas el origen que elijas.\n\nIgual con $E_p$: $\\Delta E_p$ entre dos puntos **no depende** del origen.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-7",
+     "type": "worked_rule",
+     "title": "Trabajo entre dos puntos cualesquiera: cómo predecir el signo antes de calcular",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F10",
+      "C-F09"
+     ],
+     "objective_ids": [
+      "LO-05-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Con $E_p$ ya construida, el trabajo de la fuerza gravitatoria entre dos puntos $A$ y $B$ se obtiene restando.\n\nAplicando el convenio $\\Delta E_p=E_p(\\text{final})-E_p(\\text{inicial})$:\n\n$$\n\nW_A^{B}=-\\Delta E_p=-\\left(-G\\frac{M_1m_2}{r_B}+G\\frac{M_1m_2}{r_A}\\right)=G\\frac{M_1m_2}{r_B}-G\\frac{M_1m_2}{r_A}\n\n$$\n\n$$\n\n\\boxed{\\ W_A^{B}=GM_1m_2\\left(\\frac{1}{r_B}-\\frac{1}{r_A}\\right)\\ }\n\n$$\n\n**Los dos únicos casos posibles.**\n\n**(1) Alejamiento** ($r_A<r_B$). Entonces $1/r_B<1/r_A$, el paréntesis es negativo y\n\n$$\n\nW_A^{B}<0\n\n$$\n\nEl trabajo de la gravedad es negativo: se opone. Si el cuerpo ha de llegar a $B$, **el trabajo lo hacemos nosotros**, en contra del campo.\n\nLa energía potencial **aumenta** (se hace menos negativa).\n\n**(2) Acercamiento** ($r_A>r_B$). Ahora\n\n$$\n\nW_A^{B}>0\n\n$$\n\nEl trabajo lo realiza **el campo gravitatorio**. La energía potencial **disminuye** (se hace más negativa) y esa energía reaparece como energía cinética: el cuerpo se acelera.\n\n> **Comprobación de sentido físico, obligatoria antes de dar un resultado.** Pregúntate: ¿el cuerpo se aleja o se acerca? Si se aleja y te sale $W>0$, hay un error de signo —casi siempre, haber intercambiado inicial y final. No hace falta revisar el álgebra entera: basta con mirar el sentido del movimiento.\n\n**Un detalle que conviene no pasar por alto.** La fórmula de arriba **no depende del camino**: solo aparecen $r_A$ y $r_B$.\n\nSi el cuerpo va de $A$ a $B$ dando tres vueltas y describiendo una espiral, el trabajo es el mismo.\n\nEsa es la propiedad de conservatividad del bloque «Fuerza conservativa» escrita en forma de ecuación, y es lo que hace útil toda esta maquinaria.\n\nEn particular, **todo tramo recorrido a $r$ constante** (un arco de circunferencia centrado en $M_1$) aporta trabajo **nulo**: ahí la fuerza es perpendicular al desplazamiento, $\\cos 90^\\circ=0$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-8",
+     "type": "worked_rule",
+     "title": "El caso terrestre",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F10",
+      "C-F11"
+     ],
+     "objective_ids": [
+      "LO-05-5",
+      "LO-05-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Particularizando a la Tierra, con $M_1=M_T$ y $r=R_T+h$:\n\n$$\n\nE_p=-G\\frac{M_Tm}{R_T}\\quad\\text{(en la superficie)}\\qquad\\qquad E_p=-G\\frac{M_Tm}{R_T+h}\\quad\\text{(a altura }h)\n\n$$\n\nDe aquí sale una conclusión que suena rara la primera vez y que conviene decir en voz alta:\n\n> **A mayor altura, $E_p$ es menos negativa, es decir, MAYOR.**\n\nAl subir, $r$ crece, $1/r$ disminuye y $-GM_Tm/r$ **aumenta** (se acerca a cero desde abajo).\n\nEs coherente con la intuición de siempre —subir cuesta energía y esa energía queda almacenada, solo que ahora el almacén se mide con el cero puesto en el infinito.\n\n**Una forma compacta muy útil en la superficie.** Como $g_0=G\\dfrac{M_T}{R_T^{2}}$, se puede despejar $GM_T=g_0R_T^{2}$ y sustituir:\n\n$$\n\nE_p=-G\\frac{M_Tm}{R_T}=-\\frac{g_0R_T^{2}\\,m}{R_T}=\\boxed{\\,-\\,g_0\\,m\\,R_T\\,}\n\n$$\n\nEs la misma expresión escrita con datos más fáciles de recordar. Para $m=1$ kg:\n\n$$\n\nE_p=-9{,}8\\cdot 1\\cdot 6{,}38\\cdot10^{6}=-6{,}25\\cdot10^{7}\\ \\mathrm{J}\n\n$$\n\nEs decir: **cada kilogramo de materia que descansa sobre la superficie terrestre está en un pozo de $6{,}25\\cdot10^{7}$ J**.\n\nEsa es la energía mínima que habría que aportarle para enviarlo al infinito.\n\n> Este número volverá en la lección 9: igualando $\\tfrac12 mv^{2}$ a $|E_p|$ se obtiene la velocidad de escape. De momento basta con tenerlo como orden de magnitud del «pozo» terrestre.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-9",
+     "type": "derivation",
+     "title": "Reconciliación: ¿dónde queda entonces la fórmula mgh?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F25",
+      "C-F11",
+      "C-F10"
+     ],
+     "objective_ids": [
+      "LO-05-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Llegamos al conflicto que esta lección existe para resolver. Conviene comprobar de frente:\n\n> *«¿Por qué si utilizamos $E_p=mgh$ la energía potencial es cero en la superficie, contradiciendo lo anterior?»*\n\nDos expresiones para la misma magnitud, con signos distintos y ceros en sitios distintos.\n\nUna de tres: o una es falsa, o describen cosas distintas, o **son la misma en situaciones distintas**. Vamos a demostrar que es la tercera.\n\n**Paso 1 — calcular $\\Delta E_p$ exacto entre la superficie y una altura $h$.** Punto inicial $r_a=R_T$, punto final $r_b=R_T+h$. Con el convenio de la unidad:\n\n$$\n\n\\Delta E_p = E_p(R_T+h)-E_p(R_T) = -G\\frac{M_Tm}{R_T+h}+G\\frac{M_Tm}{R_T} = GM_Tm\\left(\\frac{1}{R_T}-\\frac{1}{R_T+h}\\right)\n\n$$\n\n**Paso 2 — operar la diferencia de fracciones.** Común denominador $R_T(R_T+h)$:\n\n$$\n\n\\frac{1}{R_T}-\\frac{1}{R_T+h}=\\frac{(R_T+h)-R_T}{R_T(R_T+h)}=\\frac{h}{R_T(R_T+h)}\n\n$$\n\n$$\n\n\\boxed{\\ \\Delta E_p = G M_T m\\,\\frac{h}{R_T\\,(R_T+h)}\\ }\n\n$$\n\nEsta expresión es **exacta**. No se ha aproximado nada todavía. Nótese que ya tiene la forma «algo $\\times\\, h$»: la dependencia lineal con la altura estaba ahí desde el principio.\n\n**Paso 3 — la aproximación, y su condición.** Si y solo si\n\n$$\n\n\\boxed{\\ R_T\\gg h\\ }\n\n$$\n\nentonces $R_T+h\\approx R_T$, y el denominador $R_T(R_T+h)$ puede sustituirse por $R_T^{2}$:\n\n$$\n\n\\Delta E_p \\approx GM_Tm\\,\\frac{h}{R_T^{2}}=m\\left(G\\frac{M_T}{R_T^{2}}\\right)h\n\n$$\n\n**Paso 4 — reconocer lo que hay dentro del paréntesis.** Es exactamente $g_0$, la intensidad del campo en la superficie (lección 4). Por tanto:\n\n$$\n\n\\boxed{\\ \\Delta E_p = m\\,g_0\\,h = mgh\\ }\n\n$$\n\n**Qué acabamos de demostrar.**\n\n> $E_p=mgh$ **no es otra fórmula**: es la expresión general $-GM_Tm/r$ evaluada entre dos puntos próximos a la superficie. Es un **caso límite**, no una ley rival.\n\nY la condición $R_T\\gg h$ tiene un significado físico transparente: es la condición para que **$g$ pueda tratarse como constante** en todo el recorrido.\n\nSi $h$ es apreciable frente a $R_T$, $g$ cambia a lo largo del trayecto y el producto $mgh$ —que supone un $g$ único— deja de valer.\n\nEsto es exactamente lo que medía el tercer ítem del diagnóstico inicial.\n\n**Dos diferencias que quedan, y que no son contradicciones:**\n\n- **Origen distinto.** $mgh$ es una energía potencial **relativa**: toma la superficie como cero ($E_{p,a}=0$). $-GM_Tm/r$ toma el infinito. Por eso una sale positiva y la otra negativa. Pero $\\Delta E_p$ entre dos puntos sale **igual con las dos**, y $\\Delta E_p$ es lo único que aparece en la física.\n\n- **Dominio de validez distinto.** $-GM_Tm/r$ vale siempre; $mgh$ solo cerca de la superficie. La general incluye a la particular, nunca al revés.\n\n> **Y la regla que de aquí se sigue, que es la que se evalúa:** las dos expresiones **jamás** se mezclan en un mismo problema. O todo con el cero en el infinito, o todo con el cero en la superficie. Calcular $E_p$ inicial con una y $E_p$ final con la otra y restarlas produce un número sin ningún significado: es la variante más dañina del error de mezclar orígenes de energía potencial.\n\n**¿Cuánto error se comete al usar $mgh$?** Comparando el valor aproximado con el exacto:\n\n$$\n\n\\frac{mgh}{\\Delta E_p^{\\text{exacto}}}=\\frac{GM_Tmh/R_T^{2}}{GM_Tmh/[R_T(R_T+h)]}=\\frac{R_T+h}{R_T}=1+\\frac{h}{R_T}\n\n$$\n\n$$\n\n\\boxed{\\ \\varepsilon_{\\text{rel}}=\\frac{h}{R_T}\\ }\n\n$$\n\nUn resultado notablemente limpio: **el error relativo de $mgh$ es, sencillamente, el cociente entre la altura y el radio terrestre.** A 10 km de altura, $10/6\\,380 = 0{,}16\\,\\%$; a 1 000 km, $16\\,\\%$.\n\nEl reto final de la lección lo verifica con números. Es la respuesta cuantitativa a «¿hasta cuándo puedo usar $mgh$?».",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-10",
+     "type": "self_explanation",
+     "title": "Compruébalo tú: cuatro preguntas antes de pasar a los ejercicios",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-F09",
+      "C-F11",
+      "C-F25"
+     ],
+     "objective_ids": [
+      "LO-05-1",
+      "LO-05-5",
+      "LO-05-6",
+      "LO-05-7"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Responde sin mirar atrás. Si alguna se te resiste, el bloque indicado entre paréntesis es el que hay que releer.\n\n- **¿Por qué el rozamiento no tiene una energía potencial asociada?** (bloque «Fuerza conservativa»; «Teorema de la energía potencial»)\n *Respuesta esperada:* porque su trabajo depende del camino recorrido, no solo de los puntos inicial y final; no existe ninguna función de la posición cuya variación lo reproduzca. En un camino cerrado su trabajo no es cero, es negativo.\n\n- **Si la energía potencial de un cuerpo en reposo a cierta altura vale $-4\\cdot10^{9}$ J, ¿qué significa exactamente ese número?** (bloque «Por qué la energía potencial sale negativa»)\n *Respuesta esperada:* que hay que aportarle $4\\cdot10^{9}$ J para llevarlo al infinito y dejarlo allí en reposo; el signo solo indica que el cero de energías se ha puesto en el infinito.\n\n- **Un cuerpo se aleja de la Tierra. ¿Qué signo tiene el trabajo de la fuerza gravitatoria? ¿Y la variación de $E_p$?** (bloques «Trabajo entre dos puntos cualesquiera»; «Convenio de signos de esta unidad»)\n *Respuesta esperada:* $W<0$ (la gravedad se opone) y $\\Delta E_p>0$ ($E_p$ se hace menos negativa, es decir, aumenta). Son coherentes por $W=-\\Delta E_p$.\n\n- **¿Qué hipótesis física concreta se está haciendo al escribir $E_p=mgh$?** (bloque «Reconciliación: ¿dónde queda $mgh$?»)\n *Respuesta esperada:* que $g$ es constante en todo el recorrido, lo que exige $h\\ll R_T$. Y además que el cero de energías se ha puesto en la superficie, no en el infinito.\n\n> **Si has contestado bien las cuatro, los dos conceptos umbral de esta lección —fuerza conservativa y origen de energías en el infinito— están cruzados.** Si has fallado la 2 o la 4, no sigas a los ejercicios: vuelve a «Por qué la energía potencial sale negativa» y a «Reconciliación: ¿dónde queda $mgh$?». Son precisamente los dos puntos donde la lección se gana o se pierde.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__cuantica.json",
+   "lesson_key": "03_Los_espectros_de_los_gases_y_el_átomo_de_Bohr.json",
+   "title": "Los espectros de los gases y el átomo de Bohr",
+   "course_label": "Física 2.º Bachillerato · Física cuántica",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-03-4",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-03-7",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-03-3",
+     "det": "cohesion 0.042 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.4,
+   "objectives": [
+    {
+     "id": "LO-03-1",
+     "statement": "Distinguir un espectro continuo de un espectro de emisión de rayas e identificar qué tipo de fuente luminosa produce cada uno.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-CU-14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-2",
+     "statement": "Reconstruir el argumento completo: el espectro es discreto, luego los saltos son discretos, luego los niveles de energía del átomo son discretos.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-CU-14",
+      "C-CU-15"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-3",
+     "statement": "Enunciar los tres postulados de Bohr con precisión, formulando el segundo como cuantización del **momento angular**, $mvr = n\\,h/2\\pi$.",
+     "bloom": "recordar",
+     "concept_ids": [
+      "C-CU-16"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-4",
+     "statement": "Aplicar el tercer postulado $E_2 - E_1 = hf$ para calcular la frecuencia o la longitud de onda de la radiación emitida en una transición, y en el sentido inverso.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-CU-17"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-5",
+     "statement": "Explicar por qué el primer postulado contradice la teoría electromagnética de Maxwell y por qué el segundo resultaba inaceptable en física clásica.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-CU-18"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-6",
+     "statement": "Situar el modelo de Bohr como un modelo **superado** que sin embargo acierta en sus números, y anticipar qué parte de él sobrevivirá.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-CU-18",
+      "C-CU-15"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-CU-08",
+     "statement": "Ordenar las regiones del espectro electromagnético de menor a mayor frecuencia: infrarrojo, visible, ultravioleta.",
+     "blocking": false,
+     "why_it_matters": "Toda la lección interpreta rayas por su color y su posición. Sin esa escala, decir que una raya cae en el ultravioleta no significa nada."
+    },
+    {
+     "id": "P-CU-01",
+     "statement": "Pasar de longitud de onda a frecuencia y al revés con $c=\\lambda f$.",
+     "blocking": true,
+     "why_it_matters": "Las rayas se miden en nanómetros y el tercer postulado está escrito en frecuencias. La traducción aparece en cada ejercicio."
+    },
+    {
+     "id": "L01",
+     "statement": "Aplicar $E = hf$ y saber que la energía de la radiación se intercambia en cuantos.",
+     "blocking": true,
+     "why_it_matters": "El tercer postulado de Bohr **es** $E=hf$ aplicado a un salto atómico. Es la tercera vez que aparece la misma relación en la unidad."
+    },
+    {
+     "id": "L02",
+     "statement": "Saber que la luz está formada por fotones de energía $hf$, y que un fotón se emite o se absorbe entero.",
+     "blocking": false,
+     "why_it_matters": "Una raya espectral es un conjunto de fotones todos de la misma energía. Sin la idea de fotón, el espectro discreto es un dato curioso y no una prueba."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Espectro de emisión",
+     "definition": "Conjunto de radiaciones que emite una sustancia, separadas por un prisma o una red. Puede ser continuo o de rayas.",
+     "concept_id": "C-CU-14"
+    },
+    {
+     "term": "Espectro de rayas",
+     "definition": "Espectro formado por rayas de colores aisladas sobre fondo negro, característico de los gases a baja presión. Es una huella dactilar del elemento.",
+     "concept_id": "C-CU-14"
+    },
+    {
+     "term": "Estado estacionario",
+     "definition": "Cada uno de los estados de energía permitidos del átomo, en los cuales, según el primer postulado de Bohr, el electrón no emite energía.",
+     "concept_id": "C-CU-15"
+    },
+    {
+     "term": "Nivel de energía",
+     "definition": "Valor permitido de la energía de un átomo. Se expresa con valores negativos, porque el origen está en el electrón libre: cuanto más negativo, más ligado.",
+     "concept_id": "C-CU-15"
+    },
+    {
+     "term": "Número cuántico principal",
+     "definition": "Número entero $n$ que etiqueta las órbitas permitidas en el modelo de Bohr y que aparece en la cuantización del momento angular.",
+     "concept_id": "C-CU-16"
+    },
+    {
+     "term": "Momento angular",
+     "definition": "Para un electrón en órbita circular, el producto $mvr$. El segundo postulado de Bohr exige que valga un múltiplo entero de $h/2\\pi$.",
+     "concept_id": "C-CU-16"
+    },
+    {
+     "term": "Transición",
+     "definition": "Paso de un átomo de un nivel de energía a otro. Si baja, emite un fotón; si sube, absorbe un fotón o recibe energía en un choque.",
+     "concept_id": "C-CU-17"
+    },
+    {
+     "term": "Modelo atómico de Bohr",
+     "definition": "Modelo de 1913 basado en tres postulados, que explica el espectro del hidrógeno. Está superado en su imagen del átomo, aunque sus valores numéricos son correctos.",
+     "concept_id": "C-CU-18"
+    },
+    {
+     "term": "Tubo de descarga",
+     "definition": "Tubo con un gas a baja presión sometido a un voltaje elevado. Los electrones acelerados excitan los átomos por choque, y estos emiten luz al volver a niveles inferiores.",
+     "concept_id": "C-CU-14"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un gas excitado no emite todos los colores, sino unos pocos y siempre los mismos. De ahí se sigue, sin más hipótesis, que la energía de un átomo solo puede tomar ciertos valores.",
+    "key_points": [
+     "**Dos espectros:** continuo (sólidos incandescentes, depende de la temperatura) y de rayas (gases a baja presión, depende del átomo).",
+     "**El argumento:** espectro discreto $\\Rightarrow$ saltos discretos $\\Rightarrow$ niveles discretos. El espectro es la prueba, no la ilustración.",
+     "**Primer postulado:** en una órbita permitida el electrón **no emite**. Son estados estacionarios.",
+     "**Segundo postulado:** se cuantiza el **momento angular**, $mvr = n\\,h/2\\pi$. La cuantización de la energía es su consecuencia, y se demostrará en la lección siguiente.",
+     "**Tercer postulado:** $E_2 - E_1 = hf$. Tercera aparición de la misma constante haciendo el mismo trabajo, y la primera vez que convierte algo fotografiable en algo invisible.",
+     "**El escándalo:** el primer postulado contradice a Maxwell (toda carga acelerada radia) y el segundo era inconcebible en física clásica.",
+     "**El estatus:** modelo **superado** que acierta en sus números. Sobreviven los niveles discretos; no sobrevive la órbita."
+    ],
+    "formulas": [
+     "E_2 - E_1 = h f",
+     "\\lambda = \\frac{hc}{\\Delta E}",
+     "m\\,v\\,r = n\\,\\frac{h}{2\\pi}"
+    ],
+    "what_to_remember_if_nothing_else": "Las rayas de un espectro prueban que los niveles de energía del átomo son discretos; y Bohr lo explica postulando que el momento angular está cuantizado, con $E_2-E_1=hf$ para cada salto."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-03-1",
+     "type": "intuition",
+     "title": "Un gas que brilla y un prisma",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-14"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si se encierra hidrógeno o helio a baja presión en un tubo (tubo de descarga) y se le aplica un voltaje elevado, el gas emite luz.\n\nEs lo que ocurre en un tubo de neón, en una lámpara de sodio del alumbrado o en un cartel luminoso.\n\nSi esa luz se hace pasar por un prisma, los colores que la componen se separan y aparece su **espectro**.\n\nY aquí llega la sorpresa: el espectro de un gas **no** es una banda continua de colores.\n\nSon unas pocas **rayas** de colores aislados sobre un fondo negro, siempre las mismas para el mismo gas.\n\nEste es el tercero de los tres fenómenos que la física clásica no supo explicar. Los dos primeros hablaban de la radiación: el cuerpo negro y el efecto fotoeléctrico.\n\nEste cambia de objeto: ahora la pregunta es por la **estructura de la materia**. También cambia el tipo de evidencia: ya no se miden corrientes, se fotografían rayas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-2",
+     "type": "formalisation",
+     "title": "Espectro continuo y espectro de rayas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-14"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hay dos tipos de espectro de emisión, y conviene no confundirlos porque los producen cosas distintas.\n\n| Tipo | Aspecto | Quién lo produce |\n|---|---|---|\n| **Continuo** | banda con todos los colores sin interrupción | sólidos incandescentes, el cuerpo negro de la primera lección |\n| **De emisión, o de rayas** | rayas de colores aisladas sobre fondo negro | gases a baja presión excitados |\n\nEl espectro del hidrógeno en la región visible tiene cuatro rayas bien visibles: una roja a $656$ nm, una azul verdosa a $486$ nm, una azul violácea a $434$ nm y una violeta a $410$ nm.\n\n(Hay más rayas de la misma familia, cada vez más juntas, en el violeta extremo y el ultravioleta próximo.) Entre las rayas visibles no hay nada.\n\nNi luz débil, ni transición gradual: negro.\n\nY son **siempre** esas. Cualquier muestra de hidrógeno, en cualquier laboratorio del mundo, da exactamente las mismas cuatro rayas en las mismas posiciones.\n\nEsa reproducibilidad es la que convierte el espectro en una huella dactilar del elemento, y la que hizo imposible despacharlo como una curiosidad.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-3",
+     "type": "worked_rule",
+     "title": "El argumento, en tres pasos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-14",
+      "C-CU-15"
+     ],
+     "objective_ids": [
+      "LO-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Con el modelo planetario de Rutherford, la física clásica no imponía ninguna restricción: el electrón podía girar en órbitas de cualquier radio y, al radiar como exige el electromagnetismo clásico, iría perdiendo energía y cayendo en espiral hacia el núcleo.\n\nEl problema está en lo que esa explicación predice. Si el electrón puede estar en órbitas de **cualquier** radio, entonces puede tener **cualquier** energía, y todos los saltos son posibles.\n\nLuego el espectro debería ser **continuo**. Y no lo es.\n\nDe ahí sale el razonamiento central de esta lección, que conviene saber recorrer en los dos sentidos:\n\n1. **El espectro es discreto.** Hecho observado: solo aparecen unas pocas frecuencias.\n\n2. **Luego los saltos de energía son discretos.** Porque cada raya corresponde a un salto, y la energía del fotón emitido es la del salto.\n\n3. **Luego los niveles de energía del átomo son discretos.** Si solo existen ciertas diferencias, solo pueden existir ciertos valores.\n\nLéelo despacio, porque es una **inferencia**, no una ilustración.\n\nEl espectro no sirve para dibujar bonito lo que ya sabíamos: el espectro es la **prueba** de que el átomo tiene niveles discretos de energía. Es lo único que obliga a aceptarlos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-4",
+     "type": "formalisation",
+     "title": "Los tres postulados de Bohr (1913)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-16",
+      "C-CU-15",
+      "C-CU-17"
+     ],
+     "objective_ids": [
+      "LO-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Niels Bohr propuso en 1913 un modelo de átomo sostenido sobre tres postulados, con el fin de resolver los problemas acumulados sobre el átomo planetario y de explicar el espectro del hidrógeno.\n\n**Primer postulado (estados estacionarios).** El electrón gira alrededor del núcleo en órbitas circulares sin emitir energía, pero solo en ciertas órbitas permitidas (estados estacionarios).\n\nEn ellas su energía permanece constante, y es tanto mayor cuanto más alejada está la órbita del núcleo.\n\n**Segundo postulado (cuantización).** No todas las órbitas son posibles.\n\nSolo son posibles aquellas en las que el **momento angular** del electrón es un múltiplo entero de $h/2\\pi$:\n\n$$\n\nm\\,v\\,r = n\\,\\frac{h}{2\\pi}, \\qquad n = 1, 2, 3, \\ldots\n\n$$\n\nA ese número entero $n$ se le llama **número cuántico principal**.\n\n**Tercer postulado (emisión y absorción).** Cuando el electrón pasa de una órbita de energía $E_1$ a otra de energía $E_2$, absorbe un fotón (si sube) o emite un fotón (si baja); en los dos casos, la frecuencia de ese fotón cumple:\n\n$$\n\n\\boxed{\\,|E_2 - E_1| = h f\\,}\n\n$$\n\nEl tercero es el que se usa para calcular; el segundo es el que hace falta para que el tercero tenga sentido, porque es el que limita qué energías existen.\n\n**Espectro de absorción.** Si se hace pasar luz blanca (espectro continuo) a través de un gas frío, el gas absorbe exactamente los fotones cuya energía coincide con alguno de sus saltos permitidos; el resultado es un espectro continuo con rayas oscuras en las mismas posiciones en que ese mismo gas, caliente, daría rayas de emisión.\n\nUn fotón con energía distinta de cualquier salto no se absorbe y atraviesa el gas; uno con energía mayor que la de ionización ($13{,}6$ eV en el hidrógeno) sí se absorbe, porque arranca al electrón del átomo.\n\nEsta es la base de las líneas de Fraunhofer del espectro solar y del método con el que se conoce la composición química de las estrellas: la luz de la estrella atraviesa su propia atmósfera, más fría, antes de llegar hasta nosotros.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-5",
+     "type": "caveat",
+     "title": "Qué se cuantiza exactamente en el segundo postulado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-16"
+     ],
+     "objective_ids": [
+      "LO-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Es muy frecuente leer el segundo postulado enunciado así: *«la energía del electrón solo puede tomar ciertos valores, dados por el número cuántico $n$»*.\n\nConviene detenerse aquí, porque esa formulación **es verdadera y aun así es el sitio equivocado para empezar**.\n\n**Qué tiene de cierto.** Que la energía está cuantizada es efectivamente lo que ocurre, y es la consecuencia que el espectro de rayas obliga a aceptar.\n\n**Qué la hace insuficiente.** Que convierte en **hipótesis** lo que en realidad es un **resultado**.\n\nEn la formulación que se usa en Bachillerato y en la PAU, lo que Bohr postula es algo más restrictivo y menos evidente: que el **momento angular** $mvr$ solo puede valer múltiplos enteros de $h/2\\pi$.\n\nDe ahí se deduce qué radios son posibles, y de los radios se deducen las energías.\n\n**Por qué importa la diferencia, y mucho.** La lección siguiente recorre ese camino entero: parte de $mvr = nh/2\\pi$, lo combina con la ley de Coulomb y la fuerza centrípeta, y llega a los valores permitidos de la energía.\n\nQuien haya guardado la cuantización de la energía como punto de partida se encontrará con que la deducción usa una relación que no recuerda haber visto nunca, y el razonamiento se le volverá un salto en el vacío.\n\n**Prueba operativa.** Pregúntate: *¿de dónde sale el número entero $n$?* Si la respuesta es «de que la energía está cuantizada», el orden está invertido.\n\nSi la respuesta es «de que el momento angular solo puede ser múltiplo de $h/2\\pi$», está bien.\n\n> En una línea: **se postula el momento angular; se deduce la energía.**",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-6",
+     "type": "connection",
+     "title": "$h$, por tercera vez, y ahora convierte lo visible en lo invisible",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-17"
+     ],
+     "objective_ids": [
+      "LO-03-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Mira el tercer postulado, $E_2 - E_1 = h f$, y pregúntate otra vez en qué moneda está cada lado.\n\n- A la izquierda, una **diferencia de energía entre dos estados de un átomo**. Es moneda corpuscular, y además es algo que nadie puede ver: ocurre dentro de un átomo, a escalas de $10^{-10}$ m.\n\n- A la derecha, una **frecuencia**: moneda ondulatoria. Y es algo perfectamente observable: basta un prisma y una placa fotográfica para medir dónde cae una raya.\n\n- En medio, otra vez, $h$.\n\nEsta es la **tercera** vez que la misma constante hace el mismo trabajo en esta unidad.\n\nPlanck la usó para el intercambio de energía con la radiación; Einstein, para la energía de un fotón; Bohr la usa ahora para un salto atómico.\n\nY en los tres casos está exactamente en la frontera entre una magnitud ondulatoria y una corpuscular.\n\nPero aquí hay algo nuevo, y es lo que hace de este postulado un instrumento y no solo una fórmula: $h$ está convirtiendo **algo que se puede fotografiar** —la posición de una raya— en **algo que nadie puede ver**, la diferencia de energía entre dos estados de un átomo.\n\nToda la espectroscopia vive de ese cambio de moneda. Medir dónde cae una raya es medir una energía dentro de un átomo.\n\nY la heurística de siempre sigue valiendo: antes de calcular, decide en qué moneda está el dato. Si te dan nanómetros y te piden electronvoltios, ya sabes que hace falta un $hc$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-7",
+     "type": "worked_rule",
+     "title": "Cómo se usa el tercer postulado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-17",
+      "C-CU-37"
+     ],
+     "objective_ids": [
+      "LO-03-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Con el tercer postulado y una tabla de niveles de energía se resuelven los dos problemas tipo de esta lección. Son el mismo cálculo recorrido en direcciones opuestas.\n\n**Del átomo a la raya.** Dadas las energías de dos niveles, hallar la radiación emitida:\n\n$$\n\n\\Delta E = E_2 - E_1 \\quad\\longrightarrow\\quad f = \\frac{\\Delta E}{h} \\quad\\longrightarrow\\quad \\lambda = \\frac{c}{f} = \\frac{hc}{\\Delta E}\n\n$$\n\n**De la raya al átomo.** Dada la longitud de onda de una raya, hallar el salto de energía:\n\n$$\n\n\\Delta E = \\frac{hc}{\\lambda}\n\n$$\n\nCon energías en electronvoltios y longitudes de onda en nanómetros, el atajo de la lección anterior sigue siendo útil para estimar y comprobar: $\\Delta E\\,(\\mathrm{eV}) \\approx 1240/\\lambda\\,(\\mathrm{nm})$.\n\n**Tres avisos que evitan casi todos los errores:**\n\n- En $E_2 - E_1$, el nivel **superior** es $E_2$. Si te sale una frecuencia negativa, has restado al revés: una emisión siempre libera energía.\n\n- Los niveles de energía atómicos se escriben con valores **negativos**. Eso no es un error de signo: significa que el electrón está ligado. Cuanto más negativo, más ligado. La **diferencia** entre dos de ellos, en cambio, siempre es positiva si se resta bien.\n\n- $\\Delta E$ pequeña significa $\\lambda$ **grande**. El salto más pequeño da la raya más roja.\n\n**Cuántas rayas de emisión puede haber.** Con $n$ niveles ocupados en algún momento, cada pareja de niveles da una raya distinta: el número de rayas posibles es \n\n$$\\dbinom{n}{2}=\\dfrac{n(n-1)}{2}$$\n\n.\n\n**Condición de absorción.** Un átomo en el nivel $E_1$ solo absorbe un fotón si su energía coincide EXACTAMENTE con un salto permitido, $hf=E_{\\text{sup}}-E_1$; si no coincide, el fotón no se absorbe y sigue su camino.\n\n**Hallar un nivel desconocido.** Si se conoce un nivel y la energía del fotón absorbido o emitido, el otro nivel se despeja directamente: \n\n$$E_{\\text{sup}} = E_{\\text{inf}} + \\dfrac{hc}{\\lambda}$$\n\n.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-8",
+     "type": "caveat",
+     "title": "Por qué el modelo de Bohr era escandaloso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-18"
+     ],
+     "objective_ids": [
+      "LO-03-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Los cálculos basados en estos postulados daban excelentes resultados para el espectro del hidrógeno.\n\nPero conviene no pasar por encima de lo que costaban: **contradecían algunas de las leyes mejor asentadas de la física**.\n\n**El primer postulado va contra Maxwell.** Según la teoría electromagnética, **toda carga eléctrica acelerada emite radiación**.\n\nUn electrón que describe una circunferencia está acelerado (su velocidad cambia de dirección continuamente), luego debería radiar, perder energía y caer en espiral hacia el núcleo.\n\nBohr se limita a **prohibirlo**: en una órbita permitida, el electrón no emite. No da ningún mecanismo. Lo prohíbe porque, si no, el átomo no existiría.\n\n**El segundo era aún más sorprendente.** En física clásica resultaba inaceptable suponer que un electrón no pudiera orbitar a ciertas distancias del núcleo, o que no pudiera tener ciertos valores de energía.\n\nEs como suponer que una piedra atada a una cuerda solo pudiera girar en circunferencias de ciertos radios concretos (por ejemplo $r$, $4r$, $9r$…) y nunca en las intermedias.\n\nNadie aceptaría eso de una piedra atada a una cuerda.\n\n**El tercero, en cambio, estaba en consonancia con lo ya aceptado:** afirma que la luz se emite en paquetes, en línea con la teoría de Planck y con el fotón de Einstein.\n\nEl veredicto de la época fue claro: el átomo de Bohr era un síntoma más de que la física clásica, con todo su éxito explicando el mundo macroscópico, **no servía para describir el mundo de lo muy pequeño**.\n\nEn la década de 1920, una nueva generación de físicos construiría una física nueva para ese dominio.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-9",
+     "type": "self_explanation",
+     "title": "Un modelo superado que acierta en los números",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-18",
+      "C-CU-15"
+     ],
+     "objective_ids": [
+      "LO-03-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Conviene decir ahora, y no dentro de dos lecciones, qué estatus tiene lo que acabas de estudiar.\n\nEl modelo de Bohr **está superado**. Las órbitas nítidas del dibujo no existen: un electrón no recorre una trayectoria definida alrededor del núcleo, y la última lección de esta unidad explicará por qué esa imagen es insostenible.\n\nSi guardas el dibujo como si fuera una fotografía del átomo, tendrás que desaprenderlo.\n\nY sin embargo se estudia, por dos razones que no son históricas:\n\n1. **Sus números son correctos.** Para el hidrógeno, el modelo predice las longitudes de onda de las rayas con tres cifras significativas.\n\nUn modelo equivocado en su imagen puede acertar en sus predicciones, y eso dice algo importante sobre cómo funciona la física.\n\n2. **Parte de él sobrevive.** Lo que no se sostiene es la **órbita**. Lo que sí se sostiene, y seguirá en pie al final del curso, son los **niveles de energía discretos**.\n\nEl esqueleto energético de Bohr es correcto; su geometría, no.\n\nGuarda esta pregunta para el final de la unidad: **¿qué parte de la figura de esta lección seguirá siendo verdad?** Volveremos sobre ella.\n\nQueda además una cuestión abierta, de otra clase. Bohr **postula** la cuantización porque los datos la exigen: la impone a mano para que las cuentas salgan.\n\nTodavía puede leerse, si se quiere, como un truco de cálculo que funciona. Esa lectura seguirá siendo posible durante bastante tiempo, y solo dejará de serlo en la última lección.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__optica.json",
+   "lesson_key": "05_El_prisma_y_la_lámina_de_caras_paralelas.json",
+   "title": "El prisma y la lámina de caras paralelas",
+   "course_label": "Física 2.º Bachillerato · Óptica",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-05-3",
+     "det": "los primeros 220 caracteres van al 35% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-05-4",
+     "det": "los primeros 220 caracteres van al 35% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-05-6",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    }
+   ],
+   "prioridad": 5.4,
+   "objectives": [
+    {
+     "id": "LO-05-1",
+     "statement": "Aplicar la ley de Snell en las **dos** caras de un prisma y deducir, con la geometría del triángulo, que $A=\\hat r_1+\\hat\\imath_2$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-22"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-05-2",
+     "statement": "Calcular el ángulo de incidencia a partir del cual el rayo **emerge** por la segunda cara, y razonar por qué incidir **más oblicuamente** favorece la salida.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-22"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-05-3",
+     "statement": "Expresar la desviación $d=\\hat\\imath_1+\\hat r_2-A$ y describir cómo varía al aumentar el ángulo de incidencia.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-22"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-05-4",
+     "statement": "Deducir la condición de desviación mínima ($\\hat r_1=\\hat\\imath_2$) y la expresión $n=\\mathrm{sen}\\!\\left(\\frac{d_m+A}{2}\\right)/\\mathrm{sen}\\!\\left(\\frac{A}{2}\\right)$, y describir el procedimiento de laboratorio que mide $n$ con un prisma.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-OPT-23",
+      "C-OPT-S3"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-05-5",
+     "statement": "Justificar que un rayo que atraviesa una lámina de caras planas y paralelas emerge **paralelo** al incidente, y calcular su desplazamiento $d=e\\,\\mathrm{sen}(\\hat\\imath-\\hat r)/\\cos\\hat r$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-25"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-05-6",
+     "statement": "Explicar el prisma de Porro como aplicación directa de la reflexión total a $45^\\circ$, y por qué los prismáticos usan prismas en lugar de espejos.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OPT-S2"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-OPT-13",
+     "statement": "Geometría del triángulo: los tres ángulos suman $180^\\circ$, y dos ángulos de lados perpendiculares son iguales o suplementarios.",
+     "blocking": true,
+     "why_it_matters": "La relación $A=\\hat r_1+\\hat\\imath_2$, que sostiene toda la lección, no es física: es la suma de los ángulos de un triángulo. Sin esto hay que memorizarla."
+    },
+    {
+     "id": "P-OPT-08",
+     "statement": "Trigonometría en grados: seno, arcoseno, y que $|\\mathrm{sen}\\,\\theta|\\le 1$ siempre.",
+     "blocking": true,
+     "why_it_matters": "Aquí se despeja un arcoseno cuatro veces seguidas, y la cota $|\\mathrm{sen}|\\le1$ es justo lo que avisa de que el rayo no sale: no hay emergencia."
+    },
+    {
+     "id": "P-OPT-09b",
+     "statement": "Ley de Snell con índices, $n_1\\,\\mathrm{sen}\\,\\hat\\imath=n_2\\,\\mathrm{sen}\\,\\hat r$, y ángulo límite $\\mathrm{sen}\\,L=n_2/n_1$ (lecciones 2 y 3).",
+     "blocking": true,
+     "why_it_matters": "Esta lección no añade ninguna ley nueva: aplica dos veces la que ya se tiene. Lo nuevo es la geometría que une las dos aplicaciones."
+    },
+    {
+     "id": "P-OPT-03",
+     "statement": "Los ángulos de incidencia, reflexión y refracción se miden **con la normal** a la superficie, no con la superficie.",
+     "blocking": true,
+     "why_it_matters": "En un prisma hay dos normales y no son paralelas. Confundirlas con las caras produce ángulos complementarios y resultados sin sentido."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Prisma",
+     "definition": "Bloque transparente limitado por dos caras planas que forman entre sí el ángulo $A$. Produce dos refracciones y desvía la luz hacia su base.",
+     "concept_id": "C-OPT-22"
+    },
+    {
+     "term": "Ángulo del prisma ($A$)",
+     "definition": "Ángulo que forman las dos caras refractantes. Cumple $A=\\hat r_1+\\hat\\imath_2$ con los ángulos interiores.",
+     "concept_id": "C-OPT-22"
+    },
+    {
+     "term": "Desviación ($d$)",
+     "definition": "Ángulo que forman el rayo incidente y el emergente: $d=\\hat\\imath_1+\\hat r_2-A$.",
+     "concept_id": "C-OPT-22"
+    },
+    {
+     "term": "Desviación mínima ($d_m$)",
+     "definition": "Valor mínimo de la desviación, que se alcanza cuando el rayo atraviesa el prisma paralelo a la base y el trazado es simétrico.",
+     "concept_id": "C-OPT-23"
+    },
+    {
+     "term": "Posición simétrica",
+     "definition": "Aquella en que $\\hat r_1=\\hat\\imath_2=A/2$ y $\\hat\\imath_1=\\hat r_2$. Es donde se mide el índice con un prisma.",
+     "concept_id": "C-OPT-23"
+    },
+    {
+     "term": "Lámina de caras planas y paralelas",
+     "definition": "Bloque transparente de dos caras paralelas. No desvía el rayo: lo desplaza lateralmente una distancia $d=e\\,\\mathrm{sen}(\\hat\\imath-\\hat r)/\\cos\\hat r$.",
+     "concept_id": "C-OPT-25"
+    },
+    {
+     "term": "Desplazamiento lateral",
+     "definition": "Distancia, medida perpendicularmente al rayo, entre la prolongación del incidente y el rayo emergente de una lámina.",
+     "concept_id": "C-OPT-25"
+    },
+    {
+     "term": "Prisma de Porro",
+     "definition": "Prisma de sección triangular rectángula isósceles en el que la luz entra por la hipotenusa y sufre dos reflexiones totales a $45^\\circ$ (una en cada cateto), saliendo invertida y girada $180^\\circ$. Dos de ellos cruzados forman el núcleo óptico de unos prismáticos.",
+     "concept_id": "C-OPT-S2"
+    }
+   ],
+   "summary": {
+    "big_idea": "Dos superficies seguidas no exigen ninguna ley nueva: exigen saber con qué ángulo llega el rayo a la segunda, y eso lo decide la geometría. Caras en ángulo (prisma) desvían; caras paralelas (lámina) solo desplazan.",
+    "key_points": [
+     "**El prisma** se resuelve en cuatro pasos fijos: Snell en la primera cara, $A=\\hat r_1+\\hat\\imath_2$, comparación con el ángulo límite, Snell en la segunda.",
+     "**$A=\\hat r_1+\\hat\\imath_2$ no es física, es un triángulo:** los ángulos del triángulo vértice-contacto-contacto valen $A$, $90^\\circ-\\hat r_1$ y $90^\\circ-\\hat\\imath_2$.",
+     "**Incidir más oblicuamente favorece la salida**, al contrario que en una superficie suelta, porque los dos ángulos interiores están atados y lo que gana uno lo pierde el otro.",
+     "**La desviación $d=\\hat\\imath_1+\\hat r_2-A$ pasa por un mínimo** en la posición simétrica, y de ahí sale $n=\\mathrm{sen}\\!\\left(\\frac{d_m+A}{2}\\right)/\\mathrm{sen}\\!\\left(\\frac{A}{2}\\right)$, que es el método de laboratorio para medir índices.",
+     "**La lámina de caras paralelas devuelve el rayo paralelo**, con independencia del índice y del espesor, y lo desplaza $d=e\\,\\mathrm{sen}(\\hat\\imath-\\hat r)/\\cos\\hat r$, siempre menor que $e$."
+    ],
+    "formulas": [
+     "A=\\hat r_1+\\hat\\imath_2",
+     "d=\\hat\\imath_1+\\hat r_2-A",
+     "n=\\frac{\\mathrm{sen}\\left(\\frac{d_m+A}{2}\\right)}{\\mathrm{sen}\\left(\\frac{A}{2}\\right)}",
+     "d_{\\text{lámina}}=\\frac{e\\,\\mathrm{sen}(\\hat\\imath-\\hat r)}{\\cos\\hat r}"
+    ],
+    "what_to_remember_if_nothing_else": "Caras en ángulo desvían, caras paralelas solo desplazan; y en el prisma los dos ángulos de dentro suman siempre $A$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-05-0",
+     "type": "intuition",
+     "title": "Dos superficies seguidas: lo que cambia no es la física",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-22",
+      "C-OPT-25"
+     ],
+     "objective_ids": [
+      "LO-05-1",
+      "LO-05-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Hasta ahora toda la refracción ha ocurrido en **una** superficie: el rayo llega, se tuerce y se va.\n\nEn un prisma y en una lámina de vidrio hay **dos**, y entre las dos pasa algo que no es físico sino geométrico.\n\nLa ley que se aplica es exactamente la misma que ya se tiene, $n_1\\,\\mathrm{sen}\\,\\hat\\imath=n_2\\,\\mathrm{sen}\\,\\hat r$, y se aplica dos veces.\n\nLo único nuevo es la pregunta que las une:\n\n> **el ángulo con el que el rayo sale de la primera superficie, ¿con qué ángulo llega a la segunda?**\n\nLa respuesta depende de cómo estén colocadas las dos caras entre sí, y por eso el prisma y la lámina dan resultados opuestos:\n\n- en la **lámina** las caras son paralelas, las dos refracciones se compensan y el rayo sale **paralelo** al que entró;\n\n- en el **prisma** las caras forman un ángulo $A$, las dos refracciones se suman y el rayo sale **desviado hacia la base**.\n\nDicho así, los dos casos son el mismo problema con dos geometrías. Y todo este bloque es ampliación: ninguna lección posterior lo necesita.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-1",
+     "type": "formalisation",
+     "title": "El prisma: dos veces Snell y una relación geométrica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-22"
+     ],
+     "objective_ids": [
+      "LO-05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un prisma es un bloque transparente limitado por dos caras planas que forman entre sí el **ángulo del prisma** $A$ (muy frecuentemente $60^\\circ$).\n\nUn rayo que entra por una cara con el ángulo adecuado sufre **dos refracciones** y emerge desviado **hacia la base**.\n\nCon el medio exterior aire ($n_{\\text{aire}}=1{,}00$) y el vidrio de índice $n$, la ley de Snell en cada cara da:\n\n$$\n\n\\mathrm{sen}\\,\\hat\\imath_1=n\\,\\mathrm{sen}\\,\\hat r_1\\qquad\\qquad n\\,\\mathrm{sen}\\,\\hat\\imath_2=\\mathrm{sen}\\,\\hat r_2\n\n$$\n\nLos cuatro ángulos tienen nombres fijos y conviene no mezclarlos:\n\n| símbolo | qué es | dónde está |\n|---|---|---|\n| $\\hat\\imath_1$ | incidencia en la primera cara | fuera, en el aire |\n| $\\hat r_1$ | refracción en la primera cara | **dentro** del vidrio |\n| $\\hat\\imath_2$ | incidencia en la segunda cara | **dentro** del vidrio |\n| $\\hat r_2$ | emergencia por la segunda cara | fuera, en el aire |\n\nY los dos ángulos **interiores** están atados entre sí por la geometría del prisma:\n\n$$\n\n\\boxed{\\;A=\\hat r_1+\\hat\\imath_2\\;}\n\n$$\n\nEsta igualdad relaciona $\\hat r_1$ con $\\hat\\imath_2$, **no** $\\hat\\imath_1$ con $\\hat r_2$. Confundirlo es el error más frecuente del tema.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-3",
+     "type": "caveat",
+     "title": "Incidencia normal: el rayo que no sale",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-22",
+      "C-OPT-S2"
+     ],
+     "objective_ids": [
+      "LO-05-2",
+      "LO-05-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Prueba el caso más sencillo posible: el rayo entra **perpendicular** a la primera cara, $\\hat\\imath_1=0$.\n\nEntonces $\\hat r_1=0$, y por $A=\\hat r_1+\\hat\\imath_2$ resulta $\\hat\\imath_2=A=60^\\circ$. Para un vidrio corriente el ángulo límite vale unos $40^\\circ$, y $60^\\circ>40^\\circ$:\n\n> **el rayo no sale por la segunda cara: se refleja totalmente.** Y sale, eso sí, perpendicular a la base del prisma (en este prisma equilátero, con sus tres ángulos de $60^\\circ$).\n\nEs un resultado que descoloca la primera vez, porque el caso aparentemente más fácil es el que no funciona.\n\nY no es una curiosidad de laboratorio: **es el fundamento del prisma de Porro** y la razón de que los prismáticos (y muchos periscopios) usen prismas en lugar de espejos.\n\nUna reflexión total no pierde nada de luz; un espejo metálico sí.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-4",
+     "type": "worked_rule",
+     "title": "¿A partir de qué ángulo sale el rayo?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-22"
+     ],
+     "objective_ids": [
+      "LO-05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si se aumenta $\\hat\\imath_1$, aumenta $\\hat r_1$, y como $A=\\hat r_1+\\hat\\imath_2$ es constante, **disminuye $\\hat\\imath_2$**.\n\nLlega un momento en que $\\hat\\imath_2$ baja justo hasta el ángulo límite y el rayo sale rasante. Ese es el caso frontera, y se calcula de atrás hacia delante.\n\n**Receta, con $n=1{,}60$ y $A=60^\\circ$:**\n\n1. Imponer la salida rasante: $\\hat r_2=90^\\circ$, luego $n\\,\\mathrm{sen}\\,\\hat\\imath_2=1$ y $\\mathrm{sen}\\,\\hat\\imath_2=1/1{,}60=0{,}6250$, es decir $\\hat\\imath_2=38{,}7^\\circ$.\n\n2. Usar la geometría: $\\hat r_1=A-\\hat\\imath_2=60{,}0^\\circ-38{,}7^\\circ=21{,}3^\\circ$.\n\n3. Volver a Snell en la primera cara: $\\mathrm{sen}\\,\\hat\\imath_1=n\\,\\mathrm{sen}\\,\\hat r_1=1{,}60\\cdot\\mathrm{sen}\\,21{,}3^\\circ=0{,}582$, luego $\\hat\\imath_1=35{,}6^\\circ$.\n\n| $\\hat\\imath_1$ | qué ocurre |\n|---|---|\n| entre $0^\\circ$ y $35{,}6^\\circ$ | $\\hat\\imath_2$ supera el límite: **reflexión total**, no hay emergencia |\n| mayor que $35{,}6^\\circ$ | **hay refracción** en la segunda cara; el rayo emerge |\n\n> **El resultado contraintuitivo, y merece decirlo en voz alta:** aquí **incidir más oblicuamente favorece que la luz salga**, al revés de lo que ocurre en una superficie plana suelta. La razón es $A=\\hat r_1+\\hat\\imath_2$: lo que gana una cara lo pierde la otra. Es la mejor prueba de que esa relación geométrica no es un adorno.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-5",
+     "type": "formalisation",
+     "title": "La desviación y su mínimo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-22",
+      "C-OPT-23"
+     ],
+     "objective_ids": [
+      "LO-05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**La desviación $d$ es el ángulo que forman el rayo incidente y el emergente**: mide cuánto ha torcido el prisma a la luz.\n\nCada cara aporta su parte, y las dos aportaciones se suman:\n\n$$\n\nd=(\\hat\\imath_1-\\hat r_1)+(\\hat r_2-\\hat\\imath_2)=(\\hat\\imath_1+\\hat r_2)-(\\hat r_1+\\hat\\imath_2)\n\n$$\n\ny usando $A=\\hat r_1+\\hat\\imath_2$:\n\n$$\n\n\\boxed{\\;d=\\hat\\imath_1+\\hat r_2-A\\;}\n\n$$\n\nAl aumentar el ángulo de incidencia, $d$ **no** crece sin más: primero disminuye hasta un valor mínimo y después vuelve a aumentar.\n\nPor reversibilidad, los trazados con $\\hat\\imath_1$ y con $\\hat\\imath_1'=\\hat r_2$ dan la misma desviación; si el mínimo es único, solo puede estar donde ambos coinciden, es decir, en el trazado simétrico $\\hat\\imath_1=\\hat r_2$.\n\nEsa es la observación que hace posible medir el índice de un vidrio con un prisma y un transportador.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-7",
+     "type": "formalisation",
+     "title": "La lámina de caras planas y paralelas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-25"
+     ],
+     "objective_ids": [
+      "LO-05-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una lámina de caras planas y paralelas —un cristal de ventana, la tapa de un escáner— tiene las dos superficies paralelas, y eso lo cambia todo respecto del prisma:\n\n> **Un rayo que atraviesa una lámina de caras paralelas emerge PARALELO al incidente, desplazado una distancia $d$.**\n\nEl desplazamiento depende del **espesor $e$** y del **ángulo de incidencia**.\n\nSe deduce en dos pasos: el tramo que el rayo recorre dentro de la lámina, $\\overline{OO'}$, es la hipotenusa del triángulo que tiene a $e$ como cateto adyacente a $\\hat r$, luego $\\overline{OO'}=e/\\cos\\hat r$;\n\ny $d$ es el cateto opuesto al ángulo $\\hat\\imath-\\hat r$ que forman ese rayo interior y la prolongación del incidente, es decir, $d=\\overline{OO'}\\,\\mathrm{sen}(\\hat\\imath-\\hat r)$.\n\nCombinando las dos:\n\n$$\n\n\\boxed{\\;d=\\frac{e\\,\\mathrm{sen}(\\hat\\imath-\\hat r)}{\\cos\\hat r}\\;}\n\n$$\n\nLa distancia $d$ se mide **perpendicularmente** al rayo, entre la prolongación del incidente y el emergente. Medirla a lo largo del rayo es el error de bulto del apartado.\n\n**Comprueba los dos extremos antes de usarla**, que cuesta treinta segundos y hace la fórmula creíble:\n\n- si $\\hat\\imath=0$, entonces $\\hat r=0$ y $d=0$: la luz atraviesa recta y no se desplaza nada;\n\n- si $\\hat\\imath\\to90^\\circ$, el desplazamiento tiende a $e$: no puede correrse más que el espesor de la lámina.\n\nLos dos límites son correctos, y una fórmula que pasa sus dos casos extremos es una fórmula en la que se puede confiar.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-9",
+     "type": "connection",
+     "title": "El prisma de Porro, y por qué los prismáticos no llevan espejos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-S2"
+     ],
+     "objective_ids": [
+      "LO-05-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El **prisma de Porro** —por el italiano Ignazio Porro— es un prisma cuya sección es un triángulo rectángulo isósceles.\n\nSu geometría no tiene ningún misterio, y es exactamente el caso de la incidencia normal:\n\nUn **prisma de reflexión total** con esta misma sección gira un rayo $90^\\circ$ sin perder luz: el rayo entra **perpendicular a uno de los catetos** y no se refracta, llega a la hipotenusa formando $45^\\circ$ con su normal y, como el ángulo límite del vidrio ronda los $42^\\circ$ y $45^\\circ>42^\\circ$, **se refleja totalmente**, saliendo perpendicular al otro cateto, otra vez sin refractarse.\n\nEl prisma de Porro en sí usa el mismo triángulo de otra manera: la luz entra por la **hipotenusa**, sufre **dos** reflexiones totales (una en cada cateto, cada una a $45^\\circ$ con la normal) y sale de nuevo por la hipotenusa, invertida y en sentido contrario (un giro de $180^\\circ$, no de $90^\\circ$).\n\nFrecuentemente se combinan **dos** prismas de Porro cruzados (girados $90^\\circ$ entre sí): así se endereza la imagen en los dos ejes y, de paso, se pliega el camino óptico y el tubo queda más corto.\n\nEs lo que hace que unos prismáticos tengan esa forma acodada.\n\n> **Y la pregunta que lo cierra: ¿por qué no poner espejos, que es más barato?** Porque un espejo metálico absorbe en cada reflexión una fracción de la luz, y una reflexión total **no pierde nada**. En un instrumento con cuatro o seis reflexiones, la diferencia se ve.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-10",
+     "type": "self_explanation",
+     "title": "Antes de seguir, contéstate a esto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-22",
+      "C-OPT-25"
+     ],
+     "objective_ids": [
+      "LO-05-1",
+      "LO-05-2",
+      "LO-05-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Tres preguntas que se contestan sin calcular nada. Si alguna se atasca, conviene releer el bloque de teoría correspondiente (el ángulo límite y el prisma, la lámina de caras paralelas, o la geometría del prisma).\n\n1. Un prisma de $A=60^\\circ$ y un vidrio de ángulo límite $40^\\circ$. ¿Puede un rayo atravesar el prisma entrando perpendicular a una cara? **Por qué.**\n\n2. Si duplicas el espesor de una lámina de caras paralelas manteniendo el ángulo de incidencia, ¿qué le pasa a la dirección del rayo emergente? ¿Y a su desplazamiento?\n\n3. En un prisma, ¿qué dos de los cuatro ángulos están atados por la geometría, y cuáles por la ley de Snell?\n\n*(Respuestas: 1, no, porque entonces $\\hat\\imath_2=A=60^\\circ>40^\\circ$ y hay reflexión total. 2, la dirección no cambia en absoluto, y el desplazamiento se duplica, porque $d$ es proporcional a $e$. 3, por la geometría $\\hat r_1$ con $\\hat\\imath_2$; por Snell, $\\hat\\imath_1$ con $\\hat r_1$ y $\\hat\\imath_2$ con $\\hat r_2$.)*",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-2",
+     "type": "derivation",
+     "title": "De dónde sale $A=\\hat r_1+\\hat\\imath_2$",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OPT-22"
+     ],
+     "objective_ids": [
+      "LO-05-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nEsta relación suele darse sin justificar, y sale de un triángulo en dos líneas.\n\nConsidera el triángulo que forman el **vértice del prisma** y los **dos puntos donde el rayo toca las caras**.\n\n1. En cada uno de esos dos puntos, la normal es **perpendicular a su cara**.\n\nEl ángulo que el rayo interior forma con la cara es, por tanto, $90^\\circ-\\hat r_1$ en el primer punto y $90^\\circ-\\hat\\imath_2$ en el segundo.\n\n2. Esos son precisamente los dos ángulos del triángulo en esos vértices.\n\n3. El tercer ángulo del triángulo es el del vértice del prisma, $A$. Sumando los tres:\n\n$$\n\nA+(90^\\circ-\\hat r_1)+(90^\\circ-\\hat\\imath_2)=180^\\circ\\qquad\\Longrightarrow\\qquad A=\\hat r_1+\\hat\\imath_2\n\n$$\n\nDos líneas, y una fórmula que había que memorizar pasa a ser geometría de primero. Fíjate además en lo que la igualdad dice: **$\\hat r_1$ y $\\hat\\imath_2$ están atados**.\n\nSi uno sube, el otro baja exactamente lo mismo. De aquí sale todo lo demás.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-6",
+     "type": "derivation",
+     "title": "La desviación mínima mide el índice",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OPT-23",
+      "C-OPT-S3"
+     ],
+     "objective_ids": [
+      "LO-05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**La desviación es mínima cuando el rayo atraviesa el prisma paralelamente a la base.** En esa posición el trazado es simétrico, de modo que $\\hat r_1=\\hat\\imath_2$ y, aplicando Snell, $\\hat\\imath_1=\\hat r_2$.\n\nA partir de ahí todo sale solo:\n\n$$\n\nA=\\hat r_1+\\hat\\imath_2=2\\hat r_1\\ \\Longrightarrow\\ \\hat r_1=\\frac{A}{2}\\,;\\qquad d_m=2\\hat\\imath_1-A\\ \\Longrightarrow\\ \\hat\\imath_1=\\frac{d_m+A}{2}\n\n$$\n\ny sustituyendo las dos en $\\mathrm{sen}\\,\\hat\\imath_1=n\\,\\mathrm{sen}\\,\\hat r_1$:\n\n$$\n\n\\boxed{\\;n=\\frac{\\mathrm{sen}\\!\\left(\\dfrac{d_m+A}{2}\\right)}{\\mathrm{sen}\\!\\left(\\dfrac{A}{2}\\right)}\\;}\n\n$$\n\n**El procedimiento de laboratorio** que se deduce de ahí tiene cinco pasos y no necesita más instrumento que un goniómetro:\n\n1. Medir el ángulo del prisma $A$ si no se conoce (suele ser $60^\\circ$).\n\n2. Girar el prisma observando el rayo **emergente**: al girar, se desplaza en un sentido, se detiene y retrocede; la posición en la que se detiene es la de desviación mínima (en un prisma isósceles coincide con el trazado simétrico, en el que el rayo recorre el interior paralelo a la base).\n\n3. Con el goniómetro, medir directamente $d_m$: el ángulo entre la dirección que tendría el rayo sin el prisma y la dirección del rayo emergente.\n\n4. Sustituir $A$ y $d_m$ en la fórmula anterior.\n\n> Hay una experiencia más que cierra el tema y que es el principio de **reversibilidad de los rayos** puesto a trabajar: si se sigue girando hasta la incidencia rasante ($\\hat\\imath_1=90^\\circ$), el ángulo con el que el rayo emerge coincide con el ángulo de incidencia mínimo calculado antes, $35{,}6^\\circ$. Es el mismo camino recorrido al revés.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-8",
+     "type": "derivation",
+     "title": "Por qué sale paralelo, en una línea",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OPT-25"
+     ],
+     "objective_ids": [
+      "LO-05-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "No hace falta la fórmula del desplazamiento para saber que el rayo sale paralelo. Basta mirar las normales.\n\nLas dos caras son paralelas, luego **sus normales también lo son**.\n\nEl ángulo que el rayo interior forma con la normal de la primera cara es el mismo que forma con la normal de la segunda: el ángulo de refracción de la primera superficie **es** el ángulo de incidencia de la segunda.\n\nAplicando Snell dos veces:\n\n$$\n\nn_1\\,\\mathrm{sen}\\,\\hat\\imath=n_2\\,\\mathrm{sen}\\,\\hat r\\qquad\\text{y}\\qquad n_2\\,\\mathrm{sen}\\,\\hat r=n_1\\,\\mathrm{sen}\\,\\hat r_2\n\n$$\n\nLos dos miembros centrales son idénticos, de donde $\\mathrm{sen}\\,\\hat r_2=\\mathrm{sen}\\,\\hat\\imath$ y por tanto $\\hat r_2=\\hat\\imath$.\n\n> **La lámina no cambia la dirección de la luz: cambia su línea de acción.** Por eso mirar a través del cristal de una ventana no deforma nada —las líneas rectas siguen rectas y los ángulos siguen iguales—: solo corre un poco la imagen de sitio. Y por eso un prisma, cuyas caras **no** son paralelas, sí desvía.\n\nObsérvese que el argumento no usa el valor de $n$ en ningún momento: vale para cualquier material y para cualquier espesor.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__nuclear.json",
+   "lesson_key": "07_Aplicaciones_de_la_ley_actividad_datación_y_series.json",
+   "title": "Aplicaciones de la ley: actividad, datación y series radiactivas",
+   "course_label": "Física 2.º Bachillerato · Física nuclear",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-07-1",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-07-3",
+     "det": "cohesion 0.034 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-07-5",
+     "det": "cohesion 0.038 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-07-7",
+     "det": "cohesion 0.053 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.2,
+   "objectives": [
+    {
+     "id": "LO-07-1",
+     "statement": "Justificar que el número de núcleos, la masa y la actividad decaen con **el mismo exponente**, y elegir la forma de la ley que mejor se ajusta a los datos del problema.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-NU-26"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-2",
+     "statement": "Pasar de masa a número de núcleos mediante el número de Avogadro y la masa molar, y calcular con ello la actividad en becquerelios.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-NU-26",
+      "C-NU-25"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-3",
+     "statement": "Resolver problemas de datación: dada la fracción de actividad remanente, determinar la antigüedad de una muestra.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-NU-27"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-4",
+     "statement": "Explicar el fundamento de la datación con $^{14}$C y justificar su límite temporal práctico.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-NU-27"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-5",
+     "statement": "Describir las tres series radiactivas naturales y justificar por qué sus números másicos responden a $4n$, $4n+2$ y $4n+3$, y por qué la serie $4n+1$ no existe en la naturaleza.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-NU-28"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-6",
+     "statement": "Explicar el equilibrio radiactivo como igualdad entre velocidad de formación y velocidad de desintegración.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-NU-29"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-7",
+     "statement": "**[Transferencia]** Auditar una tabla publicada de una serie radiactiva aplicando la conservación de $A$ y de $Z$, y señalar las filas que no pueden ser ciertas.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-NU-17",
+      "C-NU-28"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-L06",
+     "statement": "Manejar la ley $N=N_0e^{-\\lambda t}$ y las relaciones $T_{1/2}=\\ln 2/\\lambda$ y $\\tau=1/\\lambda$ (lección 6).",
+     "blocking": true,
+     "why_it_matters": "Toda esta lección consiste en usar esa ley al revés: medir y despejar el tiempo. Sin ella no hay nada que aplicar."
+    },
+    {
+     "id": "P-NU-05",
+     "statement": "Despejar $t$ de una ecuación del tipo $e^{-\\lambda t}=c$ tomando logaritmos.",
+     "blocking": true,
+     "why_it_matters": "Datar es exactamente eso: conocer la fracción que queda y preguntar cuánto tiempo ha pasado."
+    },
+    {
+     "id": "P-NU-07",
+     "statement": "Usar el mol, el número de Avogadro y la masa molar para pasar de gramos a número de átomos.",
+     "blocking": false,
+     "why_it_matters": "Los enunciados dan masas, pero la actividad depende del número de núcleos. Sin este paso intermedio, la mitad de los problemas se quedan a medias."
+    },
+    {
+     "id": "P-L04",
+     "statement": "Aplicar las leyes del desplazamiento radiactivo: una $\\alpha$ baja $A$ en 4 y $Z$ en 2; una $\\beta^-$ no cambia $A$ y sube $Z$ en 1 (lección 4).",
+     "blocking": true,
+     "why_it_matters": "Es la herramienta con la que se construyen las series radiactivas y con la que se audita una tabla publicada. Es también el gesto que esta unidad quiere dejar instalado."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Datación radiactiva",
+     "definition": "Determinación de la antigüedad de una muestra a partir de la fracción de núclido radiactivo que conserva.",
+     "concept_id": "C-NU-27"
+    },
+    {
+     "term": "Carbono-14",
+     "definition": "Isótopo radiactivo del carbono, $T_{1/2}=5730$ años, que se forma en la atmósfera y se incorpora a los seres vivos. Base de la datación de restos orgánicos hasta unos 50 000 años.",
+     "concept_id": "C-NU-27"
+    },
+    {
+     "term": "Serie radiactiva",
+     "definition": "Cadena de desintegraciones sucesivas que lleva de un núclido pesado inestable hasta uno estable. Las tres naturales terminan en isótopos del plomo.",
+     "concept_id": "C-NU-28"
+    },
+    {
+     "term": "Familia $4n+k$",
+     "definition": "Clasificación de las series según el resto de dividir el número másico entre 4, que permanece invariante a lo largo de toda la cadena.",
+     "concept_id": "C-NU-28"
+    },
+    {
+     "term": "Equilibrio radiactivo",
+     "definition": "Régimen en el que un núclido intermedio se forma al mismo ritmo al que decae, de modo que su cantidad se mantiene constante.",
+     "concept_id": "C-NU-29"
+    },
+    {
+     "term": "Número de Avogadro",
+     "definition": "$N_A=6{,}022\\cdot10^{23}$ partículas por mol. Permite pasar de la masa de una muestra a su número de núcleos.",
+     "concept_id": "C-NU-26"
+    },
+    {
+     "term": "Actividad específica",
+     "definition": "Actividad por unidad de masa de muestra, por ejemplo en desintegraciones por minuto y por gramo. Es la magnitud que se mide en datación.",
+     "concept_id": "C-NU-25"
+    },
+    {
+     "term": "Radiación de fondo",
+     "definition": "Radiactividad presente en el entorno y en el propio detector, que fija el límite por debajo del cual una señal no se puede medir.",
+     "concept_id": "C-NU-27"
+    }
+   ],
+   "summary": {
+    "big_idea": "La misma ley exponencial, leída al revés, convierte cualquier muestra radiactiva en un reloj que empezó a andar solo; y aplicada en cadena, explica por qué los núclidos pesados de la Tierra terminan todos en plomo.",
+    "key_points": [
+     "$N$, $m$ y $A$ decaen con el mismo exponente: hay una sola ley, no tres.",
+     "Para una actividad en becquerelios hacen falta dos conversiones: masa $\\to$ núcleos con $N_A$, y $\\lambda$ a $\\mathrm{s}^{-1}$.",
+     "Datación: $t=\\dfrac{T_{1/2}}{\\ln 2}\\ln\\dfrac{A_0}{A}$. La antigüedad es proporcional al periodo usado, de modo que hay que declararlo.",
+     "El límite de la datación con $^{14}$C (unos 50 000 años) es experimental: a esa edad queda el $0{,}24\\,\\%$, por debajo del fondo.",
+     "Hay tres series naturales, todas acaban en plomo, y sus números másicos son $4n$, $4n+2$ y $4n+3$ porque $A$ módulo 4 es invariante.",
+     "El equilibrio radiactivo explica que un núclido de periodo corto siga presente en minerales antiquísimos.",
+     "Cuadrar $A$ **y** $Z$ en cada fila detecta errores incluso en tablas publicadas: las filas imposibles suelen tener el número másico correcto."
+    ],
+    "formulas": [
+     "m=m_0e^{-\\lambda t}",
+     "A=A_0e^{-\\lambda t}",
+     "N=\\frac{m}{M}N_A",
+     "t=\\frac{T_{1/2}}{\\ln 2}\\ln\\frac{A_0}{A}",
+     "\\alpha:(\\Delta A,\\Delta Z)=(-4,-2)\\qquad \\beta^-:(\\Delta A,\\Delta Z)=(0,+1)"
+    ],
+    "what_to_remember_if_nothing_else": "Una muestra radiactiva es un reloj: de la fracción que queda sale el tiempo transcurrido. Y antes de fiarte de cualquier tabla de desintegraciones, cuadra $A$ y $Z$ fila a fila: no hace falta nada más para encontrar lo que no puede ser."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-07-0",
+     "type": "intuition",
+     "title": "La misma ley, leída al revés",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-27",
+      "C-NU-28"
+     ],
+     "objective_ids": [
+      "LO-07-3",
+      "LO-07-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "En la lección anterior la pregunta era: *sé cuándo empezó, ¿cuánto quedará dentro de un tiempo?* Hoy se invierte:\n\n> **Veo cuánto queda. ¿Cuánto tiempo ha pasado?**\n\nEs la misma ecuación con la incógnita en otro sitio, pero el cambio tiene consecuencias enormes, porque convierte cada muestra radiactiva en un **reloj**.\n\nUn reloj que empezó a andar solo, en el momento exacto en que el organismo murió o en que la roca cristalizó, y que no se puede parar, ni adelantar, ni atrasar: $\\lambda$ no depende de nada.\n\nPor eso la datación radiactiva es tan fiable. No hace falta que nadie anotara la fecha: el núcleo la lleva escrita.\n\nLo mismo sirve para datar rocas: un mineral que cristaliza atrapa un padre radiactivo y, desde ese instante, acumula su hijo estable.\n\nMidiendo hoy el cociente entre los núcleos de hijo y de padre que quedan en el mineral, $N_{hijo}/N_{padre}$, se despeja la edad: \n\n$$t=\\dfrac{T_{1/2}}{\\ln 2}\\ln\\!\\left(1+\\dfrac{N_{hijo}}{N_{padre}}\\right)$$\n\n.\n\nEl método geológico más usado es el del uranio-plomo ($^{238}\\mathrm{U}\\to{}^{206}\\mathrm{Pb}$, $T_{1/2}=4{,}5\\cdot10^{9}$ años), con el que se han fechado las rocas más antiguas de la Tierra.\n\nY hay una segunda cosa que hacer con la ley. Un núclido que decae produce otro núclido que **también** es inestable, y ese otro, uno más, hasta llegar a algo estable.\n\nEsas cadenas se llaman **series radiactivas**, y tienen una estructura que se puede predecir sin memorizar ni una sola fila, aplicando lo que ya sabes de las desintegraciones.\n\nTanto, que **basta cuadrar $A$ y $Z$ para encontrar errores en una tabla publicada**. Eso es exactamente lo que harás al final de la lección.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-1",
+     "type": "derivation",
+     "title": "Las tres leyes son una sola",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-26"
+     ],
+     "objective_ids": [
+      "LO-07-1",
+      "LO-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La ley se escribió para el número de núcleos, pero en el laboratorio se mide **masa** y se mide **actividad**.\n\nLas dos obedecen a la misma ley, y la razón es que las tres magnitudes son proporcionales entre sí.\n\n**En función de la masa.** Si $m_0$ gramos iniciales de un núclido de masa molar $M$ contienen $N_0$ núcleos:\n\n$$\n\nN_0=\\frac{m_0}{M}N_A,\\qquad N=\\frac{m}{M}N_A\n\n$$\n\nSustituyendo en $N=N_0e^{-\\lambda t}$, el factor $N_A/M$ aparece en los dos miembros y **se cancela**:\n\n$$\n\n\\frac{m}{M}N_A=\\frac{m_0}{M}N_Ae^{-\\lambda t}\\ \\Longrightarrow\\ \\boxed{\\,m=m_0e^{-\\lambda t}\\,}\n\n$$\n\n**En función de la actividad.** Como $A=\\lambda N$ y $\\lambda$ es constante:\n\n$$\n\nA=\\lambda N_0e^{-\\lambda t}=A_0e^{-\\lambda t},\\qquad A_0=\\lambda N_0\n\n$$\n\n**Conclusión práctica.** $N$, $m$ y $A$ decaen con **el mismo exponente**. No hay tres fórmulas que memorizar, hay una sola, y se usa con la magnitud que den los datos:\n\n| Si el enunciado da… | Se usa… |\n|---|---|\n| número de núcleos | $N=N_0e^{-\\lambda t}$ |\n| masas o gramos | $m=m_0e^{-\\lambda t}$ |\n| actividades o cuentas por minuto | $A=A_0e^{-\\lambda t}$ |\n| una **fracción** o un porcentaje | cualquiera de las tres: el cociente es el mismo |\n\n> **Aviso de unidades, distinto del de la lección anterior.** Si se calcula $\\lambda m$ en lugar de $\\lambda N$, el resultado **no son becquerelios**: son gramos por unidad de tiempo, es decir, la masa que desaparece por día o por año. Para obtener becquerelios hay que pasar primero de masa a **número de núcleos** y tener $\\lambda$ en $\\mathrm{s}^{-1}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-2",
+     "type": "worked_rule",
+     "title": "De gramos a becquerelios, en tres pasos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-26",
+      "C-NU-25"
+     ],
+     "objective_ids": [
+      "LO-07-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Es la cadena que aparece en la mitad de los problemas de esta lección. Conviene hacerla siempre en el mismo orden:\n\n**1 · De la masa al número de núcleos.**\n\n$$\n\nN=\\frac{m}{M}\\,N_A\n\n$$\n\ncon $m$ en gramos, $M$ la masa molar en g/mol (numéricamente, el número másico) y $N_A=6{,}022\\cdot10^{23}\\ \\mathrm{mol}^{-1}$.\n\n**2 · De $T_{1/2}$ a $\\lambda$, y de $\\lambda$ a segundos.**\n\n$$\n\n\\lambda=\\frac{\\ln 2}{T_{1/2}}\\qquad\\text{y después}\\qquad \\lambda\\,[\\mathrm{s}^{-1}]=\\frac{\\lambda\\,[\\mathrm{a}^{-1}]}{3{,}1536\\cdot10^{7}}\n\n$$\n\n**3 · La actividad.**\n\n$$\n\nA=\\lambda N\\quad\\text{con }\\lambda\\text{ en }\\mathrm{s}^{-1}\\ \\Longrightarrow\\ A\\text{ en Bq}\n\n$$\n\n**Control de orden de magnitud, que vale más de lo que parece.** Un gramo de un núclido con un periodo de siglos da del orden de $10^{10}$ Bq; con un periodo de miles de años, del orden de $10^{8}$–$10^{11}$ Bq según el núclido.\n\nSi sale $10^{17}$, falta la conversión de unidades de tiempo; si sale un número absurdamente pequeño (del orden de $10^{-36}$), se ha dividido por $N_A$ en lugar de multiplicar; si sale mil veces mayor de lo esperado, se han dejado los miligramos sin pasar a gramos.\n\n> El orden de los pasos importa poco; lo que importa es **no saltarse ninguno**. Los dos sitios donde se pierde la cuenta son el paso de masa a núcleos y el paso de $\\mathrm{a}^{-1}$ a $\\mathrm{s}^{-1}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-3",
+     "type": "formalisation",
+     "title": "Datación con carbono-14",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-27"
+     ],
+     "objective_ids": [
+      "LO-07-3",
+      "LO-07-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El $^{14}$C es un isótopo radiactivo del carbono con un periodo de semidesintegración de **5730 años**.\n\nSe forma continuamente en la alta atmósfera y se incorpora al dióxido de carbono, de modo que todo organismo vivo lo ingiere junto con el $^{12}$C, que no es radiactivo.\n\n**Mientras el organismo vive, su proporción de $^{14}$C permanece constante**: el que se desintegra se repone al comer o al respirar.\n\nEs un equilibrio dinámico, no una ausencia de desintegraciones.\n\n**Al morir, el reloj se pone en marcha.** Deja de haber reposición, y a partir de ese momento la cantidad de $^{14}$C disminuye exponencialmente:\n\n$$\n\nA=A_0e^{-\\lambda t},\\qquad \\lambda=\\frac{\\ln 2}{5730\\ \\mathrm{a}}=1{,}21\\cdot10^{-4}\\ \\mathrm{a}^{-1}\n\n$$\n\ndonde $A_0$ es la actividad por gramo de carbono de un ser vivo actual y $A$ la de la muestra. Despejando:\n\n$$\n\n\\boxed{\\,t=-\\frac{1}{\\lambda}\\ln\\frac{A}{A_0}=\\frac{T_{1/2}}{\\ln 2}\\ln\\frac{A_0}{A}\\,}\n\n$$\n\n**Lecturas de referencia** (calculadas con $T_{1/2}=5730$ a):\n\n| Fracción que queda | $100\\,\\%$ | $75\\,\\%$ | $50\\,\\%$ | $25\\,\\%$ | $12{,}5\\,\\%$ |\n|---|---|---|---|---|---|\n| Antigüedad | 0 | 2378 a | 5730 a | 11 460 a | 17 190 a |\n\n**El límite de la técnica son unos 50 000 años**, y no porque el $^{14}$C se agote: a los 50 000 años todavía queda el $0{,}24\\,\\%$.\n\nEl motivo es que esa actividad llega a ser **indistinguible de la radiación de fondo**, y una medida que no se puede separar del ruido no sirve para datar.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-4",
+     "type": "caveat",
+     "title": "Un detalle incómodo: ¿5730 o 5570 años?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-27"
+     ],
+     "objective_ids": [
+      "LO-07-3",
+      "LO-07-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Al buscar el periodo de semidesintegración del $^{14}$C se encuentran **tres valores distintos** en circulación:\n\n| Valor | De dónde viene |\n|---|---|\n| **5730 a** | El valor convencional, el más extendido en los textos |\n| **5570 a** | El valor histórico original (la «semivida de Libby»), que sigue apareciendo en ejercicios antiguos |\n| **5700 $\\pm$ 30 a** | El valor recomendado por las evaluaciones de datos nucleares actuales |\n\nNo es una errata de nadie: son tres medidas de épocas distintas. Pero **la elección cambia el resultado**, y conviene saber cuánto.\n\nPara una muestra con tres cuartas partes de la actividad de un ser vivo:\n\n| $T_{1/2}$ usado | 5570 a | 5700 a | 5730 a |\n|---|---|---|---|\n| Antigüedad obtenida | 2312 a | 2366 a | 2378 a |\n\n**Una dispersión del $2{,}9\\,\\%$**, que para una datación arqueológica puede ser la diferencia entre dos periodos históricos.\n\n**Criterio de esta unidad:** se usa $T_{1/2}(^{14}\\mathrm{C})=5730$ años en todo el material, salvo cuando un enunciado dé expresamente otro valor, en cuyo caso se usa el del enunciado.\n\n> **Qué hacer en un examen.** Usar el valor que dé el enunciado; si no lo da, usar 5730 a y **escribirlo**. Una respuesta que declara el dato de partida se puede corregir; una que no lo declara, no. Y esto no es una peculiaridad del carbono-14: en cualquier medida experimental, el resultado vale lo que valen sus datos de entrada.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-5",
+     "type": "formalisation",
+     "title": "Las series radiactivas naturales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-28"
+     ],
+     "objective_ids": [
+      "LO-07-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un núclido pesado rara vez alcanza la estabilidad en un solo paso. Se desintegra, su hijo también es inestable, el nieto también… y así hasta llegar a un núclido estable.\n\nEsas cadenas se llaman **series radiactivas**. Se conocen tres naturales, y las tres **terminan en un isótopo estable del plomo**:\n\n| Serie | Empieza en | Termina en | Números másicos |\n|---|---|---|---|\n| Torio | $^{232}$Th | $^{208}$Pb | $4n$ |\n| Uranio-238 (serie del radio) | $^{238}$U | $^{206}$Pb | $4n+2$ |\n| Uranio-235 (serie del actinio) | $^{235}$U | $^{207}$Pb | $4n+3$ |\n| *(Neptunio)* | $^{237}$Np | $^{209}$Bi | $4n+1$: **no existe en la naturaleza** |\n\n**Por qué los números másicos tienen esa forma.** Es un corolario directo de las leyes del desplazamiento:\n\n- una $\\alpha$ cambia $A$ en $-4$;\n\n- una $\\beta^-$ **no cambia $A$** en absoluto.\n\nPor tanto, a lo largo de toda una serie, **el resto de dividir $A$ entre 4 no cambia nunca**.\n\nSi el cabeza de serie tiene $A=238$, que da resto 2, todos sus descendientes tendrán números másicos de la forma $4n+2$, y el final solo puede ser un núclido estable con ese resto: el $^{206}$Pb.\n\nComo solo hay cuatro restos posibles (0, 1, 2 y 3), **solo puede haber cuatro series**.\n\n**¿Y la cuarta?** La serie $4n+1$, encabezada por el neptunio-237, existe y se puede producir artificialmente, pero **ya no se encuentra en la naturaleza**: todos sus miembros tienen periodos de semidesintegración muy cortos comparados con la edad de la Tierra, de modo que se extinguió hace mucho.\n\nLas otras tres sobreviven porque sus cabezas de serie tienen periodos de cientos o miles de millones de años, comparables a la edad del planeta: el $^{232}$Th, $1{,}4\\cdot10^{10}$ a; el $^{238}$U, $4{,}5\\cdot10^{9}$ a; el $^{235}$U, $7{,}0\\cdot10^{8}$ a (unos 700 millones de años).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-6",
+     "type": "connection",
+     "title": "Equilibrio radiactivo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-29"
+     ],
+     "objective_ids": [
+      "LO-07-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En una serie, un núclido intermedio se está formando continuamente a partir de su padre y desintegrándose continuamente en su hijo.\n\nCuando esas dos velocidades se igualan, su cantidad **deja de cambiar**:\n\n$$\n\n\\text{velocidad de formación}=\\text{velocidad de desintegración}\n\n$$\n\nSe dice entonces que ese núclido está en **equilibrio radiactivo**.\n\nEs lo que explica un hecho que, de otro modo, resultaría desconcertante: el $^{226}$Ra tiene un periodo de 1602 años, un suspiro comparado con la edad de la Tierra, y sin embargo **sigue habiendo radio en los minerales de uranio**.\n\nNo es un resto de la formación del planeta: se está fabricando ahora mismo, al ritmo al que decae el $^{238}$U que lo precede en la serie.\n\n> Es el mismo tipo de razonamiento que explica el nivel constante de agua en un depósito con el grifo abierto y el tapón del desagüe quitado: no es que no entre ni salga agua, es que entra y sale a la misma velocidad.\n\nLa consecuencia práctica es que en un mineral antiguo las concentraciones de los núclidos intermedios se mantienen estables, y quien manda sobre todas ellas es el **cabeza de serie**, que es el único con un periodo comparable a la edad de la Tierra.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-7",
+     "type": "self_explanation",
+     "title": "Dos preguntas antes de seguir",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NU-27",
+      "C-NU-17",
+      "C-NU-08"
+     ],
+     "objective_ids": [
+      "LO-07-3",
+      "LO-07-7"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "**1 · Sobre el reloj.** Una muestra de madera tiene la mitad de $^{14}$C que un árbol vivo.\n\n¿Cuántos años tiene? ¿Y si tuviera la cuarta parte? Comprueba que la segunda respuesta es exactamente el doble de la primera, y explica por qué **no** lo sería si la muestra tuviera un tercio en lugar de un cuarto.\n\n**2 · Sobre la auditoría.** Mira la escalera de la serie del uranio en el plano $(N,Z)$ y responde sin calcular: si una fila de una tabla dijera que el $^{214}$Po emite una $\\alpha$ y se convierte en un núclido de $Z=81$, ¿sería posible? ¿Qué regla se estaría incumpliendo?\n\n**Respuestas, para comprobarte:** 1 · La mitad corresponde a $t=T_{1/2}=5730$ años; la cuarta parte, a $t=2\\,T_{1/2}=11\\,460$ años, exactamente el doble.\n\nCon un tercio en vez de un cuarto, $t=T_{1/2}\\log_2 3=1{,}585\\,T_{1/2}\\approx9080$ años, que **no** es el doble de la primera respuesta, porque $t$ es proporcional a $\\ln(N_0/N)$, no a la fracción que queda.\n\n2 · No sería posible: una $\\alpha$ baja $Z$ en 2 unidades ($84\\to82$), así que el producto del $^{214}$Po sería $^{210}$Pb ($Z=82$), nunca un núclido con $Z=81$; esa fila incumpliría la conservación de la carga.\n\n> **Y la pregunta que acompaña a toda la unidad:** cada desintegración libera energía (el producto queda más ligado). La serie se detiene en el plomo porque los isótopos 206, 207 y 208 del Pb ($Z=82$, número mágico) son estables: no tienen ninguna desintegración $\\beta$ posible, y su desintegración $\\alpha$, si existe, es tan lenta que no se observa. No es que la curva $E_e/A$ tenga allí su máximo —el máximo está en la zona del hierro y el níquel—; recuerda además que las $\\beta^-$ no cambian $A$.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__ondas.json",
+   "lesson_key": "08_Huygens_reflexión_y_refracción.json",
+   "title": "Huygens, reflexión y refracción",
+   "course_label": "Física 2.º Bachillerato · Ondas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-08-9",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-08-1",
+     "det": "cohesion 0.029 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-08-4",
+     "det": "cohesion 0.045 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-08-7",
+     "det": "cohesion 0.050 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.2,
+   "objectives": [
+    {
+     "id": "LO-08-1",
+     "statement": "Definir **frente de onda** y **rayo**, y reconocer que el rayo es siempre perpendicular al frente.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OND-41"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-08-2",
+     "statement": "Enunciar el **principio de Huygens** y usarlo para explicar cómo avanza un frente de onda.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OND-42"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-08-3",
+     "statement": "Enunciar y aplicar las leyes de la **reflexión**, midiendo siempre los ángulos **con la normal**.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-43"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-08-4",
+     "statement": "Explicar con el tercer principio de la dinámica por qué un pulso **se invierte** al reflejarse en un extremo fijo, describirlo como un **salto de fase $\\pi$**, y contrastarlo con el extremo libre.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-44"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-08-5",
+     "statement": "Aplicar la **ley de Snell** en las formas $\\dfrac{\\mathrm{sen}\\,\\hat\\imath}{\\mathrm{sen}\\,\\hat r}=\\dfrac{v_1}{v_2}=\\dfrac{\\lambda_1}{\\lambda_2}$ y predecir si el rayo se acerca o se aleja de la normal.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-45"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-08-6",
+     "statement": "Justificar que al cambiar de medio la **frecuencia no cambia**, y que lo que cambian son $v$ y $\\lambda$.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-46"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-08-7",
+     "statement": "Seguir las demostraciones geométricas de las leyes de la reflexión y de la refracción a partir del principio de Huygens.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-47"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-OND-16",
+     "statement": "Medir un ángulo respecto de una recta normal a una superficie, y calcular senos en un triángulo rectángulo.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección se juega en ángulos medidos con la normal. Medirlos con la superficie cambia el resultado numérico de cualquier problema de refracción."
+    },
+    {
+     "id": "C-OND-11",
+     "statement": "Las magnitudes de una onda y la relación $v=\\lambda f$, con el significado de cada una por separado.",
+     "blocking": true,
+     "why_it_matters": "La conclusión central de la lección es que, de las tres magnitudes de $v=\\lambda f$, al cambiar de medio hay una que no cambia. Sin la relación no hay nada que discutir."
+    },
+    {
+     "id": "P-OND-14",
+     "statement": "Tercer principio de la dinámica: si un cuerpo ejerce una fuerza sobre otro, este ejerce sobre el primero una fuerza igual y de sentido contrario.",
+     "blocking": false,
+     "why_it_matters": "Es el argumento completo de por qué un pulso se invierte al reflejarse en un extremo fijo. Sin él, la inversión se memoriza; con él, se deduce."
+    },
+    {
+     "id": "C-OND-23",
+     "statement": "Diferencia de fase entre dos puntos de una misma onda, $\\Delta\\phi=k\\,\\Delta x$, y qué significa que dos puntos estén en fase.",
+     "blocking": false,
+     "why_it_matters": "La definición de frente de onda es literalmente «puntos que vibran en concordancia de fase». Si esa condición ya está instalada, el frente de onda deja de ser un dibujo y pasa a ser una definición operativa."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Frente de onda",
+     "definition": "Superficie constituida por todos los puntos de un medio que en un instante dado vibran en concordancia de fase.",
+     "concept_id": "C-OND-41"
+    },
+    {
+     "term": "Rayo",
+     "definition": "Recta que indica la dirección de propagación del movimiento ondulatorio; es perpendicular al frente de onda.",
+     "concept_id": "C-OND-41"
+    },
+    {
+     "term": "Principio de Huygens",
+     "definition": "Todo punto de un frente de onda es centro emisor de nuevas ondas elementales cuya envolvente constituye el nuevo frente de onda.",
+     "concept_id": "C-OND-42"
+    },
+    {
+     "term": "Onda elemental (ondita)",
+     "definition": "Cada una de las ondas secundarias que, según Huygens, emite un punto de un frente de onda. Todas tienen el mismo radio $v\\,\\Delta t$ si el medio es homogéneo.",
+     "concept_id": "C-OND-42"
+    },
+    {
+     "term": "Envolvente",
+     "definition": "Superficie tangente a la vez a todas las ondas elementales; es el nuevo frente de onda.",
+     "concept_id": "C-OND-42"
+    },
+    {
+     "term": "Reflexión",
+     "definition": "Cambio de dirección, dentro del mismo medio, que experimenta una onda al incidir sobre la superficie de separación de dos medios.",
+     "concept_id": "C-OND-43"
+    },
+    {
+     "term": "Normal",
+     "definition": "Recta perpendicular a la superficie de separación en el punto de incidencia. Todos los ángulos de esta lección se miden respecto de ella.",
+     "concept_id": "C-OND-43"
+    },
+    {
+     "term": "Salto de fase",
+     "definition": "Desfase adicional que adquiere una onda al reflejarse. Vale $\\pi$ en un extremo fijo, donde el pulso se invierte, y cero en un extremo libre.",
+     "concept_id": "C-OND-44"
+    },
+    {
+     "term": "Refracción",
+     "definition": "Cambio de velocidad de propagación, y con él de dirección, que experimenta una onda al pasar de un medio a otro distinto.",
+     "concept_id": "C-OND-45"
+    },
+    {
+     "term": "Ley de Snell",
+     "definition": "El cociente de los senos de los ángulos de incidencia y refracción es igual al cociente de las velocidades de propagación en los dos medios, y también al de las longitudes de onda.",
+     "concept_id": "C-OND-45"
+    }
+   ],
+   "summary": {
+    "big_idea": "Reflexión y refracción no son dos temas distintos: son el mismo mecanismo visto dos veces. El principio de Huygens dice cómo avanza un frente de onda, y de ahí salen las dos leyes sin añadir nada más.",
+    "key_points": [
+     "**Frente de onda:** superficie de puntos que vibran en concordancia de fase. **Rayo:** dirección de propagación, siempre **perpendicular** al frente.",
+     "**Principio de Huygens:** todo punto de un frente es centro emisor de ondas elementales, y la **envolvente** de todas ellas es el nuevo frente. Explica la reflexión, la refracción y la difracción.",
+     "**Reflexión:** la onda sigue en el **mismo medio**. $\\hat\\imath=\\hat r$, y los dos ángulos se miden **con la normal**. No cambian $v$, $\\lambda$ ni $f$.",
+     "**Extremo fijo:** el pulso se refleja **invertido**, con un salto de fase $\\pi$, por acción y reacción. **Extremo libre:** se refleja **sin invertirse**.",
+     "**Refracción:** $\\dfrac{\\mathrm{sen}\\,\\hat\\imath}{\\mathrm{sen}\\,\\hat r}=\\dfrac{v_1}{v_2}=\\dfrac{\\lambda_1}{\\lambda_2}$. El ángulo mayor está siempre en el medio donde la onda va más deprisa.",
+     "**Al cambiar de medio la frecuencia NO cambia.** La pone el foco; el medio pone la velocidad, y $\\lambda$ se ajusta. La película no cambia; la foto sí.",
+     "Si al despejar sale $\\mathrm{sen}\\,\\hat r>1$, no hay onda refractada: toda la onda se refleja."
+    ],
+    "formulas": [
+     "\\hat\\imath=\\hat r",
+     "\\frac{\\mathrm{sen}\\,\\hat\\imath}{\\mathrm{sen}\\,\\hat r}=\\frac{v_1}{v_2}=\\frac{\\lambda_1}{\\lambda_2}",
+     "\\lambda=\\frac{v}{f}\\quad\\text{con } f \\text{ común a los dos medios}",
+     "r_{\\text{ondita}}=v\\,\\Delta t"
+    ],
+    "what_to_remember_if_nothing_else": "Huygens explica la reflexión, la refracción y la difracción; los ángulos se miden con la normal; y al refractarse la frecuencia no cambia."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-08-0",
+     "type": "intuition",
+     "title": "Cambia la pregunta",
+     "scope": "CORE",
+     "concept_ids": null,
+     "objective_ids": null,
+     "provenance": null,
+     "body": "Hasta aquí la pregunta ha sido siempre **cómo es una onda**: qué longitud tiene, qué periodo, cómo se escribe su ecuación, cuánta energía transporta.\n\nA partir de ahora la pregunta es otra: **qué le pasa a una onda cuando se encuentra con algo**.\n\nUna superficie que la devuelve, un medio distinto que la deja pasar más despacio, un obstáculo con un agujero.\n\nSon cuatro fenómenos con nombre propio —reflexión, refracción, polarización y difracción— y parecen cuatro temas sueltos.\n\nTres de ellos no lo son: hay **un solo método** que explica la reflexión, la refracción y la difracción, y se lo debemos a un físico holandés del siglo XVII (la polarización, que verás junto a la difracción en la lección siguiente, se explica por el carácter transversal de la onda, no con este método).\n\nEsa es la aportación de verdad de esta parte de la unidad, y conviene tenerla clara antes de aprender las leyes: las leyes se deducen del método, no al revés.\n\n> Todo lo de aquí en adelante usa sin cambios la $\\lambda$, la $f$, la $v$ y la ecuación de onda de las lecciones anteriores. No hay magnitudes nuevas en esta lección: hay un método nuevo y dos leyes.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-08-1",
+     "type": "formalisation",
+     "title": "Frente de onda y rayo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-41"
+     ],
+     "objective_ids": [
+      "LO-08-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dos definiciones que son el vocabulario de todo lo que viene:\n\n- **Frente de onda:** superficie formada por **todos los puntos del medio que en un instante dado vibran en concordancia de fase**.\n\n- **Rayo:** recta que indica la **dirección de propagación** de la onda. Desde un foco se pueden trazar tantos rayos como direcciones de propagación haya.\n\nFíjate en la primera definición: «vibrar en concordancia de fase» es exactamente la condición que ya conoces, $\\Delta\\phi=0$, solo que aplicada ahora a **una superficie entera** en lugar de a dos puntos.\n\nUn frente de onda no es un dibujo decorativo: es el lugar geométrico de los puntos con la misma fase.\n\nDe ahí sale, sin trabajo adicional, una propiedad que se usa constantemente y que casi nunca se enuncia:\n\n$$\n\n\\boxed{\\text{el rayo es siempre perpendicular al frente de onda}}\n\n$$\n\nY también la forma de los frentes: un foco puntual que emite por igual en todas las direcciones produce frentes **esféricos** (circunferencias, si miramos un plano).\n\nMuy lejos del foco, un trozo pequeño de esa esfera es prácticamente plano: por eso se habla de **ondas planas** cuando el foco está muy lejos.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-08-2",
+     "type": "formalisation",
+     "title": "El principio de Huygens",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-42"
+     ],
+     "objective_ids": [
+      "LO-08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Lo propuso **Christiaan Huygens** (1629–1695) en **1678**, como método geométrico para explicar el comportamiento ondulatorio de la luz. Vale para cualquier onda:\n\n> **Todo punto de un frente de onda es centro emisor de nuevas ondas elementales, cuya envolvente es el nuevo frente de onda.**\n\n**Cómo explica que una onda avance.** Tomemos cinco puntos $a$, $b$, $c$, $d$, $e$ de un frente en el instante $t$:\n\n1. Cada uno de ellos está animado de un movimiento armónico simple.\n\n2. Como pertenecen al mismo frente, sus movimientos **tienen la misma fase**.\n\n3. Cada uno se comporta a su vez como un **foco emisor de ondas secundarias**.\n\n4. Al cabo de un tiempo $\\Delta t$, todas esas ondas secundarias han recorrido **la misma distancia** $v\\,\\Delta t$, y la superficie que las toca a todas —su **envolvente**— une puntos que vuelven a estar en fase entre sí: es el **nuevo frente de onda**.\n\nLa palabra clave es **envolvente**. El frente nuevo no es ninguna de las onditas: es la curva tangente a todas ellas a la vez.\n\n> **Por qué importa tanto este principio.** Con él, tres fenómenos distintos —**reflexión, refracción y difracción**— dejan de ser tres listas que memorizar y pasan a ser **el mismo gesto repetido tres veces**: dibuja los frentes, deja que cada punto emita su ondita, y mira dónde queda la envolvente. En esta lección lo aplicaremos a los dos primeros; en la siguiente, a la difracción (la polarización, el otro fenómeno de la próxima lección, no se explica con Huygens, sino por la transversalidad de la onda).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-08-3",
+     "type": "formalisation",
+     "title": "Reflexión: las dos leyes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-43"
+     ],
+     "objective_ids": [
+      "LO-08-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**La reflexión de una onda es el cambio de dirección, dentro del mismo medio, que experimenta una onda al incidir sobre la superficie de separación de dos medios.**\n\nLa clave de la definición está en «dentro del mismo medio»: la onda reflejada sigue viajando por donde venía, con la misma $v$ y la misma $\\lambda$.\n\nLo único que cambia es hacia dónde va. La luz en un espejo y el **eco** de un sonido son el mismo fenómeno.\n\n**Las dos leyes de la reflexión:**\n\n1. **El ángulo de incidencia y el ángulo de reflexión son iguales:** $\\;\\hat\\imath=\\hat r$.\n\n2. Los rayos **incidente y reflejado están en el mismo plano**, junto con la normal.\n\nY la definición exacta de esos ángulos, que es donde se pierden los puntos:\n\n- **Ángulo de incidencia** $\\hat\\imath$: el que forma el rayo incidente **con la normal** a la superficie en el punto de incidencia.\n\n- **Ángulo de reflexión**: el que forma el rayo reflejado **con esa misma normal**.\n\n> **Los ángulos se miden siempre con la normal, nunca con la superficie.** En reflexión el error es inocuo, porque los dos ángulos salen iguales de todas formas. En refracción, que viene a continuación, **cambia el resultado numérico**: un rayo que forma 30° con la superficie incide a 60°, y con la misma ley de Snell (por ejemplo, con $v_1/v_2=1{,}5$) se obtienen dos respuestas distintas, $35^{\\circ}$ y $19^{\\circ}$, que difieren en unos 16 grados.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-08-4",
+     "type": "formalisation",
+     "title": "La inversión del pulso: un salto de fase $\\pi$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-44"
+     ],
+     "objective_ids": [
+      "LO-08-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hay una situación en la que la onda reflejada se diferencia de la incidente en algo más que la dirección: **un pulso que viaja por una cuerda y llega a un extremo fijo vuelve invertido**.\n\nIncidente y reflejada están desfasadas $180^{\\circ}$.\n\n**El argumento es puramente mecánico, y conviene seguirlo entero.** Cuando el pulso llega al soporte donde la cuerda está atada, la cuerda tira del soporte **hacia arriba**.\n\nEl soporte es mucho más rígido que la cuerda, así que no se mueve; pero, por el **tercer principio de la dinámica**, ejerce sobre la cuerda una fuerza igual y de sentido contrario, es decir, **hacia abajo**.\n\nEsa fuerza hacia abajo es la que genera el pulso que sale de vuelta, y por eso sale del revés.\n\nEn el lenguaje de esta unidad, eso es un **salto de fase de $\\pi$**: si la onda incidente es $y_i=A\\,\\mathrm{sen}(\\omega t-kx)$,\n\nla reflejada lleva un $+\\pi$ en la fase y viaja en sentido contrario: $y_r=A\\,\\mathrm{sen}(\\omega t+kx+\\pi)=-A\\,\\mathrm{sen}(\\omega t+kx)$.\n\n$$\n\n\\text{extremo fijo}\\;\\Longrightarrow\\;\\text{salto de fase }\\pi\\;\\Longrightarrow\\;\\text{el pulso se invierte}\n\n$$\n\n**Y el caso complementario, que hay que ver para no generalizar de más.** Si el extremo no está atado sino que puede moverse libremente (imagina una anilla que desliza sin rozamiento por una barra vertical), **nadie ejerce la fuerza de reacción**.\n\nEl pulso se refleja igualmente, pero **sin invertirse**: el salto de fase es nulo.\n\n$$\n\n\\text{extremo libre}\\;\\Longrightarrow\\;\\text{salto de fase }0\\;\\Longrightarrow\\;\\text{el pulso NO se invierte}\n\n$$\n\n> **Guarda esta pieza.** Tres lecciones más adelante (Ondas estacionarias) escribiremos la ecuación de una onda estacionaria sumando una onda que va y otra que vuelve, y la que vuelve llevará un $+\\pi$ en la fase. Ese $+\\pi$ es exactamente este, y se puede justificar; no es un convenio. Y la pareja fijo/libre es la que decidirá, al final de la unidad, por qué el extremo cerrado de un tubo sonoro es un nodo y el abierto es un vientre.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-08-5",
+     "type": "formalisation",
+     "title": "Refracción y ley de Snell",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-45"
+     ],
+     "objective_ids": [
+      "LO-08-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**La refracción se produce cuando una onda llega a la superficie de separación entre dos medios distintos y pasa al segundo.\n\nConsiste en un cambio de la velocidad de propagación y, salvo en incidencia normal, de la dirección.**\n\nLa diferencia con la reflexión es que ahora la onda **sí cambia de medio**, y por tanto cambia su velocidad. La ley que relaciona los ángulos es la **ley de Snell**:\n\n$$\n\n\\boxed{\\;\\frac{\\mathrm{sen}\\,\\hat\\imath}{\\mathrm{sen}\\,\\hat r}=\\frac{v_1}{v_2}\\;}\n\n$$\n\ncon $\\hat\\imath$ el ángulo de incidencia y $\\hat r$ el de refracción, **ambos medidos con la normal**, y $v_1$, $v_2$ las velocidades de propagación en el medio de partida y en el de llegada.\n\nDe la fórmula sale directamente la consecuencia cualitativa, que es lo que más se pregunta:\n\n| Si la onda pasa a un medio donde se propaga… | el ángulo de refracción es… | el rayo… |\n|---|---|---|\n| más **despacio** ($v_2<v_1$) | **menor** que el de incidencia | **se acerca** a la normal |\n| más **deprisa** ($v_2>v_1$) | **mayor** que el de incidencia | **se aleja** de la normal |\n\nUna forma de recordarlo sin memorizar la tabla: el cociente de senos es igual al cociente de velocidades, de modo que **el ángulo mayor está siempre en el medio donde la onda va más deprisa**.\n\n**La segunda ley de la refracción**, análoga a la de la reflexión: el rayo incidente, el refractado y la normal están en el mismo plano.\n\n**Caso particular: incidencia normal.** Si $\\hat\\imath=0$ (el rayo llega perpendicular a la superficie), $\\mathrm{sen}\\,\\hat r=0$ también, así que $\\hat r=0$: el rayo no se desvía, aunque $v$ y $\\lambda$ sí cambien.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-08-6",
+     "type": "connection",
+     "title": "Qué cambia y qué no cambia al refractarse",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-46",
+      "C-OND-45"
+     ],
+     "objective_ids": [
+      "LO-08-6",
+      "LO-08-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Esta es la pregunta de examen de la sección, y la respuesta es más corta que el enunciado.\n\n> Si al atravesar la frontera entre dos medios cambia la velocidad de propagación, y $v=\\lambda f$, **¿qué característica de la onda cambia: $\\lambda$ o $f$?**\n\n**Al pasar de un medio a otro la frecuencia permanece constante. Cambian $v$ y $\\lambda$.**\n\nY la razón es buena, no es un dato que memorizar:\n\n- La **longitud de onda** es la distancia que recorre la onda en un periodo. Si la velocidad disminuye, esa distancia tiene que disminuir.\n\n- La **frecuencia** de vibración de las partículas la impone el **foco emisor**, que sigue vibrando a su ritmo esté donde esté la onda. El medio no puede cambiarla: si lo hiciera, en la frontera se acumularían o desaparecerían ondas, lo cual es imposible.\n\n$$\n\n\\underbrace{f}_{\\text{la pone el foco}}\\ \\text{constante}\\qquad\\underbrace{v}_{\\text{la pone el medio}}\\ \\text{cambia}\\qquad\\Longrightarrow\\qquad\\lambda=\\frac{v}{f}\\ \\text{se ajusta}\n\n$$\n\n> **Dicho con el hilo de la unidad:** la *película* no cambia; la *foto* sí. Si congelas un punto y miras cómo oscila con el tiempo, el ritmo es el mismo a los dos lados de la frontera. Si congelas el tiempo y miras la onda a lo largo del espacio, las crestas están más juntas en el medio lento. Es el único punto del temario donde las dos descripciones se separan **físicamente**, y por eso vale la pena detenerse.\n\nDe aquí sale, sin trabajo extra, la forma de la ley de Snell que más aparece en los exámenes.\n\nComo $f$ es común a los dos medios, $v_1/v_2=\\lambda_1 f/\\lambda_2 f=\\lambda_1/\\lambda_2$, y por tanto:\n\n$$\n\n\\boxed{\\;\\frac{\\mathrm{sen}\\,\\hat\\imath}{\\mathrm{sen}\\,\\hat r}=\\frac{v_1}{v_2}=\\frac{\\lambda_1}{\\lambda_2}\\;}\n\n$$\n\nTres cocientes iguales. Según los datos de que dispongas, usarás uno u otro.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-08-7",
+     "type": "caveat",
+     "title": "Hasta dónde llega esta lección",
+     "scope": "CORE",
+     "concept_ids": null,
+     "objective_ids": null,
+     "provenance": null,
+     "body": "Hay tres cosas que suelen asociarse a la refracción y que **aquí no se tratan**, porque pertenecen al estudio de la luz como onda electromagnética:\n\n- el **índice de refracción** $n=c/v$ y la forma $n_1\\,\\mathrm{sen}\\,\\hat\\imath=n_2\\,\\mathrm{sen}\\,\\hat r$;\n\n- el **ángulo límite**;\n\n- la **reflexión total**.\n\nEn esta lección la ley de Snell se maneja con **velocidades** y con **longitudes de onda**, que es como vale para cualquier onda —sonora, en una cuerda, en la superficie del agua, sísmica— y no solo para la luz.\n\n> Eso no significa que no puedas razonar sobre el caso límite. Si al aplicar Snell te sale $\\mathrm{sen}\\,\\hat r>1$, no has cometido un error de calculadora: **no existe ningún ángulo cuyo seno sea mayor que uno**, y eso quiere decir que, con ese ángulo de incidencia, **no hay onda refractada**: toda la onda se refleja. Es una conclusión que se saca de la propia fórmula, sin necesidad de ninguna teoría nueva.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_mejora_2026-10-26",
+     "body": "Tápate las respuestas y respóndelas de memoria: es la forma más rápida de saber si ya puedes con los ejercicios.\n\n**1. ¿Qué fenómenos explica el principio de Huygens, desde dónde se miden los ángulos y qué magnitud no cambia al refractarse?**\n\n> Huygens explica la reflexión, la refracción y la difracción; los ángulos se miden con la normal; y al refractarse la frecuencia no cambia.\n\n**2. ¿Reconoces la trampa que más puntos cuesta?**\n\n> Medir los ángulos con la superficie en vez de con la normal. Y, en la misma línea: Invertir el cociente de velocidades al despejar $\\mathrm{sen}\\,\\hat r$.\n\nSi las dos te salen solas, adelante con la práctica. Si alguna se resiste, relee la teoría de arriba antes de seguir.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-08-8",
+     "type": "derivation",
+     "title": "La ley de la reflexión, deducida de Huygens",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OND-47"
+     ],
+     "objective_ids": [
+      "LO-08-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Esta demostración es **ampliación** respecto del contenido exigible, y merece la pena por lo que muestra: una ley empírica, conocida desde la Antigüedad, **se deduce** de un principio general.\n\nUn frente plano $AB$ llega a una superficie horizontal con ángulo $\\hat\\imath$.\n\nEn el instante en que el extremo $A$ toca la superficie, $A$ se convierte en foco secundario y empieza a emitir su ondita.\n\nConforme el frente sigue bajando, van tocando la superficie todos los puntos entre $A$ y $C$, y cada uno hace lo mismo.\n\nTranscurrido el tiempo que tarda $B$ en llegar hasta $C$, la envolvente de todas esas onditas es un nuevo frente $DC$: el **frente reflejado**.\n\n($D$ es, pues, el punto hasta el que ha llegado la ondita emitida por $A$ en el instante en que $B$ llega a $C$: $AD=BC=v\\,t$.) Ahora la geometría.\n\nEl ángulo del triángulo entre el frente y la superficie es igual al ángulo entre el rayo y la normal, porque los lados de uno son respectivamente perpendiculares a los del otro.\n\nLos triángulos rectángulos $ADC$ y $ABC$ tienen:\n\n- la **hipotenusa $AC$ en común**;\n\n- los **catetos $AD$ y $BC$ iguales**, porque son el camino recorrido en el mismo tiempo y a la misma velocidad (no se ha cambiado de medio).\n\nDos triángulos rectángulos con la misma hipotenusa y un cateto igual son **iguales (congruentes)**, no solo semejantes: tienen los tres lados iguales.\n\nY de ahí, sus ángulos correspondientes son iguales:\n\n$$\n\n\\hat\\imath=\\hat r\n\n$$\n\n> La distinción entre *semejantes* e *iguales* no es una pedantería: la igualdad $AD=BC$, debida a que la velocidad no cambia, es lo que permite asegurar que los triángulos son congruentes (no solo semejantes); sin ella no se podría concluir nada sobre los ángulos. Esa es la hipótesis física que sostiene la demostración.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-08-9",
+     "type": "derivation",
+     "title": "La ley de Snell, deducida de Huygens",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OND-47"
+     ],
+     "objective_ids": [
+      "LO-08-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "También **ampliación**, y aquí el resultado es todavía más llamativo: sale la fórmula completa, con el cociente de velocidades incluido.\n\nUn frente plano $AB$ incide desde el medio 1 (velocidad $v_1$) sobre el medio 2 (velocidad $v_2<v_1$).\n\nLos puntos entre $A$ y $C$ van tocando la superficie y transmiten la vibración al segundo medio, donde sus onditas avanzan **más despacio**.\n\nAl cabo de un tiempo $t$, la envolvente de las onditas transmitidas es un frente $EC$ en el que **la ondita emitida desde $A$ solo ha recorrido $AE=v_2t$,\n\nmenos que el camino $BC=v_1t$ recorrido por $B$**, precisamente porque en el medio 2 se avanza menos en el mismo tiempo.\n\nResultado:\n\nlos rayos se desvían **acercándose a la normal**.\n\nY ahora la cuenta. En ese mismo tiempo $t$:\n\n$$\n\nBC=v_1t\\qquad\\qquad AE=v_2t\n\n$$\n\nLos dos triángulos son rectángulos y comparten la hipotenusa $AC$, de modo que\n\n$$\n\n\\mathrm{sen}\\,\\hat\\imath=\\frac{BC}{AC}\\qquad\\qquad\\mathrm{sen}\\,\\hat r=\\frac{AE}{AC}\n\n$$\n\nDividiendo una por otra, $AC$ se cancela y $t$ también:\n\n$$\n\n\\frac{\\mathrm{sen}\\,\\hat\\imath}{\\mathrm{sen}\\,\\hat r}=\\frac{BC/AC}{AE/AC}=\\frac{BC}{AE}=\\frac{v_1t}{v_2t}=\\frac{v_1}{v_2}\n\n$$\n\nQue es la ley de Snell. Obsérvese que el tiempo $t$ desaparece: la ley no depende de cuánto se espere, solo de las dos velocidades.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__optica.json",
+   "lesson_key": "07_Imagen_real_y_virtual_dónde_se_cortan_los_rayos.json",
+   "title": "Imagen real y virtual: dónde se cortan los rayos",
+   "course_label": "Física 2.º Bachillerato · Óptica",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-07-2",
+     "det": "parrafo de 865 caracteres"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-07-6",
+     "det": "parrafo de 851 caracteres"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-07-6",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    }
+   ],
+   "prioridad": 5.0,
+   "objectives": [
+    {
+     "id": "LO-07-1",
+     "statement": "Enunciar las cinco hipótesis de la óptica geométrica y justificar, con un orden de magnitud, por qué se puede ignorar la difracción.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OPT-30"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-2",
+     "statement": "Enunciar que **la imagen de un punto se forma en la intersección de los rayos**, o de sus prolongaciones si divergen, y usarlo como definición operativa de imagen.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OPT-24"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-3",
+     "statement": "Distinguir imagen real de virtual por esa definición, explicar por qué una pantalla recoge unas y no otras, y por qué el ojo ve las dos.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-24",
+      "C-OPT-31"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-4",
+     "statement": "Construir la imagen de un objeto en un espejo plano trazando **dos** rayos, y justificar a partir del dibujo que es virtual, derecha, del mismo tamaño y a la misma distancia.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-32"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-5",
+     "statement": "Explicar qué invierte realmente un espejo plano y por qué el nombre «inversión lateral» es desafortunado, con al menos dos pruebas que lo demuestren.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-OPT-33"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-6",
+     "statement": "Calcular el número de imágenes que forman dos espejos en ángulo con $N=\\dfrac{360^\\circ}{\\alpha}-1$, **enunciando su condición de validez** y reconociendo cuándo no se puede aplicar.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-34"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-7",
+     "statement": "Demostrar que dos espejos perpendiculares devuelven cualquier rayo paralelo a sí mismo, y reconocer la aplicación (retrorreflector).",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-34"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-OPT-03",
+     "statement": "Los ángulos de incidencia y reflexión se miden **con la normal** a la superficie, y son iguales entre sí.",
+     "blocking": true,
+     "why_it_matters": "Toda la construcción de esta lección consiste en reflejar un rayo correctamente. Medir el ángulo con el espejo en vez de con la normal desplaza la imagen y arruina la conclusión."
+    },
+    {
+     "id": "P-OPT-13",
+     "statement": "Geometría elemental del triángulo y de los ángulos entre rectas.",
+     "blocking": false,
+     "why_it_matters": "La demostración de que dos espejos perpendiculares devuelven el rayo paralelo es un triángulo rectángulo y nada más."
+    },
+    {
+     "id": "P-OPT-14",
+     "statement": "Idea de que la longitud de onda de la luz visible es del orden de media micra, de la lección anterior.",
+     "blocking": false,
+     "why_it_matters": "Es lo que justifica la hipótesis de partida de toda la óptica geométrica: si $\\lambda$ es despreciable frente a todo lo demás, no hay difracción y la luz se puede dibujar con rectas."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Óptica geométrica",
+     "definition": "Estudio de los cambios de dirección de los rayos de luz mediante construcciones geométricas, válido cuando la longitud de onda es despreciable frente al tamaño de los obstáculos.",
+     "concept_id": "C-OPT-30"
+    },
+    {
+     "term": "Rayo",
+     "definition": "Línea que representa la dirección de propagación de la luz. Es una representación útil, no un objeto físico: de cada punto luminoso salen infinitos rayos.",
+     "concept_id": "C-OPT-30"
+    },
+    {
+     "term": "Imagen de un punto",
+     "definition": "Punto donde se cortan los rayos procedentes de él tras reflejarse o refractarse; si divergen, punto donde se cortan sus prolongaciones.",
+     "concept_id": "C-OPT-24"
+    },
+    {
+     "term": "Imagen real",
+     "definition": "Aquella en la que se cortan los rayos de verdad. En ese punto llega luz, de modo que puede recogerse en una pantalla.",
+     "concept_id": "C-OPT-31"
+    },
+    {
+     "term": "Imagen virtual",
+     "definition": "Aquella en la que se cortan las prolongaciones de los rayos. Ahí no llega luz, no se recoge en una pantalla, pero el ojo la ve con normalidad.",
+     "concept_id": "C-OPT-31"
+    },
+    {
+     "term": "Reversibilidad de los rayos",
+     "definition": "Hipótesis según la cual, si la luz puede ir de un punto a otro por un camino, puede recorrerlo también en sentido contrario.",
+     "concept_id": "C-OPT-30"
+    },
+    {
+     "term": "Inversión lateral",
+     "definition": "Nombre tradicional del efecto por el que la imagen de un espejo parece tener intercambiadas la izquierda y la derecha. En realidad el espejo invierte la dirección perpendicular a su superficie, y la imagen es quiral.",
+     "concept_id": "C-OPT-33"
+    },
+    {
+     "term": "Imagen quiral",
+     "definition": "Imagen que no puede superponerse al objeto mediante ningún giro, como una mano izquierda respecto de una derecha. Es lo que un espejo produce de verdad.",
+     "concept_id": "C-OPT-33"
+    },
+    {
+     "term": "Retrorreflector",
+     "definition": "Dispositivo formado por tres espejos mutuamente perpendiculares que devuelve cualquier rayo en la dirección por la que llegó. Se usa en ojos de gato, señales y en los paneles lunares de las misiones Apolo.",
+     "concept_id": "C-OPT-34"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una imagen no es una cosa que la luz fabrica: es un punto geométrico, el sitio donde se cortan los rayos o sus prolongaciones. Con esa única frase se contestan todas las preguntas del tema.",
+    "key_points": [
+     "**La óptica geométrica vale porque $\\lambda$ es despreciable**: con media micra frente a objetos de centímetros, no hay difracción y la luz se dibuja con rectas.",
+     "**La imagen de un punto es la intersección de los rayos**; si divergen, la de sus prolongaciones. Real en el primer caso, virtual en el segundo.",
+     "**Virtual no significa invisible.** No se recoge en una pantalla porque ahí no llega luz, pero el ojo la ve sin ninguna dificultad: es lo que te pasa cada mañana con el espejo.",
+     "**El espejo plano da siempre imagen virtual, derecha, del mismo tamaño y a la misma distancia**, y lo da sin ninguna fórmula, porque no tiene escala propia.",
+     "**Un espejo no invierte izquierda y derecha: invierte delante y detrás.** La imagen es quiral, y el intercambio aparente lo produce nuestro propio giro.",
+     "**$N=360^\\circ/\\alpha-1$ solo vale si $360^\\circ/\\alpha$ es entero**, y dos espejos perpendiculares devuelven todo rayo paralelo a sí mismo.",
+     "**Tapar media lente que proyecta en pantalla no parte la imagen**: se pierde luz, no imagen. (Mirando directamente un espejo o una lupa es al revés: la parte tapada limita qué ves, no cuánta luz te llega.)"
+    ],
+    "formulas": [
+     "N=\\frac{360^{\\circ}}{\\alpha}-1\\quad(\\text{si }360^{\\circ}/\\alpha\\text{ es entero})",
+     "\\hat r_2=90^{\\circ}-\\hat\\imath_1\\quad(\\text{dos espejos perpendiculares})"
+    ],
+    "what_to_remember_if_nothing_else": "La imagen está donde se cortan los rayos; y si no se cortan, donde se cortan sus prolongaciones."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-07-0",
+     "type": "intuition",
+     "title": "A partir de aquí, la luz se dibuja con rectas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-30"
+     ],
+     "objective_ids": [
+      "LO-07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La lección anterior terminó con un número: para que la difracción sea apreciable hace falta una abertura **no mucho mayor que la longitud de onda** (de una fracción de micra a unas decenas de micras).\n\nY en el mundo en que vivimos —lentes de centímetros, espejos de palmos, pupilas de milímetros— eso prácticamente nunca ocurre.\n\nLa consecuencia es la licencia que abre todo lo que viene:\n\n> cuando $\\lambda$ es despreciable frente al tamaño de todo lo demás, **la luz se comporta como si viajase en línea recta**, y se puede representar por rayos.\n\nConviene decirlo con precisión, porque no es un cambio de teoría: **la óptica geométrica no es una física distinta de la ondulatoria; es la ondulatoria cuando la longitud de onda se puede despreciar.** Dejamos de hablar de ondas durante cinco lecciones no porque la luz deje de serlo, sino porque deja de hacer falta.\n\nY lo que ganamos a cambio es enorme: a partir de ahora, **todo se resuelve trazando rectas y cortándolas**. Espejos, lentes, lupas, microscopios, telescopios y el ojo humano. Todo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-1",
+     "type": "formalisation",
+     "title": "Las cinco hipótesis de la óptica geométrica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-30"
+     ],
+     "objective_ids": [
+      "LO-07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para trazar el camino de los rayos se admite lo siguiente:\n\n1. **La luz, cuando se propaga en un medio homogéneo, lo hace en línea recta.**\n\n2. **El tamaño de los obstáculos que encuentra es muy grande comparado con su longitud de onda.** Por tanto, **no hay difracción**.\n\n3. **El trazado se hace con las leyes de la reflexión y la refracción** ya conocidas.\n\n4. **Los rayos luminosos son reversibles**: si la luz puede ir de $A$ a $B$ por un camino, puede ir de $B$ a $A$ por el mismo.\n\n5. **La imagen de un punto se forma en la intersección de los rayos.\n\nSi divergen después de la reflexión o la refracción, la imagen se forma en la intersección de su prolongación** (en sentido opuesto al de propagación).\n\nLas cinco son importantes, pero dos merecen un comentario aparte.\n\nLa **hipótesis 2** es la licencia de operación de todo lo demás, y acabamos de ver que se cumple casi siempre.\n\nLa **hipótesis 4** parece gratuita y es rentabilísima: más adelante convertirá tres reglas de trazado en una y su inversa. Guárdala.\n\nY la **hipótesis 5** no es una hipótesis más: es la idea de la que sale toda la unidad. Se la dedica el apartado siguiente entero.\n\n**Nota:** muchos libros añaden una sexta hipótesis, la **independencia de los rayos** (dos rayos que se cruzan no se perturban entre sí, cada uno sigue su camino como si el otro no existiera).\n\nSi tu profesor o tu criterio de examen la exige como hipótesis aparte, cuéntala; si no, está implícita en las cinco anteriores.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-2",
+     "type": "intuition",
+     "title": "Qué es una imagen",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-24",
+      "C-OPT-31"
+     ],
+     "objective_ids": [
+      "LO-07-2",
+      "LO-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hasta ahora la palabra «imagen» se ha usado sin definirla. Vamos a definirla, y la definición es tan corta que se puede memorizar y tan potente que no habrá que memorizar casi nada más:\n\n> ## **La imagen de un punto es el punto donde se cortan los rayos. Si los rayos divergen, la imagen está donde se cortan sus prolongaciones.**\n\nLéela otra vez. No habla de pantallas, ni de ojos, ni de lentes, ni de tamaños. Habla de **rectas que se cortan**.\n\nY de ahí salen, sin añadir nada más, todas las preguntas del tema:\n\n| Pregunta | Respuesta, leída directamente de la definición |\n|---|---|\n| ¿Qué es una imagen **real**? | El punto donde se cortan **los rayos**. Ahí llega luz de verdad, así que se puede poner una pantalla y se ve |\n| ¿Qué es una imagen **virtual**? | El punto donde se cortan **las prolongaciones**. Ahí no llega luz: una pantalla no recoge nada |\n| ¿Por qué una imagen virtual **se ve**? | Porque el ojo no sabe de dónde viene la luz: recibe rayos divergentes y los prolonga hacia atrás, igual que haría con un objeto real puesto ahí |\n| ¿Qué pasa si **tapo la mitad** de una lente que proyecta una imagen en una pantalla? | Nada a la imagen: cada punto de la imagen recibe rayos de toda la lente, así que sigue formándose entera, solo más oscura. (Mirando directamente un espejo o una lupa con el ojo es al revés: se pierde una parte de lo que ves, no brillo.) |\n\nLas cuatro respuestas son la misma frase dicha de cuatro maneras.\n\n**Esa es toda la idea de esta lección**, y conviene gastar el tiempo que haga falta en ella: lo que viene después no es más difícil, es esto mismo con otros dibujos.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-3",
+     "type": "derivation",
+     "title": "El caso más simple de todos: el espejo plano",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-24",
+      "C-OPT-32"
+     ],
+     "objective_ids": [
+      "LO-07-2",
+      "LO-07-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Vamos a aplicar la definición al caso más pobre que existe, que es justo lo que lo hace valioso: en un espejo plano **los dos rayos que hay que trazar son triviales**.\n\nColoca un objeto —una flecha vertical— a una distancia $s$ delante del espejo, y toma un punto cualquiera de él, por ejemplo su punta.\n\nDe esa punta salen infinitos rayos; vamos a quedarnos con dos:\n\n1. **Un rayo perpendicular al espejo.** Incide con ángulo cero, de modo que **se refleja sobre sí mismo** y vuelve por donde vino.\n\n2. **Un rayo oblicuo cualquiera.** Se refleja con $\\hat\\imath\\,'=\\hat\\imath$, como manda la ley de la reflexión.\n\nAhora mira qué hacen los dos rayos reflejados: **se separan**. No se cortan en ningún punto delante del espejo.\n\nDe modo que, según la definición, hay que **prolongarlos hacia atrás**.\n\nY al prolongarlos se cortan, detrás del espejo, en un punto concreto. **Ese punto es la imagen**, y aparece sin que haya que creérsela: sale del dibujo.\n\n**Por qué está exactamente a la misma distancia (demostración).** Sea $P$ la punta del objeto, $O$ el pie de la perpendicular desde $P$ al espejo e $I$ el punto donde incide el rayo oblicuo.\n\nEl rayo reflejado forma con la normal en $I$ el mismo ángulo $\\hat\\imath$ que el incidente, así que su prolongación, al otro lado, forma también $\\hat\\imath$ con esa normal.\n\nLos triángulos $POI$ y $P'OI$ son ambos rectángulos en $O$, comparten el cateto $OI$ y tienen el mismo ángulo en $I$: son **congruentes**, luego $OP'=OP$.\n\nRepitiendo el argumento con el pie del objeto (que está sobre el propio espejo, a distancia $0$) se obtiene que la imagen tiene la misma altura y está derecha.\n\n> **Características de la imagen en un espejo plano**\n\n> **Virtual** (se cortan las prolongaciones) · **derecha** (no está invertida) · **del mismo tamaño** · **a la misma distancia** del espejo que el objeto.\n\n**Y por qué la respuesta es siempre la misma, sea cual sea la distancia.** Porque el espejo plano no tiene foco ni escala propia: no hay en el problema ninguna longitud característica con la que comparar $s$.\n\nEl único parámetro es $s$, y lo único que el dibujo puede producir es una imagen a la misma distancia $s$, al otro lado del espejo (con el convenio de signos de la lección 9, $s'=-s$).\n\nPor eso un espejo plano no aumenta ni reduce nunca, y por eso no hace falta ninguna fórmula para resolverlo.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-4",
+     "type": "caveat",
+     "title": "La «inversión lateral» es un nombre desafortunado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-33"
+     ],
+     "objective_ids": [
+      "LO-07-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Al mirarse en un espejo, el texto de una camiseta se lee al revés.\n\nEl fenómeno es real y en casi todos los libros se llama **inversión lateral**, con la explicación de que «la derecha y la izquierda están invertidas respecto del objeto».\n\nConviene comprobarlo así, y conviene conocer el término porque es el que aparece en los exámenes.\n\nPero la explicación, tal cual, es falsa.\n\n> **Un espejo plano no invierte izquierda y derecha. Invierte delante y detrás**, es decir, la única coordenada perpendicular a su superficie. El intercambio aparente de izquierda y derecha lo produce **el giro que hacemos nosotros** al imaginarnos puestos donde está la imagen.\n\n**Tres pruebas, de dos segundos cada una:**\n\n1. **El espejo tampoco invierte arriba y abajo.** Y si de verdad invirtiera «lo lateral», ¿por qué un eje sí y el otro no? En un espejo vertical no hay absolutamente nada que distinga la horizontal de la vertical.\n\n2. **Túmbate de lado frente al espejo.** La «inversión» se produce ahora en vertical. **Sigue a tu propio eje, no al del espejo**: luego no la hace el espejo.\n\n3. **Escribe en un papel transparente y míralo desde atrás.** Se lee exactamente igual que en el espejo.\n\nY ahí no ha intervenido ningún espejo: lo único que has hecho es mirar por el otro lado, que es justo lo que el espejo hace.\n\n**Lo que sí es cierto, y es más interesante que el nombre:** la imagen es **quiral**.\n\nLa imagen de una mano derecha es una mano izquierda, y no hay forma de girar una para superponerla a la otra.\n\nLa imagen no está *rotada*: está *reflejada*. Eso es un hecho real, y «inversión lateral» es simplemente una mala manera de decirlo.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-5",
+     "type": "formalisation",
+     "title": "Dos espejos en ángulo: el número de imágenes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-34"
+     ],
+     "objective_ids": [
+      "LO-07-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si se colocan dos espejos planos formando un ángulo $\\alpha$ con un objeto entre ellos, aparece algo nuevo: **la imagen que forma un espejo sirve de objeto para el otro**, y de ahí salen más imágenes.\n\n- Con **$\\alpha=90^\\circ$**: el objeto se refleja en cada espejo dando dos imágenes, y cada una de ellas se refleja en el otro espejo dando una tercera, común a las dos. **Tres imágenes.**\n\n- Con **$\\alpha=60^\\circ$**: el mismo mecanismo encadenado produce **cinco imágenes**.\n\nLa regla que resume ambos casos es\n\n$$\n\n\\boxed{\\;N=\\frac{360^\\circ}{\\alpha}-1\\;}\n\n$$\n\n> ### **Y ahora la condición de validez, que suele omitirse y es lo más instructivo del apartado.**\n\n> La fórmula **solo vale cuando $360^\\circ/\\alpha$ es un número entero** (y para el objeto colocado simétricamente). Si no lo es, el resultado no significa nada: con $\\alpha=100^\\circ$ daría $N=2{,}6$ imágenes, y **2,6 imágenes no existen**.\n\n> Es un ejemplo perfecto de algo que conviene aprender de una vez: **una fórmula sin su dominio de validez es una trampa**. Cuando un resultado sale absurdo, lo que falla no es la aritmética: es que se ha aplicado la fórmula fuera de donde vale.\n\nComprobaciones rápidas: $\\alpha=90^\\circ\\Rightarrow N=3$ ✔ · $\\alpha=60^\\circ\\Rightarrow N=5$ ✔ · $\\alpha=45^\\circ\\Rightarrow N=7$ · $\\alpha=72^\\circ\\Rightarrow N=4$ · $\\alpha=120^\\circ\\Rightarrow N=2$.\n\n**Y la idea que vale más que la fórmula:** aquí ha aparecido por primera vez un gesto que volverá al final de la unidad —**la imagen de un elemento óptico es el objeto del siguiente**.\n\nEl caleidoscopio y el microscopio son el mismo truco.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-6",
+     "type": "derivation",
+     "title": "Dos espejos perpendiculares devuelven el rayo paralelo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-34"
+     ],
+     "objective_ids": [
+      "LO-07-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hay un resultado exacto y sorprendente que sale de la ley de la reflexión y de un triángulo rectángulo.\n\n**El montaje:** dos espejos planos perpendiculares entre sí.\n\nUn rayo que se mueve en un plano perpendicular a ambos se refleja primero en uno y después en el otro. ¿En qué dirección sale?\n\n**La demostración.** Considérese el triángulo rectángulo que forman el rayo intermedio y las normales a las dos caras. En él,\n\n$$\n\n\\hat r_1+\\hat\\imath_2=90^\\circ\n\n$$\n\ny como la ley de la reflexión da $\\hat\\imath_1=\\hat r_1$ y $\\hat\\imath_2=\\hat r_2$, sustituyendo queda\n\n$$\n\n\\hat\\imath_1+\\hat r_2=90^\\circ\\qquad\\Longrightarrow\\qquad\\boxed{\\;\\hat r_2=90^\\circ-\\hat\\imath_1\\;}\n\n$$\n\n**Y de ahí sale «paralelo», no solo el número.** La normal al segundo espejo es paralela al primer espejo, y la normal al primer espejo es paralela al segundo.\n\nEl rayo incidente forma $\\hat\\imath_1$ con la normal 1; el rayo emergente forma $\\hat r_2=90^\\circ-\\hat\\imath_1$ con la normal 2, es decir, forma **el mismo ángulo** $\\hat\\imath_1$ con la normal 1 (porque las normales 1 y 2 son perpendiculares entre sí).\n\nMismo ángulo con la misma recta de referencia, y sentidos opuestos ⇒ **antiparalelos**.\n\n(Equivalente: la desviación total introducida por las dos reflexiones es $(180^\\circ-2\\hat\\imath_1)+(180^\\circ-2\\hat\\imath_2)=360^\\circ-2\\cdot90^\\circ=180^\\circ$, y desviar $180^\\circ$ es exactamente invertir el sentido.)\n\nPor ejemplo, para $\\hat\\imath_1=30^\\circ$ sale $\\hat r_2=60^\\circ$.\n\nY el resultado geométrico es que **el rayo emerge paralelo al incidente, aunque en sentido contrario**. Sea cual sea el ángulo con el que haya llegado.\n\n> **Dónde se usa esto, y es espectacular.** Un par de espejos a $90^\\circ$ devuelve **todo** rayo (que se mueva en el plano perpendicular a la arista) en dirección paralela y sentido contrario, desplazado lateralmente como mucho el tamaño del dispositivo. Llevado a tres dimensiones —tres espejos mutuamente perpendiculares, como el rincón de una caja— se obtiene un **retrorreflector**: el ojo de gato de una bicicleta, las bandas reflectantes de una señal de tráfico y los chalecos de seguridad. Y, el ejemplo mayor, los paneles de retrorreflectores que las misiones Apolo dejaron en la Luna: desde la Tierra se les dispara un láser y la luz vuelve hacia el punto de partida (la difracción ensancha el haz de vuelta a varios kilómetros, pero sigue cubriendo el telescopio), lo que permite medir la distancia Tierra-Luna con precisión de centímetros.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-7",
+     "type": "connection",
+     "title": "Lo que acabamos de hacer es lo que haremos con todo lo demás",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-24",
+      "C-OPT-32"
+     ],
+     "objective_ids": [
+      "LO-07-2",
+      "LO-07-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Antes de cerrar, conviene mirar atrás y ver qué se ha hecho exactamente con el espejo plano, porque el procedimiento no va a cambiar nunca más:\n\n1. Se eligió **un punto** del objeto.\n\n2. Se trazaron desde él **dos rayos cuyo destino se conocía de antemano**.\n\n3. Se buscó **dónde se cortan**, o dónde se cortan sus prolongaciones.\n\n4. Se leyeron del dibujo las características de la imagen.\n\n> **Eso es toda la óptica geométrica.** Espejo plano, lente convergente, lente divergente, lupa, microscopio, anteojo, telescopio y la corrección de la miopía **son el mismo gesto con otro dibujo**. Lo único que cambiará es cuáles son los dos rayos de destino conocido, y eso se aprende en la lección siguiente en tres líneas.\n\nDos avisos para que el gesto no se tuerza desde el principio:\n\n- **Con un solo rayo no hay imagen.** Una recta sola no corta a nada. Hacen falta dos, y han de ser distintos.\n\n- **Los dos rayos que dibujas no son los únicos que salen del objeto.** De cada punto salen **infinitos**, en todas las direcciones; dibujamos dos porque son los que sabemos a dónde van. Esta frase, que parece un detalle, es la que contesta qué pasa si tapas media lente, y la que separa a quien ha entendido esta lección de quien la ha memorizado.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-8",
+     "type": "self_explanation",
+     "title": "La prueba de que has cruzado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-24",
+      "C-OPT-31",
+      "C-OPT-32"
+     ],
+     "objective_ids": [
+      "LO-07-2",
+      "LO-07-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuatro preguntas. Las cuatro se contestan con una sola frase —*la imagen es donde se cortan los rayos o sus prolongaciones*— y ninguna necesita una cuenta.\n\n1. Tapas con la mano **media luna** del espejo del baño. ¿Ves media cara?\n\n2. ¿Por qué no puedes proyectar sobre una pared la imagen que ves en un espejo plano?\n\n3. Si la imagen del espejo es virtual y «ahí no llega luz», ¿con qué la ves?\n\n4. Te alejas un metro del espejo. ¿Cuánto se aleja tu imagen **de ti**?\n\n*(Respuestas: 1, no: la imagen sigue entera y en el mismo sitio, pero desde donde estás solo ves la parte de tu cara cuyas visuales pasan por la mitad destapada (aproximadamente media cara); lo que pierdes es ángulos desde los que mirar, no luminosidad: los puntos que sí ves se ven exactamente igual de brillantes. 2, porque detrás del espejo no llega ningún rayo: lo que se corta ahí son prolongaciones. 3, con los rayos divergentes que sí llegan a tu ojo, que el ojo prolonga hacia atrás. 4, dos metros: tú te alejas uno del espejo y la imagen se aleja otro por el otro lado.)*",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

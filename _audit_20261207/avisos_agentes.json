@@ -1,0 +1,586 @@
+[
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "aviso": "05_Revision_key_terms_glossary.json (TH-REV-05-1 a -5): las tablas de glosario siguen siendo parrafos de 1.600 a 3.500 caracteres, por encima del limite de 750. Son tablas, no prosa: el visor exige fila de cabecera + separadora en cada parrafo-tabla, asi que bajar de 750 obligaria a cortar el glosario cada cuatro o cinco terminos repitiendo \"| Term | Definition |\" en medio, y eso lo destroza. Lo que he hecho es partir cada bloque por sus tramos alfabeticos reales, que resultan ser los sub-temas de origen, con un titulo \"### \" por tramo: de 5 parrafos de 2.400 a 10.144 caracteres se pasa a 13 tablas tematicas. Toda la prosa nueva del paquete queda por debajo de 750."
+ },
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "aviso": "05_Revision_key_terms_glossary.json: hay terminos duplicados que no he tocado (no puedo borrar contenido). En TH-REV-05-1: \"proton number (atomic number)\" y \"proton (atomic) number\", \"delocalised\" y \"delocalised electron\", y ademas \"atomic number\" ya esta como entrada propia. En TH-REV-05-3: \"activation energy\" y \"activation energy ($E_a$)\", y \"$\\Delta H$\" junto con \"energy change from bonds ($\\Delta H$)\". Entre bloques se repiten \"coefficient\", \"relative formula mass\" / \"relative formula mass (Mr)\" (TH-REV-05-1 y -2) y \"delocalised electrons\" (TH-REV-05-4). Si alguien va a unificar el glosario, ese es el trabajo pendiente."
+ },
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "aviso": "05_Revision_key_terms_glossary.json, TH-REV-05-1: el tramo de \"foundations\" incluye material de laboratorio (\"burette\", \"pipette\", \"meniscus\", \"hazard symbol\") y vocabulario cuantitativo (\"mole\", \"molar mass\", \"Avogadro constant\"), que pertenecen a 06_Laboratory_equipment_and_safety y a TH-REV-05-2 respectivamente. No he movido ningun termino: solo he hecho visible la agrupacion que ya traia la tabla."
+ },
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "aviso": "04_Gas_volume_and_concentration.json: los bloques del bundle no estan en orden pedagogico (el orden real es TH-C03-04-4, -1, -2, -3, -5), asi que la leccion abre con la concentracion masica, se va tres bloques a volumen de gases y vuelve a la concentracion al final. El formato de parche solo permite insertar \"after\" un bloque existente, asi que no he podido reordenar ni poner un anclaje antes del primer bloque: lo he resuelto reescribiendo la entrada de TH-C03-04-4 con el caso concreto y anadiendo TH-C03-04-4B, que explica el desvio hacia los gases y avisa de que la leccion vuelve a la concentracion al cerrar. Si se puede reordenar fuera del parche, el orden natural seria -1, -2, -3, -4, -5."
+ },
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "aviso": "03_Chemical_formulas_and_equations.json, TH-FOUND-03-2: las dos ecuaciones (\"magnesium + oxygen -> magnesium oxide\" y \"2Mg(s) + O2(g) -> 2MgO(s)\") vienen sangradas con cuatro espacios, sintaxis que el visor no reconoce (no hay bloques de codigo indentado): se renderizan como parrafos normales y la sangria se pierde. No las he tocado para no alterar el texto original, pero si se quiere que destaquen habria que pasarlas a `codigo` en linea o a cita \"> \"."
+ },
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "aviso": "Notacion mezclada en el paquete, no unificada: U00_Foundations escribe las formulas con subindices unicode (H2O con el 2 en subindice, CO2, H2SO4, Ca(OH)2) mientras U13 y U03 usan LaTeX ($\\mathrm{H_{2}O}$); y en 04_Revision_common_mistakes.json, TH-REV-03-5, aparece \"C4H8\" en texto plano, sin subindices ni math, en el mismo bloque que menciona formulas desarrolladas. Es cosmetico pero se ve raro al lado del resto."
+ },
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "aviso": "02_Reading_the_periodic_table.json, TH-FOUND-02-3: el ejemplo calcula los neutrones del sodio como 23 - 11 = 12 partiendo de la masa atomica relativa 23,0, no del numero masico. Para el sodio sale bien y el propio bloque escribe el resultado con \"~\", y TH-FOUND-02-1 ya advierte que la masa atomica relativa \"is close to the mass number but is a weighted average of all isotopes\", pero como metodo general (cloro, 35,5) induce a error. No lo he corregido: solo he reforzado en TH-FOUND-02-2 la excepcion del grupo 0, que si faltaba."
+ },
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "aviso": "06_Laboratory_equipment_and_safety.json, TH-FOUND-06-2: el bloque habla de \"los simbolos GHS\" y lista seis, cuando el sistema GHS tiene nueve pictogramas (faltan explosivo, gas a presion y peligro grave para la salud). El resumen de la leccion dice \"the six main GHS hazard symbols\", asi que es una restriccion deliberada al temario; en el bloque he escrito \"six of them you are expected to recognise on sight\" para que no se lea como que son los unicos que existen. No he anadido simbolos."
+ },
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "aviso": "02_Revision_quantitative_toolkit.json, TH-REV-01-4: la hoja-formulario incluye relaciones que no estan en los objetivos de la leccion (velocidad media de reaccion, $\\Delta T$, $\\Delta H$, $R_f$). Es una hoja de repaso de todo el curso y el ultimo parrafo lo dice, asi que la he dejado completa; solo la he partido en dos familias (lo que pasa por el mol / lo que describe un cambio) para romper el parrafo de 756 caracteres."
+ },
+ {
+  "paquete": "GCSE_CHEM_01.json",
+  "aviso": "No he tocado ninguna leccion del paquete por debajo de lo necesario, pero conviene saber que las siete estaban en el mismo estado de fondo: ninguna tenia bloque de entrada intuitiva y en cinco de ellas el primer bloque es de tipo \"formalisation\". Los bloques nuevos que he insertado van todos con scope \"CORE\" (el convenio en mayusculas del paquete) y sin concept_ids ni objective_ids, para que los asigne quien conozca el mapa de conceptos."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Frases cortadas por la mitad por una linea en blanco (el visor las renderizaba como dos parrafos sueltos) recompuestas sin cambiar ni una palabra, solo uniendo las dos mitades con un espacio: TH-ALG-06-2, TH-ALG-06-9 y TH-ALG-06-10 (Indices II); TH-NUM-17-6 y TH-NUM-17-8 (Surds); TH-VEC2-02-5 y TH-VEC2-02-8 (Vectors in Two Dimensions); TH-NUM-01-0, TH-NUM-01-6 y TH-NUM-01-12 (Types of Number); TH-ALG-04-1 (Completing the Square). Son 11 casos en 5 de las 8 lecciones y el patron es siempre el mismo (la frase se corta justo despues de una coma o un punto y coma), asi que parece un defecto de generacion automatica que conviene buscar en el resto de paquetes."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Leccion «Fractions, Decimals and Percentages», bloque TH-FND-02-5: las cuatro lineas empezaban por el caracter de vineta «• », que NO esta en la sintaxis admitida por el visor, de modo que no se renderizaba como lista. Las he pasado a «- » sin tocar una sola palabra ni un solo numero. Merece la pena rastrear ese caracter en los demas bundles."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Leccion «Fractions, Decimals and Percentages», bloques TH-FND-02-7 y TH-FND-02-8: la formula destacada iba pegada al texto en la misma linea («[[green:...:]]$$\\frac23\\times\\frac45=...$$»). La he separado en su propio parrafo para que el $$ quede aislado; no he cambiado ni el texto ni la formula."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "POSIBLE PROBLEMA DE RENDERIZADO NO CORREGIDO (leccion «Fractions, Decimals and Percentages», bloque TH-FND-02-7): el ejemplo de cancelacion usa \\cancel{...}, que en MathJax necesita la extension «cancel» (enclose). Si la configuracion del visor no la carga, ese bloque se vera roto. No he tocado la formula; que lo revise quien lleve la configuracion de MathJax."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Tres bloques de procedimiento tenian los pasos «(1) ... (2) ... (3) ...» metidos dentro de uno o dos parrafos corridos: TH-ALG-06-4 (Indices II), TH-VEC2-02-7 (Vectors) y TH-VECMAG-03-5 (Magnitude). Los he pasado a lista numerada «1. / 2. / 3. / 4.» con el texto literal de cada paso. AVISO TECNICO para quien aplique el parche: el validador de tools/apply_patches.py cuenta como «numero» un «1)» pero no un «1.» (su regex lleva un lookahead que excluye el punto), asi que esos tres bloques pueden salir con el aviso «N numeros del original no aparecen». Es solo eso, el texto esta completo."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Leccion «Fractions, Decimals and Percentages»: los bloques existentes usan los tipos «definition», «procedure» y «summary», que no estan en la lista de tipos permitidos para bloques nuevos del briefing (si los acepta apply_patches.py). Para no inventar convenio he dado a los dos bloques nuevos tipos de la lista del briefing: TH-FND-02-0B «intuition» y TH-FND-02-6B «caveat»."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Leccion «Indices II»: el orden real de los bloques en el paquete es TH-ALG-06-0, -1, -2, -3, -4, -5, -9, -10, -6, -7, -8, es decir los tres bloques ADVANCED de indices fraccionarios van al final, detras de los CORE de ecuaciones exponenciales. No lo he cambiado (es coherente con dejar lo ADVANCED para una segunda lectura) y he escrito los enlaces en ese orden de lectura, no en orden de id. Los dos bloques nuevos (TH-ALG-06-0B y TH-ALG-06-5B) son CORE y van insertados donde hacian falta: el primero entre la intuicion y la tabla de leyes, el segundo justo antes de TH-ALG-06-9."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Leccion «Surds»: los 13 bloques de la leccion son scope ADVANCED y el unico CORE es TH-HIST, el bloque historico. Un alumno que solo vea el itinerario CORE se queda con la anecdota de los pitagoricos y con ninguna de las tecnicas. No he tocado los scope (estan en la lista de campos intocables), pero el reparto parece invertido y merece una mirada."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Leccion «Types of Number, Factors and Multiples», bloque TH-NUM-01-1: define $\\mathbb N$ como $0,1,2,3,\\ldots$ (incluyendo el cero). Hay especificaciones de GCSE e IGCSE donde los «natural numbers» empiezan en $1$ y el $0$ queda fuera. NO lo he corregido: el propio bloque se explica («the counting numbers $1,2,3,\\ldots$ together with $0$»), pero si el temario de referencia dice lo contrario, hay que cambiarlo ahi y en el resumen de la leccion a la vez."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Figuras: habia cinco bloques con «tiene_figura: true» cuyo texto no mencionaba la figura en ningun momento (TH-ALG-06-0, las duplicaciones de 2; TH-NUM-10-2, el circulo velocidad-distancia-tiempo; TH-ALG-04-0, el cuadrado por areas; TH-VEC2-02-4 y TH-VEC2-02-5). He anadido una referencia natural a cada una usando solo lo que dice su propio caption, sin describir nada nuevo ni inventar figuras."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Ninguna de las 8 lecciones estaba del todo bien, asi que las 8 llevan parche, pero no al mismo nivel: «Surds» y «Completing the Square» solo necesitaban pasamanos, glosa de simbolos y las frases recompuestas (cero bloques nuevos, su escalera ya estaba); «Indices II» y «Fractions, Decimals and Percentages» eran las que de verdad les faltaban escalones, y son las unicas donde he insertado bloques (dos en cada una)."
+ },
+ {
+  "paquete": "GCSE_MATES_01.json",
+  "aviso": "Sobre el diagnostico automatico: el ARRANQUE_FRIO de «Magnitude of a Vector» (TH-VECMAG-03-0) y el de «Rates and Average Speed» (TH-NUM-10-0) son falsos positivos en cuanto a la idea: los dos bloques abren con un caso concreto (el dron, el «por cada uno»). Lo que si fallaba en esas dos lecciones es el bloque siguiente, donde la formula destacada entra sin glosa de simbolos ni unidades. He trabajado ahi."
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "aviso": "Posible errata de contenido NO corregida (lección «Units and Measurement», bloque TH-FND-05-9): las cadenas de atajos están escritas como «mm $\\xrightarrow{\\times 10}$ cm $\\xrightarrow{\\times 100}$ m $\\xrightarrow{\\times 1000}$ km (reverse: divide)». Leídas como instrucción de izquierda a derecha son falsas (de mm a cm se divide por 10, no se multiplica); solo son correctas leídas como «factor que separa las dos unidades». No he tocado la cadena: he añadido delante una frase que indica cómo leerla (cada flecha da el factor; la dirección decide si se multiplica o se divide)."
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "aviso": "Ambigüedad de redacción NO corregida (lección «Non-Right-Angled Triangles», bloque TH-TRIG-06-5): la frase «When the known angle $A$ is acute, this happens exactly when ... $b\\sin A<a<b$» usa «this» justo después de la frase del caso de UNA sola solución, pero la desigualdad es la condición del caso de DOS triángulos (lo confirma la propia continuación de la frase). No he cambiado ni una palabra: he insertado delante un párrafo que fija el referente correcto."
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "aviso": "Anomalía de orden en «Standard Form»: el bloque TH-NUM-06-4 (multiplicar y dividir, scope ADVANCED) aparece en el paquete en ÚLTIMA posición, después del autochequeo TH-NUM-06-6 y del bloque de calculadora TH-NUM-06-7, mientras que TH-NUM-06-5 (sumar y restar) va antes. He escrito los enlaces respetando el orden en que vienen los bloques, no su numeración; si el visor los reordena por id, dos frases de enlace quedarían descolocadas."
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "aviso": "Sintaxis de listas fuera del estándar del visor, NO modificada: varios bloques usan el carácter «•» con saltos de línea simples en lugar de líneas que empiecen por «- » (lección «Basic Algebra», bloques TH-FND-03-1, -2, -4, -7 y -11; lección «Units and Measurement», bloques TH-FND-05-2, -3 y -8). Se renderizan como texto con <br>, así que no rompen nada, pero no son listas para el visor. Lo dejo tal cual para no alterar el texto original; si queréis, es un pase global de normalización, no un parche pedagógico."
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "aviso": "Bloques con tiene_figura: true cuyo texto no menciona la figura en ningún momento: TH-TRIG-06-1, TH-TRIG-06-5 y TH-TRIG-06-9 (trigonometría), TH-NUM-06-1 (standard form), TH-NUM-13-5 y TH-NUM-13-9 (exponenciales), TH-ALG-05-0 (fracciones algebraicas), TH-ALG-08-0 (ecuaciones fraccionarias) y TH-COORD-04-1 (longitud y punto medio). No he inventado referencias a ellas porque no veo las figuras; conviene revisarlo con la figura delante."
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "aviso": "Incoherencia de etiqueta de curso, NO tocada: el course_label de todas las lecciones es «GCSE Mathematics», pero el texto habla de «IGCSE Mathematics» (TH-FND-05-0), de «Extended level» (TH-NUM-13-6, TH-ALG-08-10, TH-COORD-04-6) y de «Papers 2 and 4» (TH-ALG-05-9, TH-ALG-08-10), que son del Cambridge IGCSE. Es coherente entre sí, pero no con la etiqueta."
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "aviso": "Lección «Units and Measurement», bloque TH-FND-05-1: la columna «Relative size» de la tabla mezcla referencias ($1\\,\\text{km}=1000\\,\\text{m}$, $1\\,\\text{m}=100\\,\\text{cm}$, $1\\,\\text{cm}=10\\,\\text{mm}$), así que no puede leerse como una columna homogénea «respecto al metro». No es un error, pero obliga al alumno a cambiar de referencia en cada fila; no la he modificado."
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "aviso": "Lección «Exponential Growth and Decay», bloque TH-NUM-13-9: la tabla solo da los años pares (0, 2, 4, 6, 8) mientras el texto comenta los incrementos año a año ($120$, $144$, $173$), que no se pueden leer en ella. Los números del texto son correctos (los he verificado); solo aviso de que la tabla no los respalda directamente."
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "aviso": "Bloques que no he tocado en absoluto por estar ya bien resueltos: TH-TRIG-06-0 (el campo del granjero) y TH-TRIG-06-2, TH-NUM-13-0 (el penique que se duplica), y TH-COORD-04-0 y TH-COORD-04-5. A TH-NUM-06-6 (el autochequeo de standard form, el mejor bloque del paquete) solo le he puesto una frase de entrada delante, porque arrancaba directamente con una pregunta numerada."
+ },
+ {
+  "paquete": "GCSE_MATES_02.json",
+  "aviso": "Dos bloques nuevos añaden material que el paquete ya prometía pero no desarrollaba: TH-COORD-04-4B resuelve el caso inverso del punto medio, que el summary de esa lección anuncia en key_points sin que ningún bloque lo trate, y TH-TRIG-06-3B termina el cálculo del campo de 80 m y 120 m que la lección deja a medias (y señala que la regla del coseno con un ángulo recto ES Pitágoras). Todos los números añadidos están comprobados a mano."
+ },
+ {
+  "paquete": "GCSE_MATES_03.json",
+  "aviso": "POSIBLE ERRATA DE CONTENIDO, no corregida: gcse_mates__U05_Mensuration.json / 01_Units_of_Measure.json, bloque TH-MEN-01-0. Con baldosas de 10 cm sobre una losa de 1 m2 caben 10 por arista y 100 en total, no \"100 of them along each edge, so 10 000 tiles\"; esas cifras corresponderian a baldosas de 1 cm. El resto del bloque (factor k, k^2, k^3, 1 m2 = 10 000 cm2) es correcto. He escrito la nueva entrada del bloque sin ninguna cifra para no contradecir el texto original ni taparlo, pero la frase sigue ahi y conviene arreglarla a mano."
+ },
+ {
+  "paquete": "GCSE_MATES_03.json",
+  "aviso": "gcse_mates__U08_Probability.json / 01_Introduction_to_Probability.json, bloque TH-PROB-01-8: \"probability is still a relevant total over the overall total\" parece una errata de redaccion por \"the relevant total\". No la he tocado; la frase se conserva literal y la glosa que he anadido detras de la formula aclara que es cada total."
+ },
+ {
+  "paquete": "GCSE_MATES_03.json",
+  "aviso": "gcse_mates__U04_Geometry.json / 01_Geometrical_Vocabulary.json: el objetivo LO-GEO-01-5 exige el vocabulario Extended \"hemisphere\" y \"frustum\", y ninguno de los 16 bloques de teoria los define (si aparecen plane, perpendicular bisector, major arc y minor arc). Es un hueco de cobertura, no de andamiaje, asi que no lo he rellenado: haria falta contenido nuevo, no reescritura."
+ },
+ {
+  "paquete": "GCSE_MATES_03.json",
+  "aviso": "gcse_mates__U04_Geometry.json / 01_Geometrical_Vocabulary.json: el orden del array no sigue el orden de los ids (TH-GEO-01-5, -13 y -14 van al final, despues de TH-GEO-01-15, porque son ADVANCED). He escrito los enlaces siguiendo el orden del array, que entiendo que es el de lectura; si el visor reordenase por id, el enlace de TH-GEO-01-14 con el bloque de arco mayor y menor dejaria de encajar."
+ },
+ {
+  "paquete": "GCSE_MATES_03.json",
+  "aviso": "gcse_mates__U05_Mensuration.json / 01_Units_of_Measure.json, bloque TH-MEN-01-1: la tabla llama a los litros \"L\" en la columna de unidades y \"$\\ell$\" en la de conversiones. No lo he unificado por no tocar notacion, pero conviene decidir un simbolo unico para todo el curso."
+ },
+ {
+  "paquete": "GCSE_MATES_03.json",
+  "aviso": "gcse_mates__U06_Trigonometry.json / 04_Exact_Trigonometric_Values.json, bloque TH-TRIG-04-4: era un bloque sin una sola frase de texto, solo la tabla de valores exactos. Le he puesto entrada y cierre, pero conviene mirar si hay mas bloques-tabla asi en otros paquetes: el visor los renderiza, pero pedagogicamente son un muro."
+ },
+ {
+  "paquete": "GCSE_MATES_03.json",
+  "aviso": "Los 7 bloques de la leccion de vocabulario geometrico, los 8 de unidades y los 13 de probabilidad arrancaban varias veces en listas o tablas sin frase de entrada; donde no he tocado el bloque es porque la lista ya venia precedida de texto. No he anadido mas inserciones de las dos imprescindibles (angulos->figuras y que es un vector) para no inflar las lecciones."
+ },
+ {
+  "paquete": "GCSE_MATES_03.json",
+  "aviso": "No he tocado ninguna formula, ningun valor numerico ni ningun convenio: todos los parrafos originales de los bloques reescritos se reutilizan literalmente y lo anadido son parrafos de anclaje, de enlace con el bloque anterior y de glosa de simbolos. Donde habia una frase partida por una linea en blanco (TH-MEN-01-7, TH-MEN-02-0, TH-MEN-02-7, TH-TRIG-04-11, TH-PROB-01-9) la he recompuesto sin cambiar ni una palabra."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «02_Mixed_revision_test.json» (U10): NO la he tocado y creo que es lo correcto. Solo tiene un bloque, TH-AUTOTEST, que es la guía de uso del test (hacerlo cronometrado, clasificar los errores en tres categorías, repasar solo la primera). Entra con lenguaje llano, sin notación, y está bien escrita. El diagnóstico SIN_INTUICION es aquí un falso positivo: la lección no explica física, envuelve un test."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «00_Formula_and_quantity_recap.json», bloque TH-AUTOTEST: se titula «Before the recap: can you reconstruct the list?» y empieza con «Cover the formula sheet and try this first», pero está colocado como último bloque de theory_blocks, después de las siete listas de fórmulas. Tal como está, el alumno lee la respuesta antes de la pregunta. No lo he tocado porque las ops del briefing no permiten reordenar bloques; debería moverse al principio de la lección."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «00_Formula_and_quantity_recap.json»: los bloques TH-PREV-RECAP-1..7 glosaban símbolos de ecuaciones que no aparecían escritas en ningún sitio del cuerpo del bloque (las viñetas explican qué es $v$, $d$ y $t$, pero $v=d/t$ no estaba; igual con $W=mg$, $\\rho=m/V$ y $p=F/A$). He añadido esas ecuaciones en la frase de entrada copiándolas literalmente de `summary.formulas` de la propia lección, sin inventar ni modificar ninguna. Si el visor ya imprime `summary.formulas` aparte, hay duplicación deliberada: decidid vosotros."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «00_Formula_and_quantity_recap.json»: el mismo símbolo $W$ se usa para peso en newtons (TH-PREV-RECAP-2) y para trabajo en julios (TH-PREV-RECAP-4), y $P$ para presión y potencia en bloques distintos. Es el convenio estándar del syllabus, así que no he cambiado nada: lo he señalado explícitamente en el texto nuevo de TH-PREV-RECAP-4 para que el alumno no lo lea como un error."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «00_Formula_and_quantity_recap.json»: los siete bloques TH-PREV-RECAP-* tienen `concept_ids: null` y `objective_ids: null` (null, no lista vacía), a diferencia del resto del paquete, y `provenance: GENERATED_EXPLANATION`. No los he tocado, pero parece un defecto de datos: ningún bloque de teoría de esta lección está ligado a LO-PREV-RECAP-1/2."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «05_Acceleration_deceleration_and_free_fall.json», bloque TH-AUTOTEST: escribe la aceleración de caída libre como «$9{,}8\\ \\mathrm{m/s^{2}}$», con coma decimal, en una lección en inglés donde todos los demás bloques usan $9.8$. No lo he corregido."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «02_The_Sun_light_travel_and_orbits.json», bloque TH-AUTOTEST: el año luz aparece como «$9{,}5\\times10^{15}$ m», otra vez con coma decimal en inglés (y redondeando 9,46 a 9,5). No lo he corregido."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «02_The_Sun_light_travel_and_orbits.json»: solapamiento de contenido entre pasadas. TH-P09-02-B1 repite lo que ya dicen TH-P09-02-3 (el Sol es una estrella mediana de hidrógeno y helio) y TH-P09-02-7 (qué radia el Sol), y TH-P09-02-B2 repite TH-P09-02-5 (la velocidad orbital baja con la distancia, con Mercurio/Tierra/Marte). Los valores no se contradicen (48/30/24 km/s frente a 47,9/29,8/24,1 de la tabla), así que no he borrado nada: he enlazado B1 y B2 como el detalle cuantitativo de lo anterior. Si en una pasada futura se quiere compactar, ese es el solapamiento."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «04_Random_decay_and_half-life.json»: el símbolo $A$ es el número de nucleones en las ecuaciones nucleares de TH-P08-04-3, mientras que `summary.formulas` usa $A_0$ para la actividad inicial. He mantenido las dos notaciones tal cual y he avisado al alumno de la colisión en el bloque nuevo TH-P08-04-5B, en lugar de renombrar nada."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «04_Random_decay_and_half-life.json», bloque TH-P08-04-4: el resaltado «[[blue:a neutron turning into a proton ... rises by exactly 1.]]» estaba partido por una línea en blanco, así que el visor mostraba el marcado en crudo y no el color. Lo he recompuesto uniendo los dos párrafos sin cambiar una palabra. Mismo defecto (frases cortadas a la mitad) en TH-MOTION-04-1, TH-MOTION-04-2, TH-MOTION-04-3, TH-MOTION-04-5, TH-MOTION-05-5, TH-P08-04-5, TH-P09-02-4, TH-P09-02-5 y TH-P09-02-6: nueve bloques de cinco lecciones. Parece sistemático de la generación automática y conviene buscarlo en todos los paquetes."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «05_Acceleration_deceleration_and_free_fall.json»: solo TH-MOTION-05-1 es CORE; la fórmula, la lectura del gradiente, el convenio de signos y la caída libre están todos marcados ADVANCED, aunque el objetivo LO-MOTION-05-1 es CORE y necesita leer el gráfico. Un alumno que filtre por CORE se queda solo con la intuición. No he tocado ningún `scope`."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Lección «04_Speedtime_graphs_and_distance_travelled.json»: en TH-MOTION-04-2 la fórmula destacada es verbal ($$\\text{distance}=\\text{area under the speed–time graph}$$) y no tiene símbolos que glosar; la comprobación de unidades del párrafo siguiente hace ese papel. La he dejado exactamente como estaba."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "No he tocado ningún bloque TH-AUTOTEST de las seis lecciones: tienen formato propio (pregunta en negrita + respuesta en cita con «> ») y están bien construidos, salvo las dos comas decimales y el problema de orden ya anotados."
+ },
+ {
+  "paquete": "GCSE_PHYS_01.json",
+  "aviso": "Avisos tipográficos menores que NO he corregido para no alterar texto original: TH-P08-04-1, TH-P08-04-2, TH-P08-04-4 y TH-P08-04-5 usan « - » (guion suelto) donde el resto del curso usa «—», y TH-P09-02-B1 usa «--». Son los párrafos que he reutilizado literalmente."
+ },
+ {
+  "paquete": "SEL_FISICA_01.json",
+  "aviso": "Posible desajuste numérico NO corregido (lección «La naturaleza de la luz se decide midiendo $c$», bloque TH-01-10): la división final usa $v_\\text{agua}=2{,}26\\cdot10^{8}$ m/s, mientras que el bloque TH-01-8, el resumen y el autotest dan $2{,}25\\cdot10^{8}$ m/s. El cociente 1,33 sale bien con las dos cifras, así que no he tocado nada; conviene unificar."
+ },
+ {
+  "paquete": "SEL_FISICA_01.json",
+  "aviso": "Lección «Momento angular y leyes de Kepler», bloque TH-MK10-3: el texto «unos 35\\,786 km sobre la superficie» tenía el separador de millares de LaTeX FUERA de modo matemático, así que el visor lo mostraba literalmente como «35\\,786». He envuelto el número en $...$ sin tocar ninguna cifra. Puede haber más casos iguales en otros paquetes."
+ },
+ {
+  "paquete": "SEL_FISICA_01.json",
+  "aviso": "Lección «El sonido y sus cualidades», bloque TH-07-6: había un dólar descolocado («…no depende de » + «$$I_0$). Y al revés, …$$»), lo que dejaba el body con un número impar de $ y rompía el renderizado de la fórmula de la diferencia de niveles. He recompuesto la frase sin cambiar ni una palabra y con los dólares balanceados."
+ },
+ {
+  "paquete": "SEL_FISICA_01.json",
+  "aviso": "Frases cortadas por una línea en blanco, recompuestas sin cambiar ni una palabra (el visor las mostraba como párrafos sueltos): TH-04-3, TH-04-6 y TH-04-8 (lección 04 de Ondas); TH-06-1 (dejaba un párrafo que era solo un punto), TH-06-7 y las tres respuestas del autotest TH-06-8 (cursivas y paréntesis abiertos en un párrafo y cerrados en el siguiente); TH-03-7 (dejaba sueltos un « y » y un punto); TH-10-3, TH-10-4, TH-10-7 y TH-10-8; TH-11-3, TH-11-4, TH-11-6 y TH-11-9 (este dejaba las negritas abiertas); TH-01-0 y TH-01-6. En los casos en que la fórmula partida iba en medio de la frase la he pasado de $$...$$ a $...$ en línea, sin alterar su contenido."
+ },
+ {
+  "paquete": "SEL_FISICA_01.json",
+  "aviso": "Lección «Congelar una variable», bloque TH-04-7: el aviso del error de signo está maquetado como cita con dos párrafos que son solo «>» (citas vacías) intercalados entre fórmulas destacadas. No lo he tocado para no alterar la cita, pero el visor renderiza ahí dos bloques de cita vacíos."
+ },
+ {
+  "paquete": "SEL_FISICA_01.json",
+  "aviso": "Lección «Congelar una variable», bloque TH-04-2: la longitud de onda se presenta redondeada a $12{,}6$ m y dos líneas después se usa $12{,}57$ para calcular $v$. Es solo redondeo (ambas son $4\\pi$) y el resultado 200 m·s⁻¹ es correcto, así que no lo he unificado."
+ },
+ {
+  "paquete": "SEL_FISICA_01.json",
+  "aviso": "El paquete usa tipos de bloque que no están en la lista del briefing (por ejemplo «procedure» en TH-MK10-3). No he cambiado ninguno; los bloques nuevos que he insertado son de tipo «connection», que sí está en la lista."
+ },
+ {
+  "paquete": "SEL_FISICA_01.json",
+  "aviso": "Convenios copiados del paquete y no del ejemplo del briefing: «scope» en mayúsculas (CORE / ADVANCED / ENRICHMENT) y la escritura de las matemáticas destacadas tal como la usa cada lección (en el bundle de Ondas, Relatividad, MAS y Óptica, «$$» en párrafo propio; en Kepler y en los bloques de Electromagnetismo que ya lo hacían, «$$...$$» dentro del párrafo)."
+ },
+ {
+  "paquete": "SEL_FISICA_01.json",
+  "aviso": "La lección «Momento angular y leyes de Kepler» está escrita con un estilo claramente distinto al resto del paquete (más esquemática, sin figuras, con listas dentro de los párrafos) y es la que peor sube de un bloque al siguiente. He añadido el escalón que faltaba y los enlaces, pero sigue siendo la más floja del paquete: una segunda pasada con figuras le vendría bien."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Posible incoherencia NO corregida (lección «Diferencia de fase... (II)», bloque TH-05-4): el párrafo «Y se comprueba con el atajo: $3/(2/2)=3$, impar, luego oposición» usa el criterio $\\Delta x/(\\lambda/2)$ impar, mientras que el atajo que el propio bloque define cuatro párrafos más abajo es $\\Delta x/\\lambda$ (que aquí daría $1{,}5$, «entero más un medio»). Los dos criterios son correctos y dan el mismo resultado, pero el texto llama «el atajo» a uno y define otro, y además lo cita antes de haberlo presentado. No he tocado ni la cuenta ni el valor."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Posible incoherencia NO corregida (lección «Efecto Doppler», bloque TH-FD15-5): el ejemplo del radar de tráfico y el de la ecografía usan microondas y ultrasonidos respectivamente; el de las microondas es luz, y la fórmula de la lección se declara válida solo para ondas mecánicas (así lo dice TH-FD15-2 y lo repite TH-FD15-6). El razonamiento cualitativo del «doble Doppler» se sostiene, pero el ejemplo roza la restricción que la propia lección impone. Lo he dejado tal cual."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Lección «El ojo como lente de focal variable», bloque TH-11-1: la tabla de las partes del ojo tenía 989 caracteres en un solo párrafo y contenía `<br><br>` (HTML crudo, que el briefing no admite) dentro de la celda de la retina. He partido la tabla en dos, con la misma cabecera y las mismas filas en el mismo orden, y he sustituido el `<br><br>` por un espacio sin cambiar ni una palabra. Conviene revisar si ese `<br>` aparece en más paquetes, porque parece de generación automática."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Lección «El ojo como lente de focal variable», bloque TH-11-2: el párrafo que comenta «En este modelo salen 40 D; la potencia real del ojo es de unas 60 D...» estaba escrito ANTES de que esos 40 D se calculasen. Lo he movido detrás del cálculo, sin cambiar ni una palabra; es el único cambio de orden de todo el parche."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Lección «El ángulo límite y la reflexión total (I)», bloque TH-03-1: había un párrafo que contenía únicamente un punto («.»), resto de una frase que el visor había partido alrededor de una fórmula destacada. Lo he eliminado al recomponer la frase; es el único párrafo original que no sobrevive literalmente, y no contenía ninguna palabra."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Frases cortadas por la mitad por una línea en blanco, recompuestas sin cambiar ni una palabra: TH-06-2 y TH-06-3 (energía del oscilador), TH-05-5 (diferencia de fase), TH-03-2, TH-03-3 y TH-03-4 (ángulo límite), TH-11-1 y TH-11-5 (el ojo). En TH-05-4 y TH-11-2 el corte lo producía una fórmula destacada metida en medio de la frase, con el párrafo siguiente empezando por coma; ahí he quitado solo esa coma inicial."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Listas y citas fragmentadas (defecto de formato que afecta a todo el paquete): había viñetas consecutivas escritas cada una en su propio párrafo, que el visor convierte en varias listas de un solo elemento con hueco entre ellas. Las he unido en un único párrafo de lista, sin cambiar palabras, en TH-06-1, TH-06-2, TH-05-4, TH-05-5 y TH-11-4, y he hecho lo mismo con dos citas partidas (TH-03-2 y TH-03-4). He dejado a propósito sin unir las listas numeradas que empiezan por «2.» (TH-06-4 y TH-06-5): si el visor renumera desde 1, unirlas cambiaría los números que lee el alumno. Ese caso conviene decidirlo con el visor delante."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Redundancias NO borradas, por si interesa unificarlas en una pasada posterior: en TH-06-2 el argumento de la fuerza media se explica dos veces seguidas con otras palabras (eran las dos mitades de una frase partida, ahora unidas, y la repetición se nota); en TH-03-2 dos párrafos consecutivos explican el reparto de energía entre reflejado y refractado; y el caso del rebote se cuenta entero en TH-FD15-3 y otra vez en TH-FD15-4. No he quitado nada."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Lección «Efecto Doppler»: cuatro párrafos tenían una línea de texto pegada a una lista o a una fórmula destacada dentro del MISMO párrafo (TH-FD15-2 p5, TH-FD15-3 p3 y p5, TH-FD15-6 p3). Con la sintaxis del visor eso no es una lista: son líneas separadas por `<br>` con un guion delante. He separado la línea de entrada del bloque de lista (o de las fórmulas) en párrafos distintos, sin cambiar ninguna palabra. Es el único defecto de este tipo en todo el paquete, y está concentrado en esta lección."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Lección «Efecto Doppler»: el bloque TH-FD15-3 tiene `type: \"procedure\"`, que no está en la lista de tipos del briefing (intuition, connection, formalisation, derivation, worked_rule, caveat, self_explanation). No lo he tocado, pero si el esquema se está normalizando, ese valor se quedará fuera."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Lección «Diferencia de fase... (II)»: su arranque en frío estaba en el PRIMER bloque, y el formato de parche solo permite insertar «after», no «before», así que el anclaje concreto ha tenido que entrar dentro de TH-05-4 en vez de en un bloque propio. Si se admite un `insert_block` con `before`, esta lección mejoraría partiéndolo en dos."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Figuras: hay nueve bloques con `tiene_figura: true` en el paquete y no he podido verlas, así que no he añadido ninguna referencia nueva a figuras (solo he conservado las que ya existían, como «nótese dónde se cortan los rayos en el esquema» de TH-11-1). En TH-FD15-0 («La sirena que cambia de tono») el texto no menciona en ningún momento la figura que acompaña al bloque; si la figura es la de las crestas comprimidas, ese bloque y el nuevo TH-FD15-0B ganarían con una frase que la señale."
+ },
+ {
+  "paquete": "SEL_FISICA_02.json",
+  "aviso": "Lección «Energía del oscilador armónico»: el orden de bloques del paquete deja TH-06-3 (ADVANCED, «de dónde sale ese 1/2») al final, después del autotest. Es coherente con su marca de «segunda lectura», pero el bloque TH-06-2 lo cita como si viniera justo detrás. No he cambiado el orden."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_01.json",
+  "aviso": "mat_integrales/05_La_integral_definida_y_la_función_área: el bloque TH-07-3 remite al teorema fundamental del cálculo como 'la lección 07', pero esta misma lección tiene la clave 05_ y sus bloques se numeran TH-07-*. La referencia cruzada puede confundir; no la he tocado."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_01.json",
+  "aviso": "mat_muestreo_inferencia/05_Intervalo_de_confianza: en TH-MU05-3 el original dice '$E$ es media anchura del intervalo' (falta el artículo: 'la media anchura'). Lo he dejado literal por ser texto original; es una errata de redacción, no de contenido."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_01.json",
+  "aviso": "mat_muestreo_inferencia/07_Contraste_de_hipótesis: TH-MU07-2 da $z_{1-\\alpha}=2{,}33$ para $\\alpha=0{,}01$ y TH-MU05-3 da $2{,}326$ para el 98 % bilateral. Son el mismo valor con redondeos distintos y ambos son correctos, pero conviene unificar el redondeo entre lecciones. No lo he cambiado."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_01.json",
+  "aviso": "mat_derivadas/05_La_regla_de_la_cadena: al partir la lista monolítica de TH-MD05-SEL (764 car.) he dejado los tres primeros puntos como lista numerada y los dos últimos como lista con viñetas, porque el visor renumera desde 1 cualquier lista ordenada y los puntos 4 y 5 aparecerían como 1 y 2. El texto de esos dos puntos es el original; solo cambia el marcador."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_01.json",
+  "aviso": "mat_estadistica/01_Correlacion_lineal: dos bloques existentes llevan los tipos 'formalization' (TH-ME01-1, TH-ME01-5) y 'procedure' (TH-ME01-2), que no están en la lista de tipos del briefing. No los he tocado porque el campo 'type' de los bloques existentes es intocable."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_01.json",
+  "aviso": "He dejado sin tocar los bloques TH-AUTOTEST de las ocho lecciones: tienen formato fijo de pregunta y cita, de modo que el 'hilo roto' que el triaje detecta justo antes de ellos (mat_limites/05 bloques 8→9, mat_estadistica/01 bloques 6→7) es estructural y no un defecto de redacción."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_01.json",
+  "aviso": "mat_representacion/02_Dominio: TH-02-4 no existe; la lección termina en los puntos de corte sin un bloque de avisos o límites propios (el AUTOTEST hace de sustituto). No he añadido bloques nuevos ahí para no inventar contenido fuera de los objetivos declarados."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_02.json",
+  "aviso": "mat_limites / 04_Límites_infinitos: el bloque TH-ML04-3 dice «(como en la figura: $3/1=3$)», pero tiene `tiene_figura: false`; la figura AS-ML04-1 (la de $f(x)=(3x+1)/(x-2)$, con asíntota horizontal $y=3$) está colgada del bloque anterior, TH-ML04-2. La referencia no es falsa pero apunta un bloque más arriba. No lo he cambiado: he añadido en TH-ML04-2 una referencia explícita a esa figura para que el alumno sepa de qué figura se habla."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_02.json",
+  "aviso": "mat_limites / 04_Límites_infinitos: el bloque de ampliación TH-ML04-1 (scope EXTENSION) está colocado al final de la lección, después del caveat TH-ML04-5, pero su texto dice «la idea principal es la intuitiva del bloque anterior», y el bloque anterior ya no es el de la intuición. La referencia cruzada quedó rota al reordenar. No he tocado ni el texto ni el orden."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_02.json",
+  "aviso": "mat_integrales / 02_Integrales_inmediatas: la tabla de primitivas aparece dos veces, como figura (AS-INT02-1, en TH-02-0) y como tabla markdown (en TH-02-1). Es redundante, pero no he quitado ninguna de las dos: borrar contenido no entra en el encargo."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_02.json",
+  "aviso": "mat_sistemas / 07_Regla_de_Cramer: TH-MS07-0 marca la lección entera como ampliación «no estrictamente exigible en la PAU de CCSS», y en cambio TH-MS07-5 cierra con un «consejo de examen» que la da por exigible. Los dos encuadres conviven en la misma lección. No he tocado ninguno."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_02.json",
+  "aviso": "mat_sistemas / 07_Regla_de_Cramer: los bloques TH-MS07-1 y TH-MS07-2 usan `type: \"formalization\"` (con z) y TH-MS07-3 usa `type: \"procedure\"`, mientras el resto del paquete usa `formalisation`. No he tocado los tipos de los bloques existentes; mis bloques nuevos usan los tipos del briefing."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_02.json",
+  "aviso": "mat_matrices / 03_El_producto_de_matrices: en TH-MM03-5, la frase «Al aplicarlas, el factor de fuera del paréntesis conserva su lado» es correcta pero queda muy telegráfica y suelta entre dos párrafos. No la he tocado porque el bloque no estaba marcado y preferí no abrir más frentes en la lección más larga del paquete."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_02.json",
+  "aviso": "mat_muestreo_inferencia / 02_El_teorema_central: en el ejemplo de TH-02-2B hay un «el 95\\,\\%» con comandos de LaTeX fuera de los $...$. El visor los convierte (\\, pasa a espacio y \\% a %), así que renderiza bien; lo dejo tal cual y solo lo señalo."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_02.json",
+  "aviso": "mat_derivadas / 09_Problemas_de_optimización: el procedimiento de TH-MD11-1 era una lista numerada de un solo párrafo de 760 caracteres. Partirla en dos listas no vale, porque el visor genera un <ol> por párrafo y la segunda lista volvería a numerar desde 1; la he convertido en cinco párrafos con el formato «**Paso N.**» que ya usa TH-MS07-3 en este mismo paquete, conservando el texto de cada paso palabra por palabra."
+ },
+ {
+  "paquete": "SEL_MAT_CCSS_02.json",
+  "aviso": "He respetado el convenio del paquete en los bloques nuevos: `scope: \"CORE\"` en mayúsculas, ids con sufijo B/C sobre el id del bloque anterior, y español en toda la lección (idioma del paquete: es)."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "03_Operaciones_con_límites.json / TH-ML03-4, último párrafo («En general, si $f$ no es continua en $a$, $f$ no es derivable en $a$; el cociente incremental...»): habla de derivabilidad y del cociente incremental, materia que no pertenece a una lección sobre álgebra de límites y que parece arrastrada de otra lección. No se ha eliminado ni reescrito: se ha dejado literal, precedido de una frase que lo presenta como apunte hacia la unidad de derivadas. Convendría decidir si se traslada."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "05_Las_siete_indeterminaciones_y_cómo_se_rompen.json / figura AS-ML05-1: el pie dice «tres de cociente, dos de producto/diferencia y tres de potencia», que suman ocho. Las de cociente son dos ($0/0$ y $\\infty/\\infty$). No se ha tocado (es pie de figura, fuera del body); el texto nuevo del bloque TH-ML05-0 da el reparto correcto (dos, dos y tres), así que el pie queda contradiciéndolo."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "07_Primeros_intervalos_de_confianza.json / figura AS-MN07-1: el pie es el intervalo para la MEDIA ($\\bar{x}\\pm1{,}96\\,\\sigma/\\sqrt{n}$), mientras que todo el bloque TH-MN07-0 y la lección entera van de la proporción $\\hat{p}$. La referencia a la figura que he añadido está redactada en general (valor estimado y margen simétrico) para no chocar con el pie, pero la figura no es la de esta lección."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "07_Primeros_intervalos_de_confianza.json / TH-MN07-4, primeros párrafos: introduce el tamaño muestral «para la media» con $\\sigma$, aunque ni el título, ni los objetivos (LO-MN07-1 a 3), ni las keywords de la lección cubren el intervalo para la media. No se ha quitado; se ha glosado $\\sigma$ y $E$ para que al menos no aparezcan sin explicar."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "07_Primeros_intervalos_de_confianza.json: el valor crítico del 99 % aparece como $2{,}575$ (en summary, TH-MN07-1, TH-MN07-3 y el autotest). Es el valor de tabla habitual en PAU; el valor exacto es $2{,}576$. No lo he modificado."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "07_Elegir_la_herramienta_cuándo_escalar_vectorial_o_mixto.json / TH-MV07-1: la tabla usa dobles barras de norma para valores absolutos de números, $\\lVert[u,v,w]\\rVert$ y $\\tfrac16\\lVert[u,v,w]\\rVert$, mientras que TH-MV07-5 escribe $|[u,v,w]|$ con barras simples. Además, la fila de la proyección da la proyección escalar, $\\dfrac{u\\cdot v}{\\lVert u\\rVert}$, sin decir que es escalar y no vectorial. Notación no uniforme; no la he cambiado."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "07_Elegir_la_herramienta_cuándo_escalar_vectorial_o_mixto.json / TH-MV07-1: la tabla original era un párrafo de 1030 caracteres, por encima del límite de 750, y una tabla no se puede partir en blanco sin romper la sintaxis. La he partido en tres tablas (escalar, vectorial, mixto) con su propia cabecera, conservando las nueve filas literales y en el mismo orden. La fila de los tres puntos alineados queda en la tercera tabla, como en el original, aunque su columna «Operación» remita al vectorial."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "04_Resolver_un_sistema_con_la_matriz_inversa.json / TH-MS04-2b: su `type` es `procedure`, que no está entre los tipos que el briefing admite para bloques nuevos (sí existe en el paquete). No he cambiado el tipo de ningún bloque existente; los tres bloques nuevos usan `connection` y `caveat`."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "Convenio de `scope` mezclado dentro del mismo paquete: la mayoría de los bloques son `CORE`, pero hay un `EXTENSION` (TH-MS04-4), un `ADVANCED` (TH-05-3) y un `EXTENDED` (TH-MV07-4). He puesto `CORE` en los tres bloques nuevos, que es el convenio mayoritario, pero la discrepancia sigue ahí."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "05_Las_siete_indeterminaciones_y_cómo_se_rompen.json / TH-ML05-6, último párrafo: la lista de formas determinadas da $\\infty/0=\\pm\\infty$ «según los signos», cuando en rigor, igual que $k/0$, exige estudiar los límites laterales (puede no existir el límite). No lo he corregido."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "Frases cortadas por la mitad por una línea en blanco, que el visor convertía en dos párrafos sueltos, y que he recompuesto sin cambiar ni una palabra: TH-MS04-0 (dos casos), TH-MS04-2 (dos), TH-MS04-3, TH-MN07-2, TH-MN07-3, TH-ML03-4, TH-ML05-2, TH-ML05-5, TH-MV07-2, TH-MD08-1, TH-MD08-4 (dos), TH-MD04-2 y TH-MD04-5. En total, dieciséis."
+ },
+ {
+  "paquete": "SEL_MAT_II_01.json",
+  "aviso": "No he tocado ningún resultado, fórmula, valor numérico ni convenio de signos, ni los campos `id`, `type`, `scope`, `concept_ids` y `objective_ids` de los bloques existentes. Los dos marcadores «— Hasta aquí, lo esencial... —» (TH-MS04-4 y TH-MV07-4) se han dejado tal cual, como primer párrafo de su bloque."
+ },
+ {
+  "paquete": "SEL_MAT_II_02.json",
+  "aviso": "06_Integrales_trigonométricas_y_otros_métodos.json / TH-06-0: la frase «La excepción es el exponente $1$: $\\operatorname{sen}^nx\\cos x$ (con $\\cos x$ a la primera) sí es ya una integral de tipo potencia» es ambigua, porque ahí el exponente del seno puede ser $\\ge2$ y lo que está a la primera es el coseno. El título del bloque («ninguna potencia de exponente 2 o mayor de seno o coseno es inmediata») tampoco recoge ese matiz. No lo he tocado: es redacción de un resultado, no andamiaje."
+ },
+ {
+  "paquete": "SEL_MAT_II_02.json",
+  "aviso": "06_Integrales_trigonométricas_y_otros_métodos.json / TH-06-4: «Si ambos exponentes son pares, se usa $\\operatorname{sen}x\\cos x=\\frac12\\operatorname{sen}(2x)$» funciona tal cual cuando los dos exponentes son iguales (el ejemplo que da, $\\operatorname{sen}^2x\\cos^2x$); con exponentes pares distintos, como $\\operatorname{sen}^2x\\cos^4x$, hace falta un paso más. Posible imprecisión del enunciado, no corregida."
+ },
+ {
+  "paquete": "SEL_MAT_II_02.json",
+  "aviso": "02_Dominio_recorrido_y_puntos_de_corte.json / TH-02-0: el texto dice «Solo cuatro operaciones elementales restringen el dominio» y a continuación añade una quinta (la tangente). Al recomponer la frase que estaba partida por una línea en blanco, la contradicción de recuento queda más visible. No he cambiado el número ni la lista."
+ },
+ {
+  "paquete": "SEL_MAT_II_02.json",
+  "aviso": "02_Dominio_recorrido_y_puntos_de_corte.json / TH-02-2: en el caso racional, $\\operatorname{Im} f=\\mathbb R-\\{a/c\\}$ supone $c\\ne0$; si $c=0$ la función es afín y su recorrido es $\\mathbb R$. El enunciado no pone esa condición."
+ },
+ {
+  "paquete": "SEL_MAT_II_02.json",
+  "aviso": "02_Propiedades_de_los_determinantes.json / TH-MD02-5: el bloque remite a «el ejercicio de $A$ y $B$, EX-MD02-S3», una referencia cruzada que no puedo comprobar desde el paquete (los paquetes solo traen bloques de teoría). Conviene verificar que ese ejercicio sigue existiendo con ese id."
+ },
+ {
+  "paquete": "SEL_MAT_II_02.json",
+  "aviso": "06_Integrales_trigonométricas_y_otros_métodos.json: los ids de los bloques no siguen el orden de lectura (TH-06-4 va antes de TH-06-3 en el array). No he cambiado el orden, pero cualquier texto que diga «el bloque siguiente» hay que leerlo por posición, no por id."
+ },
+ {
+  "paquete": "SEL_MAT_II_02.json",
+  "aviso": "04_La_matriz_inversa_por_Gauss-Jordan.json / TH-AUTOTEST: la respuesta usa el criterio «solo las que tienen $|A|\\neq0$», que es de la unidad de determinantes, posterior a esta. Es una referencia hacia delante en un bloque de autocomprobación; no la he tocado porque el resto de la respuesta (la fila de ceros al escalonar) sí es autosuficiente."
+ },
+ {
+  "paquete": "SEL_MAT_II_02.json",
+  "aviso": "09_El_binomio_de_Newton.json: el `summary` y los `keywords` de la lección tienen varias palabras sin acentuar («Termino general», «terminos», «triangulo», «numeros combinatorios»). Están fuera de los bloques de teoría, así que no he tocado nada; conviene arreglarlo en el bundle."
+ },
+ {
+  "paquete": "SEL_MAT_II_02.json",
+  "aviso": "Las ocho lecciones del paquete necesitaban trabajo real, así que están las ocho en `patches`. En ninguna he añadido más de dos bloques nuevos: los escalones que de verdad faltaban eran tres (la linealidad en integrales inmediatas, el recorrido en dominio y recorrido, el recuento de elecciones en el binomio) más la derivación de la identidad fundamental en trigonometría."
+ },
+ {
+  "paquete": "SEL_MAT_II_03.json",
+  "aviso": "MF04_Vectores.json / 02_La_distribución_binomial.json, bloques TH-AUTOTEST: hay párrafos cuya primera línea empieza por \"- \" y la siguiente no (empieza por un espacio). El visor solo hace lista cuando TODAS las líneas del párrafo llevan viñeta, así que ahí el guion se ve literal y la respuesta sale pegada con un <br>. No lo he tocado porque el contenido está bien; es un arreglo de formato de una sola pasada para toda la colección."
+ },
+ {
+  "paquete": "SEL_MAT_II_03.json",
+  "aviso": "02_La_distribución_binomial.json, TH-MN02-3 y TH-MN02-4: son casi el mismo bloque (títulos «Probabilidades acumuladas y complementario» y «Probabilidad acumulada y uso del complementario», y la misma fórmula $P(X\\geq k)=1-P(X\\leq k-1)$ en los dos). No he borrado nada: he dejado el primero como la definición y he enlazado el segundo como «cuál de las dos sumas ahorra cuentas», pero lo razonable sería fusionarlos editorialmente."
+ },
+ {
+  "paquete": "SEL_MAT_II_03.json",
+  "aviso": "08_Representar_funciones_con_radicales.json, TH-08-0: dice que la derivabilidad «se pierde justo donde $g(x)=0$», sin la condición $g'(a)\\ne0$ que sí aparece en TH-08-3. Tal como está no es exacto: con $f(x)=\\sqrt{x^4}=x^2$ se tiene $g(0)=0$ y la función sí es derivable en $0$. No lo he corregido (es contenido), lo dejo anotado."
+ },
+ {
+  "paquete": "SEL_MAT_II_03.json",
+  "aviso": "06_Distancia_entre_rectas_que_se_cruzan.json: el id TH-MG06-25 va entre TH-MG06-2 y TH-MG06-3, así que los ids de esta lección no siguen el orden numérico. Lo digo porque cualquier script que ordene bloques por id los descolocaría; en el paquete el orden de la lista es el correcto."
+ },
+ {
+  "paquete": "SEL_MAT_II_03.json",
+  "aviso": "07_Rolle_y_el_teorema_del_valor_medio.json, TH-MD07-7: su type es \"concept\", que no está en la lista de tipos del briefing (sí lo acepta apply_patches.py). No lo he tocado por ser un bloque existente."
+ },
+ {
+  "paquete": "SEL_MAT_II_03.json",
+  "aviso": "Comillas: en varios bloques originales conviven comillas rectas ('paralelos', 'la' distancia, 'al menos un éxito') con las angulares del resto del curso. No he reescrito esas frases para no tocar texto original; solo he usado «» en lo que he añadido."
+ },
+ {
+  "paquete": "SEL_MAT_II_03.json",
+  "aviso": "No he tocado ningún bloque TH-AUTOTEST ni el bloque ADVANCED de ampliación más allá de añadirle un enlace y la glosa del producto escalar: los autotests están bien construidos y tocarlos solo añadía riesgo."
+ },
+ {
+  "paquete": "SEL_MAT_II_04.json",
+  "aviso": "selectividad_matematicas__mat_geometria_metrica.json / 03_Proyección_ortogonal... / TH-MG03-5: el bloque empezaba «Método 2 (el del bloque anterior, visto desde el plano)», pero el bloque anterior (TH-MG03-4) es el de la perpendicularidad del plano auxiliar, no un método de proyección de un punto. He sustituido la referencia por una descripción del método («la proyección sobre una recta, vista ahora con un plano auxiliar»); no he tocado ningún cálculo."
+ },
+ {
+  "paquete": "SEL_MAT_II_04.json",
+  "aviso": "selectividad_matematicas__mat_geometria_metrica.json / 03_Proyección_ortogonal... / TH-MG03-5: ponía «con los datos de WE1», un identificador interno que el alumno no ve. Lo he dejado como «con los datos del Ejemplo 1 de los ejemplos resueltos», que es el mismo ejercicio ($P(3,1,-1)$, $A(0,0,0)$, $\\vec v=(1,1,1)$) y la convención que ya usan otros bloques («ver el Ejemplo 3», «el Ejemplo 4»)."
+ },
+ {
+  "paquete": "SEL_MAT_II_04.json",
+  "aviso": "selectividad_matematicas__mat_derivadas.json / 11_Problemas_de_optimización.json / TH-MD11-5: la frase «Hacen falta dos situaciones típicas» parecía una errata de redacción (no hacen falta: se distinguen). La he dejado en «Hay que distinguir dos situaciones típicas»; el contenido de (a) y (b) está intacto."
+ },
+ {
+  "paquete": "SEL_MAT_II_04.json",
+  "aviso": "selectividad_matematicas__mat_derivadas.json / 11_Problemas_de_optimización.json / TH-MD11-0: la figura del bloque de entrada ilustra la caja recortada, que es el ejemplo del bloque TH-MD11-4, no el huerto vallado del que habla el texto. No he cambiado la figura: he añadido una frase que la presenta como adelanto del problema que se resuelve después."
+ },
+ {
+  "paquete": "SEL_MAT_II_04.json",
+  "aviso": "selectividad_matematicas__mat_limites.json / 04_Límites_infinitos... : la figura cuelga de TH-ML04-2 (asíntotas vertical y horizontal de $\\dfrac{3x+1}{x-2}$), pero quien la mencionaba era TH-ML04-3 con un «como en la figura» sin más. He hecho que TH-ML04-2 la describa y he precisado la referencia de TH-ML04-3; la figura sigue donde estaba."
+ },
+ {
+  "paquete": "SEL_MAT_II_04.json",
+  "aviso": "selectividad_matematicas__mat_limites.json / TH-ML04-5: entre las operaciones «determinadas» aparece $\\dfrac{k}{0}=\\pm\\infty$. Es la convención habitual de los libros de PAU y el propio texto la matiza («según los signos laterales»), pero en rigor $k/0$ no es una operación con infinito sino un límite. No lo he tocado."
+ },
+ {
+  "paquete": "SEL_MAT_II_04.json",
+  "aviso": "selectividad_matematicas__mat_distribuciones.json / 03_La_desigualdad_de_Chebyshev.json: la lección entera está marcada como ampliación («no suele aparecer en la PAU») mientras que sus tres objetivos llevan scope EXTENSION y todos los bloques de teoría scope CORE. No he tocado ningún scope; lo dejo anotado por si la incoherencia importa para los filtros del visor."
+ },
+ {
+  "paquete": "SEL_MAT_II_04.json",
+  "aviso": "No he modificado ningún bloque TH-AUTOTEST: los cinco están bien construidos (pregunta, respuesta razonada y aviso del error típico) y enlazan con el vocabulario de su lección."
+ },
+ {
+  "paquete": "SEL_MAT_II_04.json",
+  "aviso": "Tampoco he tocado TH-MR01-0 (Las cuatro ecuaciones de la recta) ni TH-ML04-4 (comparación de grados): el primero ya es una entrada concreta y bien escalonada, y el segundo entra justificando el criterio que acaba de aparecer, con su ejemplo delante."
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "aviso": "LECCION 05_Ley_de_Hess / TH-Q04-05-4: es el bloque que el diagnostico marca como MURO_SIMBOLICO (1559 car, densidad 0,62) y NO lo he tocado a proposito. Su body contiene $$\\begin{aligned}...\\end{aligned}$$ y tools/apply_patches.py rechaza cualquier body que contenga \\begin{align...} (la regex PROHIBIDO casa tambien con 'aligned'), mientras que su comprobacion de no-perdida exige conservar esa misma formula: cualquier reescritura del bloque haria RECHAZADO todo el parche. El andamiaje que necesitaba (presentar el caso concreto, la especie intermedia y que se cancela) lo he puesto en un bloque nuevo delante, TH-Q04-05-3B. Para arreglar el bloque en si hace falta decidir antes si se relaja el validador o se reescribe la formula como varios $$...$$ sueltos."
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "aviso": "LECCION 03_Acidos_y_bases_fuertes / TH-AUTOTEST, respuesta 2: dice que olvidar el factor dos del H2SO4 'da un pH una unidad largo de error'. Un factor 2 en la concentracion son 0,30 unidades de pH (log 2), no una unidad. No lo he corregido."
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "aviso": "LECCION 07_Grado_de_disociacion / TH-Q06-07-4: 'El pH neutro es 7' se afirma sin condicion de temperatura, justo lo contrario de lo que matiza con cuidado la leccion 02_Kw_pH_y_pOH ('la definicion rigurosa de neutralidad es [H3O+]=[OH-], no pH=7'). Las dos lecciones son de la misma unidad. No lo he tocado porque es contenido, pero convendria unificarlo."
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "aviso": "LECCION 18_Ion_comun / TH-Q05-18-2: escribe 'Para una sal tipo $AB_2$, $A_xB_y(s)\\rightleftharpoons A^{2+}+2\\,B^-$'. Mezcla la notacion generica $A_xB_y$ con el caso concreto $AB_2$ y resulta confuso; no toco formulas, asi que lo dejo como esta."
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "aviso": "LECCION 18_Ion_comun: en el mismo bloque alternan 'Ksp' en texto plano y '$K_{sp}$' en math (y lo mismo s / $s'$). Es cosmetico y he mantenido cada aparicion tal cual para no alterar las formulas del original."
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "aviso": "LECCION 11_Constante_Kp / TH-Q05-11-3: la deduccion de $K_p=K_c(RT)^{\\Delta n}$ esta marcada ADVANCED y colocada DESPUES de los bloques CORE que ya usan esa relacion (el caso $\\Delta n=0$ y el autotest). No existe op para reordenar bloques, asi que he enunciado la relacion con glosa en un bloque CORE nuevo (TH-Q05-11-3C) insertado antes; si se puede reordenar, lo natural seria mover la deduccion justo detras de ese bloque nuevo."
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "aviso": "LECCION 14_Corrosion / TH-Q07-14-2: 'se corroe MAS rapido' va en mayusculas, que no es un enfasis previsto por el visor (seria **mas**). Lo he dejado literal para no tocar el enfasis del original."
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "aviso": "LECCION 14_Corrosion / TH-Q07-14-3 y -4: los potenciales van en texto plano ('E°(Zn2+/Zn)=-0,76 V') mientras el resto de la leccion usa $E^\\circ$ en math. No los he pasado a math porque el validador cuenta los numeros que estan fuera de las formulas y preferia no tocar ningun valor."
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "aviso": "LECCION F03_Proporcionalidad: he anadido el unico ejemplo numerico de la leccion (bloque nuevo TH-QF03-1B) con masas molares 16,0 g/mol (CH4) y 44,0 g/mol (CO2) y resultado 22 g de CO2. Si el curso usa otra tabla de masas atomicas, conviene revisar esos dos valores."
+ },
+ {
+  "paquete": "SEL_QUIMICA_01.json",
+  "aviso": "No he incluido en 'patches' ninguna op para los bloques TH-AUTOTEST de ninguna leccion: los seis estan bien construidos (pregunta corta, respuesta en cita, error tipico senalado) y no necesitaban andamiaje."
+ },
+ {
+  "paquete": "SEL_QUIMICA_02.json",
+  "aviso": "Posible desajuste numérico NO corregido (lección «Fuerza ácido-base, pKa/pKb y pares conjugados», bloque TH-Q06-06-4): la tabla da para el acetato Kb = 5,50x10^-10, que es el antilogaritmo de pKb = 9,26, mientras que 10^-14/(1,8x10^-5) = 5,56x10^-10. Es una discrepancia de redondeo entre la vía logarítmica y la vía del cociente. He dejado la tabla intacta y en el nuevo bloque TH-Q06-06-1B he evitado dar la cifra: digo «un valor del orden de 10^-10» y remito a la tabla."
+ },
+ {
+  "paquete": "SEL_QUIMICA_02.json",
+  "aviso": "Lección «Fuerza ácido-base»: los bloques del paquete no están en orden de id (el orden real es ...-1, -3, -4, -5, -2, con la derivación ADVANCED al final, que es coherente con su marcador de «segunda lectura»). No lo he cambiado; el nuevo bloque CORE TH-Q06-06-1B va insertado tras TH-Q06-06-1, es decir antes de TH-Q06-06-3, que es donde hacía falta."
+ },
+ {
+  "paquete": "SEL_QUIMICA_02.json",
+  "aviso": "Lección «Fuerza ácido-base»: en los bloques TH-Q06-06-4 y TH-Q06-06-2 había tres frases cortadas por la mitad con línea en blanco (por ejemplo «más débil es, necesariamente,» / «su base conjugada»), lo que el visor renderizaba como dos párrafos. Las he recompuesto sin cambiar ni una palabra. Conviene revisar si el mismo defecto aparece en otros paquetes, porque parece de generación automática."
+ },
+ {
+  "paquete": "SEL_QUIMICA_02.json",
+  "aviso": "Lección «Unidades de la constante de velocidad k»: los bloques TH-Q05-06-4 y TH-Q05-06-5 dicen casi lo mismo (orden experimental frente a coeficientes estequiométricos). No he borrado nada: he enlazado el segundo como lista de comprobación del primero, pero si en una pasada futura se quiere compactar, ese es el solapamiento."
+ },
+ {
+  "paquete": "SEL_QUIMICA_02.json",
+  "aviso": "Lección «Unidades de k»: el original alterna «v» y «k» en texto plano con $v$ y $k$ en matemáticas dentro del mismo bloque. He respetado la convención de cada frase original para no tocar contenido; queda como inconsistencia tipográfica por unificar."
+ },
+ {
+  "paquete": "SEL_QUIMICA_02.json",
+  "aviso": "No he tocado ningún bloque TH-AUTOTEST de las tres lecciones: son autoexplicaciones con formato propio (pregunta en negrita + respuesta en cita) y están bien construidas; el vocabulario que necesitaban del bloque anterior ya lo comparten."
+ },
+ {
+  "paquete": "SEL_QUIMICA_02.json",
+  "aviso": "Los bloques nuevos llevan scope «CORE» en mayúsculas, como el resto de bloques del paquete, y no «core» como en el ejemplo del briefing. Si el aplicador del parche distingue mayúsculas, conviene comprobarlo."
+ }
+]

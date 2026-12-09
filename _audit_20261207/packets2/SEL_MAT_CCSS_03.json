@@ -1,0 +1,1593 @@
+{
+ "paquete": "SEL_MAT_CCSS_03",
+ "area": "SEL_MAT_CCSS",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas_ccss__fundamentos.json",
+   "lesson_key": "CF04_Combinatoria_basica.json",
+   "title": "Combinatoria básica: factorial, variaciones y combinaciones",
+   "course_label": "Selectividad Matemáticas CCSS",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-CF04-1",
+     "det": "los primeros 220 caracteres van al 40% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-CF04-3",
+     "det": "los primeros 220 caracteres van al 29% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-CF04-3",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-CF04-2",
+     "det": "cohesion 0.019 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 6.4,
+   "objectives": [
+    {
+     "id": "LO-CF04-1",
+     "statement": "Calcular factoriales y aplicar variaciones y combinaciones.",
+     "bloom": "aplicar",
+     "concept_ids": [],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-CF04-2",
+     "statement": "Elegir entre variaciones y combinaciones según importe o no el orden.",
+     "bloom": "aplicar",
+     "concept_ids": [],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [],
+   "keywords": [
+    "factorial",
+    "permutaciones",
+    "variaciones",
+    "combinaciones",
+    "principio de multiplicación"
+   ],
+   "summary": {
+    "big_idea": "La combinatoria cuenta posibilidades sin listarlas: el tipo de conteo depende de si el orden importa y si hay repetición.",
+    "key_points": [
+     "Principio de multiplicación: $m\\times n$ formas si hay $m$ opciones y luego $n$.",
+     "$n!$ permuta $n$ objetos; $0!=1$.",
+     "Orden importa → variaciones: $V_{n,r}=n!/(n-r)!$.",
+     "Orden no importa → combinaciones: $\\binom{n}{r}=n!/(r!(n-r)!)$."
+    ],
+    "formulas": [
+     "n!=n(n-1)\\cdots1",
+     "V_{n,r}=\\dfrac{n!}{(n-r)!}",
+     "\\binom{n}{r}=\\dfrac{n!}{r!(n-r)!}",
+     "VR_{n,r}=n^r"
+    ],
+    "what_to_remember_if_nothing_else": "¿Importa el orden? Sí → variaciones. No → combinaciones (= variaciones ÷ $r!$)."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-CF04-0",
+     "type": "intuition",
+     "title": "Contar sin listar",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CF-COMB"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "La combinatoria responde a la pregunta «¿de cuántas formas puedo…?» sin necesidad de listar todos los casos.\n\n**Principio de multiplicación**: si una tarea tiene $m$ opciones en el primer paso y $n$ en el segundo, hay $m\\times n$ resultados posibles.\n\nEjemplo: 3 camisetas y 4 pantalones → $3\\times4=12$ conjuntos posibles.\n\nEste principio se extiende a cualquier número de pasos: $n_1\\times n_2\\times\\cdots\\times n_k$ posibilidades totales.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-CF04-1",
+     "type": "definition",
+     "title": "Factorial: $n!$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CF-COMB"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "$n! = n\\times(n-1)\\times\\cdots\\times2\\times1$. Cuenta las formas de ordenar $n$ objetos distintos en fila (**permutaciones**).\n\nValores que conviene memorizar: $1!=1$, $2!=2$, $3!=6$, $4!=24$, $5!=120$, $6!=720$.\n\nPor convenio, $0!=1$ (hay exactamente una forma de ordenar cero objetos: no hacer nada). Este convenio es esencial para que las fórmulas de combinaciones funcionen cuando $r=0$ o $r=n$.\n\n**Propiedad útil**: $n! = n\\cdot(n-1)!$, que permite simplificar fracciones de factoriales.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-CF04-2",
+     "type": "definition",
+     "title": "Variaciones: orden importa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CF-COMB"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Las **variaciones** cuentan las formas de elegir $r$ elementos de $n$ **donde el orden importa** (el podio oro-plata-bronce es distinto si se intercambian medallistas).\n\n$$V_{n,r}=\\frac{n!}{(n-r)!}$$\n\n**Con repetición** (se puede repetir elemento): $VR_{n,r}=n^r$.\n\nEjemplo: formar un número de 3 cifras con los dígitos 1-5 sin repetir → $V_{5,3}=\\dfrac{5!}{2!}=60$.\n\n**Clave de examen**: «¿importa el orden?» y «¿se puede repetir?» son las dos preguntas que determinan qué fórmula usar.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-CF04-3",
+     "type": "definition",
+     "title": "Combinaciones: orden no importa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CF-COMB"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Las **combinaciones** cuentan los subconjuntos de $r$ elementos tomados de $n$, **sin importar el orden** (elegir {A,B} es lo mismo que {B,A}).\n\n$$\\binom{n}{r}=\\frac{n!}{r!\\,(n-r)!}=\\frac{V_{n,r}}{r!}$$\n\nLa segunda igualdad es clave: las combinaciones son variaciones divididas entre las $r!$ reordenaciones internas.\n\nEjemplo: elegir 3 delegados de 8 candidatos → $\\binom{8}{3}=\\dfrac{8!}{3!\\cdot5!}=56$.\n\n**Propiedades útiles**: $\\binom{n}{0}=\\binom{n}{n}=1$ y $\\binom{n}{r}=\\binom{n}{n-r}$ (simetría).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: ¿importa el orden?",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Son lo mismo combinaciones y variaciones?**\n\n> No, y la pregunta que las separa es una sola: **¿importa el orden?** Si importa (podios, contraseñas, cargos distintos), son **variaciones**. Si no importa (un comité, una mano de cartas), son **combinaciones**. Elegir mal multiplica o divide el resultado por un factorial.\n\n**2. ¿Cuánto vale $0!$?**\n\n> **1**, por convenio coherente con la fórmula del número combinatorio. No cero: si fuera cero, dividir por él rompería $\\binom{n}{0}=1$.\n\n**3. Comprobación de sentido.**\n\n> Las variaciones son siempre **más** que las combinaciones de los mismos elementos, porque cuentan cada grupo tantas veces como ordenaciones tiene. Si te sale al revés, has cambiado la fórmula.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_derivadas.json",
+   "lesson_key": "12_Teorema_del_Valor_Medio.json",
+   "title": "Teorema del valor medio (Lagrange)",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Derivadas y aplicaciones",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD12-1",
+     "det": "los primeros 220 caracteres van al 38% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD12-3",
+     "det": "los primeros 220 caracteres van al 40% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-MD12-3",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    }
+   ],
+   "prioridad": 5.4,
+   "objectives": [
+    {
+     "id": "LO-MD12-1",
+     "statement": "Enunciar el teorema del valor medio de Lagrange con sus hipótesis y conclusión.",
+     "bloom": "recordar",
+     "concept_ids": [
+      "C-MD22"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD12-2",
+     "statement": "Interpretar geométricamente el TVM: existe un punto donde la tangente es paralela a la secante que une los extremos.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD22"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD12-3",
+     "statement": "Aplicar el TVM para encontrar el punto $c$ en ejemplos concretos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD22",
+      "C-MD23"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD12-4",
+     "statement": "Usar el TVM para demostrar desigualdades y acotar valores de funciones.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD22",
+      "C-MD23"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD-25",
+     "statement": "Conocer el teorema de Rolle.",
+     "blocking": true,
+     "why_it_matters": "El TVM generaliza Rolle (Rolle es el caso particular con secante horizontal)."
+    },
+    {
+     "id": "P-MD-26",
+     "statement": "Calcular la pendiente de la recta secante entre dos puntos.",
+     "blocking": true,
+     "why_it_matters": "La fórmula del TVM compara la derivada con la pendiente de la secante: $\\frac{f(b)-f(a)}{b-a}$."
+    },
+    {
+     "id": "P-MD-27",
+     "statement": "Saber derivar funciones elementales.",
+     "blocking": true,
+     "why_it_matters": "Para encontrar $c$ hay que resolver $f'(c)=\\frac{f(b)-f(a)}{b-a}$."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Teorema del valor medio (Lagrange)",
+     "definition": "Si $f$ es continua en $[a,b]$ y derivable en $(a,b)$, existe $c\\in(a,b)$ con $f'(c)=\\frac{f(b)-f(a)}{b-a}$.",
+     "concept_id": "C-MD22"
+    },
+    {
+     "term": "Pendiente de la secante",
+     "definition": "$m=\\frac{f(b)-f(a)}{b-a}$: la tasa de variación media de $f$ en $[a,b]$.",
+     "concept_id": "C-MD23"
+    },
+    {
+     "term": "Tasa de variación instantánea",
+     "definition": "$f'(c)$: la pendiente de la tangente en $x=c$, que el TVM iguala con la tasa media.",
+     "concept_id": "C-MD23"
+    }
+   ],
+   "summary": {
+    "big_idea": "El TVM dice que, en algún punto interior, la tasa de variación instantánea ($f'(c)$) coincide con la tasa de variación media ($\\frac{f(b)-f(a)}{b-a}$).",
+    "key_points": [
+     "Hipótesis: continuidad en $[a,b]$ y derivabilidad en $(a,b)$.",
+     "Conclusión: $f'(c)=\\frac{f(b)-f(a)}{b-a}$ para algún $c\\in(a,b)$.",
+     "Geométricamente: tangente paralela a la secante.",
+     "Generaliza Rolle (que es el caso $f(a)=f(b)$).",
+     "Permite demostrar desigualdades y monotonía.",
+     "Consecuencia: $f'=0$ en $(a,b)$ → $f$ constante."
+    ],
+    "formulas": [
+     "f'(c)=\\frac{f(b)-f(a)}{b-a}"
+    ],
+    "what_to_remember_if_nothing_else": "En algún punto del intervalo, la derivada vale exactamente lo mismo que la pendiente de la recta entre los extremos."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD12-0",
+     "type": "intuition",
+     "title": "La velocidad instantánea coincide en algún momento con la velocidad media",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD22"
+     ],
+     "objective_ids": [
+      "LO-MD12-1",
+      "LO-MD12-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "[[purple:Ampliación: este contenido no es estrictamente exigible en la PAU de Matemáticas Aplicadas a las CCSS, pero aparece en algunas convocatorias y ayuda a comprender mejor el tema.]]\n\nImagina un viaje en coche de Madrid a Barcelona (620 km) en 6 horas. Tu velocidad media ha sido $620/6\\approx103$ km/h. El TVM dice que, en algún momento del trayecto, tu velocímetro ha marcado **exactamente** $103$ km/h.\n\nNo importa si has ido más rápido en la autopista y más despacio en ciudad: la velocidad instantánea (el velocímetro) coincide con la velocidad media (distancia/tiempo) en al menos un instante.\n\nGeométricamente: la tangente a la curva $y=f(x)$ en algún punto $c$ es **paralela** a la recta que une $(a,f(a))$ y $(b,f(b))$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD12-1",
+     "type": "formalization",
+     "title": "Enunciado formal del TVM",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD22"
+     ],
+     "objective_ids": [
+      "LO-MD12-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Sea $f:[a,b]\\to\\mathbb{R}$ una función que cumple:\n\n1. $f$ es **continua** en $[a,b]$.\n2. $f$ es **derivable** en $(a,b)$.\n\nEntonces **existe** al menos un $c\\in(a,b)$ tal que:\n\n$$f'(c)=\\frac{f(b)-f(a)}{b-a}$$\n\n[[blue:Observaciones]]:\n\n- El miembro derecho es la **pendiente de la secante** entre $(a,f(a))$ y $(b,f(b))$.\n- La igualdad dice que la **tangente** en $c$ tiene la misma pendiente que esa secante.\n- Si $f(a)=f(b)$, la pendiente de la secante es $0$ y se recupera Rolle: $f'(c)=0$.\n\n[[orange:Dos hipótesis]] (no tres como Rolle): no se exige $f(a)=f(b)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD12-2",
+     "type": "procedure",
+     "title": "Cómo aplicar el TVM paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD22",
+      "C-MD23"
+     ],
+     "objective_ids": [
+      "LO-MD12-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Paso 1.** Comprobar continuidad en $[a,b]$ y derivabilidad en $(a,b)$.\n\n**Paso 2.** Calcular la pendiente de la secante: $m=\\dfrac{f(b)-f(a)}{b-a}$.\n\n**Paso 3.** Calcular $f'(x)$.\n\n**Paso 4.** Resolver $f'(c)=m$ en $(a,b)$.\n\n**Paso 5.** Verificar que $c\\in(a,b)$.\n\n[[red:En el examen]], el corrector espera:\n\n- Verificación de las hipótesis.\n- Cálculo explícito de la pendiente de la secante.\n- Resolución de $f'(c)=m$.\n- Comprobación de que $c$ está en el intervalo abierto.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD12-3",
+     "type": "worked_rule",
+     "title": "El TVM para demostrar desigualdades",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD22",
+      "C-MD23"
+     ],
+     "objective_ids": [
+      "LO-MD12-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Una aplicación potente del TVM es **acotar** el valor de una función. Si sabemos que $m\\leq f'(x)\\leq M$ para todo $x\\in(a,b)$, entonces:\n\n$$m(b-a)\\leq f(b)-f(a)\\leq M(b-a)$$\n\n¿Por qué? Por el TVM, $f(b)-f(a)=f'(c)(b-a)$ para algún $c\\in(a,b)$. Como $m\\leq f'(c)\\leq M$, se tiene la desigualdad.\n\n[[green:Ejemplo]]: demostrar que $\\sqrt{26}<5{,}1$. Sea $f(x)=\\sqrt{x}$. Aplicamos el TVM en $[25,26]$: $f'(c)=\\frac{1}{2\\sqrt{c}}$ para $c\\in(25,26)$. Como $c>25$, $f'(c)<\\frac{1}{2\\sqrt{25}}=\\frac{1}{10}=0{,}1$. Entonces $\\sqrt{26}-\\sqrt{25}=f'(c)\\cdot1<0{,}1$, es decir, $\\sqrt{26}<5+0{,}1=5{,}1$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD12-4",
+     "type": "caveat",
+     "title": "Relación con Rolle y limitaciones",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD22"
+     ],
+     "objective_ids": [
+      "LO-MD12-1",
+      "LO-MD12-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "**Relación con Rolle**: Rolle es el caso particular del TVM cuando $f(a)=f(b)$ (pendiente de la secante $=0$). Se puede demostrar el TVM a partir de Rolle definiendo $g(x)=f(x)-\\frac{f(b)-f(a)}{b-a}(x-a)$ y aplicando Rolle a $g$.\n\n**Limitaciones**:\n\n- Como Rolle, el TVM es un teorema de existencia: garantiza que $c$ existe, pero no lo localiza.\n- No se extiende directamente a funciones de varias variables.\n- Si la función no es derivable en algún punto de $(a,b)$, el TVM no se aplica.\n\n[[orange:Diferencia clave con Rolle]]: el TVM solo requiere **dos** hipótesis (continuidad + derivabilidad), no tres. No necesita $f(a)=f(b)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: el valor medio y su $c$",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Son el mismo teorema Rolle y el del valor medio?**\n\n> No: Rolle es el **caso particular** del valor medio cuando $f(a)=f(b)$, porque entonces la TVM vale cero. El valor medio es más general: dice que existe $c$ con $f'(c)$ igual a la TVM del intervalo.\n\n**2. ¿Está $c$ en el punto medio del intervalo?**\n\n> **No** tiene por qué. El punto medio es $\\frac{a+b}{2}$; el $c$ del teorema es donde la tangente se vuelve **paralela a la secante**, y depende de la función.\n\n**3. Lectura con contexto.**\n\n> Si un beneficio creció una media de 3.000 € al mes en un semestre, el teorema garantiza que **en algún instante** el ritmo instantáneo fue exactamente de 3.000 €/mes. Útil precisamente para ese tipo de afirmación.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_integrales.json",
+   "lesson_key": "06_El_teorema_del_valor_medio_integral.json",
+   "title": "El teorema del valor medio integral",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-08-1",
+     "det": "los primeros 220 caracteres van al 47% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-08-1",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-08-3",
+     "det": "los primeros 220 caracteres van al 40% de notacion"
+    }
+   ],
+   "prioridad": 5.4,
+   "objectives": [
+    {
+     "id": "LO-08-1",
+     "statement": "Enunciar el teorema del valor medio integral y explicar su interpretación geométrica (un rectángulo de área igual a la del recinto).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-08-2",
+     "statement": "Calcular el valor medio de una función en un intervalo y encontrar un punto $c$ donde se alcanza.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-08-3",
+     "statement": "Comprobar las hipótesis del teorema (continuidad en un intervalo cerrado) antes de aplicarlo.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT08"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT08",
+     "statement": "Integral definida de una función continua: definición y regla de Barrow (lección 07).",
+     "blocking": true,
+     "why_it_matters": "El teorema exige explícitamente que $f$ sea continua en $[a,b]$; sin comprobar esa hipótesis, no se puede garantizar que exista el punto $c$ que el teorema promete."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Valor medio de una función",
+     "definition": "Número $\\frac1{b-a}\\int_a^bf(x)dx$ que representa la altura de un rectángulo de base $b-a$ con la misma área que la región bajo $f$ en $[a,b]$.",
+     "concept_id": "C-INT08"
+    }
+   ],
+   "summary": {
+    "big_idea": "Si $f$ es continua en $[a,b]$, existe algún punto $c$ donde $f(c)$ coincide con el valor medio de $f$ en ese intervalo; geométricamente, un rectángulo de base $b-a$ y altura $f(c)$ tiene la misma área que la región bajo la curva, pero ese $c$ hay que calcularlo resolviendo una ecuación, no suponerlo igual al punto medio del intervalo.",
+    "key_points": [
+     "Hipótesis imprescindible: $f$ continua en todo $[a,b]$.",
+     "Valor medio de $f$ en $[a,b]$: $\\dfrac1{b-a}\\int_a^bf(x)dx$.",
+     "El punto $c$ se halla resolviendo $f(c)=\\text{valor medio}$ y comprobando que cae dentro de $[a,b]$."
+    ],
+    "formulas": [
+     "f(c) = \\frac{1}{b-a}\\int_a^b f(x)\\,dx"
+    ],
+    "what_to_remember_if_nothing_else": "Comprueba primero la continuidad de $f$ en $[a,b]$, calcula el valor medio dividiendo la integral entre $b-a$, y resuelve $f(c)=\\text{valor medio}$ sin suponer que $c$ es el punto medio del intervalo."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-08-0",
+     "type": "intuition",
+     "title": "Un rectángulo con la misma área",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT08"
+     ],
+     "objective_ids": [
+      "LO-08-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Los ingresos diarios de una tienda suben y bajan toda la semana, y el gestor habla de «un ingreso medio de 1.200 € al día». Está cambiando una curva irregular por una línea plana que acumula exactamente lo mismo en la semana. Este teorema dice que ese cambio siempre se puede hacer.\n\nSi $f$ es continua en $[a,b]$, siempre se puede encontrar un rectángulo de base $b-a$ y alguna altura $f(c)$ (para cierto $c\\in[a,b]$) cuya área sea exactamente igual al área (con signo) bajo la gráfica de $f$ en ese intervalo.\n\nEsa altura $f(c)$ es, precisamente, el **valor medio** de $f$ en $[a,b]$, y se calcula como $\\dfrac{1}{b-a}\\displaystyle\\int_a^bf(x)\\,dx$.\n\nFíjate en que ese valor medio **no** es la media de $f(a)$ y $f(b)$: tiene en cuenta todo lo que pasa en medio, que es justo lo que una media de los dos extremos se perdería. Y el teorema garantiza que existe un instante $c$ en el que la función vale exactamente su media, aunque para localizarlo haya que resolver una ecuación.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-08-1",
+     "type": "formalisation",
+     "title": "Enunciado del teorema",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT08"
+     ],
+     "objective_ids": [
+      "LO-08-1",
+      "LO-08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Teorema del valor medio integral.** Si $f$ es continua en $[a,b]$, existe al menos un punto $c\\in[a,b]$ tal que\n$$f(c) = \\frac{1}{b-a}\\int_a^b f(x)\\,dx$$\nAl número $\\dfrac1{b-a}\\displaystyle\\int_a^bf(x)dx$ se le llama **valor medio** de $f$ en $[a,b]$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-08-2",
+     "type": "worked_rule",
+     "title": "Procedimiento para hallar $c$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT08"
+     ],
+     "objective_ids": [
+      "LO-08-2",
+      "LO-08-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "1. Comprobar que $f$ es continua en todo $[a,b]$ (hipótesis del teorema).\n2. Calcular la integral $\\displaystyle\\int_a^bf(x)dx$ y dividir entre $b-a$: esto da el valor medio.\n3. Resolver la ecuación $f(c)=\\text{valor medio}$ en la incógnita $c$.\n4. Comprobar que la solución (o alguna de las soluciones, si hay varias) está dentro de $[a,b]$: el teorema solo garantiza que existe *al menos una* ahí, no que todas las soluciones de la ecuación lo estén.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-08-3",
+     "type": "worked_rule",
+     "title": "Interpretación aplicada del valor medio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT08"
+     ],
+     "objective_ids": [
+      "LO-08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $r(t)$ es una tasa (solicitudes por hora, ingresos por día, temperatura…), $\\dfrac1{b-a}\\displaystyle\\int_a^b r(t)\\,dt$ es la **tasa media** en el periodo $[a,b]$, mientras que $\\displaystyle\\int_a^b r(t)\\,dt$ (sin dividir) es el **total acumulado**.\n\nEl teorema del valor medio integral garantiza que, en algún instante $c$ del periodo, la tasa instantánea $r(c)$ coincide exactamente con esa tasa media.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: el valor medio",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. El teorema da un $c$ con $f(c)$ igual al valor medio. ¿Está en el punto medio?**\n\n> **No** necesariamente: el punto medio es $\\frac{a+b}{2}$, y el $c$ del teorema es donde la función alcanza su valor medio, que depende de su forma.\n\n**2. ¿Qué hipótesis hay que comprobar?**\n\n> **Continuidad en el cerrado** $[a,b]$. Sin ella el teorema no se aplica.\n\n**3. Lectura práctica.**\n\n> El valor medio de una función en un intervalo es $\\dfrac{1}{b-a}\\int_a^b f$. Con una función de ingresos, es el **ingreso medio** del periodo: un rectángulo de la misma área que la curva. Esa interpretación aparece con frecuencia en los enunciados.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_representacion.json",
+   "lesson_key": "03_Asíntotas_verticales_horizontales_y_oblicuas.json",
+   "title": "Asíntotas verticales, horizontales y oblicuas",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Representación de funciones",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-03-1",
+     "det": "los primeros 220 caracteres van al 48% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-03-2",
+     "det": "los primeros 220 caracteres van al 44% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-03-2",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    }
+   ],
+   "prioridad": 5.4,
+   "objectives": [
+    {
+     "id": "LO-03-1",
+     "statement": "Calcular las asíntotas verticales de una función mediante límites laterales infinitos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-2",
+     "statement": "Calcular la asíntota horizontal de una función mediante el límite en el infinito, y reconocer cuándo no existe.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-3",
+     "statement": "Calcular la asíntota oblicua de una función mediante $m=\\lim f(x)/x$ y $n=\\lim[f(x)-mx]$, y reconocer cuándo no procede buscarla.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-REP05",
+     "statement": "Calcular límites de funciones racionales cuando $x$ tiende a un número finito o al infinito, incluyendo indeterminaciones de tipo $k/0$ y $\\infty/\\infty$.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección consiste en calcular límites concretos e interpretar su resultado; sin soltura en el cálculo de límites, el procedimiento se vuelve el obstáculo en vez de la interpretación."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Asíntota",
+     "definition": "Recta a la que se aproxima indefinidamente la gráfica de una función (la distancia entre ambas tiende a 0); una asíntota vertical nunca se corta, pero una horizontal u oblicua sí puede cortarse en puntos concretos.",
+     "concept_id": "C-REP05"
+    },
+    {
+     "term": "Rama infinita",
+     "definition": "Tramo de la gráfica donde $x$ (o $f(x)$) toma valores cada vez más grandes en valor absoluto.",
+     "concept_id": "C-REP05"
+    },
+    {
+     "term": "Rama hiperbólica",
+     "definition": "Rama infinita que se aproxima a una asíntota (vertical, horizontal u oblicua).",
+     "concept_id": "C-REP05"
+    },
+    {
+     "term": "Rama parabólica",
+     "definition": "Rama infinita sin asíntota: la curva se aleja de cualquier recta (por ejemplo, $y=x^2$ cuando $x\\to\\pm\\infty$).",
+     "concept_id": "C-REP05"
+    }
+   ],
+   "summary": {
+    "big_idea": "Las asíntotas describen cómo se comporta una función cerca de un punto conflictivo o en el infinito, aproximándose a una recta fija; las tres clases (vertical, horizontal, oblicua) se buscan en ese orden, y horizontal y oblicua nunca coexisten en el mismo sentido.",
+    "key_points": [
+     "Vertical: algún límite lateral en $x_0$ es $\\pm\\infty$.",
+     "Horizontal: el límite en el infinito es un número finito $y_0$.",
+     "Oblicua: $m=\\lim f(x)/x$ finito y $\\ne0$; $n=\\lim[f(x)-mx]$.",
+     "Horizontal y oblicua son excluyentes en el mismo sentido del infinito."
+    ],
+    "formulas": [
+     "m=\\lim_{x\\to\\pm\\infty}\\frac{f(x)}{x}, \\quad n=\\lim_{x\\to\\pm\\infty}[f(x)-mx]"
+    ],
+    "what_to_remember_if_nothing_else": "Primero vertical, luego horizontal, y solo si falla la horizontal se busca oblicua: nunca las dos últimas a la vez en el mismo sentido."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-03-0",
+     "type": "intuition",
+     "title": "Qué es una asíntota",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando $x$ toma valores muy grandes (tiende a $+\\infty$ o a $-\\infty$) o se acerca a un punto donde la función explota, la gráfica de $f$ puede comportarse de una forma muy concreta: acercarse cada vez más a una recta fija (la distancia entre la curva y la recta tiende a 0).\n\nEsa recta es una **asíntota**. La gráfica nunca corta una asíntota vertical, pero sí puede cortar una horizontal u oblicua en puntos concretos (incluso infinitas veces): por ejemplo, $f(x)=\\dfrac{x}{x^2+1}$ pasa por $(0,0)$ y tiene asíntota horizontal $y=0$.\n\nHay tres tipos, según la recta sea vertical, horizontal u oblicua, y cada uno responde a una pregunta distinta: ¿se dispara la función cerca de un punto concreto? (vertical);\n\n¿se estabiliza en un valor fijo cuando $x\\to\\pm\\infty$? (horizontal); ¿crece sin estabilizarse, pero siguiendo una recta inclinada? (oblicua).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-1",
+     "type": "formalisation",
+     "title": "Asíntota vertical",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La recta $x=x_0$ es una asíntota vertical de $f$ si se cumple alguna de estas condiciones:\n$$\\lim_{x\\to x_0^-} f(x) = \\pm\\infty \\qquad \\text{o} \\qquad \\lim_{x\\to x_0^+} f(x) = \\pm\\infty$$\nEs decir, basta con que **uno solo** de los dos límites laterales sea infinito. Los candidatos naturales a asíntota vertical son los puntos que quedan **fuera del dominio** de $f$ (raíces del denominador en una racional, extremos donde el logaritmo se dispara, etc.).\n\nPara cada candidato se calcula el límite. Si es $k/0$ con $k\\ne0$, hay asíntota vertical, y el signo de cada límite lateral ($+\\infty$ o $-\\infty$) se obtiene a partir del signo del numerador y del denominador a cada lado del candidato.\n\nSi en cambio es $0/0$ (indeterminación), se simplifica la expresión: si el límite resultante es finito, no hay asíntota, sino un «agujero» en la gráfica (ejemplo: $\\dfrac{x^2-1}{x-1}=x+1$ para $x\\ne1$, con límite $2$, sin asíntota en $x=1$).\n\nUna función puede no tener ninguna asíntota vertical (las polinómicas, por ejemplo) o tener varias.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-2",
+     "type": "formalisation",
+     "title": "Asíntota horizontal",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La recta $y=y_0$ es una asíntota horizontal de $f$ si existe (como número real finito) alguno de estos dos límites:\n$$\\lim_{x\\to+\\infty} f(x) = y_0 \\qquad \\text{o} \\qquad \\lim_{x\\to-\\infty} f(x) = y_0$$\nUna función puede tener como máximo **dos** asíntotas horizontales: una para cada sentido del infinito (pueden coincidir o ser distintas).\n\nSi en un sentido el límite es $y_0$ finito, en ese mismo sentido **no** puede haber además asíntota oblicua: son excluyentes.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-3",
+     "type": "formalisation",
+     "title": "Asíntota oblicua",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Solo se busca asíntota oblicua en un sentido del infinito **después** de comprobar que no hay asíntota horizontal en ese mismo sentido. La asíntota oblicua, si existe, es la recta $y=mx+n$ con:\n$$m = \\lim_{x\\to\\pm\\infty} \\frac{f(x)}{x} \\qquad\\qquad n = \\lim_{x\\to\\pm\\infty} \\big[f(x) - mx\\big]$$\npero **solo** si $m$ resulta ser un número real distinto de cero. Si $m=0$, no hay asíntota oblicua (y habría que revisar la horizontal); si $m$ no existe como número finito, la rama es parabólica (se ve en la lección de funciones polinómicas). Si $m\\ne0$ es finito pero $n$ no es finito, tampoco hay asíntota oblicua.\n\nUna función puede tener como máximo dos asíntotas oblicuas, una por cada sentido del infinito en que no haya horizontal.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-4",
+     "type": "connection",
+     "title": "Las tres asíntotas, en orden de comprobación",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-2",
+      "LO-03-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El orden de comprobación siempre es el mismo: (1) **verticales**: se buscan en los puntos fuera del dominio, calculando los límites laterales;\n\n(2) **horizontal**: se calcula $\\lim_{x\\to+\\infty}f(x)$ y $\\lim_{x\\to-\\infty}f(x)$ por separado; (3) solo si en ese lado **no** hay horizontal, se busca la **oblicua** $y=mx+n$ con $m=\\lim\\frac{f(x)}{x}$ y $n=\\lim\\big(f(x)-mx\\big)$;\n\n(4) si $m$ no existe como número finito (o $m\\ne0$ finito pero $n$ es infinito), no hay asíntota en ese lado y la rama es **parabólica**: la diferencia con cualquier recta tiende a infinito.\n\nEn las funciones racionales, comparar el grado del numerador $P$ con el del denominador $Q$ anticipa el resultado sin calcular límites: si $\\operatorname{gr}P<\\operatorname{gr}Q$, horizontal $y=0$;\n\nsi son iguales, horizontal igual al cociente de los coeficientes principales; si $\\operatorname{gr}P$ es una unidad mayor, oblicua (se obtiene dividiendo $P$ entre $Q$);\n\nsi $\\operatorname{gr}P$ supera a $\\operatorname{gr}Q$ en dos o más, rama parabólica (sin asíntota). Ejemplo de rama parabólica: $f(x)=\\dfrac{x^3}{x-1}$, donde $\\operatorname{gr}P-\\operatorname{gr}Q=2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de buscar asíntotas",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Puede haber horizontal y oblicua en la misma rama?**\n\n> **No**: son excluyentes. Calcula primero la horizontal; solo si no existe, busca oblicua. Buscar las dos es trabajo perdido.\n\n**2. Sale $m=0$ al calcular $m=\\lim f(x)/x$. ¿La oblicua es $y=n$?**\n\n> No hay oblicua: $m=0$ es la señal de que lo que había era una **horizontal**, que deberías haber detectado antes.\n\n**3. El denominador se anula en $x=3$. ¿Asíntota vertical?**\n\n> Solo si el límite se va a infinito. Si el numerador también se anula, puede simplificarse y dar un hueco. Hay que comprobar el límite, no solo mirar el denominador.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__fundamentos.json",
+   "lesson_key": "CF01_Ecuaciones_y_sistemas_2x2.json",
+   "title": "Ecuaciones y sistemas 2×2",
+   "course_label": "Selectividad Matemáticas CCSS",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-CF01-1",
+     "det": "los primeros 220 caracteres van al 34% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-AUTOTEST",
+     "det": "los primeros 220 caracteres van al 38% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-CF01-1",
+     "det": "cohesion 0.034 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-CF01-2",
+     "det": "cohesion 0.020 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.2,
+   "objectives": [
+    {
+     "id": "LO-CF01-1",
+     "statement": "Resolver ecuaciones de primer y segundo grado.",
+     "bloom": "aplicar",
+     "concept_ids": [],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-CF01-2",
+     "statement": "Plantear y resolver un sistema lineal 2×2 por sustitución y reducción.",
+     "bloom": "aplicar",
+     "concept_ids": [],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [],
+   "keywords": [
+    "ecuación",
+    "sistema lineal",
+    "sustitución",
+    "reducción",
+    "discriminante"
+   ],
+   "summary": {
+    "big_idea": "Despejar es mantener el equilibrio de una balanza; los sistemas 2×2 se reducen a una sola ecuación por sustitución o reducción.",
+    "key_points": [
+     "Misma operación a los dos lados para despejar.",
+     "$x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$; el discriminante decide el número de soluciones.",
+     "Sustitución: despejar una incógnita y reemplazarla en la otra ecuación.",
+     "Reducción: hacer coeficientes opuestos y sumar para eliminar una incógnita."
+    ],
+    "formulas": [
+     "x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+     "(a\\pm b)^2=a^2\\pm2ab+b^2"
+    ],
+    "what_to_remember_if_nothing_else": "La misma operación a los dos lados; y en sistemas, un método reduce dos ecuaciones a una."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-CF01-0",
+     "type": "intuition",
+     "title": "Ecuaciones como balanzas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CF-EQ"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Una ecuación expresa que dos cantidades son iguales. Para resolverla, aplicamos las mismas operaciones a ambos lados, como si mantuviéramos una balanza en equilibrio: sumar, restar, multiplicar o dividir **lo mismo** en los dos miembros.\n\n**Ecuación de primer grado**: la incógnita aparece con exponente 1. Estrategia: agrupar términos con $x$ a un lado y números al otro, simplificar y despejar. Ejemplo: $3x-5=7 \\Rightarrow 3x=12 \\Rightarrow x=4$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-CF01-1",
+     "type": "definition",
+     "title": "Ecuación de segundo grado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CF-EQ"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Toda ecuación de segundo grado puede escribirse como $ax^2+bx+c=0$ ($a\\neq0$). Se resuelve con la **fórmula general**:\n$$x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$$\n\nEl **discriminante** $\\Delta=b^2-4ac$ determina cuántas soluciones hay:\n\n- $\\Delta>0$: dos soluciones reales distintas.\n- $\\Delta=0$: una solución doble ($x=-b/2a$).\n- $\\Delta<0$: sin soluciones reales.\n\n**Truco de examen**: antes de usar la fórmula, comprueba si puedes factorizar directamente (p. ej., $x^2-5x+6=(x-2)(x-3)$) — es más rápido y evita errores de signo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-CF01-2",
+     "type": "procedure",
+     "title": "Sistemas 2×2 por sustitución",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CF-EQ"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Un sistema lineal 2×2 tiene dos ecuaciones con dos incógnitas. Por **sustitución**: despejamos una incógnita de una ecuación y sustituimos en la otra.\n\nPasos:\n\n1. Despejar: de $x+2y=7$, obtenemos $x=7-2y$.\n2. Sustituir en la otra: $3(7-2y)-y=7$.\n3. Resolver la ecuación resultante en una sola incógnita.\n4. Retro-sustituir para hallar la otra.\n\n**Clave**: elegir la ecuación y la variable que sea más fácil de despejar (coeficiente 1 o −1).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-CF01-3",
+     "type": "procedure",
+     "title": "Sistemas 2×2 por reducción",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CF-EQ"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Por **reducción** (o igualación de coeficientes): multiplicamos una o ambas ecuaciones por constantes para que al sumar o restar se elimine una incógnita.\n\nEjemplo con $\\begin{cases}2x+y=5\\\\x-3y=1\\end{cases}$:\n\n- Multiplicamos la 2.ª por $-2$: $-2x+6y=-2$.\n- Sumamos ambas: $(2x-2x)+(y+6y)=5+(-2) \\Rightarrow 7y=3 \\Rightarrow y=\\tfrac{3}{7}$.\n- Sustituimos: $x=1+3\\cdot\\tfrac{3}{7}=\\tfrac{16}{7}$.\n\n**Truco de examen**: reducción es más rápido cuando ningún coeficiente es 1; sustitución es preferible cuando ya hay una variable con coeficiente 1.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de seguir",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es $(a+b)^{2}=a^{2}+b^{2}$?**\n\n> No: falta el doble producto, $(a+b)^{2}=a^{2}+2ab+b^{2}$. Con números se ve de inmediato: $(2+3)^{2}=25$ y $4+9=13$.\n\n**2. Sustituyes $x=7-2y$ en $3x$. ¿Cuánto da?**\n\n> $3(7-2y)=21-6y$. El factor multiplica **todo** el paréntesis, también el segundo término. Dejarlo en $21-2y$ es el error de sustitución más frecuente en los sistemas, y arruina el resultado aunque el método sea correcto.\n\n**3. ¿Qué método conviene en un sistema $2\\times2$?**\n\n> Sustitución si una incógnita ya está despejada o es fácil de despejar; reducción si los coeficientes se cancelan bien. Los dos dan lo mismo: elige el que menos fracciones genere.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_matrices.json",
+   "lesson_key": "07_Matrices_como_modelo_grafos_y_tablas_de_doble_entrada.json",
+   "title": "Matrices como modelo: grafos y tablas de doble entrada",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM07-1",
+     "det": "parrafo de 830 caracteres"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM07-3",
+     "det": "parrafo de 1143 caracteres"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM07-4",
+     "det": "parrafo de 937 caracteres"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MM07-1",
+     "det": "cohesion 0.049 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.2,
+   "objectives": [
+    {
+     "id": "LO-MM07-1",
+     "statement": "Construir la matriz de adyacencia de un grafo dado y dibujar el grafo asociado a una matriz, respetando el sentido de las aristas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM23"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM07-2",
+     "statement": "Relacionar propiedades del grafo con propiedades de su matriz: simetría frente a grafo no dirigido, diagonal nula frente a ausencia de bucles.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MM24"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM07-3",
+     "statement": "Interpretar el elemento $(i,j)$ de $A^k$ como el número de caminos de longitud $k$ entre dos vértices, y justificar el caso $k=2$ desde la definición del producto.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MM25"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM07-4",
+     "statement": "Modelizar una situación con tablas de doble entrada y usar el producto de matrices para encadenar dos relaciones, interpretando el significado del resultado.",
+     "bloom": "crear",
+     "concept_ids": [
+      "C-MM26"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-19",
+     "statement": "Multiplicar matrices con la regla fila por columna y predecir la dimensión del producto.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección se apoya en el producto: el recuento de caminos es una suma de productos, y el encadenamiento de tablas también."
+    },
+    {
+     "id": "P-MM-20",
+     "statement": "Saber qué es una matriz simétrica y qué significa que su diagonal sea nula.",
+     "blocking": false,
+     "why_it_matters": "Las dos propiedades que distinguen un grafo dirigido de uno no dirigido, y un grafo con bucles de uno sin ellos, son exactamente esas."
+    },
+    {
+     "id": "P-MM-21",
+     "statement": "Leer una tabla de doble entrada identificando qué significa cada fila y cada columna.",
+     "blocking": true,
+     "why_it_matters": "Modelizar consiste precisamente en decidir y declarar qué índice va en filas y cuál en columnas; sin eso el producto no se puede plantear."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Grafo",
+     "definition": "Conjunto de vértices unidos por aristas. Representa relaciones entre objetos.",
+     "concept_id": "C-MM23"
+    },
+    {
+     "term": "Grafo dirigido",
+     "definition": "Grafo en el que las aristas tienen sentido; se dibujan con flecha y su matriz no es simétrica en general.",
+     "concept_id": "C-MM23"
+    },
+    {
+     "term": "Matriz de adyacencia",
+     "definition": "Matriz cuadrada cuyo elemento $a_{ij}$ es el número de aristas del vértice $i$ al vértice $j$.",
+     "concept_id": "C-MM23"
+    },
+    {
+     "term": "Bucle",
+     "definition": "Arista que une un vértice consigo mismo. Aporta un uno en la diagonal de la matriz.",
+     "concept_id": "C-MM24"
+    },
+    {
+     "term": "Camino de longitud $k$",
+     "definition": "Sucesión de $k$ aristas que lleva de un vértice a otro pasando por vértices intermedios.",
+     "concept_id": "C-MM25"
+    },
+    {
+     "term": "Grado de un vértice",
+     "definition": "Número de aristas que lo tocan. En un grafo no dirigido sin bucles ni aristas múltiples coincide con la suma de su fila y con el elemento $(i,i)$ de $A^2$.",
+     "concept_id": "C-MM24"
+    },
+    {
+     "term": "Tabla de doble entrada",
+     "definition": "Tabla en la que cada dato queda determinado por una fila y una columna, y que se codifica como matriz declarando qué índice va en cada una.",
+     "concept_id": "C-MM26"
+    },
+    {
+     "term": "Índice intermedio",
+     "definition": "Conjunto de índices común a dos tablas, por el que el producto las encadena y que desaparece en el resultado.",
+     "concept_id": "C-MM26"
+    },
+    {
+     "term": "Matriz de unos",
+     "definition": "Matriz con todos los elementos iguales a 1. Multiplicar por la izquierda por un vector fila de unos, $(1\\,\\cdots\\,1)M$, da un vector fila con los totales de cada columna (suma todas las filas); multiplicar por la derecha por un vector columna de unos, $M(1\\,\\cdots\\,1)^t$, da un vector columna con los totales de cada fila.",
+     "concept_id": "C-MM26"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una matriz no solo guarda una tabla: permite **calcular** con ella. Codificar un grafo o una relación en una matriz convierte preguntas sobre caminos o sobre consumos en productos de matrices, porque el producto encadena dos relaciones por un índice intermedio que después desaparece.",
+    "key_points": [
+     "**Matriz de adyacencia:** $a_{ij}$ es el número de aristas de $i$ a $j$. Filas = origen, columnas = destino, y a cada grafo le corresponde una única matriz.",
+     "**Simétrica $\\iff$ grafo no dirigido**, y **diagonal nula $\\iff$ sin bucles**. Son dos propiedades independientes.",
+     "**$(A^k)_{ij}$ cuenta los caminos de longitud exactamente $k$ de $i$ a $j$**, y la justificación está en la propia definición del producto: se suma sobre el vértice intermedio.",
+     "**Los elementos de $A^2$ pueden pasar de 1**, y eso es información: hay varias rutas. Para «longitud a lo sumo $k$» se suma $A+A^2+\\cdots+A^k$.",
+     "**Al encadenar tablas, el índice común va en las columnas de la primera y en las filas de la segunda**, y desaparece en el resultado. El orden del producto es la dirección de la cadena."
+    ],
+    "formulas": [
+     "(A^2)_{ij} = \\sum_{r=1}^{n} a_{ir}\\,a_{rj} = \\text{caminos de longitud 2 de } i \\text{ a } j",
+     "A \\text{ simétrica} \\iff \\text{grafo no dirigido}; \\qquad a_{ii}=0 \\ \\forall i \\iff \\text{sin bucles}",
+     "(m \\times \\mathbf{n})(\\mathbf{n} \\times p) = (m \\times p): \\ \\text{el índice intermedio } n \\text{ desaparece}"
+    ],
+    "what_to_remember_if_nothing_else": "Se codifica, se multiplica y se interpreta: una potencia de la matriz de adyacencia cuenta caminos, y un producto de tablas encadena dos relaciones eliminando el índice común."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM07-0",
+     "type": "intuition",
+     "title": "De una tabla de sí y no a una matriz",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM23"
+     ],
+     "objective_ids": [
+      "LO-MM07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuatro pueblos están unidos por carreteras, algunas de un solo sentido. La información se puede poner en una tabla con SÍ donde hay carretera directa y NO donde no la hay:\n\n| desde \\ hacia | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| **1** | NO | SÍ | SÍ | NO |\n| **2** | NO | NO | SÍ | NO |\n| **3** | NO | NO | NO | SÍ |\n| **4** | SÍ | NO | NO | NO |\n\nSustituyendo SÍ por 1 y NO por 0 se obtiene una matriz. Y aquí ocurre algo que no es un simple cambio de notación: **con los sí y los no no se puede calcular; con los ceros y los unos, sí.**\n\nEsa es toda la idea de la lección. Una matriz no es solo una forma ordenada de guardar datos; es una forma de guardarlos que permite **operar** con ellos y obtener información nueva.\n\nEn este caso, se verá que multiplicar la matriz por sí misma responde a una pregunta que la tabla no contesta directamente: ¿a qué pueblos se puede llegar haciendo **dos** etapas?\n\nLa misma mecánica sirve para cualquier relación entre dos conjuntos: alumnos y asignaturas, fábricas y productos, ciudades y vuelos. El patrón es siempre el mismo y es el que conviene retener: **se codifica, se multiplica, se interpreta.**",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM07-1",
+     "type": "formalisation",
+     "title": "Grafos y matriz de adyacencia",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM23",
+      "C-MM24"
+     ],
+     "objective_ids": [
+      "LO-MM07-1",
+      "LO-MM07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Un grafo está formado por un conjunto de vértices (o nodos) y un conjunto de aristas que los unen.** Si las aristas tienen sentido se habla de **grafo dirigido** y se dibujan con flecha; si no lo tienen, de **grafo no dirigido**.\n\n**Dado un grafo con $n$ vértices numerados, su matriz de adyacencia es la matriz cuadrada $A$ de orden $n$ cuyo elemento $a_{ij}$ es el número de aristas que van del vértice $i$ al vértice $j$.**\n\nEn los casos habituales, $a_{ij}$ vale 0 o 1; si entre dos vértices hay varias aristas, puede valer más.\n\nTres lecturas que conviene fijar:\n\n- **Las filas son el origen y las columnas el destino.** $a_{ij}=1$ significa que hay arista **de** $i$ **a** $j$. Es el mismo convenio que en toda matriz (fila primero), pero aquí tiene un significado concreto.\n- **A cada grafo le corresponde una única matriz**, una vez numerados los vértices, y a cada matriz un único grafo. Son dos descripciones de lo mismo.\n- **La diagonal registra los bucles.** Un bucle es una arista de un vértice a sí mismo, y aporta un uno en $a_{ii}$. Si no hay bucles, la diagonal es nula.\n- **La suma de una fila o de una columna cuenta aristas.** La suma de la fila $i$ es el número de aristas que salen de $i$; la suma de la columna $j$, el número de las que llegan a $j$. En un grafo no dirigido sin bucles las dos coinciden para un mismo vértice, y a ese número se le llama **grado** del vértice.\n\nY la propiedad más útil de todas:\n\n> **La matriz de un grafo no dirigido es simétrica.** Y al contrario: si la matriz es simétrica, cada conexión existe en los dos sentidos y el grafo se puede dibujar sin flechas.\n\nLa razón es inmediata: en un grafo no dirigido, que haya arista entre $i$ y $j$ es lo mismo que haya arista entre $j$ e $i$, luego $a_{ij}=a_{ji}$. En un grafo dirigido no hay ninguna razón para que eso ocurra, y en general no ocurre.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM07-2",
+     "type": "derivation",
+     "title": "Por qué $A^2$ cuenta caminos de dos etapas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM25"
+     ],
+     "objective_ids": [
+      "LO-MM07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Aquí está el resultado que justifica toda la lección, y merece la pena verlo en lugar de memorizarlo.\n\nLlámese **camino de longitud $k$** de $i$ a $j$ a una sucesión de $k$ aristas que lleva de $i$ a $j$ pasando por vértices intermedios. Los vértices pueden repetirse: $1\\to2\\to1$ es un camino de longitud 2.\n\nSe quiere contar los caminos de longitud 2 de $i$ a $j$. Un camino así consta de dos etapas: de $i$ a algún vértice intermedio $r$, y de $r$ a $j$. Para contarlos basta recorrer todos los posibles intermedios:\n\n- Si hay arista $i \\to r$ **y** arista $r \\to j$, ese $r$ aporta un camino. En números: $a_{ir} \\cdot a_{rj} = 1 \\cdot 1 = 1$.\n- Si falta alguna de las dos, ese $r$ no aporta nada. Y en números: $a_{ir} \\cdot a_{rj} = 0$, porque al menos uno de los factores es 0.\n\nEs decir, **el producto $a_{ir} \\cdot a_{rj}$ vale 1 exactamente cuando el intermedio $r$ da un camino, y 0 en caso contrario.** Sumando sobre todos los intermedios posibles se obtiene el número de caminos:\n\n$$\\text{caminos de longitud 2 de } i \\text{ a } j = \\sum_{r=1}^{n} a_{ir}\\,a_{rj}$$\n\nY esa suma es, literalmente, el elemento $(i,j)$ del producto $A \\cdot A$. Por tanto:\n\n> **$(A^2)_{ij}$ es el número de caminos de longitud 2 que van del vértice $i$ al vértice $j$.**\n\nEl argumento se repite igual con tres etapas, y en general:\n\n> **$(A^k)_{ij}$ es el número de caminos de longitud $k$ de $i$ a $j$.**\n\nDos consecuencias que conviene anotar:\n\n- **Los elementos de $A^2$ pueden ser mayores que 1**, y eso es información, no un error: significa que hay varias rutas de dos etapas entre esos dos vértices.\n- **Un elemento no nulo en la diagonal de $A^2$** significa que hay un camino de longitud 2 que sale de un vértice y vuelve a él.\n- **Si hay varias aristas entre dos vértices**, el producto $a_{ir}\\cdot a_{rj}$ ya no vale solo 0 o 1: cuenta las combinaciones posibles por ese intermedio $r$ (principio multiplicativo), y la fórmula de contar caminos con $A^k$ sigue valiendo igual.\n\n> Y una lectura que da perspectiva: lo que hace el producto de matrices es **encadenar** por un índice intermedio que después desaparece. Aquí el índice intermedio es el vértice de paso. Es exactamente lo mismo que ocurría al multiplicar una tabla de consumos por una de precios: el índice común servía de puente y no aparecía en el resultado.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM07-3",
+     "type": "worked_rule",
+     "title": "Cómo modelizar con tablas de doble entrada",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM26"
+     ],
+     "objective_ids": [
+      "LO-MM07-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Fuera de los grafos, el uso más frecuente de las matrices es encadenar dos relaciones. El procedimiento es siempre el mismo:\n\n1. **Identificar los conjuntos de índices que intervienen.** Suelen ser tres: por ejemplo modelos, componentes y precios; o fábricas, productos y mercados.\n2. **Escribir cada tabla declarando qué va en filas y qué en columnas.** La declaración no es un adorno: sin ella la matriz es ambigua y el resultado no se puede interpretar.\n3. **Colocar el índice común en las columnas del primer factor y en las filas del segundo.** Si no encaja, hay que reorganizar una de las tablas —o trasponerla— antes de multiplicar. Esta es la decisión que resuelve el problema.\n4. **Multiplicar y comprobar la dimensión del resultado**, que debe relacionar el primer índice con el último.\n5. **Interpretar.** Decir en palabras qué significa un elemento concreto del resultado. Un apartado que pide que «interprete» se responde con una frase sobre el mundo, no con un número.\n6. **Totales con vectores de unos.** Para sumar filas o columnas de un resultado se multiplica por un vector de unos: $(1\\;1\\;1)\\,M$ suma las filas de $M$ y da, en una sola fila, el total de cada columna; $M\\,(1\\;1)^t$ suma las columnas y da, en una sola columna, el total de cada fila.\n\n**Trasponer, con sentido.** Trasponer cambia filas por columnas: si $X$ va de A a B, $X^t$ va de B a A. Por eso $(XY)^t=Y^tX^t$ encadena C→B→A con el mismo significado que $XY$ encadenaba A→B→C al revés. Trasponer una sola matriz para que las dimensiones encajen, sin mirar qué índice representa cada lado, da productos sin sentido aunque la cuenta «salga».\n\nY una comprobación que detecta casi cualquier error de planteamiento: **el índice intermedio tiene que desaparecer.** Si el resultado todavía habla de componentes cuando la pregunta era sobre precios, el producto está mal planteado.\n\n> Cuando intervienen más de dos pasos, la propiedad asociativa permite agrupar como convenga: $(QM)P = Q(MP)$. Los dos caminos dan el mismo número, pero **las matrices intermedias significan cosas distintas**, y a veces una de ellas es la que de verdad interesa.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM07-4",
+     "type": "caveat",
+     "title": "Lo que conviene no confundir",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM25"
+     ],
+     "objective_ids": [
+      "LO-MM07-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "- **$A$ y $A^2$ cuentan cosas distintas.** $A$ cuenta aristas (caminos de longitud 1) y $A^2$ caminos de longitud 2. Un 1 en la misma posición de las dos matrices no significa que sea el mismo camino.\n- **$A^2 \\neq$ elevar cada casilla al cuadrado.** Con entradas 0 y 1 el error es invisible, porque $0^2=0$ y $1^2=1$; pero el producto correcto puede dar números mayores que 1, y es ahí donde se ve.\n- **Simetría y diagonal son dos propiedades independientes.** Una matriz puede ser simétrica con bucles (diagonal no nula) o no simétrica sin bucles. No hay que deducir una de la otra.\n- **Para caminos de longitud hasta $k$** hay que sumar: $A + A^2 + \\cdots + A^k$. Una sola potencia cuenta caminos de longitud **exactamente** $k$.\n- **El orden de los factores es la dirección de la cadena.** Al encadenar dos tablas, cambiar el orden no es un detalle: suele dar un producto no definido, y cuando está definido responde a otra pregunta.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM07-5",
+     "type": "connection",
+     "title": "La misma matriz, tres lecturas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM24",
+      "C-MM26"
+     ],
+     "objective_ids": [
+      "LO-MM07-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Merece la pena cerrar la unidad notando que las propiedades estudiadas en las lecciones anteriores **se leen aquí como afirmaciones sobre el grafo**:\n\n| Propiedad de la matriz | Qué dice del grafo |\n|---|---|\n| Simétrica | El grafo es no dirigido: toda conexión vale en los dos sentidos |\n| Diagonal nula | No hay bucles |\n| Una fila entera de ceros | Ese vértice no tiene ninguna arista de salida |\n| Una columna entera de ceros | A ese vértice no llega ninguna arista |\n| $(A^2)_{ii} \\neq 0$ | Hay un camino de dos etapas que sale del vértice $i$ y vuelve a él |\n\nY la misma idea funciona en el sentido contrario: una pregunta sobre el grafo se traduce en una cuenta con la matriz. La pregunta «¿se puede ir de 1 a 4 en tres etapas?» equivale a «¿es no nulo el elemento $(1,4)$ de $A^3$?».\n\nLa traducción convierte un problema de dibujo en un problema de cálculo, y eso es lo que permite tratar grafos con miles de vértices.\n\nEsta correspondencia entre una estructura y una matriz no es exclusiva de los grafos: es el patrón general del álgebra lineal, y aparecerá otra vez al escribir un sistema de ecuaciones como $AX=B$ y al representar transformaciones geométricas del plano.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: la matriz guarda el sentido",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. En una matriz de adyacencia, ¿dicen lo mismo $(i,j)$ y $(j,i)$?**\n\n> Solo si el grafo es **no dirigido**. En uno **dirigido**, $(i,j)$ es la conexión de $i$ a $j$ y $(j,i)$ la de vuelta, que puede no existir. Hacer la matriz simétrica borra la información del sentido, que a menudo es lo importante (vuelos con escala, flujos entre ciudades).\n\n**2. ¿Es $A^{2}$ cada elemento al cuadrado?**\n\n> No: $A^{2}=A\\cdot A$ con el producto fila por columna. Y tiene lectura muy útil: el elemento $(i,j)$ de $A^{2}$ cuenta los **caminos de longitud 2** de $i$ a $j$. Con $A^{3}$, los de longitud 3.\n\n**3. Cómo se lee $(i,j)$.**\n\n> **De $i$ a $j$**: primer índice origen, segundo destino.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_sistemas.json",
+   "lesson_key": "05_El_teorema_de_Rouché-Frobenius.json",
+   "title": "El teorema de Rouché-Frobenius",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Sistemas de ecuaciones",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MS05-1",
+     "det": "los primeros 220 caracteres van al 28% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-AUTOTEST",
+     "det": "los primeros 220 caracteres van al 34% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MS05-3",
+     "det": "cohesion 0.054 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MS05-5",
+     "det": "cohesion 0.053 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.2,
+   "objectives": [
+    {
+     "id": "LO-MS05-1",
+     "statement": "Enunciar el teorema de Rouché-Frobenius y explicar qué compara (rango de la matriz de coeficientes frente al rango de la matriz ampliada).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MS13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS05-2",
+     "statement": "Clasificar un sistema de ecuaciones lineales (SCD, SCI o SI) calculando los rangos de $A$ y de $(A\\mid B)$ por escalonamiento, sin resolverlo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MS13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS05-3",
+     "statement": "Determinar, en un sistema compatible indeterminado, el número de parámetros libres a partir de los rangos y del número de incógnitas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MS13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS05-4",
+     "statement": "Justificar por qué un sistema homogéneo es siempre compatible, y cuándo además es determinado.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MS14"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MS-13",
+     "statement": "Calcular el rango de una matriz por escalonamiento (método de Gauss), contando el número de filas no nulas tras escalonar.",
+     "blocking": true,
+     "why_it_matters": "El teorema de Rouché-Frobenius se formula enteramente en términos de rangos: sin saber calcularlos por escalonamiento, no se puede aplicar."
+    },
+    {
+     "id": "P-MS-14",
+     "statement": "Distinguir la matriz de coeficientes $A$ de la matriz ampliada $(A\\mid B)$ de un sistema.",
+     "blocking": true,
+     "why_it_matters": "El teorema compara precisamente estos dos rangos; confundir una matriz con la otra invalida la clasificación."
+    },
+    {
+     "id": "P-MS-15",
+     "statement": "Saber que un sistema homogéneo es aquel en que todos los términos independientes son cero.",
+     "blocking": false,
+     "why_it_matters": "El caso homogéneo tiene una propiedad especial (siempre compatible) que se demuestra en esta lección a partir del teorema general."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Teorema de Rouché-Frobenius",
+     "definition": "Clasifica un sistema lineal comparando el rango de $A$ con el de $(A\\mid B)$.",
+     "concept_id": "C-MS13"
+    },
+    {
+     "term": "Rango de la matriz ampliada",
+     "definition": "Número de filas no nulas tras escalonar $(A\\mid B)$.",
+     "concept_id": "C-MS13"
+    },
+    {
+     "term": "Parámetro libre",
+     "definition": "Incógnita que, en un sistema compatible indeterminado, queda sin fijar y se expresa en función de un parámetro.",
+     "concept_id": "C-MS13"
+    },
+    {
+     "term": "Sistema homogéneo",
+     "definition": "Sistema en que todos los términos independientes son cero.",
+     "concept_id": "C-MS14"
+    },
+    {
+     "term": "Solución trivial",
+     "definition": "La solución $x_1=\\dots=x_n=0$, que siempre satisface un sistema homogéneo.",
+     "concept_id": "C-MS14"
+    }
+   ],
+   "summary": {
+    "big_idea": "El teorema de Rouché-Frobenius clasifica cualquier sistema (SCD, SCI o SI) comparando el rango de la matriz de coeficientes con el de la matriz ampliada, sin necesidad de resolverlo.",
+    "key_points": [
+     "$\\mathrm{rg}(A)\\neq\\mathrm{rg}(A\\mid B)$: incompatible (SI).",
+     "$\\mathrm{rg}(A)=\\mathrm{rg}(A\\mid B)=n$: compatible determinado (SCD).",
+     "$\\mathrm{rg}(A)=\\mathrm{rg}(A\\mid B)<n$: compatible indeterminado (SCI), con $n-r$ parámetros libres.",
+     "$\\mathrm{rg}(A\\mid B)\\geq\\mathrm{rg}(A)$ siempre; por eso no existe el caso $\\mathrm{rg}(A)>\\mathrm{rg}(A\\mid B)$.",
+     "Un sistema homogéneo es siempre compatible; es determinado si $\\mathrm{rg}(A)=n$, indeterminado si $\\mathrm{rg}(A)<n$."
+    ],
+    "formulas": [
+     "\\mathrm{rg}(A)=\\mathrm{rg}(A\\mid B)=n\\Rightarrow\\text{SCD}\\quad;\\quad \\mathrm{rg}(A)=\\mathrm{rg}(A\\mid B)<n\\Rightarrow\\text{SCI con }n-r\\text{ parámetros}\\quad;\\quad \\mathrm{rg}(A)\\neq\\mathrm{rg}(A\\mid B)\\Rightarrow\\text{SI}"
+    ],
+    "what_to_remember_if_nothing_else": "Clasificar un sistema es comparar $\\mathrm{rg}(A)$ con $\\mathrm{rg}(A\\mid B)$ (y, si coinciden, con $n$); nunca hace falta resolver el sistema para saber de qué tipo es."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MS05-0",
+     "type": "intuition",
+     "title": "Clasificar sin resolver",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS13"
+     ],
+     "objective_ids": [
+      "LO-MS05-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Un sistema que depende de un parámetro $m$ —el precio de un insumo que aún no está fijado, por ejemplo— habría que escalonarlo entero para cada valor posible de $m$. Comparando dos rangos, la discusión completa cabe en un párrafo.\n\nHasta ahora, para saber si un sistema tenía solución había que escalonarlo del todo y mirar la última fila.\n\nEl teorema de Rouché-Frobenius da un atajo: compara **solo dos números** —el rango de la matriz de coeficientes y el rango de la matriz ampliada— y, de esa comparación, deduce de inmediato el tipo de sistema, sin necesidad de llegar a los valores concretos de las incógnitas.\n\nEste atajo es especialmente útil cuando un sistema depende de un parámetro (próxima lección) y hay que clasificarlo para distintos valores sin resolverlo cada vez por completo.\n\nEl veredicto se lee en tres líneas: si $\\operatorname{rg}(A)\\neq\\operatorname{rg}(A^{*})$, **incompatible** (las condiciones del enunciado se contradicen y no hay ninguna solución); si son iguales y coinciden con el número de incógnitas, **compatible determinado** (una única solución); y si son iguales pero menores, **compatible indeterminado** (infinitas, con tantos parámetros como la diferencia). El teorema dice **cuántas** soluciones hay, nunca cuáles.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MS05-1",
+     "type": "formalisation",
+     "title": "Enunciado del teorema",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS13"
+     ],
+     "objective_ids": [
+      "LO-MS05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dado un sistema de $m$ ecuaciones con $n$ incógnitas, de matriz de coeficientes $A$ y matriz ampliada $(A\\mid B)$:\n\n| comparación de rangos | tipo de sistema |\n|---|---|\n| $\\mathrm{rg}(A)\\neq \\mathrm{rg}(A\\mid B)$ | **Incompatible** (SI) |\n| $\\mathrm{rg}(A)=\\mathrm{rg}(A\\mid B)=n$ | **Compatible determinado** (SCD) |\n| $\\mathrm{rg}(A)=\\mathrm{rg}(A\\mid B)<n$ | **Compatible indeterminado** (SCI) |\n\nNótese que $\\mathrm{rg}(A\\mid B)\\geq \\mathrm{rg}(A)$ siempre (añadir una columna no puede disminuir el rango), así que solo hay tres casos posibles, no cuatro: la desigualdad estricta $\\mathrm{rg}(A)<\\mathrm{rg}(A\\mid B)$ es, automáticamente, incompatibilidad.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MS05-2",
+     "type": "worked_rule",
+     "title": "Clasificar sin resolver: el procedimiento",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS13"
+     ],
+     "objective_ids": [
+      "LO-MS05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para clasificar un sistema con el teorema: **(1)** escribir $A$ y $(A\\mid B)$; **(2)** escalonar la matriz ampliada (basta una sola vez: la forma escalonada de $(A\\mid B)$ contiene, en sus primeras $n$ columnas, la forma escalonada de $A$);\n\n**(3)** contar las filas no nulas de cada una para obtener $\\mathrm{rg}(A)$ y $\\mathrm{rg}(A\\mid B)$; **(4)** aplicar la tabla del bloque «Enunciado del teorema».\n\nEsto conecta directamente con la lección del método de Gauss: el rango se calcula escalonando y contando filas no nulas (pivotes), exactamente el mismo procedimiento ya practicado; si tu temario incluye determinantes, también puede calcularse por menores.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS05-3",
+     "type": "worked_rule",
+     "title": "Número de parámetros en un SCI",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS13"
+     ],
+     "objective_ids": [
+      "LO-MS05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si el sistema resulta compatible indeterminado ($\\mathrm{rg}(A)=\\mathrm{rg}(A\\mid B)=r<n$), el número de **parámetros libres** de la solución es exactamente\n\n$$n-r,$$\n\ndonde $n$ es el número de incógnitas y $r$ el rango común. No es necesariamente $1$ (error frecuente): con $r=1$ y $n=4$, por ejemplo, hay $3$ parámetros libres.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS05-4",
+     "type": "connection",
+     "title": "El caso homogéneo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS14"
+     ],
+     "objective_ids": [
+      "LO-MS05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un sistema es **homogéneo** cuando todos sus términos independientes son cero ($B=0$). En ese caso, $x_1=x_2=\\dots=x_n=0$ (la **solución trivial**) siempre satisface todas las ecuaciones, así que añadir la columna de ceros a $A$ nunca puede aumentar el rango: $\\mathrm{rg}(A)=\\mathrm{rg}(A\\mid 0)$ **siempre**.\n\nPor el teorema, un sistema homogéneo es, por tanto, **siempre compatible** (contra lo que a veces se cree, nunca puede ser incompatible).\n\nLo que sí puede variar es si es determinado o indeterminado: si $\\mathrm{rg}(A)=n$, la única solución es la trivial (SCD homogéneo); si $\\mathrm{rg}(A)<n$, además de la trivial hay infinitas soluciones no triviales (SCI homogéneo).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS05-5",
+     "type": "caveat",
+     "title": "Clasificar no es resolver",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS13"
+     ],
+     "objective_ids": [
+      "LO-MS05-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El valor del teorema está, precisamente, en que **no hace falta resolver** el sistema para clasificarlo: basta con escalonar y contar filas no nulas.\n\nResolver (dar los valores o la parametrización) es un paso aparte, que tiene sentido solo después de confirmar que el sistema es compatible, y que se hace con las técnicas ya vistas (Gauss, inversa).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: clasificar no es resolver",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Hay que resolver el sistema para saber si tiene solución?**\n\n> No, y ahí está el valor del teorema:\n> - $\\mathrm{rg}(A)\\neq\\mathrm{rg}(M^{*})$ → **incompatible**\n> - $\\mathrm{rg}(A)=\\mathrm{rg}(M^{*})=n$ → **determinado**\n> - $\\mathrm{rg}(A)=\\mathrm{rg}(M^{*})<n$ → **indeterminado**\n> Si solo piden clasificar, resolver entero es perder tiempo de examen.\n\n**2. ¿Tiene un SCI siempre un parámetro libre?**\n\n> No: tiene $n-\\mathrm{rg}(A)$. Con tres incógnitas y rango 1 hay **dos** parámetros libres. Decir «uniparamétrico» por defecto es un error de interpretación.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_matrices.json",
+   "lesson_key": "01_Qué_es_una_matriz_dimensión_igualdad_y_tipos.json",
+   "title": "Qué es una matriz: dimensión, igualdad y tipos",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM01-3",
+     "det": "parrafo de 782 caracteres"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MM01-4",
+     "det": "los primeros 220 caracteres van al 44% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MM01-2",
+     "det": "cohesion 0.058 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MM01-5",
+     "det": "cohesion 0.038 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.0,
+   "objectives": [
+    {
+     "id": "LO-MM01-1",
+     "statement": "Reconocer una matriz como una **tabla ordenada** de números y escribir la matriz asociada a una situación con datos de doble entrada, decidiendo qué representan las filas y qué las columnas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM01-2",
+     "statement": "Usar con soltura la notación $a_{ij}$: dar la dimensión de una matriz y localizar o nombrar cualquiera de sus elementos sin confundir el papel del primer subíndice y del segundo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM01-3",
+     "statement": "Aplicar la definición de **igualdad de matrices** para determinar parámetros desconocidos, comprobando primero la condición de dimensión.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM01-4",
+     "statement": "Clasificar una matriz dada (fila, columna, cuadrada, triangular, diagonal, escalar, unidad, nula) y explicar qué tipos son casos particulares de qué otros.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MM04"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-01",
+     "statement": "Leer una tabla de doble entrada: saber que un dato queda determinado por la fila y la columna en que está.",
+     "blocking": true,
+     "why_it_matters": "Una matriz no es más que esa tabla sin los rótulos. Si no se sabe localizar un dato en una tabla, la notación $a_{ij}$ no tiene a qué agarrarse."
+    },
+    {
+     "id": "P-MM-02",
+     "statement": "Manejar subíndices en notación algebraica, distinguiendo $x_1,x_2,\\dots$ de potencias.",
+     "blocking": true,
+     "why_it_matters": "Todo el tema se escribe con subíndices dobles; confundir $a_{23}$ con $a_2^3$ hace ilegible cualquier fórmula."
+    },
+    {
+     "id": "P-MM-03",
+     "statement": "Resolver ecuaciones lineales de primer grado de una incógnita.",
+     "blocking": false,
+     "why_it_matters": "Los ejercicios de igualdad de matrices se reducen a varias ecuaciones sencillas, una por posición."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Matriz",
+     "definition": "Conjunto de números reales dispuestos en filas y columnas. Se nombra con mayúscula y se encierra entre paréntesis o corchetes.",
+     "concept_id": "C-MM01"
+    },
+    {
+     "term": "Dimensión u orden",
+     "definition": "Par $m \\times n$ formado por el número de filas y el de columnas, en ese orden.",
+     "concept_id": "C-MM02"
+    },
+    {
+     "term": "Elemento $a_{ij}$",
+     "definition": "Número situado en la fila $i$ y la columna $j$. Los subíndices indican una posición, no un valor.",
+     "concept_id": "C-MM02"
+    },
+    {
+     "term": "Matriz fila y matriz columna",
+     "definition": "Matrices de dimensión $1 \\times n$ y $m \\times 1$ respectivamente: una sola fila o una sola columna.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz cuadrada de orden $n$",
+     "definition": "Matriz con tantas filas como columnas, $m = n$. Es la única clase en la que se habla de diagonales.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Diagonal principal",
+     "definition": "Elementos $a_{11}, a_{22}, \\dots, a_{nn}$ de una matriz cuadrada, los que tienen los dos subíndices iguales.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Diagonal secundaria",
+     "definition": "Elementos de una matriz cuadrada de orden $n$ que cumplen $i + j = n + 1$.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz triangular",
+     "definition": "Matriz cuadrada con todos los elementos nulos por debajo (superior) o por encima (inferior) de la diagonal principal.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz diagonal",
+     "definition": "Matriz cuadrada con $a_{ij} = 0$ siempre que $i \\neq j$. Los elementos de la diagonal son libres.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz escalar",
+     "definition": "Matriz diagonal cuadrada de orden $n$ en la que todos los elementos de la diagonal son iguales a un mismo número $k$: $a_{11} = a_{22} = \\dots = a_{nn} = k$.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz unidad $I_n$",
+     "definition": "Matriz diagonal de orden $n$ con todos los elementos de la diagonal iguales a 1.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz nula",
+     "definition": "Matriz con todos sus elementos iguales a cero. Existe para cualquier dimensión.",
+     "concept_id": "C-MM04"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una matriz es una tabla de números a la que se le han quitado los rótulos, y esa pérdida aparente es la que permite calcular con la tabla entera como si fuera un solo objeto.",
+    "key_points": [
+     "**Dimensión $m \\times n$: filas por columnas**, en ese orden. Es un par ordenado, así que $2 \\times 3$ y $3 \\times 2$ son dimensiones distintas.",
+     "**En $a_{ij}$ el primer subíndice es la fila y el segundo la columna.** Son una dirección, no un valor, y pueden apuntar a una casilla que no existe.",
+     "**$A = B$ exige dos cosas:** misma dimensión y coincidencia en todas las posiciones. Una igualdad de matrices $m \\times n$ equivale a $m \\cdot n$ ecuaciones.",
+     "**Las diagonales solo existen en matrices cuadradas:** la principal son los $a_{ii}$ y la secundaria los que cumplen $i + j = n + 1$.",
+     "**Los tipos se encajan:** unidad $\\subset$ escalar $\\subset$ diagonal $\\subset$ triangular (de los dos tipos a la vez). Y la condición de diagonal habla solo de lo que está fuera de la diagonal."
+    ],
+    "formulas": [
+     "A = (a_{ij}), \\quad i = 1,\\dots,m \\ (\\text{fila}), \\quad j = 1,\\dots,n \\ (\\text{columna})",
+     "A = B \\iff \\dim A = \\dim B \\ \\text{ y } \\ a_{ij} = b_{ij} \\ \\forall i,j",
+     "\\text{diagonal} \\iff a_{ij} = 0 \\ \\text{ para } i \\neq j"
+    ],
+    "what_to_remember_if_nothing_else": "Filas primero, tanto en la dimensión $m \\times n$ como en el nombre $a_{ij}$; y dos matrices son iguales solo si antes tienen la misma forma."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM01-0",
+     "type": "intuition",
+     "title": "Una tabla a la que se le quitan los rótulos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM01"
+     ],
+     "objective_ids": [
+      "LO-MM01-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un instituto organiza una recogida de juguetes por cursos. La primera semana se recogen 35 juguetes tradicionales, 24 juegos de mesa y 33 juegos electrónicos; la segunda, 28, 18 y 37. Nadie apunta eso en una frase: se apunta en una tabla.\n\n| Colecta | Tradicionales | De mesa | Electrónicos |\n|---|---|---|---|\n| 1.ª semana | 35 | 24 | 33 |\n| 2.ª semana | 28 | 18 | 37 |\n\nLa tabla tiene dos partes bien distintas: los **rótulos**, que dicen qué significa cada fila y cada columna, y los **números**, que son el dato propiamente dicho. Si uno se queda solo con los números, conservando su colocación, obtiene\n\n$$\\begin{pmatrix} 35 & 24 & 33 \\\\ 28 & 18 & 37 \\end{pmatrix}$$\n\ny eso es una **matriz**. No es una tabla simplificada ni un resumen: es la misma información, con los rótulos guardados en la cabeza en lugar de en el papel.\n\n¿Y para qué quitarlos? Porque con los números solos se puede **calcular**. Sumar dos semanas, duplicar los premios, combinar la recogida con los precios: todas esas cuentas tienen reglas propias que se escriben de una vez para todas las matrices, sin repetirlas para los juguetes, para las notas de clase o para los píxeles de una pantalla.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM01-1",
+     "type": "formalisation",
+     "title": "Matriz, dimensión y el nombre de cada elemento",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM02"
+     ],
+     "objective_ids": [
+      "LO-MM01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Una matriz de dimensión $m \\times n$ es un conjunto de $m \\cdot n$ números reales colocados en $m$ filas y $n$ columnas.**\n\n$$A = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1} & a_{m2} & \\cdots & a_{mn} \\end{pmatrix}$$\n\nTres convenios que conviene fijar de entrada, porque se usan en todo el tema:\n\n- Las matrices se nombran con **mayúscula** ($A$, $B$, $X$) y sus elementos con la **minúscula** correspondiente y dos subíndices: $a_{ij}$. Se abrevia $A = (a_{ij})$.\n- En $a_{ij}$ **el primer subíndice es la fila y el segundo la columna**, siempre y en ese orden. Así $a_{13}$ está en la fila 1 y la columna 3; $a_{31}$, en la fila 3 y la columna 1. Son dos elementos distintos.\n- La **dimensión** (u orden) se escribe $m \\times n$ con el mismo criterio: **filas por columnas**. El símbolo $\\times$ no es aquí una multiplicación que haya que efectuar, es un separador.\n\nCuando los subíndices pasan de 9 se separan con una coma para que no haya ambigüedad: en una matriz grande, $a_{12,3}$ es el elemento de la fila 12 y la columna 3.\n\n**Matriz dada por su término general.** En vez de escribir todos los números, a veces se da una fórmula $a_{ij} = f(i,j)$ que calcula cada elemento a partir de su posición. Por ejemplo, si $A$ es $2 \\times 2$ con $a_{ij} = i + j$, basta recorrer las cuatro posiciones: $a_{11} = 2$, $a_{12} = 3$, $a_{21} = 3$, $a_{22} = 4$, con lo que $A = \\begin{pmatrix} 2 & 3 \\\\ 3 & 4 \\end{pmatrix}$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM01-2",
+     "type": "formalisation",
+     "title": "Cuándo dos matrices son iguales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM03"
+     ],
+     "objective_ids": [
+      "LO-MM01-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Dos matrices $A = (a_{ij})$ y $B = (b_{ij})$ son iguales cuando tienen la misma dimensión y coinciden elemento a elemento:**\n\n$$A = B \\iff \\begin{cases} A \\text{ y } B \\text{ son ambas } m \\times n \\\\ a_{ij} = b_{ij} \\quad \\text{para todo } i, j \\end{cases}$$\n\nSon dos condiciones, y la primera no es un formalismo: si las dimensiones no coinciden, no hay nada que comparar y las matrices son distintas sin mirar ni un número. Solo cuando la forma es la misma tiene sentido ir casilla por casilla.\n\nLa consecuencia práctica es que **una igualdad de matrices $m \\times n$ equivale a $m \\cdot n$ ecuaciones numéricas**, una por posición, y todas se cumplen a la vez.\n\nDe ahí sale el tipo de ejercicio más frecuente de esta lección: se da una igualdad con letras dentro y se pide el valor de las letras. Cada posición aporta su ecuación y ninguna se puede ignorar.\n\nA veces una misma posición combina varias incógnitas, como $x+y$ en una casilla y $x-y$ en otra: esa posición ya no despeja una letra sola, sino que aporta una ecuación con varias, y el conjunto de ecuaciones forma un **sistema**.\n\nEse sistema, igual que cualquier otro, puede ser compatible determinado (una única solución), compatible indeterminado (infinitas, como cuando la única ecuación informativa es $x+y=7$) o incompatible (ninguna, si dos posiciones exigen cosas contradictorias, como $4=5$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM01-3",
+     "type": "formalisation",
+     "title": "Los tipos que hay que reconocer de un vistazo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM04"
+     ],
+     "objective_ids": [
+      "LO-MM01-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "No todos estos tipos exigen ser cuadrada. Fuera de las cuadradas están la **matriz fila** ($1 \\times n$, una sola fila), la **matriz columna** ($m \\times 1$, una sola columna), la **rectangular** (cualquiera con $m \\neq n$) y la **nula** $O$ (todos los elementos cero, en cualquier dimensión).\n\nDentro de las cuadradas de orden $n$ hay una familia de tipos que conviene reconocer de un vistazo:\n\n| Tipo | Condición | Ejemplo |\n|---|---|---|\n| Triangular superior | $a_{ij} = 0$ si $i > j$ (ceros por debajo de la diagonal) | $\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6 \\end{pmatrix}$ |\n| Triangular inferior | $a_{ij} = 0$ si $i < j$ (ceros por encima de la diagonal) | $\\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 3 & 0 \\\\ 4 & 5 & 6 \\end{pmatrix}$ |\n| Diagonal | $a_{ij} = 0$ si $i \\neq j$ (ceros fuera de la diagonal; dentro, libres) | $\\begin{pmatrix} 2 & 0 \\\\ 0 & -5 \\end{pmatrix}$ |\n| Escalar | Diagonal con $a_{11} = a_{22} = \\cdots = a_{nn} = k$ | $\\begin{pmatrix} 3 & 0 \\\\ 0 & 3 \\end{pmatrix}$ |\n| Unidad $I_n$ | Escalar con $k = 1$ | $\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$ |\n| Nula cuadrada | Escalar con $k = 0$ | $\\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}$ |\n\nEstos tipos se encajan unos dentro de otros con precisión: la matriz unidad y la nula cuadrada son escalares (con $k=1$ y $k=0$ respectivamente); toda escalar es diagonal; y las matrices diagonales son exactamente las que son a la vez triangular superior **y** triangular inferior.\n\nEn cambio, ser triangular superior sin más no implica nada sobre ser triangular inferior: son dos familias que solo coinciden en las diagonales, no una incluida en la otra.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM01-4",
+     "type": "caveat",
+     "title": "Tres confusiones que cuestan puntos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM02",
+      "C-MM04"
+     ],
+     "objective_ids": [
+      "LO-MM01-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "- **$a_{23}$ no es el número 23.** Los subíndices son una dirección. En $\\begin{pmatrix} 5 & -1 & 4 \\\\ 1 & 7 & -9 \\end{pmatrix}$ se tiene $a_{23} = -9$ y $a_{13} = 4$, mientras que $a_{31}$ no existe: no hay fila 3.\n- **$3 \\times 4$ no es $4 \\times 3$.** La dimensión es un par ordenado. Las dos tienen 12 elementos y ninguna operación las confunde.\n- **Las diagonales solo existen en las cuadradas.** En una matriz $2 \\times 4$ no hay diagonal principal, aunque uno pueda trazar una raya en el dibujo.\n\nY una cuestión de escritura: una matriz se encierra entre **paréntesis o corchetes**, nunca entre barras verticales.\n\nLas barras verticales $|A|$ denotan el **determinante** de $A$, que es un único número, no una matriz, y ponerlas en vez de paréntesis cambia por completo el significado de lo escrito.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM01-5",
+     "type": "connection",
+     "title": "Por qué este formalismo paga",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM01"
+     ],
+     "objective_ids": [
+      "LO-MM01-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Ordenar datos en una tabla es útil; ordenarlos en una matriz es el primer paso de algo más grande.\n\nLas operaciones que vienen en las lecciones siguientes permiten tratar una tabla entera como si fuera **un solo objeto**: se suman dos matrices como se suman dos números, se multiplican, y algunas incluso tienen inversa.\n\nEso tiene consecuencias que se verán pronto. Un sistema de ecuaciones lineales, por largo que sea, se escribe como una única igualdad $A \\cdot X = B$.\n\nUna red de conexiones entre lugares se codifica en una matriz y entonces una multiplicación cuenta caminos.\n\nLas tablas de costes o precios por cantidades, las tablas input-output de una economía y los grafos con su matriz de adyacencia se representan mediante matrices, y combinarlos entre sí es, otra vez, sumar o multiplicar esas matrices.\n\nTodo eso descansa en lo de esta lección: saber qué es una matriz, qué significa su dimensión y cómo se llama cada elemento.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba la notación",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Son lo mismo $3\\times4$ y $4\\times3$?**\n\n> No, aunque tengan 12 casillas las dos. Se lee **filas por columnas**, en ese orden, y de ello depende si un producto se puede calcular.\n\n**2. ¿Qué es $a_{23}$?**\n\n> El elemento de la **fila 2, columna 3**. No el número 23. El primer índice es siempre la fila.\n\n**3. Por qué importa aquí.**\n\n> En esta modalidad las matrices representan tablas de doble entrada —productos por tiendas, costes por proveedor—, así que las filas y las columnas tienen significado real. Invertir la dimensión equivale a confundir «ventas por tienda» con «tiendas por venta».",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

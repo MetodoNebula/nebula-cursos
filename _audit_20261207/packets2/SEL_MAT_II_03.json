@@ -1,0 +1,1819 @@
+{
+ "paquete": "SEL_MAT_II_03",
+ "area": "SEL_MAT_II",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas__mat_integrales.json",
+   "lesson_key": "07_La_integral_definida_y_la_función_área.json",
+   "title": "La integral definida y la función área",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-07-2",
+     "det": "los primeros 220 caracteres van al 53% de notacion"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-07-2",
+     "det": "parrafo de 842 caracteres"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-07-0",
+     "det": "la leccion abre al 19% de notacion"
+    }
+   ],
+   "prioridad": 7.0,
+   "objectives": [
+    {
+     "id": "LO-07-1",
+     "statement": "Explicar la idea intuitiva de la integral definida como límite de sumas de áreas de rectángulos (sumas de Riemann), sin necesidad de calcular ese límite a mano.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-2",
+     "statement": "Aplicar las propiedades de la integral definida (linealidad, aditividad respecto al intervalo, cambio de signo al invertir los límites).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-3",
+     "statement": "Distinguir la integral definida (un número) de la integral indefinida (una familia de funciones).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT07",
+     "statement": "Integral indefinida y tabla de inmediatas (L01-L02), y la noción de área de figuras elementales (rectángulo, triángulo).",
+     "blocking": true,
+     "why_it_matters": "La integral definida se presenta aquí apoyándose en la idea geométrica de área bajo una curva aproximada por rectángulos; sin saber calcular el área de un rectángulo o un triángulo, la idea intuitiva pierde su punto de apoyo."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Suma de Riemann",
+     "definition": "Aproximación del área bajo una curva mediante la suma de áreas de rectángulos construidos sobre una partición del intervalo.",
+     "concept_id": "C-INT07"
+    },
+    {
+     "term": "Integral definida",
+     "definition": "Límite de las sumas de Riemann cuando el número de rectángulos tiende a infinito; un número que representa el área con signo.",
+     "concept_id": "C-INT07"
+    }
+   ],
+   "summary": {
+    "big_idea": "La integral definida $\\int_a^bf(x)dx$ es el límite de una suma de áreas de rectángulos (suma de Riemann): un número concreto, interpretable como el área con signo entre la gráfica de $f$ y el eje OX, y muy distinto de la integral indefinida (una familia de funciones).",
+    "key_points": [
+     "La integral definida es un número, nunca lleva $+C$.",
+     "Representa el área con signo: positiva donde $f\\ge0$, negativa donde $f<0$.",
+     "Cumple linealidad, aditividad respecto al intervalo, y $\\int_b^af=-\\int_a^bf$."
+    ],
+    "formulas": [
+     "\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx",
+     "\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx"
+    ],
+    "what_to_remember_if_nothing_else": "La integral definida es un número (el área con signo bajo la curva), no una función; nunca lleva $+C$, y se puede combinar con sus propiedades (linealidad, aditividad, cambio de signo) sin necesidad de calcular ninguna primitiva."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-07-0",
+     "type": "intuition",
+     "title": "Aproximar un área con rectángulos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "objective_ids": [
+      "LO-07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para estimar el área entre la gráfica de una función $f$ (positiva) y el eje OX, entre $x=a$ y $x=b$, se puede dividir el intervalo $[a,b]$ en $n$ trozos iguales de anchura $\\Delta x=\\dfrac{b-a}n$ y aproximar el área de cada franja vertical por el área de un rectángulo (base $\\Delta x$, altura el valor $f(x_i)$ en algún punto $x_i$ de ese trozo).\n\nSumando las áreas de todos esos rectángulos se obtiene una aproximación del área total, llamada **suma de Riemann**:\n$$S_n=\\sum_{i=1}^n f(x_i)\\,\\Delta x$$\nCuantos más trozos (más estrechos) se usen, mejor es la aproximación; con $n=4$ y $n=8$ rectángulos bajo, por ejemplo, $y=x^2$ en $[0,1]$, se observa cómo la suma de las áreas se acerca cada vez más al área real.\n\nTomando el valor más pequeño de $f$ en cada trozo se obtiene la **suma inferior** (siempre $\\le$ el área real); tomando el mayor, la **suma superior** (siempre $\\ge$); ambas se acercan al mismo valor cuando $n\\to\\infty$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-1",
+     "type": "formalisation",
+     "title": "Definición de integral definida",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "objective_ids": [
+      "LO-07-1",
+      "LO-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La **integral definida** de $f$ entre $a$ y $b$, escrita $\\displaystyle\\int_a^b f(x)\\,dx$, se define como el **límite** de esas sumas de Riemann cuando el número de trozos tiende a infinito (y el ancho de cada uno tiende a $0$).\n\nEste límite, cuando existe, es un **número concreto** (no una función), y representa el área con signo entre la gráfica de $f$ y el eje OX en $[a,b]$: positiva donde $f\\ge0$, negativa donde $f<0$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-2",
+     "type": "formalisation",
+     "title": "Propiedades de la integral definida",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT07"
+     ],
+     "objective_ids": [
+      "LO-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Linealidad** (la integral de una combinación de funciones es la combinación de sus integrales):\n$$\\int_a^b [f(x)+g(x)]\\,dx = \\int_a^b f(x)\\,dx + \\int_a^b g(x)\\,dx \\qquad \\int_a^b k\\,f(x)\\,dx = k\\int_a^b f(x)\\,dx$$\n**Aditividad respecto al intervalo** (el área total es la suma de las áreas de los tramos, para cualquier $c$ entre $a$ y $b$):\n$$\\int_a^b f(x)\\,dx = \\int_a^c f(x)\\,dx + \\int_c^b f(x)\\,dx$$\n**Inversión de límites y degenerado** (recorrer el intervalo al revés cambia el signo; un intervalo de longitud 0 no encierra área):\n$$\\int_b^a f(x)\\,dx = -\\int_a^b f(x)\\,dx \\qquad \\int_a^a f(x)\\,dx = 0$$\n**Monotonía** (si una curva está siempre por debajo de otra, su área con signo también lo está): si $f(x)\\le g(x)$ en $[a,b]$, entonces $\\int_a^bf(x)dx\\le\\int_a^bg(x)dx$; en particular, si $f\\ge0$ en $[a,b]$, la integral es $\\ge0$.\n\n**Integrabilidad**: toda función continua en $[a,b]$ (o acotada con un número finito de discontinuidades) es integrable en $[a,b]$, es decir, el límite de las sumas de Riemann existe.\n\n**Simetría**: si $f$ es **par** ($f(-x)=f(x)$), $\\displaystyle\\int_{-a}^af(x)dx=2\\int_0^af(x)dx$ (las dos mitades del área, idénticas, se duplican); si $f$ es **impar** ($f(-x)=-f(x)$), $\\displaystyle\\int_{-a}^af(x)dx=0$ (las dos mitades se cancelan por tener signos opuestos).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: indefinida es una función, definida un número",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Qué diferencia hay entre $\\int f(x)\\,dx$ y $\\int_a^b f(x)\\,dx$?**\n\n> La indefinida es una **familia de funciones** (y lleva $+C$); la definida es un **número**. Consecuencia inmediata: a una integral definida **no** se le añade $+C$. Al aplicar Barrow la constante se cancela, y escribirla delata que no se ha entendido la diferencia.\n\n**2. ¿Qué pasa si intercambias los límites?**\n\n> La integral **cambia de signo**: $\\int_a^b=-\\int_b^a$. Es un error de transcripción que invierte el resultado.\n\n**3. $\\int_a^b f=-6$. ¿Es el área $-6$?**\n\n> No: las áreas son positivas. La integral definida cuenta como **negativo** lo que está por debajo del eje. Si $f<0$ en el intervalo, el área es $6$. Integral y área coinciden solo cuando $f\\geq0$.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_matrices.json",
+   "lesson_key": "06_El_rango_de_una_matriz_por_Gauss.json",
+   "title": "El rango de una matriz por Gauss",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MM06-0",
+     "det": "los primeros 220 caracteres van al 35% de notacion"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM06-3",
+     "det": "parrafo de 1001 caracteres"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-MM06-0",
+     "det": "la leccion abre al 25% de notacion"
+    }
+   ],
+   "prioridad": 7.0,
+   "objectives": [
+    {
+     "id": "LO-MM06-1",
+     "statement": "Explicar qué significa que unas filas sean linealmente dependientes y reconocer una fila que es combinación lineal de las demás.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MM19"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM06-2",
+     "statement": "Definir el rango de una matriz y acotarlo con $\\mathrm{rg}(A) \\le \\min(m,n)$ antes de calcularlo.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MM20"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM06-3",
+     "statement": "Calcular el rango de una matriz llevándola a forma escalonada por transformaciones elementales y contando las filas no nulas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM21"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM06-4",
+     "statement": "Discutir el rango de una matriz que depende de un parámetro, distinguiendo los casos en los que un pivote se anula.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MM22"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-16",
+     "statement": "Aplicar las tres transformaciones elementales por filas y saber que son reversibles.",
+     "blocking": true,
+     "why_it_matters": "El cálculo del rango es exactamente una secuencia de transformaciones elementales; la reversibilidad es lo que garantiza que el rango no cambia por el camino."
+    },
+    {
+     "id": "P-MM-17",
+     "statement": "Calcular combinaciones lineales de matrices fila, del tipo $2F_1 - 3F_2$.",
+     "blocking": true,
+     "why_it_matters": "La definición de rango habla de filas que se obtienen a partir de las demás, y eso es una combinación lineal."
+    },
+    {
+     "id": "P-MM-18",
+     "statement": "Resolver una ecuación de primer o segundo grado con un parámetro, del tipo $a-6=0$ o $(a-1)^2=0$.",
+     "blocking": false,
+     "why_it_matters": "En la discusión con parámetro, los casos especiales aparecen al anular un pivote, y eso es resolver una ecuación."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Combinación lineal de filas",
+     "definition": "Suma de múltiplos de varias filas, del tipo $\\alpha F_1 + \\beta F_2$.",
+     "concept_id": "C-MM19"
+    },
+    {
+     "term": "Filas linealmente dependientes",
+     "definition": "Conjunto de filas en el que al menos una es combinación lineal de las demás.",
+     "concept_id": "C-MM19"
+    },
+    {
+     "term": "Filas linealmente independientes",
+     "definition": "Conjunto de filas en el que ninguna es combinación lineal de las otras.",
+     "concept_id": "C-MM19"
+    },
+    {
+     "term": "Rango",
+     "definition": "Número máximo de filas (equivalentemente, de columnas) linealmente independientes de una matriz. Se escribe $\\mathrm{rg}(A)$.",
+     "concept_id": "C-MM20"
+    },
+    {
+     "term": "Forma escalonada",
+     "definition": "Matriz con las filas nulas al final y con el pivote de cada fila estrictamente más a la derecha que el de la anterior.",
+     "concept_id": "C-MM21"
+    },
+    {
+     "term": "Pivote",
+     "definition": "Primer elemento no nulo de una fila en una matriz escalonada.",
+     "concept_id": "C-MM21"
+    },
+    {
+     "term": "Método de Gauss",
+     "definition": "Procedimiento que lleva una matriz a forma escalonada mediante transformaciones elementales por filas.",
+     "concept_id": "C-MM21"
+    },
+    {
+     "term": "Discusión con parámetro",
+     "definition": "Estudio del rango distinguiendo los valores del parámetro que anulan algún pivote de los que no.",
+     "concept_id": "C-MM22"
+    },
+    {
+     "term": "Matriz de rango máximo",
+     "definition": "Matriz cuyo rango alcanza la cota $\\min(m,n)$. Si es cuadrada, equivale a ser regular.",
+     "concept_id": "C-MM20"
+    }
+   ],
+   "summary": {
+    "big_idea": "El rango mide cuánta información independiente contiene una matriz: cuántas de sus filas no se pueden reconstruir a partir de las demás. Se calcula escalonando por transformaciones elementales, que no lo alteran, y contando filas no nulas.",
+    "key_points": [
+     "**Rango = número máximo de filas linealmente independientes**, y coincide con el de columnas independientes. De ahí la cota $\\mathrm{rg}(A) \\le \\min(m,n)$.",
+     "**La dependencia no es proporcionalidad:** cualquier combinación lineal cuenta, y por eso el rango se calcula y no se mira.",
+     "**Las transformaciones elementales no cambian el rango**, porque son reversibles. En una matriz escalonada, el rango es el número de filas no nulas.",
+     "**No se divide para normalizar pivotes.** Solo importa si un pivote es cero, y dividir por una expresión con parámetro hace perder el caso crítico.",
+     "**Una matriz cuadrada de orden $n$ tiene inversa si y solo si su rango es $n$**, que es la versión en una frase del criterio de la fila nula."
+    ],
+    "formulas": [
+     "\\mathrm{rg}(A) \\le \\min(m,n), \\qquad \\mathrm{rg}(A)=0 \\iff A = 0",
+     "\\mathrm{rg}(A) = \\text{número de filas no nulas de cualquier forma escalonada de } A",
+     "A \\text{ cuadrada de orden } n \\text{ es regular} \\iff \\mathrm{rg}(A)=n"
+    ],
+    "what_to_remember_if_nothing_else": "Se escalona por filas y se cuentan las filas no nulas; y con parámetro, se abre un caso por cada valor que anule un pivote."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM06-0",
+     "type": "intuition",
+     "title": "Información repetida",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM19"
+     ],
+     "objective_ids": [
+      "LO-MM06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Considérese esta tabla de tres filas:\n\n$$A = \\begin{pmatrix} 0 & 1 & -3 \\\\ 1 & 0 & -4 \\\\ 1 & 1 & -7 \\end{pmatrix}$$\n\nMirando con un poco de atención se ve algo: **la tercera fila es la suma de las dos primeras**. Es decir, la tercera fila no aporta nada que no estuviera ya: si se borrase, se podría reconstruir.\n\nEsa es la pregunta de esta lección. Una matriz tiene $m$ filas escritas, pero puede que algunas sean **recuperables** a partir de las otras. Las que de verdad aportan información son menos, y a cuántas son se le llama **rango**.\n\nLa idea tiene una lectura muy concreta. Si una matriz guarda los datos de un problema, el rango dice cuántos datos **independientes** hay realmente.\n\nY eso decide cosas importantes: cuando en el tema de sistemas de ecuaciones haya que saber si un sistema tiene solución, y cuántas, la respuesta vendrá dada por un rango.\n\nEl problema práctico es que la dependencia **no suele verse**. En el ejemplo anterior era la suma de dos filas, que es fácil; pero podría ser $F_3 = 2F_1 - 5F_2$, y ahí no hay vista que llegue.\n\nHace falta un procedimiento, y el procedimiento ya está disponible: las transformaciones elementales por filas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM06-1",
+     "type": "formalisation",
+     "title": "Dependencia lineal y rango",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM19",
+      "C-MM20"
+     ],
+     "objective_ids": [
+      "LO-MM06-1",
+      "LO-MM06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Una fila de una matriz es combinación lineal de otras si se puede escribir como una suma de múltiplos de ellas.** Por ejemplo, $F_3 = 2F_1 - 5F_2$ dice que la tercera fila es combinación lineal de la primera y la segunda.\n\n**Un conjunto de filas es linealmente dependiente si al menos una de ellas es combinación lineal de las demás; y linealmente independiente si ninguna lo es.**\n\nCon eso ya se puede definir lo que interesa:\n\n> **Se llama rango de una matriz $A$, y se escribe $\\mathrm{rg}(A)$, al número máximo de filas linealmente independientes que tiene.**\n\nTres observaciones de uso inmediato:\n\n- **Cota superior:** $\\mathrm{rg}(A) \\le m$, porque no se pueden escoger más filas que las que hay. Pero hay más: se demuestra que el número máximo de filas independientes **coincide** con el de columnas independientes, de modo que también $\\mathrm{rg}(A) \\le n$. Juntando las dos,\n\n$$\\mathrm{rg}(A) \\le \\min(m, n)$$\n\n- **El rango puede ser mucho menor que esa cota.** Una matriz $4 \\times 4$ con las cuatro filas proporcionales y no todas nulas tiene rango 1.\n- **El rango es 0 solo para la matriz nula.** Cualquier matriz con un elemento no nulo tiene rango al menos 1.\n\nEl hecho de que el rango por filas coincida con el rango por columnas es un resultado de fondo y aquí se usará sin demostrarlo.\n\nSu consecuencia práctica es grande: permite trabajar con filas o con columnas, lo que convenga, y permite acotar el rango por el menor de los dos tamaños.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM06-2",
+     "type": "formalisation",
+     "title": "Por qué sirve el método de Gauss",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM21"
+     ],
+     "objective_ids": [
+      "LO-MM06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La herramienta es la que ya se usó para calcular inversas. Y lo que la hace válida aquí es un hecho que conviene enunciar aparte:\n\n> **Las transformaciones elementales por filas no cambian el rango de una matriz.**\n\nLa razón es la reversibilidad. Intercambiar dos filas no toca el conjunto de filas, solo su orden. Multiplicar una fila por $k \\neq 0$ no altera qué combinaciones son posibles, porque siempre se puede volver dividiendo.\n\nY sumar a una fila un múltiplo de otra tampoco: cualquier fila que se pudiera construir antes se puede construir después, y al revés, porque la operación se deshace restando.\n\nSi alguna transformación **no** fuera reversible —como multiplicar una fila por 0—, el rango podría bajar, y de ahí la condición $k \\neq 0$.\n\nAhora el objetivo. Se llama **forma escalonada** a una matriz en la que:\n\n- las filas nulas, si hay alguna, están todas al final;\n- en cada fila no nula, el primer elemento no nulo —su **pivote**— está estrictamente más a la derecha que el pivote de la fila anterior.\n\nEn una matriz escalonada el rango se lee directamente:\n\n> **El rango de una matriz escalonada es el número de sus filas no nulas.**\n\nY esto se puede justificar: cada fila no nula tiene un pivote en una columna donde todas las filas posteriores tienen ceros, de modo que ninguna fila no nula puede obtenerse combinando las de debajo, ni las de encima pueden producirla sin estropear esa columna.\n\nLas filas no nulas son, por tanto, independientes; y las nulas no aportan nada.\n\n**Juntando las dos cosas:** se lleva la matriz a forma escalonada con transformaciones elementales (que no cambian el rango) y se cuentan las filas no nulas.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM06-3",
+     "type": "worked_rule",
+     "title": "El procedimiento, paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM21",
+      "C-MM22"
+     ],
+     "objective_ids": [
+      "LO-MM06-3",
+      "LO-MM06-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "1. **Acotar antes de empezar.** Escribir $\\mathrm{rg}(A) \\le \\min(m,n)$. Si al final sale un número mayor, hay un error seguro.\n2. **Elegir el primer pivote.** Se busca un elemento no nulo en la primera columna y, si conviene, se intercambia su fila con la primera. Es preferible llevar arriba una fila que empiece por 1, para no manejar fracciones.\n3. **Anular el resto de la primera columna**, restando a cada fila el múltiplo adecuado de la primera. Para evitar fracciones se puede usar $F_i \\to \\alpha F_i + \\beta F_j$ con $\\alpha \\neq 0$ (multiplicar $F_i$ por $\\alpha$ y después sumarle $\\beta F_j$); si $\\alpha$ depende del parámetro, hay que abrir un caso para el valor que lo anula.\n4. **Repetir con la submatriz que queda** (de la fila 2 hacia abajo, de la columna 2 hacia la derecha). Si toda una columna está ya a cero, se pasa a la siguiente: el pivote se corre a la derecha, y eso es normal.\n5. **Terminar cuando no queden filas por tratar** y contar las filas no nulas. Ese es el rango.\n\nDos consejos que ahorran trabajo real:\n\n- **No hace falta llegar a la identidad.** Esto no es el cálculo de una inversa: basta la forma escalonada, con lo que hay por encima de los pivotes sin tocar.\n- **No hace falta que los pivotes valgan 1.** Para contar filas no nulas da igual que el pivote sea un 7. Dividir solo introduce fracciones.\n\n**Y el aviso que decide los ejercicios de examen:** si en algún paso hay que **dividir por una expresión que contiene un parámetro**, o multiplicar una fila por ella, hay que **abrir un caso** para el valor que la anula. Ahí es donde el rango baja, y ahí está casi siempre la pregunta.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM06-4",
+     "type": "caveat",
+     "title": "Lo que no se puede hacer al calcular un rango",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM21"
+     ],
+     "objective_ids": [
+      "LO-MM06-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "- **Multiplicar una fila por 0.** No es una transformación elemental. Anularía una fila y el rango bajaría artificialmente.\n- **Sustituir una fila por una combinación en la que ella misma tenga coeficiente 0**, del tipo $F_3 \\to F_1 + F_2$. Eso **borra** $F_3$ y no se puede deshacer: la información se pierde y el rango puede cambiar.\n- **Dividir por una expresión que puede ser cero.** El caso típico es el parámetro. Hay que abrir casos.\n- **Suprimir una fila nula y seguir como si la matriz fuera más pequeña está bien** para contar el rango, pero conviene no borrarla del papel: en la discusión con parámetro esa fila puede dejar de ser nula para otro valor.\n\nUna cuestión de notación: el rango se escribe $\\mathrm{rg}(A)$ o $\\mathrm{rango}(A)$, y es un número natural, no una matriz. Escribir «$\\mathrm{rg}(A) = \\begin{pmatrix} \\cdots \\end{pmatrix}$» no tiene sentido.\n\n> Sobre las transformaciones por columnas: también conservan el rango, y a veces simplifican mucho (por ejemplo, si dos columnas son iguales). Pero mezclar filas y columnas invita a errores, así que **en el cálculo de un rango conviene trabajar solo por filas** y dejar las columnas para cuando una simplificación sea evidente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM06-5",
+     "type": "connection",
+     "title": "Para qué se calculará un rango",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM20"
+     ],
+     "objective_ids": [
+      "LO-MM06-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El rango no se estudia por sí mismo. Es la herramienta que responde a dos preguntas que vendrán después.\n\n**¿Tiene inversa esta matriz?** En la lección de la matriz inversa por Gauss-Jordan (lección 4) se vio que una matriz cuadrada no tiene inversa cuando al hacer el Gauss-Jordan aparece una fila nula en la mitad izquierda. Ahora eso se puede decir con una palabra: **una matriz cuadrada de orden $n$ tiene inversa si y solo si su rango es $n$.** Es exactamente la misma condición, vista desde el otro lado: si el rango es menor que $n$, al escalonar aparece una fila nula y la identidad es inalcanzable.\n\n**¿Tiene solución este sistema de ecuaciones, y cuántas?** Un sistema lineal se escribe $AX=B$, y la respuesta depende de comparar el rango de $A$ con el rango de la matriz que resulta de añadirle la columna $B$. Ese será el contenido del tema de sistemas, y el rango es la pieza que lo hace posible.\n\nMerece la pena ver el caso más simple ahora mismo, porque aclara qué mide el rango. Si las filas de $A$ son las ecuaciones de un sistema y una de ellas es combinación lineal de las otras, esa ecuación **no añade ninguna restricción**: lo que dice ya se deduce de las demás.\n\nEl rango cuenta cuántas restricciones independientes hay de verdad, y por eso decide la forma de la solución.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: el rango se calcula, no se supone",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Una matriz es $3\\times4$. ¿Puede tener rango 4?**\n\n> No: el rango no supera nunca $\\min(m,n)$, aquí $3$. Y tampoco es «el número de filas» por defecto: hay que **calcularlo** escalonando y contando las filas no nulas que quedan.\n\n**2. Ninguna fila es múltiplo de otra. ¿Son independientes?**\n\n> No se puede concluir eso. La dependencia puede ser una **combinación** de varias: una fila puede ser la suma de las otras dos sin ser múltiplo de ninguna. Por eso se escalona en vez de mirar a ojo.\n\n> Y una relación que conviene tener presente: el rango es el orden del mayor menor no nulo, y para una matriz cuadrada, rango máximo equivale a determinante distinto de cero y a tener inversa. Son tres formas de decir lo mismo.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_representacion.json",
+   "lesson_key": "03_Asíntotas_verticales_horizontales_y_oblicuas.json",
+   "title": "Asíntotas verticales, horizontales y oblicuas",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Representación de funciones",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-03-1",
+     "det": "los primeros 220 caracteres van al 48% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-03-2",
+     "det": "los primeros 220 caracteres van al 44% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-03-2",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-03-5",
+     "det": "los primeros 220 caracteres van al 35% de notacion"
+    }
+   ],
+   "prioridad": 7.0,
+   "objectives": [
+    {
+     "id": "LO-03-1",
+     "statement": "Calcular las asíntotas verticales de una función mediante límites laterales infinitos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-2",
+     "statement": "Calcular la asíntota horizontal de una función mediante el límite en el infinito, y reconocer cuándo no existe.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-3",
+     "statement": "Calcular la asíntota oblicua de una función mediante $m=\\lim f(x)/x$ y $n=\\lim[f(x)-mx]$, y reconocer cuándo no procede buscarla.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-REP05",
+     "statement": "Calcular límites de funciones racionales cuando $x$ tiende a un número finito o al infinito, incluyendo indeterminaciones de tipo $k/0$ y $\\infty/\\infty$.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección consiste en calcular límites concretos e interpretar su resultado; sin soltura en el cálculo de límites, el procedimiento se vuelve el obstáculo en vez de la interpretación."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Asíntota",
+     "definition": "Recta a la que la distancia entre la gráfica y la recta tiende a cero en un límite; la gráfica puede cortarla.",
+     "concept_id": "C-REP05"
+    },
+    {
+     "term": "Rama infinita",
+     "definition": "Tramo de la gráfica donde $x$ (o $f(x)$) toma valores cada vez más grandes en valor absoluto.",
+     "concept_id": "C-REP05"
+    },
+    {
+     "term": "Rama hiperbólica",
+     "definition": "Rama infinita que se aproxima a una asíntota (vertical, horizontal u oblicua). Si no se aproxima a ninguna recta, la rama es parabólica.",
+     "concept_id": "C-REP05"
+    },
+    {
+     "term": "Rama parabólica",
+     "definition": "Rama infinita que no se aproxima a ninguna recta (ni vertical, ni horizontal, ni oblicua), como las de $f(x)=x^2$ o $f(x)=\\sqrt{x}$.",
+     "concept_id": "C-REP05"
+    }
+   ],
+   "summary": {
+    "big_idea": "Las asíntotas describen cómo se comporta una función cerca de un punto conflictivo o en el infinito, aproximándose a una recta fija; las tres clases (vertical, horizontal, oblicua) se buscan en ese orden, y horizontal y oblicua nunca coexisten en el mismo sentido.",
+    "key_points": [
+     "Vertical: algún límite lateral en $x_0$ es $\\pm\\infty$.",
+     "Horizontal: el límite en el infinito es un número finito $y_0$.",
+     "Oblicua: $m=\\lim f(x)/x$ finito y $\\ne0$; $n=\\lim[f(x)-mx]$.",
+     "Horizontal y oblicua son excluyentes en el mismo sentido del infinito."
+    ],
+    "formulas": [
+     "m=\\lim_{x\\to\\pm\\infty}\\frac{f(x)}{x}, \\quad n=\\lim_{x\\to\\pm\\infty}[f(x)-mx]"
+    ],
+    "what_to_remember_if_nothing_else": "Primero vertical, luego horizontal, y solo si falla la horizontal se busca oblicua: nunca las dos últimas a la vez en el mismo sentido."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-03-0",
+     "type": "intuition",
+     "title": "Qué es una asíntota",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando $x$ toma valores muy grandes (tiende a $+\\infty$ o a $-\\infty$) o se acerca a un punto donde la función «explota», la gráfica de $f$ puede comportarse de una forma muy concreta: acercarse cada vez más a una recta fija, aunque la gráfica puede llegar a cortarla.\n\nEsa recta es una **asíntota**.\n\nHay tres tipos, según la recta sea vertical, horizontal u oblicua, y cada uno responde a una pregunta distinta: ¿se dispara la función cerca de un punto concreto? (vertical);\n\n¿se estabiliza en un valor fijo cuando $x\\to\\pm\\infty$? (horizontal); ¿crece sin estabilizarse, pero siguiendo una recta inclinada? (oblicua).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-1",
+     "type": "formalisation",
+     "title": "Asíntota vertical",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La recta $x=x_0$ es una asíntota vertical de $f$ si se cumple alguna de estas condiciones:\n$$\\lim_{x\\to x_0^-} f(x) = \\pm\\infty \\qquad \\text{o} \\qquad \\lim_{x\\to x_0^+} f(x) = \\pm\\infty$$\nEs decir, basta con que **uno solo** de los dos límites laterales sea infinito. Los candidatos naturales a asíntota vertical son los puntos que quedan **fuera del dominio** de $f$ (raíces del denominador en una racional, extremos donde el logaritmo se dispara, etc.).\n\nPara una racional: si $Q(x_0)=0$ y $P(x_0)\\ne0$, el límite es $\\frac{k}{0}=\\pm\\infty$ y hay asíntota vertical; el signo de cada lado se obtiene con el signo del denominador ($\\frac{k}{0^{+}}$, $\\frac{k}{0^{-}}$).\n\nSi $P(x_0)=Q(x_0)=0$ hay que simplificar: si el límite resulta finito, no hay asíntota sino un \"agujero\" (discontinuidad evitable), p. ej. $\\frac{x^2-1}{x-1}\\to2$ en $x=1$.\n\nUna función puede no tener ninguna asíntota vertical (las polinómicas, por ejemplo) o tener varias.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-2",
+     "type": "formalisation",
+     "title": "Asíntota horizontal",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La recta $y=y_0$ es una asíntota horizontal de $f$ si existe (como número real finito) alguno de estos dos límites:\n$$\\lim_{x\\to+\\infty} f(x) = y_0 \\qquad \\text{o} \\qquad \\lim_{x\\to-\\infty} f(x) = y_0$$\nUna función puede tener como máximo **dos** asíntotas horizontales: una para cada sentido del infinito (pueden coincidir o ser distintas).\n\nSi en un sentido el límite es $y_0$ finito, en ese mismo sentido **no** puede haber además asíntota oblicua: son excluyentes.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-3",
+     "type": "formalisation",
+     "title": "Asíntota oblicua",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Solo se busca asíntota oblicua en un sentido del infinito **después** de comprobar que no hay asíntota horizontal en ese mismo sentido. La asíntota oblicua, si existe, es la recta $y=mx+n$ con:\n$$m = \\lim_{x\\to\\pm\\infty} \\frac{f(x)}{x} \\qquad\\qquad n = \\lim_{x\\to\\pm\\infty} \\big[f(x) - mx\\big]$$\npero **solo** si $m$ resulta ser un número real distinto de cero y $n$ resulta ser un número real. Si $m=0$ (con $\\lim f=\\pm\\infty$), no hay oblicua: rama parabólica en la dirección de OX (como $\\sqrt x$).\n\nSi $m=\\pm\\infty$, rama parabólica en la dirección de OY (como $x^2$). Si $m$ es finito y no nulo pero $n$ no es finito, tampoco hay oblicua: rama parabólica en la dirección de $y=mx$ (como $x+\\ln x$).\n\nUna función puede tener como máximo dos asíntotas oblicuas, una por cada sentido del infinito en que no haya horizontal.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-4",
+     "type": "connection",
+     "title": "Las tres asíntotas, en orden de comprobación",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-2",
+      "LO-03-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Un procedimiento ordenado evita el error de buscar una oblicua donde ya hay horizontal: primero se buscan las verticales (mirando los puntos fuera del dominio); después, para cada sentido del infinito por separado, se comprueba si hay horizontal; solo si no la hay, se busca oblicua; y si tampoco hay oblicua, la rama es parabólica (se trata en la lección «Representar funciones polinómicas»).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-5",
+     "type": "worked_rule",
+     "title": "Atajo para funciones racionales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP05"
+     ],
+     "objective_ids": [
+      "LO-03-2",
+      "LO-03-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para una función racional $f(x)=\\dfrac{P(x)}{Q(x)}$, el grado de $P$ y de $Q$ determinan directamente las asíntotas horizontales/oblicuas, sin calcular límites:\n\n- Si $\\operatorname{grado}P < \\operatorname{grado}Q$: asíntota horizontal $y=0$.\n- Si $\\operatorname{grado}P = \\operatorname{grado}Q$: asíntota horizontal $y=\\dfrac{a}{b}$, el cociente de los coeficientes principales de $P$ y $Q$.\n- Si $\\operatorname{grado}P = \\operatorname{grado}Q+1$: asíntota oblicua (no horizontal).\n- Si $\\operatorname{grado}P \\ge \\operatorname{grado}Q+2$: no hay horizontal ni oblicua; rama parabólica.\n\nLa forma más rápida de obtener la asíntota oblicua es la **división polinómica**: si $\\dfrac{P(x)}{Q(x)}=C(x)+\\dfrac{R(x)}{Q(x)}$ con $C$ de grado 1, entonces la oblicua es $y=C(x)$ (no hace falta calcular $m$ y $n$ por separado).\n\nEjemplo: $\\dfrac{x^2+2}{x-2}=x+2+\\dfrac{6}{x-2}$, así que $y=x+2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de buscar asíntotas: horizontal y oblicua se excluyen",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Puede una función tener asíntota horizontal y oblicua en la misma rama?**\n\n> **No**: son excluyentes. Si existe la horizontal, no hay oblicua por ese lado, y buscarla es trabajo perdido. El orden correcto es calcular primero la horizontal; solo si no existe, se busca oblicua.\n\n**2. Calculas $m=\\lim\\frac{f(x)}{x}$ y sale $0$. ¿La oblicua es $y=n$?**\n\n> No hay oblicua. Si $m=0$ la recta sería horizontal, y eso significa que lo que había era una **asíntota horizontal**, que deberías haber detectado antes. $m=0$ es la señal de que la rama no tiene oblicua.\n\n**3. El denominador se anula en $x=2$. ¿Asíntota vertical?**\n\n> Solo si el límite se va a infinito. Si el numerador también se anula, puede simplificarse y dar un hueco (discontinuidad evitable) en lugar de asíntota.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_geometria_metrica.json",
+   "lesson_key": "02_Paralelismo_y_perpendicularidad_en_el_espacio.json",
+   "title": "Paralelismo y perpendicularidad en el espacio",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Geometría métrica en el espacio",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MG02-1",
+     "det": "los primeros 220 caracteres van al 44% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MG02-2",
+     "det": "los primeros 220 caracteres van al 42% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MG02-3",
+     "det": "los primeros 220 caracteres van al 45% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MG02-5",
+     "det": "cohesion 0.038 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MG02-6",
+     "det": "cohesion 0.056 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 6.8,
+   "objectives": [
+    {
+     "id": "LO-MG02-1",
+     "statement": "Clasificar la posición relativa de dos rectas, de una recta y un plano, y de dos planos, usando exclusivamente operaciones vectoriales (producto vectorial, escalar y mixto) en vez del rango de matrices.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG02-2",
+     "statement": "Comprobar la perpendicularidad entre dos rectas, entre recta y plano, o entre dos planos, usando la operación vectorial correcta en cada caso (que no es siempre la misma).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG02-3",
+     "statement": "Justificar por qué la perpendicularidad no es una quinta posición relativa, sino una condición de ángulo compatible solo con 'secantes' (o, entre dos rectas, también con 'se cruzan').",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG02-4",
+     "statement": "Resolver problemas con parámetros que piden paralelismo, perpendicularidad o coincidencia entre rectas y/o planos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MG-04",
+     "statement": "Dos vectores no nulos son paralelos si y solo si su producto vectorial es $\\vec 0$.",
+     "blocking": true,
+     "why_it_matters": "Es el test que decide el paralelismo amplio en los tres casos de esta lección (recta-recta, recta-plano con los papeles cambiados, y plano-plano)."
+    },
+    {
+     "id": "P-MG-05",
+     "statement": "Tres vectores son coplanarios (linealmente dependientes) si y solo si su producto mixto es 0.",
+     "blocking": true,
+     "why_it_matters": "Decide si dos rectas no paralelas son secantes (coplanarias) o se cruzan."
+    },
+    {
+     "id": "P-MG-06",
+     "statement": "Dos vectores no nulos son perpendiculares si y solo si su producto escalar es 0.",
+     "blocking": true,
+     "why_it_matters": "Permite traducir el paralelismo y la perpendicularidad a relaciones entre vectores directores y normales."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Paralelismo amplio",
+     "definition": "Incluye tanto 'coincidentes' como 'paralelas distintas'; se comprueba con el producto vectorial igualado a $\\vec0$ (o escalar, para recta-plano).",
+     "concept_id": "C-MG02"
+    },
+    {
+     "term": "Test vectorial de perpendicularidad (recta-plano)",
+     "definition": "$\\vec u\\times\\vec n=\\vec0$: la recta apunta en la misma dirección que el normal del plano.",
+     "concept_id": "C-MG02"
+    },
+    {
+     "term": "Identidad de Lagrange",
+     "definition": "$|\\vec a\\times\\vec b|^2+(\\vec a\\cdot\\vec b)^2=|\\vec a|^2|\\vec b|^2$; prueba que dos vectores no nulos nunca son a la vez paralelos y perpendiculares.",
+     "concept_id": "C-MG02"
+    }
+   ],
+   "summary": {
+    "big_idea": "Las mismas posiciones relativas de la unidad anterior (coincidentes, paralelas, secantes, se cruzan) se pueden reformular con tres operaciones vectoriales —vectorial para paralelismo, escalar para perpendicularidad, mixto para coplanariedad— teniendo cuidado de que, para recta-plano, los papeles de escalar y vectorial están invertidos; y la perpendicularidad, en cualquier caso, es una condición de ángulo aparte, nunca una quinta posición relativa.",
+    "key_points": [
+     "**Vectorial = $\\vec0$** → paralelismo. **Escalar = 0** → perpendicularidad. **Mixto = 0** → coplanariedad.",
+     "**Recta-plano:** los papeles están invertidos: escalar→paralelo, vectorial→perpendicular (justo al revés que en los otros dos casos).",
+     "**Perpendicular** no es una posición relativa más: solo coexiste con secantes (o se cruzan).",
+     "Dos vectores no nulos nunca pueden ser a la vez paralelos y perpendiculares (identidad de Lagrange)."
+    ],
+    "formulas": [
+     "\\vec a\\times\\vec b=\\vec0\\ (\\text{paralelos})",
+     "\\vec a\\cdot\\vec b=0\\ (\\text{perpendiculares})",
+     "[\\vec a,\\vec b,\\vec c]=0\\ (\\text{coplanarios})"
+    ],
+    "what_to_remember_if_nothing_else": "Vectorial decide paralelismo, escalar decide perpendicularidad —salvo en recta-plano, donde están invertidos, y perpendicular nunca es una posición relativa más, solo una condición de ángulo aparte."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MG02-0",
+     "type": "formalisation",
+     "title": "Tabla-resumen: qué producto responde a qué pregunta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "objective_ids": [
+      "LO-MG02-1"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Toda la clasificación de posiciones relativas (estudiada con rangos de matrices en la unidad anterior) se puede reformular SIN rangos, usando solo tres operaciones vectoriales:\n\n| Pregunta | Operación | Condición |\n|---|---|---|\n| ¿Son paralelas dos direcciones $\\vec a,\\vec b$? | Producto VECTORIAL | $\\vec a\\times\\vec b=\\vec 0$ |\n| ¿Son perpendiculares dos direcciones $\\vec a,\\vec b$? | Producto ESCALAR | $\\vec a\\cdot\\vec b=0$ |\n| ¿Son coplanarios tres vectores $\\vec a,\\vec b,\\vec c$? | Producto MIXTO | $[\\vec a,\\vec b,\\vec c]=0$ |\n\nLa dificultad de esta lección no es nueva: es saber, en cada uno de los tres contextos (recta-recta, recta-plano, plano-plano), CUÁLES son las direcciones $\\vec a,\\vec b$ que hay que comparar en cada caso.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MG02-1",
+     "type": "formalisation",
+     "title": "Dos rectas: $r$ (punto $A$, director $\\vec u$), $s$ (punto $B$, director $\\vec v$)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "objective_ids": [
+      "LO-MG02-1",
+      "LO-MG02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "| Caso | Condición |\n|---|---|\n| **Paralelismo amplio** | $\\vec u\\times\\vec v=\\vec 0$ |\n| — Coincidentes | además, $\\vec u\\times\\overrightarrow{AB}=\\vec 0$ |\n| — Paralelas distintas | $\\vec u\\times\\overrightarrow{AB}\\neq\\vec 0$ |\n| **No paralelas** (si $\\vec u\\times\\vec v\\neq\\vec 0$) | |\n| — Secantes | $[\\overrightarrow{AB},\\vec u,\\vec v]=0$ |\n| — Se cruzan | $[\\overrightarrow{AB},\\vec u,\\vec v]\\neq0$ |\n| **Perpendiculares** (aparte; compatible solo con secantes o se cruzan) | $\\vec u\\cdot\\vec v=0$ |\n\nEs exactamente la misma clasificación que en la unidad anterior (posiciones relativas de dos rectas), solo que allí se usaba el rango de matrices y aquí los productos vectorial y mixto.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG02-2",
+     "type": "formalisation",
+     "title": "Recta y plano: $r$ (punto $A$, director $\\vec u$), $\\pi$ (punto $P$, normal $\\vec n$)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "objective_ids": [
+      "LO-MG02-1",
+      "LO-MG02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "| Caso | Condición |\n|---|---|\n| **Paralelismo amplio** | $\\vec u\\cdot\\vec n=0$ |\n| — Contenida | además, $\\vec n\\cdot\\overrightarrow{AP}=0$ |\n| — Paralela distinta | $\\vec n\\cdot\\overrightarrow{AP}\\neq0$ |\n| **Secante** (si $\\vec u\\cdot\\vec n\\neq0$) | único punto |\n| **Perpendicular** (aparte; compatible solo con secante) | $\\vec u\\times\\vec n=\\vec 0$ ($\\vec u\\parallel\\vec n$) |\n\nAquí los papeles están INVERTIDOS respecto al caso anterior (recta-recta): el producto ESCALAR decide el paralelismo (porque $\\vec n$ es perpendicular al plano, así que $\\vec u\\perp\\vec n$ significa $\\vec u$ 'tumbado' dentro del plano); el VECTORIAL decide la perpendicularidad (porque $\\vec u\\parallel\\vec n$ significa que la recta apunta exactamente en la dirección perpendicular al plano).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG02-3",
+     "type": "formalisation",
+     "title": "Dos planos: $\\pi$ (punto $P$, normal $\\vec n$), $\\pi'$ (punto $Q$, normal $\\vec n'$)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "objective_ids": [
+      "LO-MG02-1",
+      "LO-MG02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "| Caso | Condición |\n|---|---|\n| **Paralelismo amplio** | $\\vec n\\times\\vec n'=\\vec 0$ |\n| — Coincidentes | además, $\\vec n\\cdot\\overrightarrow{PQ}=0$ |\n| — Paralelos distintos | $\\vec n\\cdot\\overrightarrow{PQ}\\neq0$ |\n| **Secantes** (si $\\vec n\\times\\vec n'\\neq\\vec 0$) | recta común |\n| **Perpendiculares** (aparte; compatible solo con secantes) | $\\vec n\\cdot\\vec n'=0$ |\n\nNótese que aquí la comprobación de 'coincidentes vs. paralelos distintos' usa el producto ESCALAR ($\\vec n\\cdot\\overrightarrow{PQ}$), igual que en recta-plano (comprobar si $Q$ está en el plano), y NO el vectorial: es la misma lógica de 'test de pertenencia a un plano' en ambos casos.\n\nSi los planos vienen en ecuación general, $\\pi:Ax+By+Cz+D=0$ y $\\pi':A'x+B'y+C'z+D'=0$, el mismo criterio se reformula sin vectores: son paralelos si $\\dfrac{A}{A'}=\\dfrac{B}{B'}=\\dfrac{C}{C'}\\neq\\dfrac{D}{D'}$,\n\ny coincidentes si además $\\dfrac{A}{A'}=\\dfrac{B}{B'}=\\dfrac{C}{C'}=\\dfrac{D}{D'}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG02-4",
+     "type": "connection",
+     "title": "Por qué la perpendicularidad no es una posición relativa más",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "objective_ids": [
+      "LO-MG02-3"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "La posición relativa (coincidentes/paralelas/secantes/se cruzan) depende de si las DIRECCIONES son proporcionales y de si hay puntos comunes. La perpendicularidad depende solo del ÁNGULO entre esas direcciones.\n\nSon preguntas independientes, salvo por una restricción lógica: si dos direcciones no nulas son paralelas ($\\vec a\\times\\vec b=\\vec 0$), es imposible que sean ADEMÁS perpendiculares ($\\vec a\\cdot\\vec b=0$), porque si $\\vec b=\\lambda\\vec a$ con $\\lambda\\neq0$, entonces $\\vec a\\cdot\\vec b=\\lambda\\|\\vec a\\|^2\\neq0$ (el reto final lo demuestra también con la identidad de Lagrange).\n\nPor eso, en la práctica, 'perpendicular' solo puede aparecer junto a 'secantes' (o 'se cruzan', para dos rectas): nunca junto a 'coincidentes' ni 'paralelas'.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG02-5",
+     "type": "caveat",
+     "title": "Vector vs. rango: dos caminos al mismo resultado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "objective_ids": [
+      "LO-MG02-1"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Esta lección no introduce ninguna posición relativa nueva: es, deliberadamente, una RELECTURA de las lecciones 4, 5 y 6 de la unidad anterior con otras herramientas.\n\nNada impide seguir usando el rango de matrices cuando resulte más cómodo (por ejemplo, con rectas en implícitas, donde montar el sistema es casi inmediato); el enfoque vectorial suele ser más rápido cuando los datos ya vienen como punto+director o punto+normal, que es el formato habitual en problemas de ángulos y distancias, el tema de las próximas lecciones.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG02-6",
+     "type": "worked_rule",
+     "title": "Construcciones con paralelismo y perpendicularidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG02"
+     ],
+     "objective_ids": [
+      "LO-MG02-1",
+      "LO-MG02-2"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Además de clasificar posiciones, en la PAU es muy frecuente que pidan CONSTRUIR una recta o un plano que cumpla una condición de paralelismo o perpendicularidad por un punto dado:\n\n- **Plano perpendicular a una recta $r$ (director $\\vec u$) por un punto $P$:** la normal del plano es el propio $\\vec u$: $u_1(x-x_0)+u_2(y-y_0)+u_3(z-z_0)=0$.\n- **Recta perpendicular a un plano $\\pi$ (normal $\\vec n$) por un punto $P$:** el director de la recta es el propio $\\vec n$: $(x,y,z)=P+t\\vec n$.\n- **Plano paralelo a otro $\\pi$ (normal $\\vec n$) por un punto $P$:** mismo normal $\\vec n$, distinto término independiente.\n- **Recta paralela a otra $r$ por un punto $P$:** mismo director $\\vec u$.\n- **Plano que contiene a una recta $r$ (punto $A$, director $\\vec u$) y es perpendicular a un plano dado $\\sigma$ (normal $\\vec n_\\sigma$):** su normal es $\\vec u\\times\\vec n_\\sigma$, y pasa por $A$.\n\nEjemplo resuelto: halla el plano perpendicular a $r:\\dfrac{x}{1}=\\dfrac{y-1}{2}=\\dfrac{z}{-1}$ que pasa por $P(1,0,2)$.\n\nEl director de $r$ es $\\vec u=(1,2,-1)$, que se toma directamente como normal del plano buscado: $1(x-1)+2(y-0)-1(z-2)=0\\Rightarrow x+2y-z+1=0$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: qué producto usa cada test",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Este bloque se falla por elegir el producto equivocado. Comprueba que tienes la tabla clara.\n\n- **1.** ¿Perpendicular es una quinta posición relativa?\n No. Las posiciones relativas de dos rectas son cuatro: coincidentes, paralelas, secantes o se cruzan. La perpendicularidad es una propiedad **compatible** con dos de ellas: dos rectas pueden ser secantes y perpendiculares, o cruzarse siendo perpendiculares. Son dos preguntas distintas sobre el mismo par.\n\n- **2.** Completa: paralelismo de dos rectas se comprueba con…, perpendicularidad con…, coplanariedad de tres vectores con…\n Paralelismo: vectores **proporcionales** (o producto vectorial nulo). Perpendicularidad: producto **escalar** nulo. Coplanariedad: producto **mixto** nulo. Los tres productos no son intercambiables, y usar el escalar para paralelismo es el error más frecuente.\n\n- **3.** ¿Es $\\vec u\\cdot\\vec n=0$ el test de recta perpendicular a plano?\n No, es justo el contrario: si el director de la recta es perpendicular a la normal, la recta es **paralela** al plano (o está contenida). Para que la recta sea perpendicular al plano, $\\vec u$ debe ser **paralelo** a $\\vec n$, es decir, proporcional.\n\n> Merece la pena recordar el porqué: la normal representa la dirección «de salida» del plano. Lo que es paralelo a ella atraviesa el plano perpendicularmente; lo que es perpendicular a ella se queda tumbado en el plano.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_integrales.json",
+   "lesson_key": "09_El_teorema_fundamental_del_cálculo_y_la_regla_de_Barrow.json",
+   "title": "El teorema fundamental del cálculo y la regla de Barrow",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-09-1",
+     "det": "los primeros 220 caracteres van al 38% de notacion"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-09-1",
+     "det": "parrafo de 805 caracteres"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-09-2",
+     "det": "los primeros 220 caracteres van al 30% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-09-3",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    }
+   ],
+   "prioridad": 6.8,
+   "objectives": [
+    {
+     "id": "LO-09-1",
+     "statement": "Enunciar el teorema fundamental del cálculo y derivar una función definida como integral con límite superior variable.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-09-2",
+     "statement": "Aplicar la regla de Barrow para calcular integrales definidas usando una primitiva cualquiera.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-09-3",
+     "statement": "Explicar por qué integración y derivación son operaciones inversas, apoyándose en el teorema fundamental.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT09",
+     "statement": "Integral definida (L07), integral indefinida y primitiva (L01), y la regla de la cadena para derivar funciones compuestas.",
+     "blocking": true,
+     "why_it_matters": "El teorema fundamental conecta directamente la derivada con la integral definida de límite variable, y la regla de Barrow exige evaluar una primitiva ya conocida en los dos extremos de un intervalo; sin estos dos conceptos ya asentados, ninguno de los dos resultados de esta lección tiene apoyo."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Teorema fundamental del cálculo",
+     "definition": "Resultado que establece que la derivada de $F(x)=\\int_a^xf(t)dt$ es $f(x)$, conectando derivación e integración como operaciones inversas.",
+     "concept_id": "C-INT09"
+    },
+    {
+     "term": "Regla de Barrow",
+     "definition": "Fórmula $\\int_a^bf(x)dx=F(b)-F(a)$ que calcula una integral definida a partir de cualquier primitiva de $f$.",
+     "concept_id": "C-INT09"
+    }
+   ],
+   "summary": {
+    "big_idea": "El teorema fundamental del cálculo demuestra que integrar y derivar son operaciones inversas: la función $F(x)=\\int_a^xf(t)dt$ tiene a $f$ como su derivada; la regla de Barrow, consecuencia directa, permite calcular cualquier integral definida como $F(b)-F(a)$ usando cualquier primitiva, sin que la elección de la constante $C$ afecte al resultado.",
+    "key_points": [
+     "$F(x)=\\int_a^xf(t)dt \\Rightarrow F'(x)=f(x)$ (teorema fundamental, con regla de la cadena si el límite superior no es $x$ puro).",
+     "Regla de Barrow: $\\int_a^bf(x)dx=F(b)-F(a)$, con cualquier primitiva $F$ de $f$.",
+     "La constante $C$ de la primitiva se cancela siempre al aplicar Barrow: no hay que preocuparse por su valor."
+    ],
+    "formulas": [
+     "\\int_a^b f(x)\\,dx = F(b)-F(a)",
+     "\\frac{d}{dx}\\int_a^{g(x)}f(t)\\,dt = f(g(x))\\,g'(x)"
+    ],
+    "what_to_remember_if_nothing_else": "Derivar e integrar son operaciones inversas (teorema fundamental), y la regla de Barrow convierte cualquier integral definida en $F(b)-F(a)$ con cualquier primitiva, sin que la constante $C$ importe."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-09-0",
+     "type": "intuition",
+     "title": "El puente entre derivar e integrar",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "objective_ids": [
+      "LO-09-3"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Dos asignaturas que parecían distintas resultan ser la misma leída en dos sentidos. Es el resultado más importante del curso, y tiene nombre de teorema por algo.\n\nHasta ahora, derivación e integración parecían dos mundos separados: una operación que mide razones de cambio, y otra que acumula área.\n\nEl **teorema fundamental del cálculo** demuestra que son, en realidad, **operaciones inversas**: si se define una función como «la integral acumulada hasta $x$», derivar esa función devuelve exactamente la función original.\n\nPiensa en lo que eso te regala en la práctica. Calcular un área deja de ser un problema de sumar infinitos rectángulos y pasa a ser *buscar una primitiva y restar dos valores*: la regla de Barrow, $\\int_a^bf=F(b)-F(a)$. Áreas que a los griegos les costaban una demostración entera se resuelven ahora en dos líneas — y esa es la razón de que el cálculo cambiara la física.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-09-1",
+     "type": "formalisation",
+     "title": "Teorema fundamental del cálculo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "objective_ids": [
+      "LO-09-1",
+      "LO-09-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $f$ es continua en $[a,b]$ y se define $\\displaystyle F(x)=\\int_a^x f(t)\\,dt$ para $x\\in[a,b]$, entonces $F$ es derivable y\n$$F'(x) = f(x)$$\nEs decir, $F$ es una primitiva de $f$. Si el límite superior es, en vez de $x$, una función derivable $g(x)$ (con valores en un intervalo donde $f$ es continua), se aplica además la regla de la cadena:\n$$\\frac{d}{dx}\\int_a^{g(x)}f(t)\\,dt = f(g(x))\\cdot g'(x)$$\nSi además el límite **inferior** también es variable, $h(x)$ (derivable, con las mismas condiciones), se deriva cada límite por separado y se restan los resultados:\n$$\\frac{d}{dx}\\int_{h(x)}^{g(x)}f(t)\\,dt = f(g(x))\\,g'(x)-f(h(x))\\,h'(x)$$\nEn particular, si solo el límite inferior es variable y el superior es constante, $\\displaystyle\\int_x^bf(t)dt=-\\int_b^xf(t)dt$, así que su derivada es $-f(x)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-09-2",
+     "type": "formalisation",
+     "title": "Regla de Barrow",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "objective_ids": [
+      "LO-09-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Como consecuencia directa del teorema fundamental, si $F$ es **cualquier** primitiva de $f$ (continua en $[a,b]$), entonces\n$$\\int_a^b f(x)\\,dx = F(b)-F(a) = \\Big[F(x)\\Big]_a^b$$\nEsta es, en la práctica, la forma habitual de calcular una integral definida: se busca una primitiva (con la técnica que haga falta: inmediata, cambio de variable, partes...) y se evalúa en los dos extremos, sin necesidad de usar sumas de Riemann.\n\n**¿Por qué funciona?** Intuitivamente, para $h$ pequeño, $F(x+h)-F(x)=\\int_x^{x+h}f\\approx f(x)\\,h$ (el área de una franja estrecha es casi un rectángulo de altura $f(x)$); de hecho, por el teorema del valor medio integral, $\\frac{F(x+h)-F(x)}h=f(c_h)$ para algún $c_h$ entre $x$ y $x+h$, y $f(c_h)\\to f(x)$ cuando $h\\to0$: eso es justo $F'(x)=f(x)$.\n\n**Advertencia.** Barrow exige que $f$ sea continua en **todo** $[a,b]$ (incluidos los puntos interiores). Si $f$ no es continua en algún punto de $[a,b]$, aplicar la fórmula a ciegas puede dar un resultado absurdo. Ejemplo clásico: $\\displaystyle\\int_{-1}^1\\frac{dx}{x^2}$. Si se aplicara Barrow sin más con $F(x)=-\\frac1x$, saldría $F(1)-F(-1)=-1-1=-2$, un número **negativo** para la integral de una función siempre positiva. El error es que $f(x)=1/x^2$ no está definida (ni es continua) en $x=0\\in[-1,1]$, así que Barrow no es aplicable a esta integral.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-09-3",
+     "type": "worked_rule",
+     "title": "Aplicaciones: monotonía, extremos y límites con L'Hôpital",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "objective_ids": [
+      "LO-09-1",
+      "LO-09-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Como $F(x)=\\int_a^xf(t)dt$ cumple $F'(x)=f(x)$, se puede estudiar la monotonía y los extremos de una función área exactamente igual que con cualquier otra función: el signo de $F'=f$ decide dónde $F$ crece o decrece, y los puntos donde $f$ cambia de signo son los extremos relativos de $F$.\n\n**Ejemplo (extremos).** Sea $\\displaystyle F(x)=\\int_0^x(t^2-1)e^t\\,dt$. Por el teorema fundamental, $F'(x)=(x^2-1)e^x$. Como $e^x>0$ siempre, el signo de $F'$ depende solo de $x^2-1$: $F'(x)=0$ en $x=\\pm1$; $F'>0$ para $x<-1$, $F'<0$ para $-1<x<1$, $F'>0$ para $x>1$. Por tanto $F$ tiene un **máximo relativo en $x=-1$** y un **mínimo relativo en $x=1$**.\n\nLa misma idea permite calcular ciertos **límites** con la regla de L'Hôpital, cuando aparece una función área dividida entre otra expresión que también tiende a $0$: se deriva numerador y denominador por separado (el numerador, con el teorema fundamental).\n\n**Ejemplo (límite).** $\\displaystyle\\lim_{x\\to0}\\frac{\\int_0^x\\operatorname{sen}(t^2)\\,dt}{x^3}$. Tanto el numerador como el denominador tienden a $0$ cuando $x\\to0$ (indeterminación $0/0$): se aplica L'Hôpital, derivando cada uno. La derivada del numerador es, por el teorema fundamental, $\\operatorname{sen}(x^2)$; la del denominador, $3x^2$. Así,\n$$\\lim_{x\\to0}\\frac{\\int_0^x\\operatorname{sen}(t^2)\\,dt}{x^3}=\\lim_{x\\to0}\\frac{\\operatorname{sen}(x^2)}{3x^2}=\\frac13$$\n(usando que $\\operatorname{sen}(x^2)/x^2\\to1$ cuando $x\\to0$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Autotest de Barrow y de la regla de la cadena",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Para aplicar Barrow, ¿qué constante $C$ eliges?**\n\n> Cualquiera, y lo cómodo es $C=0$. En $F(b)-F(a)$ la constante se resta consigo misma y desaparece. Preocuparse por elegir «la correcta» es preocuparse por nada.\n\n**2. $G(x)=\\displaystyle\\int_0^{x^{2}} f(t)\\,dt$. ¿Cuánto vale $G'(x)$?**\n\n> $G'(x)=f(x^{2})\\cdot 2x$. El teorema fundamental da $f$ del límite superior, pero como ese límite es una **función de $x$**, hay que multiplicar por su derivada: es la regla de la cadena. Responder $f(x^{2})$ a secas es el error más preguntado del tema.\n\n**3. ¿En qué orden se evalúa?**\n\n> $F(b)-F(a)$: **arriba menos abajo**. Invertirlo cambia el signo del resultado.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_determinantes.json",
+   "lesson_key": "01_El_determinante_de_orden_2_y_de_orden_3_regla_de_Sarrus.json",
+   "title": "El determinante de orden 2 y de orden 3: regla de Sarrus",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Determinantes",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD01-1",
+     "det": "los primeros 220 caracteres van al 44% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD01-2",
+     "det": "los primeros 220 caracteres van al 40% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD01-3",
+     "det": "los primeros 220 caracteres van al 53% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD01-4",
+     "det": "los primeros 220 caracteres van al 30% de notacion"
+    }
+   ],
+   "prioridad": 6.4,
+   "objectives": [
+    {
+     "id": "LO-MD01-1",
+     "statement": "Explicar qué es el determinante de una matriz **cuadrada**: un número asociado a la matriz, no otra matriz, y entender por qué la definición exige que la matriz sea cuadrada.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD01-2",
+     "statement": "Calcular determinantes de orden 2 con la fórmula $a_{11}a_{22}-a_{12}a_{21}$, incluidos los casos con entradas negativas y con parámetro.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD01-3",
+     "statement": "Calcular determinantes de orden 3 con la regla de Sarrus, controlando el signo de cada uno de los seis productos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD01-4",
+     "statement": "Interpretar el valor absoluto del determinante de orden 2 como el área del paralelogramo que determinan las dos filas, y su signo como la orientación del par de vectores.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD-01",
+     "statement": "Reconocer una matriz cuadrada y nombrar sus elementos con la notación $a_{ij}$ (fila $i$, columna $j$).",
+     "blocking": true,
+     "why_it_matters": "Las dos fórmulas de esta lección son recetas sobre subíndices: si $a_{23}$ no se localiza de inmediato, la regla de Sarrus se convierte en una secuencia de símbolos sin anclaje."
+    },
+    {
+     "id": "P-MD-02",
+     "statement": "Operar con soltura con signos: productos de números negativos y restas de cantidades negativas.",
+     "blocking": true,
+     "why_it_matters": "La mitad de los errores en determinantes de orden 3 no son de método, sino de signo: restar un producto que ya era negativo."
+    },
+    {
+     "id": "P-MD-03",
+     "statement": "Identificar la diagonal principal y la diagonal secundaria de una matriz cuadrada.",
+     "blocking": false,
+     "why_it_matters": "La fórmula de orden 2 se memoriza como «producto de la principal menos producto de la secundaria»; sin esos nombres hay que recordar cuatro subíndices sueltos."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Determinante",
+     "definition": "Número real asociado a una matriz cuadrada, suma de $n!$ productos, cada uno con su signo + o −, con un elemento de cada fila y de cada columna.",
+     "concept_id": "C-MD01"
+    },
+    {
+     "term": "Orden de un determinante",
+     "definition": "Número de filas (igual al de columnas) de la matriz cuadrada de la que se calcula.",
+     "concept_id": "C-MD01"
+    },
+    {
+     "term": "Diagonal principal",
+     "definition": "Elementos $a_{ii}$, de la esquina superior izquierda a la inferior derecha.",
+     "concept_id": "C-MD02"
+    },
+    {
+     "term": "Diagonal secundaria",
+     "definition": "Elementos que van de la esquina superior derecha a la inferior izquierda.",
+     "concept_id": "C-MD02"
+    },
+    {
+     "term": "Regla de Sarrus",
+     "definition": "Procedimiento para organizar los seis productos de un determinante de orden 3 repitiendo las dos primeras filas debajo de la matriz.",
+     "concept_id": "C-MD03"
+    },
+    {
+     "term": "Matriz regular",
+     "definition": "Matriz cuadrada con determinante no nulo; equivalentemente, matriz que tiene inversa.",
+     "concept_id": "C-MD01"
+    },
+    {
+     "term": "Matriz singular",
+     "definition": "Matriz cuadrada cuyo determinante es cero; no tiene inversa y sus filas son dependientes.",
+     "concept_id": "C-MD01"
+    },
+    {
+     "term": "Determinante con parámetro",
+     "definition": "Determinante de una matriz en la que alguna entrada es una letra; su valor es un polinomio en ese parámetro.",
+     "concept_id": "C-MD02"
+    },
+    {
+     "term": "Orientación",
+     "definition": "Información que da el signo de un determinante de orden 2: el sentido de giro al pasar de la primera fila a la segunda.",
+     "concept_id": "C-MD04"
+    }
+   ],
+   "summary": {
+    "big_idea": "A cada matriz cuadrada se le puede asociar un único número, su determinante, que decide de golpe si sus filas son independientes, si tiene inversa y si el sistema asociado tiene solución única. En orden 2 y 3 ese número se calcula con una fórmula cerrada.",
+    "key_points": [
+     "**Solo matrices cuadradas** tienen determinante, porque cada producto de la suma necesita un elemento de cada fila y uno de cada columna.",
+     "**Orden 2:** $|A| = a_{11}a_{22}-a_{12}a_{21}$, el producto de la diagonal principal menos el de la secundaria.",
+     "**Orden 3 (Sarrus):** seis productos, tres sumando y tres restando. Se organizan copiando las dos primeras filas debajo: diagonales a la derecha suman, a la izquierda restan.",
+     "**Sarrus no se extiende** al orden 4: harían falta $4!=24$ productos y las diagonales solo dan 8.",
+     "**$|A|$ es un número real con signo**, no un valor absoluto. Su valor absoluto mide el área (orden 2) o el volumen (orden 3) que abren las filas.",
+     "**El caso interesante es $|A|=0$**: ahí las filas son dependientes, la matriz pierde la inversa y el sistema deja de tener solución única."
+    ],
+    "formulas": [
+     "|A|=\\begin{vmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{vmatrix}=a_{11}a_{22}-a_{12}a_{21}",
+     "|A|=a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}",
+     "\\text{Área del paralelogramo de filas } \\vec u,\\vec v = \\left|\\begin{vmatrix} u_1 & u_2 \\\\ v_1 & v_2 \\end{vmatrix}\\right|"
+    ],
+    "what_to_remember_if_nothing_else": "El determinante es un número, puede ser negativo, existe solo para matrices cuadradas, y lo que de verdad importa es si vale cero o no."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD01-0",
+     "type": "intuition",
+     "title": "Un solo número que decide",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "objective_ids": [
+      "LO-MD01-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Una matriz cuadrada guarda mucha información: nueve números en el caso $3\\times 3$. Hay preguntas, sin embargo, que no necesitan los nueve. Por ejemplo:\n\n- ¿Tiene esta matriz inversa?\n- ¿Son sus filas independientes, o una de ellas se puede reconstruir con las demás?\n- ¿Tiene solución única el sistema que esta matriz representa?\n\nLas tres preguntas tienen la misma respuesta, y esa respuesta está contenida en **un único número** que se puede extraer de la matriz. Ese número es el **determinante**.\n\nLa idea es parecida a la del discriminante de una ecuación de segundo grado: $b^2-4ac$ no da las soluciones, pero decide de golpe cuántas hay. El determinante no resuelve el sistema, pero decide si se puede resolver.\n\nEn esta lección se aprende a calcularlo en los dos casos que se usan a todas horas: orden 2 y orden 3. Lo que ese número significa se irá desplegando en las lecciones siguientes.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD01-1",
+     "type": "formalisation",
+     "title": "Determinante de orden 2",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD02"
+     ],
+     "objective_ids": [
+      "LO-MD01-1",
+      "LO-MD01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dada la matriz cuadrada de orden 2\n$$A=\\begin{pmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{pmatrix},$$\nse llama **determinante de $A$**, y se escribe $\\det(A)$ o $|A|$, al número\n$$|A|=\\begin{vmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{vmatrix}=a_{11}a_{22}-a_{12}a_{21}.$$\n\nEn palabras: **el producto de la diagonal principal menos el producto de la diagonal secundaria**.\n\nDos observaciones sobre la notación, que importan más de lo que parece:\n\n- Los **paréntesis** encierran una matriz; las **barras** encierran un número. $\\begin{pmatrix} 2 & 5 \\\\ 1 & 4 \\end{pmatrix}$ es una tabla de cuatro números; $\\begin{vmatrix} 2 & 5 \\\\ 1 & 4 \\end{vmatrix}$ es el número 3. Escribir una por otra es escribir una cosa distinta.\n- El determinante solo está definido para matrices **cuadradas**. No existe el determinante de una matriz $2\\times 3$, igual que no existe la raíz cuadrada de un color.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD01-2",
+     "type": "connection",
+     "title": "Qué mide el determinante de orden 2",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD01-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La fórmula $a_{11}a_{22}-a_{12}a_{21}$ parece arbitraria. No lo es: mide un área.\n\nSi se leen las dos filas de $A$ como dos vectores del plano, $\\vec{u}=(a_{11},a_{12})$ y $\\vec{v}=(a_{21},a_{22})$, entonces\n$$\\bigl|\\,|A|\\,\\bigr| = \\text{área del paralelogramo que determinan } \\vec{u} \\text{ y } \\vec{v}.$$\n\nEsto convierte en evidentes dos hechos que luego se usarán constantemente:\n\n- **$|A|=0$ significa que el paralelogramo es degenerado** (se aplasta sobre un segmento y su área es 0), es decir, que los dos vectores están alineados. Alineados quiere decir que uno es múltiplo del otro: las filas son **dependientes**. Esa es la situación en la que la matriz no tiene inversa.\n- **El signo indica la orientación**: positivo si para ir de $\\vec{u}$ a $\\vec{v}$ se gira en sentido antihorario, negativo si se gira al contrario. Por eso intercambiar las dos filas cambia el signo del determinante, sin cambiar el área.\n\nEl determinante, entonces, no es un número caprichoso: es la medida de cuánto «abren» las filas de la matriz. En orden 3 la misma idea da el volumen de un paralelepípedo, y $|A|=0$ significa que los tres vectores caben en un plano.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD01-3",
+     "type": "worked_rule",
+     "title": "Orden 3: la regla de Sarrus",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD03"
+     ],
+     "objective_ids": [
+      "LO-MD01-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para una matriz cuadrada de orden 3\n$$A=\\begin{pmatrix} a_{11} & a_{12} & a_{13} \\\\ a_{21} & a_{22} & a_{23} \\\\ a_{31} & a_{32} & a_{33} \\end{pmatrix}$$\nel determinante es una suma de **seis** productos, tres con signo $+$ y tres con signo $-$:\n$$|A| = a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}.$$\n\nFíjate en la estructura, que es la que hace la fórmula memorizable: **en cada producto hay un elemento de cada fila y uno de cada columna**. Por eso hay seis productos y no más: son las seis formas de elegir una casilla por fila sin repetir columna.\n\nLa **regla de Sarrus** es la forma práctica de no perderse. Se copian debajo de la matriz las dos primeras filas, y entonces:\n\n- los tres productos de las diagonales que bajan hacia la **derecha** llevan signo $+$;\n- los tres productos de las diagonales que bajan hacia la **izquierda** llevan signo $-$.\n\nEl orden en que se escriban los seis productos es indiferente; lo que no es indiferente es el signo de cada uno.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD01-4",
+     "type": "caveat",
+     "title": "Cuatro trampas de la notación",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD01",
+      "C-MD03"
+     ],
+     "objective_ids": [
+      "LO-MD01-1",
+      "LO-MD01-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "**1. $|A|$ no es un valor absoluto.** El determinante puede ser negativo, y su signo es información, no un descuido. $\\begin{vmatrix} 1 & 2 \\\\ 3 & 4 \\end{vmatrix} = -2$, y $-2$ es la respuesta completa.\n\n**2. $|A|$ no es una matriz.** Es un número. No tiene sentido decir que «el determinante tiene una fila nula»; lo que tiene filas es la matriz.\n\n**3. Sarrus es solo de orden 3.** No hay versión de la regla para orden 4. Un determinante de orden 4 es una suma de $4!=24$ productos, y cualquier esquema de ocho diagonales se deja fuera dos tercios de ellos y, además, a varios de los ocho que recoge les asigna el signo equivocado. Para el orden 4 hace falta otro método (hacer ceros y desarrollar por una línea, en las lecciones siguientes).\n\n**4. Una matriz no cuadrada no tiene determinante.** Si en un enunciado aparece $|A|$ con $A$ de dimensión $2\\times 3$, el enunciado está mal escrito o $A$ no es la matriz que parece.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD01-5",
+     "type": "connection",
+     "title": "Para qué servirá este número",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD01"
+     ],
+     "objective_ids": [
+      "LO-MD01-1"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Conviene saber desde el principio a dónde lleva todo esto, porque da sentido a los cálculos de esta lección.\n\n- **Inversa.** Una matriz cuadrada tiene inversa si y solo si su determinante es distinto de cero. Un único cálculo decide la existencia de $A^{-1}$ sin necesidad de intentar construirla.\n- **Rango.** El rango de una matriz se puede leer a partir del tamaño del mayor determinante no nulo que se puede extraer de ella.\n- **Sistemas.** Un sistema de $n$ ecuaciones con $n$ incógnitas tiene solución única exactamente cuando el determinante de su matriz de coeficientes no se anula.\n\nLas tres afirmaciones se demuestran más adelante; aquí se enuncian para que el determinante no parezca un ejercicio de aritmética sin destino.\n\nLo que tienen en común es esto: **el caso interesante es $|A|=0$**, porque es la frontera donde se pierde la inversa, se cae el rango y el sistema deja de tener solución única.\n\nDe ahí que tantos ejercicios de examen pidan precisamente los valores del parámetro que anulan un determinante.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar Sarrus",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Tápate lo anterior y responde.\n\n**1. $|A|$ se escribe entre barras verticales. ¿Puede ser negativo?**\n\n> Sí. Las barras del determinante **no son valor absoluto**, aunque se escriban igual. $\\begin{vmatrix}1&2\\\\3&4\\end{vmatrix}=4-6=-2$. Dar el resultado en positivo «porque va entre barras» es un error que aparece cada año.\n\n**2. ¿Se puede aplicar Sarrus a una matriz de orden 4 añadiendo una diagonal más?**\n\n> No. Sarrus es **exclusivo del orden 3**. Para orden 4 o superior hay que desarrollar por adjuntos de una línea (mejor, la que más ceros tenga). El «Sarrus extendido» es una invención que da resultados falsos.\n\n**3. ¿Toda matriz tiene determinante?**\n\n> Solo las **cuadradas**. Una matriz $3\\times4$ no tiene determinante; recortarla a sus tres primeras columnas para aplicar Sarrus es cambiar de matriz.\n\n> Al aplicar la regla, los seis productos llevan signo: los tres de la primera terna se suman y los tres de la segunda se restan. Si un producto de la segunda terna ya es negativo, restarlo lo vuelve positivo. Ese doble signo es donde se concentran los fallos de cálculo.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_matrices.json",
+   "lesson_key": "01_Qué_es_una_matriz_dimensión_igualdad_y_tipos.json",
+   "title": "Qué es una matriz: dimensión, igualdad y tipos",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM01-3",
+     "det": "parrafo de 762 caracteres"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MM01-4",
+     "det": "los primeros 220 caracteres van al 44% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MM01-2",
+     "det": "cohesion 0.043 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MM01-5",
+     "det": "cohesion 0.040 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.053 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 6.0,
+   "objectives": [
+    {
+     "id": "LO-MM01-1",
+     "statement": "Reconocer una matriz como una **tabla ordenada** de números y escribir la matriz asociada a una situación con datos de doble entrada, decidiendo qué representan las filas y qué las columnas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM01-2",
+     "statement": "Usar con soltura la notación $a_{ij}$: dar la dimensión de una matriz y localizar o nombrar cualquiera de sus elementos sin confundir el papel del primer subíndice y del segundo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM01-3",
+     "statement": "Aplicar la definición de **igualdad de matrices** para determinar parámetros desconocidos, comprobando primero la condición de dimensión.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM01-4",
+     "statement": "Clasificar una matriz dada (fila, columna, cuadrada, triangular, diagonal, escalar, unidad, nula) y explicar qué tipos son casos particulares de qué otros.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MM04"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-01",
+     "statement": "Leer una tabla de doble entrada: saber que un dato queda determinado por la fila y la columna en que está.",
+     "blocking": true,
+     "why_it_matters": "Una matriz no es más que esa tabla sin los rótulos. Si no se sabe localizar un dato en una tabla, la notación $a_{ij}$ no tiene a qué agarrarse."
+    },
+    {
+     "id": "P-MM-02",
+     "statement": "Manejar subíndices en notación algebraica, distinguiendo $x_1,x_2,\\dots$ de potencias.",
+     "blocking": true,
+     "why_it_matters": "Todo el tema se escribe con subíndices dobles; confundir $a_{23}$ con $a_2^3$ hace ilegible cualquier fórmula."
+    },
+    {
+     "id": "P-MM-03",
+     "statement": "Resolver ecuaciones lineales de primer grado de una incógnita.",
+     "blocking": false,
+     "why_it_matters": "Los ejercicios de igualdad de matrices se reducen a varias ecuaciones sencillas, una por posición."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Matriz",
+     "definition": "Conjunto de números reales dispuestos en filas y columnas. Se nombra con mayúscula y se encierra entre paréntesis o corchetes.",
+     "concept_id": "C-MM01"
+    },
+    {
+     "term": "Dimensión u orden",
+     "definition": "Par $m \\times n$ formado por el número de filas y el de columnas, en ese orden.",
+     "concept_id": "C-MM02"
+    },
+    {
+     "term": "Elemento $a_{ij}$",
+     "definition": "Número situado en la fila $i$ y la columna $j$. Los subíndices indican una posición, no un valor.",
+     "concept_id": "C-MM02"
+    },
+    {
+     "term": "Matriz fila y matriz columna",
+     "definition": "Matrices de dimensión $1 \\times n$ y $m \\times 1$ respectivamente: una sola fila o una sola columna.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz cuadrada de orden $n$",
+     "definition": "Matriz con tantas filas como columnas, $m = n$. Es la única clase en la que se habla de diagonales.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Diagonal principal",
+     "definition": "Elementos $a_{11}, a_{22}, \\dots, a_{nn}$ de una matriz cuadrada, los que tienen los dos subíndices iguales.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Diagonal secundaria",
+     "definition": "Elementos de una matriz cuadrada de orden $n$ que cumplen $i + j = n + 1$.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz triangular",
+     "definition": "Matriz cuadrada con todos los elementos nulos por debajo (superior) o por encima (inferior) de la diagonal principal.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz diagonal",
+     "definition": "Matriz cuadrada con $a_{ij} = 0$ siempre que $i \\neq j$. Los elementos de la diagonal son libres.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz unidad $I_n$",
+     "definition": "Matriz diagonal de orden $n$ con todos los elementos de la diagonal iguales a 1.",
+     "concept_id": "C-MM04"
+    },
+    {
+     "term": "Matriz nula",
+     "definition": "Matriz con todos sus elementos iguales a cero. Existe para cualquier dimensión.",
+     "concept_id": "C-MM04"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una matriz es una tabla de números a la que se le han quitado los rótulos, y esa pérdida aparente es la que permite calcular con la tabla entera como si fuera un solo objeto.",
+    "key_points": [
+     "**Dimensión $m \\times n$: filas por columnas**, en ese orden. Es un par ordenado, así que $2 \\times 3$ y $3 \\times 2$ son dimensiones distintas.",
+     "**En $a_{ij}$ el primer subíndice es la fila y el segundo la columna.** Son una dirección, no un valor, y pueden apuntar a una casilla que no existe.",
+     "**$A = B$ exige dos cosas:** misma dimensión y coincidencia en todas las posiciones. Una igualdad de matrices $m \\times n$ equivale a $m \\cdot n$ ecuaciones.",
+     "**Las diagonales solo existen en matrices cuadradas:** la principal son los $a_{ii}$ y la secundaria los que cumplen $i + j = n + 1$.",
+     "**Los tipos se encajan:** unidad $\\subset$ escalar $\\subset$ diagonal $\\subset$ triangular (de los dos tipos a la vez). Y la condición de diagonal habla solo de lo que está fuera de la diagonal."
+    ],
+    "formulas": [
+     "A = (a_{ij}), \\quad i = 1,\\dots,m \\ (\\text{fila}), \\quad j = 1,\\dots,n \\ (\\text{columna})",
+     "A = B \\iff \\dim A = \\dim B \\ \\text{ y } \\ a_{ij} = b_{ij} \\ \\forall i,j",
+     "\\text{diagonal} \\iff a_{ij} = 0 \\ \\text{ para } i \\neq j"
+    ],
+    "what_to_remember_if_nothing_else": "Filas primero, tanto en la dimensión $m \\times n$ como en el nombre $a_{ij}$; y dos matrices son iguales solo si antes tienen la misma forma."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM01-0",
+     "type": "intuition",
+     "title": "Una tabla a la que se le quitan los rótulos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM01"
+     ],
+     "objective_ids": [
+      "LO-MM01-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un instituto organiza una recogida de juguetes por cursos. La primera semana se recogen 35 juguetes tradicionales, 24 juegos de mesa y 33 juegos electrónicos; la segunda, 28, 18 y 37. Nadie apunta eso en una frase: se apunta en una tabla.\n\n| Colecta | Tradicionales | De mesa | Electrónicos |\n|---|---|---|---|\n| 1.ª semana | 35 | 24 | 33 |\n| 2.ª semana | 28 | 18 | 37 |\n\nLa tabla tiene dos partes bien distintas: los **rótulos**, que dicen qué significa cada fila y cada columna, y los **números**, que son el dato propiamente dicho. Si uno se queda solo con los números, conservando su colocación, obtiene\n\n$$\\begin{pmatrix} 35 & 24 & 33 \\\\ 28 & 18 & 37 \\end{pmatrix}$$\n\ny eso es una **matriz**. No es una tabla simplificada ni un resumen: es la misma información, con los rótulos guardados en la cabeza en lugar de en el papel.\n\n¿Y para qué quitarlos? Porque con los números solos se puede **calcular**. Sumar dos semanas, duplicar los premios, combinar la recogida con los precios: todas esas cuentas tienen reglas propias que se escriben de una vez para todas las matrices, sin repetirlas para los juguetes, para las notas de clase o para los píxeles de una pantalla.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM01-1",
+     "type": "formalisation",
+     "title": "Matriz, dimensión y el nombre de cada elemento",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM02"
+     ],
+     "objective_ids": [
+      "LO-MM01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Una matriz de dimensión $m \\times n$ es un conjunto de $m \\cdot n$ números reales colocados en $m$ filas y $n$ columnas.**\n\n$$A = \\begin{pmatrix} a_{11} & a_{12} & \\cdots & a_{1n} \\\\ a_{21} & a_{22} & \\cdots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1} & a_{m2} & \\cdots & a_{mn} \\end{pmatrix}$$\n\nTres convenios que conviene fijar de entrada, porque se usan en todo el tema:\n\n- Las matrices se nombran con **mayúscula** ($A$, $B$, $X$) y sus elementos con la **minúscula** correspondiente y dos subíndices: $a_{ij}$. Se abrevia $A = (a_{ij})$.\n- En $a_{ij}$ **el primer subíndice es la fila y el segundo la columna**, siempre y en ese orden. Así $a_{13}$ está en la fila 1 y la columna 3; $a_{31}$, en la fila 3 y la columna 1. Son dos elementos distintos.\n- La **dimensión** (u orden) se escribe $m \\times n$ con el mismo criterio: **filas por columnas**. El símbolo $\\times$ no es aquí una multiplicación que haya que efectuar, es un separador.\n\nCuando los subíndices pasan de 9 se separan con una coma para que no haya ambigüedad: en una matriz grande, $a_{12,3}$ es el elemento de la fila 12 y la columna 3.\n\nUna matriz también puede darse por una **fórmula** para su término general, $a_{ij}=f(i,j)$: por ejemplo, la matriz $2\\times3$ con $a_{ij}=i+j$ es $\\begin{pmatrix}2&3&4\\\\3&4&5\\end{pmatrix}$.\n\nSe construye recorriendo fila a fila todas las posiciones $(i,j)$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM01-2",
+     "type": "formalisation",
+     "title": "Cuándo dos matrices son iguales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM03"
+     ],
+     "objective_ids": [
+      "LO-MM01-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Dos matrices $A = (a_{ij})$ y $B = (b_{ij})$ son iguales cuando tienen la misma dimensión y coinciden elemento a elemento:**\n\n$$A = B \\iff \\begin{cases} A \\text{ y } B \\text{ son ambas } m \\times n \\\\ a_{ij} = b_{ij} \\quad \\text{para todo } i, j \\end{cases}$$\n\nSon dos condiciones, y la primera no es un formalismo: si las dimensiones no coinciden, no hay nada que comparar y las matrices son distintas sin mirar ni un número. Solo cuando la forma es la misma tiene sentido ir casilla por casilla.\n\nLa consecuencia práctica es que **una igualdad de matrices $m \\times n$ equivale a $m \\cdot n$ ecuaciones numéricas**, una por posición, y todas se cumplen a la vez.\n\nDe ahí sale el tipo de ejercicio más frecuente de esta lección: se da una igualdad con letras dentro y se pide el valor de las letras. Cada posición aporta su ecuación y ninguna se puede ignorar.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM01-3",
+     "type": "formalisation",
+     "title": "Los tipos que hay que reconocer de un vistazo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM04"
+     ],
+     "objective_ids": [
+      "LO-MM01-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La clasificación de primer nivel depende solo de comparar $m$ con $n$:\n\n- **Rectangular**: $m \\neq n$. Dentro de ellas destacan la **matriz fila** (una sola fila, dimensión $1 \\times n$) y la **matriz columna** (una sola columna, dimensión $m \\times 1$).\n- **Cuadrada**: $m = n$. Entonces se habla de matriz cuadrada *de orden $n$*, sin repetir el número: $\\begin{pmatrix} 0 & 2 & 1 \\\\ 1 & 0 & -1 \\\\ 0 & 4 & 2 \\end{pmatrix}$ es cuadrada de orden 3.\n\nSolo en las cuadradas tiene sentido hablar de diagonales. La **diagonal principal** la forman los elementos con los dos subíndices iguales, $a_{11}, a_{22}, \\dots, a_{nn}$; la **diagonal secundaria**, los que cumplen $i + j = n + 1$.\n\nDentro de las cuadradas de orden $n$ interesan estos tipos (a partir de «Diagonal», cada uno es caso particular del anterior):\n\n| Tipo | Condición | Ejemplo de orden 3 |\n|---|---|---|\n| Triangular superior | $a_{ij} = 0$ si $i > j$ | $\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 4 & -1 \\\\ 0 & 0 & 2 \\end{pmatrix}$ |\n| Triangular inferior | $a_{ij} = 0$ si $i < j$ | $\\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 3 & 1 & -2 \\end{pmatrix}$ |\n| Diagonal | $a_{ij} = 0$ si $i \\neq j$ | $\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 4 & 0 \\\\ 0 & 0 & 2 \\end{pmatrix}$ |\n| Escalar | diagonal y con toda la diagonal igual | $\\begin{pmatrix} 2 & 0 & 0 \\\\ 0 & 2 & 0 \\\\ 0 & 0 & 2 \\end{pmatrix}$ |\n| Unidad o identidad, $I_n$ | escalar con unos | $\\begin{pmatrix} 1 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$ |\n| Nula, $0$ | todos los elementos nulos | $\\begin{pmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$ |\n\nLa matriz nula existe para cualquier dimensión $m\\times n$; en la tabla se muestra la de orden 3.\n\nLos tipos **encajan unos dentro de otros**: toda escalar es diagonal, toda diagonal es triangular superior **e** inferior a la vez, y la identidad es escalar.\n\nLa matriz nula cuadrada también es diagonal, por la razón que dice la propia condición: fuera de la diagonal todo es cero.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM01-4",
+     "type": "caveat",
+     "title": "Tres confusiones que cuestan puntos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM02",
+      "C-MM04"
+     ],
+     "objective_ids": [
+      "LO-MM01-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "- **$a_{23}$ no es el número 23.** Los subíndices son una dirección. En $\\begin{pmatrix} 5 & -1 & 4 \\\\ 1 & 7 & -9 \\end{pmatrix}$ se tiene $a_{23} = -9$ y $a_{13} = 4$, mientras que $a_{31}$ no existe: no hay fila 3.\n- **$3 \\times 4$ no es $4 \\times 3$.** La dimensión es un par ordenado. Las dos tienen 12 elementos y ninguna operación las confunde.\n- **Las diagonales solo existen en las cuadradas.** En una matriz $2 \\times 4$ no hay diagonal principal, aunque uno pueda trazar una raya en el dibujo.\n\nY una cuestión de escritura: una matriz se encierra entre **paréntesis o corchetes**, nunca entre barras verticales.\n\nLas barras verticales se reservan para el **determinante** $|A|$, un número asociado a una matriz cuadrada que se estudiará más adelante; escribir $|A|$ en lugar de $(A)$ cambia una matriz por un número.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM01-5",
+     "type": "connection",
+     "title": "Por qué este formalismo paga",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM01"
+     ],
+     "objective_ids": [
+      "LO-MM01-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Ordenar datos en una tabla es útil; ordenarlos en una matriz es el primer paso de algo más grande.\n\nLas operaciones que vienen en las lecciones siguientes permiten tratar una tabla entera como si fuera **un solo objeto**: se suman dos matrices como se suman dos números, se multiplican, y algunas incluso tienen inversa.\n\nEso tiene consecuencias que se verán pronto. Un sistema de ecuaciones lineales, por largo que sea, se escribe como una única igualdad $A \\cdot X = B$.\n\nUna red de conexiones entre lugares se codifica en una matriz y entonces una multiplicación cuenta caminos.\n\nLas transformaciones geométricas del plano —giros, simetrías, homotecias— son matrices, y componer dos transformaciones es multiplicar sus matrices.\n\nTodo eso descansa en lo de esta lección: saber qué es una matriz, qué significa su dimensión y cómo se llama cada elemento.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba la notación antes de seguir",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Son lo mismo una matriz $3\\times4$ y una $4\\times3$?**\n\n> No, aunque tengan 12 casillas las dos. La dimensión se lee **filas por columnas**, en ese orden: $3\\times4$ son tres filas y cuatro columnas. Y la distinción importa mucho, porque de ella depende si un producto se puede calcular o no.\n\n**2. ¿Qué significa $a_{23}$?**\n\n> El elemento de la **fila 2, columna 3**. No es el número 23 ni un elemento que valga 23. El primer índice es siempre la fila; leerlo como «columna, fila» descoloca toda la matriz.\n\n> Ambas cosas son convenios, pero son los convenios universales: si los inviertes, tu respuesta será ilegible para quien corrija.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_matrices.json",
+   "lesson_key": "02_Suma_de_matrices_y_producto_por_un_escalar.json",
+   "title": "Suma de matrices y producto por un escalar",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MM02-1",
+     "det": "los primeros 220 caracteres van al 41% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MM02-2",
+     "det": "los primeros 220 caracteres van al 32% de notacion"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM02-3",
+     "det": "parrafo de 800 caracteres"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM02-4",
+     "det": "parrafo de 792 caracteres"
+    }
+   ],
+   "prioridad": 6.0,
+   "objectives": [
+    {
+     "id": "LO-MM02-1",
+     "statement": "Sumar y restar matrices comprobando previamente la condición de dimensión, y justificar por qué la suma no está definida cuando las dimensiones difieren.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM02-2",
+     "statement": "Multiplicar una matriz por un número real y calcular combinaciones lineales del tipo $\\alpha A + \\beta B$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM02-3",
+     "statement": "Enunciar las propiedades de la suma y del producto por un escalar, identificando el elemento neutro y el opuesto, y usarlas para despejar una matriz incógnita.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MM07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM02-4",
+     "statement": "Resolver ecuaciones y sistemas matriciales sencillos en los que la incógnita es una matriz, trabajando con la matriz como un objeto único.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM07"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-04",
+     "statement": "Saber qué es la dimensión de una matriz y localizar el elemento $a_{ij}$.",
+     "blocking": true,
+     "why_it_matters": "La suma se define posición a posición: sin la noción de posición no hay definición que aplicar."
+    },
+    {
+     "id": "P-MM-05",
+     "statement": "Operar con números enteros y racionales con signo, incluidos productos como $-3 \\cdot (-2)$.",
+     "blocking": true,
+     "why_it_matters": "Cada casilla de una suma o de un producto por un escalar es una operación con signos, y son muchas: un error de signo en una sola casilla invalida el resultado."
+    },
+    {
+     "id": "P-MM-06",
+     "statement": "Despejar una incógnita en una ecuación del tipo $2x - a = b$.",
+     "blocking": false,
+     "why_it_matters": "Las ecuaciones matriciales de esta lección se despejan exactamente igual; lo único nuevo es que la incógnita es una matriz."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Suma de matrices",
+     "definition": "Operación entre matrices de la misma dimensión que da otra matriz de esa dimensión, con $c_{ij} = a_{ij}+b_{ij}$.",
+     "concept_id": "C-MM05"
+    },
+    {
+     "term": "Escalar",
+     "definition": "Número real que multiplica a una matriz. Se llama así para distinguirlo de las matrices con las que opera.",
+     "concept_id": "C-MM06"
+    },
+    {
+     "term": "Producto por un escalar",
+     "definition": "Operación que multiplica todos los elementos de una matriz por un mismo número: $kA = (k\\,a_{ij})$.",
+     "concept_id": "C-MM06"
+    },
+    {
+     "term": "Matriz opuesta",
+     "definition": "La matriz $-A = (-1)A$, formada por los opuestos de los elementos de $A$. Cumple $A+(-A)=0$.",
+     "concept_id": "C-MM07"
+    },
+    {
+     "term": "Matriz nula como elemento neutro",
+     "definition": "La matriz de todo ceros de dimensión $m \\times n$, que cumple $A+0=A$ para toda matriz $A$ de esa dimensión.",
+     "concept_id": "C-MM07"
+    },
+    {
+     "term": "Combinación lineal de matrices",
+     "definition": "Expresión del tipo $\\alpha A + \\beta B$ con $\\alpha, \\beta$ escalares y $A$, $B$ de la misma dimensión.",
+     "concept_id": "C-MM06"
+    },
+    {
+     "term": "Ecuación matricial",
+     "definition": "Igualdad entre expresiones de matrices en la que una matriz es la incógnita. Con solo sumas y escalares se despeja como una ecuación numérica.",
+     "concept_id": "C-MM07"
+    },
+    {
+     "term": "Espacio vectorial de matrices",
+     "definition": "Nombre que recibe el conjunto $M_{m \\times n}$ con la suma y el producto por escalares, por cumplir las ocho propiedades de esta lección.",
+     "concept_id": "C-MM07"
+    },
+    {
+     "term": "Propiedad distributiva mixta",
+     "definition": "Las dos reglas que relacionan escalares y matrices: $k(A+B)=kA+kB$ y $(k+l)A=kA+lA$.",
+     "concept_id": "C-MM07"
+    }
+   ],
+   "summary": {
+    "big_idea": "Sumar matrices y multiplicarlas por un número son operaciones casilla a casilla que no mezclan posiciones; por eso heredan las propiedades de los números reales y permiten tratar una tabla entera como un solo objeto algebraico.",
+    "key_points": [
+     "**$A+B$ solo está definida si $A$ y $B$ tienen la misma dimensión**, y entonces $c_{ij} = a_{ij}+b_{ij}$. El resultado conserva la dimensión.",
+     "**$kA = (k\\,a_{ij})$:** el escalar multiplica a todos los elementos, ceros incluidos. En particular $-A = (-1)A$ y $0 \\cdot A$ es la matriz nula.",
+     "**Las ocho propiedades** (asociativa, conmutativa, neutro, opuesto, las dos distributivas, asociativa mixta y unidad) permiten operar como con números mientras solo haya sumas y escalares.",
+     "**El neutro es la matriz nula de la dimensión correspondiente**, y una matriz nunca es igual a un número.",
+     "**Una ecuación matricial de este tipo se despeja primero y se sustituye después.** Sustituir antes multiplica el trabajo por el número de casillas."
+    ],
+    "formulas": [
+     "(A+B)_{ij} = a_{ij} + b_{ij} \\quad (A, B \\text{ de dimensión } m \\times n)",
+     "kA = (k\\,a_{ij}), \\qquad -A = (-1)A, \\qquad A - B = A + (-B)",
+     "k(A+B) = kA + kB, \\qquad (k+l)A = kA + lA, \\qquad k(lA) = (kl)A"
+    ],
+    "what_to_remember_if_nothing_else": "Misma dimensión para sumar, y el escalar entra en todas las casillas; con eso, una matriz se despeja como un número."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM02-0",
+     "type": "intuition",
+     "title": "Dos semanas de la misma tabla",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM05",
+      "C-MM06"
+     ],
+     "objective_ids": [
+      "LO-MM02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una recogida solidaria lleva el recuento por tipos de juguete. La primera semana se apunta en una matriz y la segunda, en otra con **exactamente la misma estructura**: las mismas filas significan lo mismo y las mismas columnas también.\n\nSi alguien pregunta cuánto se ha recogido en total, la respuesta es inmediata: casilla por casilla. Los juguetes tradicionales de la primera semana con los de la segunda, los juegos de mesa con los juegos de mesa. Nadie dudaría.\n\nEsa operación evidente **es** la suma de matrices, y toda la teoría que viene a continuación no hace más que escribirla con precisión y averiguar qué propiedades tiene.\n\nY ahora una variante. El equipo directivo decide **duplicar los premios**: no cambia qué se da, cambia cuánto. La tabla de premios se multiplica entera por 2. Esa es la segunda operación de la lección, el producto de una matriz por un número.\n\nLas dos operaciones tienen algo en común que conviene subrayar desde el principio: **no mezclan casillas**. Cada posición del resultado depende únicamente de la misma posición de los datos.\n\nEso las hace fáciles, y es también lo que las distingue del producto de matrices, que hará justo lo contrario.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM02-1",
+     "type": "formalisation",
+     "title": "Suma de matrices",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM05"
+     ],
+     "objective_ids": [
+      "LO-MM02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Dadas dos matrices $A = (a_{ij})$ y $B = (b_{ij})$ de la misma dimensión $m \\times n$, su suma es la matriz $C = A + B$, también $m \\times n$, cuyos elementos son**\n\n$$c_{ij} = a_{ij} + b_{ij}$$\n\nTres lecturas de esa línea que no conviene saltarse:\n\n- **La condición de dimensión no es un requisito añadido, es parte de la definición.** La fórmula pide el elemento $(i,j)$ de las dos matrices; si en una de ellas esa posición no existe, no hay nada que calcular. Por eso una matriz $2 \\times 3$ y una $3 \\times 2$ **no se suman**: no es que la suma dé un resultado raro, es que la suma no existe.\n- **El resultado conserva la dimensión.** Sumar no agranda la tabla ni la encoge.\n- **La resta no es una operación nueva.** Se define como $A - B = A + (-B)$, donde $-B$ es la matriz de los opuestos, y en la práctica se resta casilla por casilla.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM02-2",
+     "type": "formalisation",
+     "title": "Producto de un número por una matriz",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM06"
+     ],
+     "objective_ids": [
+      "LO-MM02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Dado un número real $k$ y una matriz $A = (a_{ij})$ de dimensión $m \\times n$, el producto $kA$ es la matriz $m \\times n$ de elementos**\n\n$$k A = (k \\, a_{ij})$$\n\nEl número $k$ se llama **escalar** —es un número suelto, no una matriz— y multiplica a **todos** los elementos sin excepción, ceros incluidos. Si $A$ es $3 \\times 4$, calcular $kA$ son doce multiplicaciones.\n\nDos casos particulares que se usarán constantemente:\n\n- $(-1)A = -A$ es la **matriz opuesta** de $A$, la que tiene los elementos opuestos.\n- $0 \\cdot A$ es la **matriz nula** de dimensión $m \\times n$.\n\nCon la suma y el producto por un escalar ya se pueden formar **combinaciones lineales** de matrices, que es como aparecerán casi siempre en los ejercicios:\n\n$$\\alpha A + \\beta B \\quad \\text{con } \\alpha, \\beta \\in \\mathbb{R}, \\ A \\text{ y } B \\text{ de la misma dimensión}$$",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM02-3",
+     "type": "formalisation",
+     "title": "Las propiedades, y qué permite hacer cada una",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM07"
+     ],
+     "objective_ids": [
+      "LO-MM02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Como la suma de matrices se reduce a sumar números casilla por casilla, **hereda las propiedades de la suma de números reales**. Esto no es una coincidencia: es la consecuencia directa de que la definición no mezcle posiciones.\n\nPara $A$, $B$, $C$ de la misma dimensión $m \\times n$ y $k$, $l$ reales:\n\n| Propiedad | Enunciado | Para qué sirve |\n|---|---|---|\n| Asociativa | $(A+B)+C = A+(B+C)$ | Sumar varias matrices sin preocuparse por los paréntesis |\n| Conmutativa | $A+B = B+A$ | Reordenar sumandos libremente |\n| Elemento neutro | $A + 0 = A$, con $0$ la matriz nula $m \\times n$ | Añadir o quitar una matriz nula sin alterar nada |\n| Elemento opuesto | $A + (-A) = 0$ | Cancelar una matriz pasándola al otro miembro |\n| Distributiva respecto de la suma de matrices | $k(A+B) = kA + kB$ | Sacar o meter un factor común |\n| Distributiva respecto de la suma de escalares | $(k+l)A = kA + lA$ | Agrupar coeficientes de la misma matriz |\n| Asociativa mixta | $k(lA) = (kl)A$ | Multiplicar dos escalares antes de tocar la matriz |\n| Unidad | $1 \\cdot A = A$ | Justifica escribir $A$ en lugar de $1A$ |\n\nLa consecuencia práctica es grande y conviene enunciarla aparte: **con estas ocho propiedades se puede operar con matrices como con números, siempre que solo intervengan sumas y productos por escalares.** De ahí que una ecuación como $3X - A = B$ se despeje con los pasos de siempre.\n\n> Un conjunto con una suma y un producto por escalares que cumple estas propiedades se llama **espacio vectorial**. El conjunto $M_{m \\times n}$ de las matrices de una dimensión fija lo es, y por eso las matrices se comportan en este punto igual que los vectores. Es un nombre, pero no es solo un nombre: dice que todo lo que se deduzca solo de la suma y del producto por escalares (combinaciones lineales, dependencia lineal…) vale también para las matrices.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM02-4",
+     "type": "worked_rule",
+     "title": "Estrategia para una ecuación matricial de esta lección",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM07"
+     ],
+     "objective_ids": [
+      "LO-MM02-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuando la incógnita es una matriz $X$ y en la ecuación solo hay sumas y productos por escalares, se procede en este orden:\n\n1. **Despejar $X$ simbólicamente, sin tocar números.** Se opera con $A$, $B$ y $X$ como si fueran números: agrupar los términos con $X$, pasar el resto al otro miembro, dividir por el coeficiente. Es aquí donde se usa que la suma tiene opuesto y que el producto por escalares es distributivo.\n2. **Comprobar la dimensión de la expresión obtenida.** Todas las matrices que aparezcan sumadas deben tener la misma dimensión, y esa será la dimensión de $X$.\n3. **Sustituir y calcular, casilla por casilla.** Primero la suma o resta de matrices, después el producto por el escalar; o al revés, que da lo mismo por la distributiva.\n4. **Verificar.** Sustituir la $X$ obtenida en la ecuación original. Es una comprobación barata, y en una ecuación con doce casillas detecta cualquier error de signo.\n\nEl paso 1 es el que ahorra trabajo de verdad: despejar antes y sustituir después evita hacer dos veces las mismas cuentas.\n\nQuien sustituye primero acaba resolviendo $m \\cdot n$ ecuaciones numéricas en paralelo, que es el mismo problema pero escrito muchas veces.\n\n**Sistemas de dos ecuaciones matriciales.** Si hay dos incógnitas $X$, $Y$ y dos ecuaciones con solo sumas y escalares, se resuelven por reducción o sustitución exactamente como un sistema numérico 2×2 (siempre que el determinante de los coeficientes, $ad-bc$, no sea 0), despejando simbólicamente $X$ e $Y$ y sustituyendo al final. Ejemplo: $X+Y=P$, $X-Y=Q \\Rightarrow X=\\tfrac12(P+Q)$, $Y=\\tfrac12(P-Q)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM02-5",
+     "type": "caveat",
+     "title": "Lo que todavía no se puede hacer",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM05",
+      "C-MM06"
+     ],
+     "objective_ids": [
+      "LO-MM02-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Con lo visto hasta aquí hay operaciones que **aún no tienen significado**, y conviene no inventarlas:\n\n- **Multiplicar dos matrices entre sí.** No es «multiplicar casilla por casilla»; tiene una definición propia, bastante distinta, que es el contenido de la lección siguiente.\n- **Dividir entre una matriz.** No existe la división de matrices. Lo que existe, y solo para algunas matrices cuadradas, es la matriz inversa.\n- **Sumar una matriz y un número.** $A + 3$ no está definido. Lo que sí se puede escribir es $A + 3I$ cuando $A$ es cuadrada, porque entonces los dos sumandos son matrices de la misma dimensión.\n- **Elevar una matriz al cuadrado.** $A^2$ significa $A \\cdot A$, que todavía no se ha definido; no significa elevar cada casilla al cuadrado.\n\nEn cambio, dividir una matriz **entre un número** sí es correcto: $\\dfrac{A}{3}$ es otra forma de escribir $\\dfrac{1}{3}A$, y el escalar entra en todas las casillas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: sumar exige misma dimensión",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Se pueden sumar una matriz $2\\times3$ y una $3\\times2$?**\n\n> No. Para sumar hace falta **exactamente la misma dimensión**, no el mismo número de elementos. La suma es casilla con casilla, y si las formas no encajan no hay casillas que emparejar. Alinearlas «en el orden en que están escritas» es inventarse una operación.\n\n**2. $3\\cdot A$. ¿A qué afecta el 3?**\n\n> A **todos** los elementos, sin excepción: también a los ceros y a los negativos. Aplicarlo solo a una fila o solo a la diagonal es un error mecánico que se cuela con prisa.\n\n> Contrasta esto con el determinante, donde $|kA|=k^{n}|A|$ precisamente porque el escalar ha multiplicado las $n$ filas. Son dos caras del mismo hecho.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

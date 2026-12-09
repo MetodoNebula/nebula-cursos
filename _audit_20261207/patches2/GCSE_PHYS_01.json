@@ -1,0 +1,48 @@
+{
+ "paquete": "GCSE_PHYS_01",
+ "patches": [
+  {
+   "bundle": "gcse_ciencias_phys__U02_Mass_Weight_and_Density.json",
+   "lesson_key": "02_Measuring_density.json",
+   "diagnostico_propio": "La leccion abre muy bien con los dos cubos y la glosa de simbolos ya esta donde debe estar, asi que lo unico que falla son dos costuras: el bloque de la definicion entra con la formula a las tres palabras, y el de los tres metodos de volumen aparece sin decir por que hacen falta tres. Nada mas necesita obra.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-P02-02-2",
+     "body": "The two cubes agreed because each one was compared only with itself: its own mass divided by its own volume. That division is what the word density actually names, so it is worth writing down once in symbols.\n\nDensity is defined as\n\n$$\\rho=\\frac{m}{V}$$\n\nwhere $\\rho$ (density) is usually given in $\\mathrm{g/cm^3}$ or $\\mathrm{kg/m^3}$, $m$ (mass) is in grams or kilograms to match, and $V$ (volume) is in $\\mathrm{cm^3}$ or $\\mathrm{m^3}$ to match.\n\nThe two unit pairs describe the same physical quantity and convert using $1\\,\\mathrm{g/cm^3}=1000\\,\\mathrm{kg/m^3}$, since one gram in one cubic centimetre is the same packing of matter as one thousand kilograms in one cubic metre.\n\nThis formula only gives a meaningful answer when the mass and the volume both belong to the same object.\n\nMixing up the mass of one thing with the volume of something else, such as a container, produces a number that is not the material's density at all."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-P02-02-3",
+     "body": "The mass and the volume have to belong to the same object, as the last block insisted, and of those two the mass gives no trouble: whatever the sample is, it goes on a balance and the balance reads it. Volume is the half that needs a decision first, because no single instrument reads a volume off every kind of sample.\n\nThe method used to find a volume depends on what is being measured. A liquid takes the shape of its container, so its volume is read directly from a measuring cylinder's scale (its mass is found separately, by weighing the cylinder empty and then with the liquid, and subtracting).\n\nA regular solid, such as a rectangular block, has a volume that can be calculated from its measured dimensions.\n\nAn irregular solid that sinks has no simple shape to measure, so its volume is instead found from the water (or another liquid) that it displaces when fully submerged."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_ciencias_phys__U01_Measurement_and_Motion.json",
+   "lesson_key": "03_Distancetime_graphs_as_stories_of_motion.json",
+   "diagnostico_propio": "El hilo narrativo es solido y los avisos finales son de los buenos; el agujero real es que la formula del gradiente llega con $\\Delta$ sin explicar y con la unidad justificada varios parrafos mas abajo. El bloque que lee las tres secciones tambien empieza soltando datos antes de decir que se va a hacer con ellos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MOTION-03-2",
+     "body": "Reading the motion out of the shape starts with the easiest shape there is: a stretch of the line that rises straight.\n\nOn a **straight** section of a distance–time graph, speed equals the gradient:\n\n$$\\text{speed}=\\frac{\\Delta\\text{distance}}{\\Delta\\text{time}}$$\n\nwhere $\\Delta$ is shorthand for 'the change in', so $\\Delta\\text{distance}$ is the rise in the distance reading between the two points chosen, measured up the vertical axis in metres, and $\\Delta\\text{time}$ is the run between those same two points, measured along the horizontal axis in seconds.\n\nTwo points are needed, and both must lie on the **same** straight section. For example, if distance rises from $15\\,\\mathrm{m}$ at $3\\,\\mathrm{s}$ to $55\\,\\mathrm{m}$ at $8\\,\\mathrm{s}$ on one straight segment, the gradient is\n\n$$\\frac{55\\,\\mathrm{m}-15\\,\\mathrm{m}}{8\\,\\mathrm{s}-3\\,\\mathrm{s}}=\\frac{40}{5}=8.0\\,\\mathrm{m/s}.$$\n\nCheck: at $8.0\\,\\mathrm{m/s}$ for $5\\,\\mathrm{s}$, distance increases by $40\\,\\mathrm{m}$, which matches.\n\nThe unit comes out as $\\mathrm{m/s}$ automatically, because the vertical axis is in metres and the horizontal axis is in seconds — the unit is not chosen separately, it is forced by what each axis measures.\n\nThe table below plots one full journey; the matching graph, with its three labelled sections, is shown as the figure.\n\n| Time (s) | 0 | 4 | 9 | 13 |\n|---|---|---|---|---|\n| Distance (m) | 0 | 12 | 12 | 52 |"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MOTION-03-3",
+     "body": "The journey in that table comes in three stretches, and a distance-time graph is read one stretch at a time, asking the same two questions of each: how high is the line here, and how steep is it?\n\nUsing the figure: section **A** (0 s to 4 s) rises steadily from $0\\,\\mathrm{m}$ to $12\\,\\mathrm{m}$, a constant speed of $12/4=3.0\\,\\mathrm{m/s}$.\n\nSection **B** (4 s to 9 s) stays flat at $12\\,\\mathrm{m}$: the object is at rest, speed $0\\,\\mathrm{m/s}$, for a full five seconds.\n\nSection **C** (9 s to 13 s) rises from $12\\,\\mathrm{m}$ to $52\\,\\mathrm{m}$, a constant speed of $(52-12)/4=10.0\\,\\mathrm{m/s}$ — steeper than A, and faster.\n\nThe contrast worth fixing: **height** on this graph tells you the total distance covered so far; **steepness (gradient)** tells you the speed during that section.\n\nSection C finishes at the greatest height **and** has the steepest slope, but those are two separate facts about it, not the same fact twice — a section can sit high up on the page and still be flat (a rest after a lot of earlier travel).\n\nSection B shows this: it sits at $12\\,\\mathrm{m}$, well above zero, yet its gradient is zero."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "FALSO POSITIVO: ARRANQUE_FRIO en TH-P02-02-1. El bloque abre con 'Imagine two cubes made of the same plastic material...', que es exactamente el anclaje concreto que pide la escalera; el 25% de notacion que mide el auditor es la aritmetica del propio ejemplo ($2^3=8$, $16\\div8=2.0$). No tocado.",
+  "FALSO POSITIVO: SALTO_SIN_ENLACE en TH-AUTOTEST de 02_Measuring_density.json. Es el bloque de autotest, de formato fijo (pregunta en negrita + respuesta en cita), y esta bien como esta. No tocado.",
+  "MARCA DEBIL, intervencion minima: ENTRADA_SECA en TH-MOTION-03-3. Es un worked_rule que lee datos de la tabla y la figura del bloque anterior, asi que arrancar con numeros no es un defecto en si; se ha anadido solo una linea de encuadre que dice que se van a leer tres tramos y que preguntas hacerle a cada uno, sin tocar ninguna de las lecturas.",
+  "ENTRADA_SECA en TH-P02-02-2: la marca se sostiene (tres palabras y la formula), pero conviene registrar que la glosa de simbolos y unidades ya estaba perfectamente puesta justo debajo de $\\rho=m/V$; lo unico que se ha anadido es el puente desde los dos cubos del bloque anterior.",
+  "Inconsistencia de estilo no tocada: en TH-P02-02-5 y en las keywords de 02_Measuring_density.json las unidades se escriben en texto plano ('cm3', 'g/cm3' con exponente unicode), mientras el resto de la leccion usa $\\mathrm{cm^3}$ y $\\mathrm{g/cm^3}$ en matematicas. No afecta al renderizado, pero se ve distinto.",
+  "TH-P02-02-3 tiene tiene_figura: true y su texto no se refiere a la figura. No se ha inventado ninguna referencia.",
+  "En 03_Distancetime_graphs_as_stories_of_motion.json no se ha insertado ningun bloque nuevo: la escalera intuicion -> formalizacion -> lectura -> avisos -> autotest ya estaba completa y solo le faltaban las dos costuras arregladas."
+ ]
+}

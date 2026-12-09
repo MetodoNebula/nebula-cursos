@@ -1,0 +1,1268 @@
+{
+ "paquete": "SEL_FISICA_02",
+ "area": "SEL_FISICA",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_fisica__mas.json",
+   "lesson_key": "06_Energía_del_oscilador_armónico.json",
+   "title": "Energía del oscilador armónico",
+   "course_label": "Física 2.º Bachillerato · Movimientos vibratorios y m.a.s.",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "alta",
+     "det": "5 formulas destacadas sin explicar sus simbolos"
+    }
+   ],
+   "prioridad": 9,
+   "objectives": [
+    {
+     "id": "LO-06-1",
+     "statement": "Obtener $E_c=\\tfrac12 k(A^2-x^2)$ a partir de la velocidad de un m.a.s. y de la relación $\\omega^2=k/m$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MAS-28"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-2",
+     "statement": "Justificar por qué el trabajo de la fuerza elástica **no** se calcula con $W=F\\,d\\cos\\alpha$, y obtener $E_p=\\tfrac12 kx^2$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MAS-29"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-3",
+     "statement": "Demostrar que $E_m=E_c+E_p=\\tfrac12 kA^2$ es **constante** y no depende de la posición de la partícula.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MAS-30"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-4",
+     "statement": "Interpretar la gráfica de las tres energías frente a $x$ —dos parábolas y una recta horizontal— y localizar el punto en que $E_c=E_p$.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MAS-31"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-5",
+     "statement": "Resolver problemas de velocidad y de posición por **balance energético**, y comparar el resultado con la vía cinemática.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MAS-30",
+      "C-MAS-28"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-6",
+     "statement": "Justificar que $E_m$ **no** depende de la masa que vibra (a igual $k$ y $A$) mientras que $v_{\\max}=A\\sqrt{k/m}$ **sí**, y explicar por qué no hay contradicción.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-MAS-32"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MAS-07",
+     "statement": "Manejar energía cinética, energía potencial y energía mecánica, y saber qué significa que la energía mecánica se conserve.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección es un balance energético. Lo único nuevo es la forma concreta que toman esas energías en un oscilador."
+    },
+    {
+     "id": "C-MAS-25",
+     "statement": "Usar $k=m\\omega^2$ para pasar de la constante del muelle a la pulsación y al revés.",
+     "blocking": true,
+     "why_it_matters": "Es el cambio de variable que convierte $\\tfrac12 m\\omega^2A^2$ en $\\tfrac12 kA^2$, y sin él no se ve que la energía no dependa de la masa."
+    },
+    {
+     "id": "C-MAS-16",
+     "statement": "Usar la relación $v=\\pm\\,\\omega\\sqrt{A^2-x^2}$, que da la velocidad en función de la posición sin pasar por el tiempo.",
+     "blocking": true,
+     "why_it_matters": "De ella sale directamente la energía cinética en función de la posición, que es la primera fórmula de la lección."
+    },
+    {
+     "id": "P-MAS-08",
+     "statement": "Calcular el trabajo de una fuerza y reconocer cuándo una fuerza es conservativa.",
+     "blocking": false,
+     "why_it_matters": "Es lo que permite hablar de energía potencial elástica: si la fuerza no fuese conservativa, no existiría."
+    },
+    {
+     "id": "P-MAS-09",
+     "statement": "Calcular una integral definida de un polinomio sencillo, como $\\int_0^x k\\,x'\\,dx'$.",
+     "blocking": false,
+     "why_it_matters": "Solo hace falta para la deducción de $E_p$, que va marcada aparte. El resultado $\\tfrac12 kx^2$ se usa igual sin ella."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Energía cinética de un oscilador",
+     "definition": "$E_c=\\tfrac12 k(A^2-x^2)$. Máxima al pasar por el equilibrio y nula en los dos extremos. Nunca es negativa.",
+     "concept_id": "C-MAS-28"
+    },
+    {
+     "term": "Energía potencial elástica",
+     "definition": "$E_p=\\tfrac12 kx^2$. Trabajo necesario para deformar el muelle una cantidad $x$ venciendo la fuerza recuperadora. Nula en el equilibrio.",
+     "concept_id": "C-MAS-29"
+    },
+    {
+     "term": "Energía mecánica del oscilador",
+     "definition": "$E_m=\\tfrac12 kA^2$. Suma de la cinética y la potencial. Constante durante toda la oscilación y dependiente solo del muelle y de la amplitud.",
+     "concept_id": "C-MAS-30"
+    },
+    {
+     "term": "Fuerza conservativa",
+     "definition": "Aquella cuyo trabajo entre dos puntos no depende del camino seguido, sino solo de las posiciones inicial y final. La fuerza elástica lo es, y por eso existe una energía potencial asociada.",
+     "concept_id": "C-MAS-29"
+    },
+    {
+     "term": "Balance energético",
+     "definition": "Método de resolución que iguala la suma de las energías en un punto cualquiera a la energía mecánica, y permite hallar velocidades y posiciones sin pasar por el tiempo.",
+     "concept_id": "C-MAS-30"
+    },
+    {
+     "term": "Trabajo de una fuerza variable",
+     "definition": "Se obtiene troceando el desplazamiento en intervalos donde la fuerza pueda considerarse constante y sumando las contribuciones. No puede calcularse con $W=F\\,d\\cos\\alpha$.",
+     "concept_id": "C-MAS-29"
+    },
+    {
+     "term": "Punto de reparto a partes iguales",
+     "definition": "Posición en que la energía cinética y la potencial coinciden: $x=\\pm A/\\sqrt2 \\approx \\pm0{,}707\\,A$, con $E_c=E_p=\\tfrac14 kA^2$.",
+     "concept_id": "C-MAS-31"
+    },
+    {
+     "term": "Periodo de las energías",
+     "definition": "Las energías cinética y potencial oscilan con periodo $T/2$, el doble de frecuencia que la elongación, porque dependen del cuadrado del seno y del coseno.",
+     "concept_id": "C-MAS-31"
+    }
+   ],
+   "summary": {
+    "big_idea": "Durante toda la oscilación hay una magnitud que no cambia: la energía mecánica, que vale $\\tfrac12 kA^2$. Lo que ocurre no es que la energía aparezca y desaparezca, sino que se traspasa entre cinética y potencial.",
+    "key_points": [
+     "$E_c = \\tfrac12 k(A^2-x^2)$: máxima en el centro, nula en **los dos** extremos. Nunca negativa; lo que es negativo es el coeficiente de $x^2$, es decir, que la parábola **abre hacia abajo**.",
+     "$E_p = \\tfrac12 kx^2$: nula en el centro, máxima en los extremos. El $\\tfrac12$ aparece porque la fuerza elástica **crece desde cero** y hay que tomar su valor medio: $W=F\\,d\\cos\\alpha$ no sirve para fuerzas variables.",
+     "$E_m = E_c+E_p = \\tfrac12 kA^2$. **No depende de la posición, ni del tiempo, ni de la masa.** Y es proporcional a $A^2$: doblar la amplitud cuadruplica la energía.",
+     "Gráficamente: dos parábolas que son reflejo una de otra —una abre hacia arriba, la otra hacia abajo— y una recta horizontal que es su suma.",
+     "**Se igualan en $x=\\pm A/\\sqrt2 \\approx \\pm0{,}707\\,A$**, con $\\tfrac14 kA^2$ cada una. No en $A/2$, donde la cinética es el **triple** de la potencial: las energías van con $x^2$, no con $x$.",
+     "El método: calcula $E_m$ con los datos que tengas, escribe $\\tfrac12 mv^2 + \\tfrac12 kx^2 = \\tfrac12 kA^2$ en el punto que te preguntan, y despeja. Ninguna ecuación trigonométrica.",
+     "**El límite del método:** en la energía no aparece el tiempo. Todo lo que sea «cuándo» o «cuánto tarda» exige volver a la ecuación del movimiento.",
+     "A igual $k$ y $A$, dos osciladores de masas distintas tienen la **misma** energía mecánica, pero el más pesado pasa por el equilibrio **más despacio**. $\\tfrac12 mv_{\\max}^2$ da el mismo número en los dos casos."
+    ],
+    "formulas": [
+     "E_c = \\tfrac12\\,k\\,(A^{2}-x^{2})",
+     "E_p = \\tfrac12\\,k\\,x^{2}",
+     "E_m = \\tfrac12\\,k\\,A^{2} = \\tfrac12\\,m\\,v_{\\max}^{2}",
+     "E_c=E_p \\ \\Longleftrightarrow\\ x=\\pm\\frac{A}{\\sqrt2},\\qquad E_c=E_p=\\tfrac14 kA^{2}"
+    ],
+    "what_to_remember_if_nothing_else": "$E_m=\\tfrac12 kA^2$ es la misma en todos los puntos, no depende de la masa, y va con el **cuadrado** de la amplitud."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-06-0",
+     "type": "intuition",
+     "title": "Abandonar el tiempo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-30"
+     ],
+     "objective_ids": [
+      "LO-06-3",
+      "LO-06-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hasta ahora todo ha pasado por el tiempo. Para saber la velocidad de un oscilador en un punto había que averiguar **cuándo** pasa por ahí: escribir la ecuación, resolver una ecuación trigonométrica, sustituir.\n\nFunciona, pero es caro.\n\nEste bloque cambia de método. En lugar de seguir la partícula instante a instante, vamos a buscar **una magnitud que no cambie** durante toda la oscilación, y a usarla como ecuación.\n\nLa idea de fondo ya la conoces: la fuerza elástica es **conservativa**, es decir, el trabajo que realiza entre dos puntos no depende del camino, solo de dónde se empieza y dónde se acaba.\n\nY donde hay una fuerza conservativa hay una energía potencial asociada, y una energía mecánica que se conserva si no hay rozamiento.\n\nLo nuevo es, por tanto, bastante poco: **qué forma concreta tienen esas energías en un oscilador armónico**.\n\nY la respuesta merece la espera, porque la energía mecánica resulta valer\n\n$$\n\nE_m = \\tfrac12\\,k\\,A^2\n\n$$\n\nSolo dos símbolos: el muelle y la amplitud. Ni la masa, ni la posición, ni el tiempo.\n\n> **Qué vas a ganar con esto.** Preguntas como «¿qué velocidad lleva cuando está a 2 cm del centro?» pasan de ser un problema de trigonometría a ser una resta. Y preguntas que por la vía del tiempo son incómodas —«¿dónde está cuando lleva la mitad de su velocidad máxima?»— se vuelven inmediatas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-1",
+     "type": "derivation",
+     "title": "Energía cinética: la velocidad escrita en función de la posición",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-28"
+     ],
+     "objective_ids": [
+      "LO-06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La energía cinética de la masa que vibra es la de siempre, $E_c=\\tfrac12 mv^2$. Lo único que hay que hacer es sustituir la velocidad de un m.a.s.\n\nPartimos de la relación que da la velocidad **en función de la posición**, sin pasar por el tiempo:\n\n$$\n\nv = \\pm\\,\\omega\\sqrt{A^2-x^2}\n\n$$\n\nElevando al cuadrado desaparece el doble signo, que es justo lo que conviene aquí: la energía no distingue hacia dónde se mueve la partícula.\n\n$$\n\nE_c = \\tfrac12 m v^2 = \\tfrac12\\,m\\,\\omega^2\\,(A^2-x^2)\n\n$$\n\nY ahora el paso que lo cambia todo: de la lección anterior sabemos que $k = m\\omega^2$. Sustituyendo, la masa y la pulsación se funden en un solo símbolo:\n\n$$\n\n\\boxed{\\ E_c = \\tfrac12\\,k\\,(A^2-x^2)\\ }\n\n$$\n\n**Lee la fórmula antes de usarla:**\n\n- En el **centro** ($x=0$): $E_c = \\tfrac12 kA^2$, su valor máximo.\n\n- En los **extremos** ($x=\\pm A$): $E_c = 0$. Obsérvese el doble signo: la energía cinética se anula en los **dos** extremos, no solo en el positivo, porque lo que aparece es $x^2$.\n\n- Entre medias, la expresión es una **parábola en $x$ con el coeficiente de $x^2$ negativo**: por eso la curva abre hacia abajo, con su máximo en el centro. Que el coeficiente sea negativo **no** significa que la energía lo sea: entre $-A$ y $+A$ la curva está entera por encima del eje.\n\n> Hay textos que dicen que «la parábola de la energía cinética es negativa». Dicho así, invita a una conclusión falsa. La energía cinética **nunca** es negativa: $E_c=\\tfrac12 mv^2 \\ge 0$ sea cual sea el signo de $v$. Lo que es negativo es el coeficiente de $x^2$, y la forma correcta de decirlo es que la parábola **abre hacia abajo**.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-2",
+     "type": "formalisation",
+     "title": "Energía potencial elástica: por qué no vale $W=F\\,d$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-29"
+     ],
+     "objective_ids": [
+      "LO-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La energía potencial elástica almacenada en un muelle deformado una cantidad $x$ es el **trabajo que hay que realizar para deformarlo esa cantidad**, venciendo la fuerza recuperadora.\n\nY aquí aparece un obstáculo que conviene no saltarse. La expresión habitual del trabajo,\n\n$$\n\nW = \\vec F \\cdot \\vec d = F\\,d\\cos\\alpha\n\n$$\n\n**no se puede usar**, porque supone que la fuerza es **constante** a lo largo del desplazamiento.\n\nLa fuerza elástica no lo es: vale cero al empezar y $kx$ al terminar.\n\nUsar esa fórmula con el valor final daría $kx\\cdot x = kx^2$, el **doble** del resultado correcto; usarla con el valor inicial daría cero.\n\nEl resultado correcto es\n\n$$\n\n\\boxed{\\ E_p = \\tfrac12\\,k\\,x^2\\ }\n\n$$\n\ny conviene fijarse en que ese $\\tfrac12$ sale de usar la fuerza **media**, $\\bar F=\\tfrac{0+kx}{2}=\\tfrac12 kx$: como la fuerza crece linealmente,\n\nel trabajo es $\\bar F\\cdot x=\\tfrac12 kx^2$: como la fuerza crece de forma lineal, su valor medio es la mitad del final, y el trabajo es ese valor medio por el desplazamiento.\n\nEsa lectura es correcta y basta para usar la fórmula con confianza.\n\n**Cómo leerla:**\n\n- Es **nula en el centro** ($x=0$) y **máxima en los extremos** ($x=\\pm A$), donde vale $\\tfrac12 kA^2$.\n\n- Depende de $x^2$, de modo que es la misma a la izquierda que a la derecha: comprimir el muelle 3 cm almacena tanta energía como estirarlo 3 cm.\n\n- Su gráfica es una parábola que **abre hacia arriba**, con el mínimo en el centro.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-4",
+     "type": "formalisation",
+     "title": "La energía mecánica: lo único que no cambia",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-30"
+     ],
+     "objective_ids": [
+      "LO-06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ya tenemos las dos piezas. Sumémoslas:\n\n$$\n\nE_m = E_c + E_p = \\tfrac12 k(A^2-x^2) + \\tfrac12 kx^2 = \\tfrac12 kA^2 - \\tfrac12 kx^2 + \\tfrac12 kx^2\n\n$$\n\n$$\n\n\\boxed{\\ E_m = \\tfrac12\\,k\\,A^2\\ }\n\n$$\n\n**La $x$ se ha ido.** Y ese es todo el contenido de la lección: la energía mecánica de un oscilador armónico **no depende de dónde esté la partícula**.\n\nDepende solo de dos cosas: de la constante del muelle y de la amplitud.\n\nTres consecuencias, y las tres se usan a diario:\n\n1. **La energía mecánica se conserva** mientras no haya rozamiento.\n\nLo que ocurre durante la oscilación no es que la energía aparezca y desaparezca, sino que se **traspasa** entre las dos formas: toda potencial en los extremos, toda cinética en el centro, repartida en medio.\n\n2. **No depende de la masa** que vibra. Dos osciladores con el mismo muelle y la misma amplitud tienen la misma energía, pese a que uno pese el doble que el otro.\n\n3. **Es proporcional al cuadrado de la amplitud.** Duplicar la amplitud **cuadruplica** la energía.\n\nEsta es, con diferencia, la relación que más se falla: triplicar $A$ multiplica $E_m$ por nueve, no por tres.\n\n> **Una advertencia sobre el dominio de validez.** Esto vale para un oscilador cuya energía potencial sea solo la elástica, como un muelle horizontal. Si el oscilador está colocado de modo que la gravedad influya, hay además una energía potencial gravitatoria. Veremos en la última lección que, medida desde la nueva posición de equilibrio, la suma de las dos vale $\\tfrac12 kx^2$ más una constante (que se anula con ese origen de energía potencial), de modo que la fórmula sobrevive; pero conviene saber que la cuestión existe.\n\n> **El trabajo de la fuerza recuperadora entre dos posiciones.** Como $E_p=-W_{\\text{el}}$, el trabajo que hace la fuerza elástica al ir de $x_1$ a $x_2$ es $W_{\\text{el}}(x_1\\to x_2)=-\\Delta E_p=\\tfrac12 k(x_1^2-x_2^2)=\\Delta E_c$. Es positivo si el cuerpo se acerca al equilibrio ($|x_2|<|x_1|$) y negativo si se aleja.\n\nEjemplo: con $k=50$ N·m⁻¹, al pasar de $x_1=0{,}020$ m a $x_2=0{,}060$ m, $W_{\\text{el}}=\\tfrac12\\cdot50\\cdot(0{,}020^2-0{,}060^2)=-0{,}080$ J (negativo: el cuerpo se aleja del equilibrio).\n\nY si el dato que da el enunciado es la frecuencia $f$ en vez de $\\omega$: $E_m=\\tfrac12 m\\omega^2A^2=2\\pi^2mf^2A^2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-5",
+     "type": "worked_rule",
+     "title": "Cómo se usa: el balance energético en tres líneas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-30",
+      "C-MAS-28"
+     ],
+     "objective_ids": [
+      "LO-06-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Lo que el método energético aporta es un atajo, y conviene tenerlo escrito como procedimiento.\n\n**Toda pregunta del tipo «velocidad en una posición» o «posición para una velocidad» se resuelve con una sola ecuación:**\n\n$$\n\n\\underbrace{\\tfrac12 m v^2}_{E_c} + \\underbrace{\\tfrac12 k x^2}_{E_p} = \\underbrace{\\tfrac12 k A^2}_{E_m}\n\n$$\n\n**El procedimiento:**\n\n1. **Calcula $E_m$** con los datos que tengas. Si conoces $k$ y $A$, es inmediato.\n\nSi conoces una pareja $(x,v)$ cualquiera, suma las dos energías en ese punto: la suma **es** $E_m$.\n\n2. **Escribe la ecuación en el punto que te preguntan**, con la incógnita dentro.\n\n3. **Despeja.** Siempre es una ecuación de segundo grado trivial, nunca una trigonométrica.\n\n**Cuándo conviene cada vía:**\n\n| La pregunta es… | Vía recomendada |\n|---|---|\n| «¿qué velocidad lleva en $x=\\dots$?» | **energías** (o $v=\\pm\\omega\\sqrt{A^2-x^2}$, que es la misma ecuación despejada) |\n| «¿en qué posición su velocidad es…?» | **energías** |\n| «¿cuánto vale $A$ si en $x_0$ lleva $v_0$?» | **energías** |\n| «¿dónde está en $t=\\dots$?» | **cinemática**: hay que pasar por el tiempo |\n| «¿cuánto tarda en llegar a…?» | **cinemática**: la energía no contiene el tiempo |\n\n> **El límite del método, dicho claramente:** en la expresión de la energía **no aparece el tiempo por ninguna parte**. Todo lo que se pregunte sobre *cuándo* ocurre algo exige volver a la ecuación del movimiento. La energía dice *qué* pasa y *dónde*, no *cuándo*.\n\n> Y hay un segundo límite: la energía no distingue el **signo** de la velocidad, porque lleva $v^2$. Si el problema pregunta hacia dónde se mueve la partícula, el balance energético da el módulo y hay que añadir el sentido con otro argumento.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-6",
+     "type": "formalisation",
+     "title": "Las tres energías, vistas de golpe",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-31"
+     ],
+     "objective_ids": [
+      "LO-06-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Representadas frente a la elongación, las tres expresiones son muy reconocibles:\n\n| | expresión | forma | dónde es máxima | dónde es nula |\n|---|---|---|---|---|\n| $E_p$ | $\\tfrac12 kx^2$ | parábola que **abre hacia arriba** | en $x=\\pm A$ | en $x=0$ |\n| $E_c$ | $\\tfrac12 k(A^2-x^2)$ | parábola que **abre hacia abajo** | en $x=0$ | en $x=\\pm A$ |\n| $E_m$ | $\\tfrac12 kA^2$ | **recta horizontal** | en todos los puntos | en ninguno |\n\nLas dos parábolas son una el reflejo de la otra respecto de la recta horizontal $E=\\tfrac14 kA^2$ (la mitad de $E_m$, justo la altura del cruce): donde una sube, la otra baja exactamente lo mismo, porque $E_c=E_m-E_p$.\n\nEso es lo que significa que la suma sea constante, y es lo que la gráfica permite ver de un vistazo.\n\n**El punto en que se cruzan.** Es la pregunta que más se falla de toda la lección. Igualando las dos expresiones:\n\n$$\n\n\\tfrac12 k(A^2-x^2) = \\tfrac12 kx^2 \\ \\Longrightarrow\\ A^2 - x^2 = x^2 \\ \\Longrightarrow\\ x^2 = \\dfrac{A^2}{2} \\ \\Longrightarrow\\ \\boxed{\\ x = \\pm\\dfrac{A}{\\sqrt2} \\approx \\pm 0{,}707\\,A\\ }\n\n$$\n\ny en ese punto cada una vale la mitad de la energía total:\n\n$$\n\nE_c = E_p = \\tfrac14\\,k\\,A^2\n\n$$\n\n**No es en $x = A/2$.** La intuición de que el reparto a mitades ocurre a media amplitud es razonable y es falsa, y la razón es que las dos energías dependen de $x^2$, no de $x$.\n\nEn $x=A/2$ la energía potencial vale solo $\\tfrac18 kA^2$ —la cuarta parte del total— y la cinética, las tres cuartas partes.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-06-7",
+     "type": "connection",
+     "title": "Un detalle que casi nadie cuenta: las energías van al doble de ritmo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-31",
+      "C-MAS-30"
+     ],
+     "objective_ids": [
+      "LO-06-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Hasta aquí hemos mirado las energías frente a la **posición**. Mirémoslas ahora frente al **tiempo**, que es donde aparece algo que no se ve de otro modo.\n\nCon $\\varphi_0=0$ para simplificar, $x = A\\operatorname{sen}\\omega t$ y $v = A\\omega\\cos\\omega t$, de modo que\n\n$$\n\nE_p = \\tfrac12 kA^2\\operatorname{sen}^2\\omega t \\qquad\\qquad E_c = \\tfrac12 kA^2\\cos^2\\omega t\n\n$$\n\nY aquí está el detalle: $\\operatorname{sen}^2$ y $\\cos^2$ **no tienen el mismo periodo que $\\operatorname{sen}$ y $\\cos$**.\n\nAl elevar al cuadrado, los valores negativos se vuelven positivos y la función se repite **dos veces** por cada ciclo de la original.\n\nLas dos energías oscilan, por tanto, con periodo $T/2$: **al doble de frecuencia que la elongación**.\n\nDicho en palabras: en **cada** oscilación completa de la partícula, la energía va de potencial a cinética y vuelve **dos** veces.\n\nTiene sentido si se piensa en el recorrido: la partícula pasa por el centro dos veces por ciclo (una en cada sentido) y llega a un extremo dos veces (uno a cada lado), y a la energía le da igual el signo de ambos.\n\n> Esto es el mismo hilo de siempre visto en otro registro. $x$, $v$ y $a$ van desfasadas un cuarto de periodo entre sí; $E_c$ y $E_p$ van desfasadas **media onda de su propia onda**, que es un cuarto de periodo de la partícula. Donde una es máxima, la otra es nula, y su suma no se entera.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-06-8",
+     "type": "caveat",
+     "title": "La energía no depende de la masa, pero la velocidad sí",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-32"
+     ],
+     "objective_ids": [
+      "LO-06-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Esta es la afirmación de la lección que más resistencia encuentra, y conviene desmontarla con números al lado.\n\nTomemos dos osciladores con **el mismo muelle** ($k$ igual) y **la misma amplitud** ($A$ igual), pero masas distintas, $m$ y $m' > m$.\n\n| | oscilador ligero | oscilador pesado |\n|---|---|---|\n| energía mecánica, $\\tfrac12 kA^2$ | **la misma** | **la misma** |\n| energía cinética al pasar por el centro | **la misma** (vale $E_m$) | **la misma** |\n| velocidad al pasar por el centro, $A\\sqrt{k/m}$ | **mayor** | **menor** |\n| pulsación, $\\sqrt{k/m}$ | mayor | menor |\n| periodo | menor | mayor |\n\n¿Cómo pueden tener la **misma energía cinética** en el centro y **velocidades distintas**? Porque la energía cinética es $\\tfrac12 mv^2$, y ahí hay **dos** factores.\n\nEl oscilador pesado tiene más masa y menos velocidad, y el producto $m\\,v^2$ sale igual. No es una coincidencia: se puede comprobar sustituyendo $v_{\\max}=A\\sqrt{k/m}$,\n\n$$\n\n\\tfrac12 m\\,v_{\\max}^2 = \\tfrac12 m\\,A^2\\dfrac{k}{m} = \\tfrac12 kA^2\n\n$$\n\ny la masa se cancela sola.\n\nHay otra forma de verlo, escribiendo la energía con la pulsación en lugar de con la constante del muelle:\n\n$$\n\nE_m = \\tfrac12 kA^2 = \\tfrac12\\,m\\,\\omega^2 A^2\n\n$$\n\nEsta expresión **sí** contiene la masa, y a primera vista contradice lo anterior.\n\nNo la contradice: al aumentar $m$, la pulsación $\\omega=\\sqrt{k/m}$ **disminuye** exactamente lo necesario para que el producto $m\\omega^2$ —que es $k$— no cambie.\n\nLas dos expresiones dicen lo mismo; la primera lo dice mejor, porque deja a la vista que lo único que importa es el muelle y la amplitud.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_mejora_2026-10-27",
+     "body": "Tápate las respuestas y respóndelas de memoria: es la forma más rápida de saber si ya puedes con los ejercicios.\n\n**1. ¿Cómo se reparte la energía de un oscilador y de qué depende su valor total?**\n\n> $E_m=\\tfrac12 kA^2$ es la misma en todos los puntos, no depende de la masa, y va con el **cuadrado** de la amplitud.\n\n**2. ¿Reconoces la trampa que más puntos cuesta?**\n\n> Confundir la energía mecánica con la potencial o con la cinética. Y, en la misma línea: Olvidar el cuadrado de la amplitud, o el factor $\\tfrac12$, en $E_m=\\tfrac12 kA^2$.\n\nSi las dos te salen solas, adelante con la práctica. Si alguna se resiste, relee la teoría de arriba antes de seguir.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-3",
+     "type": "derivation",
+     "title": "De dónde sale ese $\\tfrac12$: el trabajo de una fuerza variable",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-MAS-29"
+     ],
+     "objective_ids": [
+      "LO-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nEl argumento del valor medio funciona porque la fuerza crece linealmente, pero el método general es otro, y conviene verlo una vez.\n\nSi la fuerza varía, se trocea el desplazamiento en intervalos tan pequeños que dentro de cada uno la fuerza se pueda considerar constante.\n\nEn cada trocito el trabajo sí se calcula con la fórmula habitual, y el trabajo total es la suma de todos:\n\n$$\n\nW_T = W_1 + W_2 + \\dots + W_n = \\sum_{i=1}^{n} W_i \\ \\longrightarrow \\ \\int_0^x F_{\\text{ext}}\\,dx\n\n$$\n\n**Un aviso sobre el signo, que es donde se cometen los errores.** Hay dos cantidades distintas en juego y conviene elegir una sola ruta:\n\n- La **fuerza exterior** que hay que hacer para deformar el muelle lentamente vale $F_{\\text{ext}} = +kx$, y va en el **mismo** sentido que el desplazamiento. Su trabajo es\n\n$$\n\nE_p = \\int_0^x k\\,x'\\,dx' = \\left[\\dfrac{k\\,x'^2}{2}\\right]_0^x = \\tfrac12 kx^2\n\n$$\n\n- Alternativamente, la energía potencial es **menos** el trabajo de la fuerza **elástica**, que vale $-kx$:\n\n$$\n\nE_p = -\\int_0^x (-k\\,x')\\,dx' = \\tfrac12 kx^2\n\n$$\n\nLas dos rutas dan lo mismo. Lo que **no** se puede hacer es mezclarlas: poner la componente con signo ($-kx$) **y además** un $\\cos\\pi = -1$ por el ángulo entre fuerza y desplazamiento es contar el signo **dos veces**.\n\nSi además se iguala $E_p$ al trabajo de la fuerza elástica (olvidando el signo menos de $E_p=-W_{\\text{el}}$), el resultado sale correcto por pura cancelación de esos dos errores,\n\npero el razonamiento no se sostiene, y en cuanto cambie la configuración dejará de salir bien.\n\n> **Regla práctica para no equivocarse nunca:** decide primero **de qué fuerza** estás calculando el trabajo. Si trabajas con componentes y signos, el coseno ya está dentro del signo y no se vuelve a poner. Si trabajas con módulos, entonces sí hace falta el coseno del ángulo.\n\nEste bloque se puede saltar sin perder nada operativo: el resultado $E_p=\\tfrac12 kx^2$ se usa igual.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__ondas.json",
+   "lesson_key": "05b_Diferencia_de_fase_el_procedimiento_y_sus_trampas.json",
+   "title": "Diferencia de fase: puntos en fase y en oposición (II) — procedimiento y aplicación",
+   "course_label": "Física 2.º Bachillerato · Ondas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "sev": "alta",
+     "det": "primer bloque 'worked_rule' densidad 0.30"
+    }
+   ],
+   "prioridad": 9,
+   "objectives": [
+    {
+     "id": "LO-05-1",
+     "statement": "Obtener $\\Delta\\phi=\\omega\\,\\Delta t\\mp k\\,\\Delta x$ y particularizarla a los dos casos: dos puntos en el mismo instante y un punto en dos instantes.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-26"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-3",
+     "statement": "Deducir y aplicar la condición de oposición de fase, $\\Delta x=(2n+1)\\lambda/2$, y reconocer la forma equivalente $(2n-1)\\lambda/2$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-28"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-2",
+     "statement": "Deducir y aplicar la condición de puntos en fase, $\\Delta x=n\\lambda$, y explicar por qué no basta con $\\lambda$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-27"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-4",
+     "statement": "Reducir una diferencia de fase a su valor en el intervalo $[0,2\\pi)$ y decidir con él el estado relativo de vibración de dos puntos.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-26"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-5",
+     "statement": "Razonar que una partícula permanece en reposo hasta que la onda la alcanza, en $t=x/v$, y usarlo para descartar soluciones matemáticas sin sentido físico.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-OND-29"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "L04",
+     "statement": "Saber congelar una variable: obtener el MAS de una partícula y la forma de la onda en un instante.",
+     "blocking": true,
+     "why_it_matters": "Esta lección compara DOS puntos. Para comparar hay que saber primero describir uno, que es exactamente lo que L04 instala."
+    },
+    {
+     "id": "C-OND-12",
+     "statement": "El número de onda $k=2\\pi/\\lambda$, y que mide cuántos radianes de fase hay por metro recorrido.",
+     "blocking": true,
+     "why_it_matters": "La fórmula central de la lección es $\\Delta\\phi=k\\,\\Delta x$. Si $k$ no se entiende como «radianes por metro», esa fórmula es un símbolo opaco."
+    },
+    {
+     "id": "P-OND-06",
+     "statement": "Radianes y periodicidad: que $5\\pi$ y $\\pi$ describen el mismo estado de vibración, y que sumar $2\\pi$ no cambia nada.",
+     "blocking": true,
+     "why_it_matters": "Casi todas las diferencias de fase de esta lección salen mayores que una vuelta. Sin reducirlas no se puede decidir nada."
+    },
+    {
+     "id": "P-SPLIT-L05",
+     "statement": "Haber completado la parte (I) de esta misma lección (Diferencia de fase: puntos en fase y en oposición (I) — el concepto).",
+     "blocking": true,
+     "why_it_matters": "Esta parte continua directamente la deduccion y el vocabulario de la parte (I); no es una leccion independiente."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Instante de llegada",
+     "definition": "$t=x/v$, el momento en que la onda alcanza el punto $x$. Antes de él la partícula está en reposo, por mucho que la ecuación devuelva valores.",
+     "concept_id": "C-OND-29"
+    },
+    {
+     "term": "Retardo",
+     "definition": "El tiempo $x/v$ que el punto $x$ va por detrás del foco. Multiplicado por $\\omega$ da exactamente la diferencia de fase entre los dos.",
+     "concept_id": "C-OND-29"
+    },
+    {
+     "term": "Oposición de fase",
+     "definition": "Dos puntos cuyas elongaciones son en todo instante iguales y de signo contrario. Ocurre cuando $\\Delta\\phi$ es un múltiplo impar de $\\pi$, es decir cuando $\\Delta x=(2n+1)\\lambda/2$.",
+     "concept_id": "C-OND-28"
+    },
+    {
+     "term": "Reducción a una vuelta",
+     "definition": "Restar $2\\pi$ a una diferencia de fase tantas veces como haga falta hasta dejarla en $[0,2\\pi)$. Es legítimo porque una vuelta completa no cambia el estado de vibración.",
+     "concept_id": "C-OND-26"
+    }
+   ],
+   "summary": {
+    "big_idea": "Comparar dos puntos de una onda es restar sus fases. De esa resta salen, sin más, la condición de vibrar en fase y la de vibrar en oposición, y la misma resta responderá después a si una interferencia es constructiva o destructiva.",
+    "key_points": [
+     "**Reducir a una vuelta antes de interpretar.** $0$ → en fase; $\\pi$ → en oposición; cualquier otro valor → ninguna de las dos.",
+     "**Atajo:** $\\Delta x/\\lambda$ entero → fase; entero más un medio → oposición.",
+     "**La partícula está en reposo hasta $t=x/v$.** Las soluciones matemáticas anteriores a la llegada de la onda hay que descartarlas, y, si el foco arranca desde el equilibrio ($\\varphi=0$), justo en la llegada la velocidad de vibración es máxima."
+    ],
+    "formulas": [
+     "\\text{En fase:}\\;\\Delta x=n\\lambda\\qquad\\text{En oposición:}\\;\\Delta x=(2n+1)\\frac{\\lambda}{2}",
+     "t_{\\text{llegada}}=\\frac{x}{v}"
+    ],
+    "what_to_remember_if_nothing_else": "Divide la distancia entre la longitud de onda. Si sale entero, en fase; si sale entero y medio, en oposición. Y antes de dar un instante por bueno, comprueba que la onda ya había llegado."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-05-4",
+     "type": "worked_rule",
+     "title": "Cómo decidir en tres pasos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-26",
+      "C-OND-27",
+      "C-OND-28"
+     ],
+     "objective_ids": [
+      "LO-05-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Ante «¿cómo vibran estos dos puntos, uno respecto del otro?», el procedimiento es siempre el mismo.\n\n**1. Calcula $\\Delta\\phi$.** Con $k=2\\pi/\\lambda$ y la distancia entre ellos, $\\Delta\\phi=k\\,\\Delta x$.\n\n(Si lo que te dan son dos instantes de un mismo punto, usa $\\omega\\,\\Delta t$.)\n\n**2. Redúcela a una vuelta.** Resta $2\\pi$ tantas veces como haga falta hasta quedar en $[0,2\\pi)$.\n\nEs legítimo porque sumar una vuelta completa no cambia el estado de vibración de nada.\n\n**3. Lee el resultado.**\n\n| $\\Delta\\phi$ reducida | Estado relativo |\n|---|---|\n| $0$ | **En fase** |\n| $\\pi$ | **En oposición de fase** |\n| $\\pi/2$ o $3\\pi/2$ | **En cuadratura** |\n| cualquier otro valor | Ni en fase ni en oposición: desfasados en ese ángulo |\n\nSi $\\Delta\\phi$ sale negativa, se le suma $2\\pi$ (o las veces que haga falta) hasta dejarla en $[0,2\\pi)$; el signo solo depende de qué punto se resta de cuál, y no cambia el estado relativo.\n\nCon $y=A\\,\\mathrm{sen}(\\omega t-kx+\\varphi)$, de dos puntos $x_1<x_2$ el de mayor $x$ va **retrasado**: repite el estado de vibración del primero $k\\,\\Delta x$ radianes (o $\\Delta x/v$ segundos) más tarde.\n\n**Un problema inverso típico de PAU:** dos puntos separados $15$ cm vibran con un desfase de $\\pi/3$ rad y $f=200$ Hz.\n\nDe $\\Delta\\phi=k\\,\\Delta x$, \n\n$$k=\\dfrac{\\pi/3}{0{,}15}\\ \\mathrm{rad\\,m^{-1}}$$\n\n, luego $\\lambda=\\dfrac{2\\pi}{k}=0{,}90$ m y $v=\\lambda f=0{,}90\\cdot200=180\\ \\mathrm{m\\,s^{-1}}$.\n\n**Un ejemplo que cabe en dos líneas.** Dos puntos distan $\\Delta x=3$ m en una onda de $\\lambda=2$ m.\n\n$$\n\n\\Delta\\phi=\\frac{2\\pi}{2}\\cdot3=3\\pi\\ \\mathrm{rad}\\;\\xrightarrow{\\;-2\\pi\\;}\\;\\pi\\ \\mathrm{rad}\\quad\\Longrightarrow\\quad\\textbf{en oposición}\n\n$$\n\nY se comprueba con el atajo: $3/(2/2)=3$, impar, luego oposición. ✔\n\n**Atajo útil, y es el que conviene automatizar:** calcula $\\Delta x/\\lambda$.\n\n- Si sale **entero** ($1$; $2$; $3$…), están **en fase**.\n\n- Si sale **entero más un medio** ($0{,}5$; $1{,}5$; $2{,}5$…), están **en oposición**.\n\n- Si sale cualquier otra cosa ($0{,}75$; $1{,}3$…), ni lo uno ni lo otro.\n\nEs la misma información que $\\Delta\\phi$, leída en vueltas en vez de en radianes, y casi siempre es más rápida.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-5",
+     "type": "caveat",
+     "title": "Antes de que la onda llegue, la partícula está quieta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-29"
+     ],
+     "objective_ids": [
+      "LO-05-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Hay una consecuencia del retardo que es fácil de olvidar y que decide problemas enteros.\n\nLa ecuación $y(x,t)=A\\,\\mathrm{sen}(\\omega t-kx+\\varphi)$ **está definida para todo $t$**, incluso para instantes anteriores a la llegada de la onda a ese punto.\n\nMatemáticamente la función no tiene ningún problema en darte un valor. Físicamente, ese valor no significa nada.\n\nRecuerda de dónde salió la ecuación: el punto $x$ repite lo que el foco hizo hace $x/v$ segundos. Si el foco empieza a vibrar en $t=0$, entonces\n\n$$\n\n\\boxed{\\;\\text{el punto }x\\text{ está en reposo hasta }t_{\\text{llegada}}=\\frac{x}{v}\\;}\n\n$$\n\ny solo a partir de ese instante empieza a describir su MAS.\n\n**Por qué importa.** Muchas preguntas del tipo «¿en qué instante alcanza ese punto tal estado de vibración?» tienen **infinitas** soluciones matemáticas, y una parte de ellas corresponde a instantes en los que la onda todavía no había llegado.\n\nEsas soluciones hay que **descartarlas**, y descartarlas no es un detalle: es la diferencia entre resolver el problema y resolver una ecuación.\n\n**El procedimiento correcto es siempre el mismo:**\n\n1. Calcula $t_{\\text{llegada}}=x/v$.\n\n2. Resuelve la ecuación trigonométrica, **todas** sus soluciones.\n\n3. Quédate con las que cumplen $t\\ge t_{\\text{llegada}}$.\n\nUna observación que ahorra trabajo: en el instante de llegada, $t=x/v$, la fase del punto vale $\\omega\\,(x/v)-kx+\\varphi=\\varphi$, la misma que tenía el foco al empezar.\n\nSi el foco arranca desde el equilibrio ($\\varphi=0$), en $t=x/v$ la elongación es nula y la velocidad de vibración es máxima;\n\npor eso, si se pregunta cuándo alcanza ese punto por primera vez su velocidad máxima, la respuesta es directamente $t=x/v$, sin resolver nada.\n\nSi $\\varphi\\neq0$, hay que evaluar el estado en la llegada con esa fase.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-6",
+     "type": "connection",
+     "title": "Dónde volverá esta fórmula",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-26"
+     ],
+     "objective_ids": [
+      "LO-05-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Merece la pena saber que lo que acabas de aprender va a reaparecer, porque cuando lo haga tendrá otro nombre y conviene reconocerlo.\n\n- **En las interferencias de dos focos.** Allí $\\Delta\\phi$ se calculará igual, $\\Delta\\phi=k\\,\\Delta x$, pero $\\Delta x$ significará otra cosa: ya no será la distancia entre dos puntos de una misma onda, sino **la diferencia entre los caminos** que recorren dos ondas distintas hasta llegar al mismo punto. La condición $\\Delta x=n\\lambda$ dará interferencia **constructiva** y $\\Delta x=(2n+1)\\lambda/2$, **destructiva**. Es literalmente la misma cuenta.\n\n- **En las ondas estacionarias.** Los nodos son los puntos donde la amplitud $2A\\,\\mathrm{sen}(kx)$ se anula, es decir $kx=n\\pi\\Rightarrow x=n\\lambda/2$: otra condición sobre $kx$ del mismo tipo.\n\n- **En el sonido.** El desfase de $\\pi/2$ entre la presión y el desplazamiento de las moléculas es otra diferencia de fase, leída en el mismo sitio: el argumento del seno.\n\nEn el tema de interferencias verás esta misma magnitud deducida otra vez desde cero, con otro símbolo, como si fuera algo nuevo. No lo es. **Es esta.**",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__ondas.json",
+   "lesson_key": "15_Efecto_Doppler.json",
+   "title": "Efecto Doppler",
+   "course_label": "Física · 2.º Bachillerato · Ondas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "alta",
+     "det": "5 formulas destacadas sin explicar sus simbolos"
+    }
+   ],
+   "prioridad": 9,
+   "objectives": [
+    {
+     "id": "LO-FD15-1",
+     "statement": "Explicar cualitativamente por qué un observador percibe una frecuencia distinta de la emitida cuando existe movimiento relativo entre fuente y observador.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-FD40"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FD15-2",
+     "statement": "Aplicar la fórmula general del efecto Doppler para ondas mecánicas $f' = f\\,\\frac{v \\pm v_o}{v \\mp v_s}$ con el convenio de signos correcto.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-FD41"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FD15-3",
+     "statement": "Resolver problemas de Doppler en situaciones de acercamiento y alejamiento de fuente, observador o ambos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-FD41",
+      "C-FD42"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-FD15-4",
+     "statement": "Describir aplicaciones del efecto Doppler: radar, ecografía, astronomía (corrimiento al rojo).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-FD43"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-FD-40",
+     "statement": "Conocer la relación $v = \\lambda f$ entre velocidad de propagación, longitud de onda y frecuencia.",
+     "blocking": true,
+     "why_it_matters": "El efecto Doppler modifica $\\lambda$ y $f$ manteniendo $v$ constante (para ondas mecánicas en medio fijo), así que sin esta relación no se entiende el fenómeno."
+    },
+    {
+     "id": "P-FD-41",
+     "statement": "Saber que la velocidad del sonido en el aire a 20 °C es aproximadamente 340 m/s y que no depende de la frecuencia.",
+     "blocking": false,
+     "why_it_matters": "Es el dato estándar en los problemas de Doppler sonoro; saber que no depende de la frecuencia evita el error de pensar que tonos agudos viajan más rápido."
+    },
+    {
+     "id": "P-FD-42",
+     "statement": "Comprender que las ondas se propagan en el medio independientemente del movimiento de la fuente.",
+     "blocking": true,
+     "why_it_matters": "El efecto Doppler surge precisamente porque la onda, una vez emitida, viaja a la velocidad del medio, no de la fuente."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Efecto Doppler",
+     "definition": "Cambio en la frecuencia percibida de una onda cuando existe movimiento relativo entre fuente y observador.",
+     "concept_id": "C-FD40"
+    },
+    {
+     "term": "Corrimiento al rojo",
+     "definition": "Desplazamiento de la frecuencia de la luz hacia valores menores (longitud de onda mayor) cuando la fuente se aleja; evidencia de la expansión del universo.",
+     "concept_id": "C-FD43"
+    },
+    {
+     "term": "Eco Doppler",
+     "definition": "Aplicación del doble efecto Doppler (emisión + reflexión) para medir velocidades; base del radar y la ecografía Doppler.",
+     "concept_id": "C-FD42"
+    },
+    {
+     "term": "Velocidad de propagación",
+     "definition": "Velocidad de la onda en el medio ($v$), independiente del movimiento de la fuente para ondas mecánicas.",
+     "concept_id": "C-FD40"
+    }
+   ],
+   "summary": {
+    "big_idea": "El efecto Doppler es el cambio de frecuencia percibida cuando fuente y observador se mueven relativamente; para ondas sonoras se expresa como $f' = f\\,(v \\pm v_o)/(v \\mp v_s)$, con aplicaciones desde la medicina hasta la cosmología.",
+    "key_points": [
+     "Acercamiento → frecuencia percibida sube; alejamiento → baja.",
+     "Fórmula general: $f' = f\\,\\frac{v \\pm v_o}{v \\mp v_s}$.",
+     "En rebote (eco, radar): doble Doppler.",
+     "Solo para ondas mecánicas (sonido); para la luz → Doppler relativista (cualitativo en PAU).",
+     "Corrimiento al rojo: prueba de la expansión del universo.",
+     "$v$ (velocidad de la onda en el medio) no cambia con el movimiento de la fuente."
+    ],
+    "formulas": [
+     "f' = f\\,\\frac{v \\pm v_o}{v \\mp v_s}",
+     "f_{\\text{eco}} = f\\,\\frac{v + v_{\\text{obj}}}{v - v_{\\text{obj}}}"
+    ],
+    "what_to_remember_if_nothing_else": "Acercamiento → frecuencia sube ($+$ arriba, $-$ abajo en la fracción); alejamiento → al revés. En rebote: Doppler × 2."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-FD15-0",
+     "type": "intuition",
+     "title": "La sirena que cambia de tono",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FD40"
+     ],
+     "objective_ids": [
+      "LO-FD15-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Has oído mil veces una ambulancia que se acerca: el tono de la sirena suena agudo. En el instante en que pasa de largo y empieza a alejarse, el tono baja de golpe. Sin embargo, el conductor de la ambulancia oye **siempre el mismo tono**.\n\n¿Qué está ocurriendo? La sirena emite ondas sonoras a una frecuencia fija. Pero mientras se acerca a ti, cada cresta sucesiva se emite un poco más cerca de ti que la anterior, así que las crestas llegan más apretadas → **menor longitud de onda** → **mayor frecuencia percibida**. Cuando se aleja, ocurre lo contrario: las crestas se espacian → frecuencia percibida menor.\n\nEste fenómeno se llama [[blue:efecto Doppler]], en honor a Christian Doppler, que lo describió en 1842 para la luz de las estrellas. Pero es más fácil entenderlo primero con el sonido.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-FD15-1",
+     "type": "formalisation",
+     "title": "Deducción de la fórmula: fuente en movimiento",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FD41"
+     ],
+     "objective_ids": [
+      "LO-FD15-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Supongamos que la fuente $S$ emite ondas de frecuencia $f$ y se mueve con velocidad $v_s$ hacia un observador $O$ estacionario. La velocidad de propagación del sonido en el medio es $v$.\n\nEn un periodo $T = 1/f$, la fuente emite una cresta y avanza una distancia $v_s T$ hacia el observador. La cresta siguiente se emite desde una posición más cercana, de modo que la distancia entre dos crestas consecutivas (la longitud de onda observada) se **reduce**:\n\n$$\\lambda' = \\lambda - v_s T = vT - v_s T = (v - v_s)T$$\n\nLa frecuencia percibida por el observador es:\n\n$$f' = \\frac{v}{\\lambda'} = \\frac{v}{(v - v_s)T} = f\\,\\frac{v}{v - v_s}$$\n\nComo $v - v_s < v$ (suponiendo $v_s < v$), se cumple que $f' > f$: el tono sube, como esperábamos.\n\nSi la fuente se **aleja**, cada cresta se emite más lejos, así que $\\lambda' = (v + v_s)T$ y:\n\n$$f' = f\\,\\frac{v}{v + v_s}$$\n\nAhora $f' < f$: el tono baja.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FD15-2",
+     "type": "formalisation",
+     "title": "Observador en movimiento y fórmula general",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FD41",
+      "C-FD42"
+     ],
+     "objective_ids": [
+      "LO-FD15-2",
+      "LO-FD15-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ahora supongamos la fuente quieta y el observador $O$ moviéndose hacia ella con velocidad $v_o$. La longitud de onda en el medio no cambia ($\\lambda = v/f$), pero el observador «recoge» crestas más rápido porque se mueve hacia ellas. La velocidad relativa de las crestas respecto al observador es $v + v_o$, de modo que:\n\n$$f' = \\frac{v + v_o}{\\lambda} = f\\,\\frac{v + v_o}{v}$$\n\nSi el observador se aleja: $f' = f\\,(v - v_o)/v$.\n\n**Fórmula general** (fuente y observador moviéndose a lo largo de la recta que los une):\n\n$$\\boxed{f' = f\\,\\frac{v \\pm v_o}{v \\mp v_s}}$$\n\n**Convenio de signos** (regla sencilla):\n- **Numerador** ($v \\pm v_o$): se usa $+$ si el observador se acerca a la fuente, $-$ si se aleja.\n- **Denominador** ($v \\mp v_s$): se usa $-$ si la fuente se acerca al observador, $+$ si se aleja.\n\n**Regla mnemotécnica**: «Acercarse → frecuencia sube → el numerador crece y el denominador decrece». Es decir, el movimiento que acorta distancias siempre **aumenta** la frecuencia percibida.\n\n**Nota importante:** Esta fórmula se aplica a **ondas mecánicas** (sonido). Para la luz, la fórmula es diferente (Doppler relativista), pero en Selectividad solo se trabaja con ondas sonoras.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FD15-3",
+     "type": "procedure",
+     "title": "Estrategia de resolución paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FD41",
+      "C-FD42"
+     ],
+     "objective_ids": [
+      "LO-FD15-2",
+      "LO-FD15-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Ante un problema de efecto Doppler:\n\n**(1) Identificar qué se mueve.** ¿Se mueve la fuente? ¿El observador? ¿Ambos? Anotar $v_s$ y $v_o$.\n\n**(2) Determinar el sentido del movimiento.** ¿Se acercan o se alejan? Esto fija los signos en la fórmula.\n\n**(3) Escribir la fórmula con los signos correctos:**\n$$f' = f\\,\\frac{v + v_o}{v - v_s} \\quad \\text{(acercamiento)}$$\n$$f' = f\\,\\frac{v - v_o}{v + v_s} \\quad \\text{(alejamiento)}$$\n\n**(4) Sustituir y calcular.**\n\n**(5) Comprobar coherencia:**\n- Acercamiento → $f' > f$ (tono sube).\n- Alejamiento → $f' < f$ (tono baja).\n- Si $v_s = v_o = 0$, debe dar $f' = f$.\n\n**Caso especial: rebote o eco.** Si el sonido rebota en un objeto en movimiento (radar, murciélago), el objeto actúa primero como «observador» (recibe la onda) y después como «fuente» (reemite la onda reflejada). Se aplica Doppler **dos veces**: una para la recepción y otra para la reemisión.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FD15-4",
+     "type": "worked_rule",
+     "title": "El caso de rebote (eco Doppler)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FD42"
+     ],
+     "objective_ids": [
+      "LO-FD15-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Un caso frecuente en PAU es el de una onda que rebota en un objeto en movimiento (un muro, un coche, un murciélago). El proceso tiene dos etapas:\n\n**Etapa 1 – El objeto recibe la onda:** actúa como observador que se mueve hacia (o desde) la fuente. Recibe una frecuencia $f_1$.\n\n**Etapa 2 – El objeto refleja la onda:** actúa como fuente que se mueve hacia (o desde) el observador original. Emite a frecuencia $f_1$ y el observador percibe $f_2$.\n\nEl resultado total para acercamiento mutuo (fuente y reflector acercándose, observador en la posición de la fuente):\n\n$$f_2 = f\\,\\frac{v + v_{\\text{obj}}}{v - v_{\\text{obj}}}$$\n\ndonde $v_{\\text{obj}}$ es la velocidad del objeto reflector.\n\n**Ejemplo típico:** un murciélago emite ultrasonidos a 50 kHz y vuela a 10 m/s hacia un insecto quieto. El eco que recibe tiene una frecuencia mayor que 50 kHz; la diferencia le permite medir la velocidad relativa del insecto. Este es el principio de la **ecolocalización** y del **radar Doppler**.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FD15-5",
+     "type": "intuition",
+     "title": "Aplicaciones: del hospital al universo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FD43"
+     ],
+     "objective_ids": [
+      "LO-FD15-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El efecto Doppler no es solo la sirena de la ambulancia. Tiene aplicaciones fundamentales:\n\n**Ecografía Doppler:** en medicina, se envían ultrasonidos hacia la sangre. Los glóbulos rojos en movimiento reflejan la onda con un cambio de frecuencia proporcional a su velocidad. Así se mide el flujo sanguíneo sin cirugía.\n\n**Radar de velocidad:** un radar policial emite microondas hacia un coche. La onda reflejada vuelve con frecuencia alterada → doble Doppler. Midiendo la diferencia de frecuencia ($\\Delta f$), se calcula la velocidad del coche.\n\n**Corrimiento al rojo (redshift):** las galaxias que se alejan de nosotros emiten luz cuya frecuencia percibida es menor (se desplaza hacia el rojo del espectro). Edwin Hubble usó este efecto para demostrar que el universo se expande. Cuanto mayor es el corrimiento al rojo, más rápido se aleja la galaxia → ley de Hubble.\n\n**Nota sobre la luz:** para la luz no hay «medio de propagación» como el aire para el sonido. Por eso, la fórmula de Doppler para la luz es distinta (incluye efectos relativistas). En Selectividad no se pide esa fórmula, pero sí se puede preguntar cualitativamente qué es el corrimiento al rojo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-FD15-6",
+     "type": "caveat",
+     "title": "Errores frecuentes con los signos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FD41"
+     ],
+     "objective_ids": [
+      "LO-FD15-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El principal foco de error en Doppler son los signos. Algunos textos escriben la fórmula como:\n\n$$f' = f\\,\\frac{v + v_o}{v + v_s}$$\n\ncon el convenio de que $v_o$ y $v_s$ son **positivas si van hacia la otra parte** y **negativas si van en dirección contraria**. Esta formulación es equivalente a la nuestra, pero cambia el criterio de signo.\n\n**Consejo para el examen:**\n1. Elige un convenio y quédate con él.\n2. Antes de sustituir, razona: «¿este movimiento debería subir o bajar la frecuencia?»\n3. Después de calcular, comprueba que el resultado tiene sentido (acercamiento → $f' > f$).\n\nOtro error común: aplicar la fórmula del Doppler sonoro a la luz. En PAU, si mencionan luz o galaxias, la pregunta es cualitativa (qué es el corrimiento al rojo), no cuantitativa.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__optica.json",
+   "lesson_key": "03a_El_ángulo_límite_y_la_reflexión_total.json",
+   "title": "El ángulo límite y la reflexión total (I) — condición y fibra óptica",
+   "course_label": "Física 2.º Bachillerato · Óptica",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "sev": "alta",
+     "det": "primer bloque 'intuition' densidad 0.28"
+    }
+   ],
+   "prioridad": 9,
+   "objectives": [
+    {
+     "id": "LO-03-1",
+     "statement": "Definir el **ángulo límite** como el ángulo de incidencia para el cual el rayo refractado sale rasante a la superficie ($\\hat r=90^\\circ$), y deducir $\\mathrm{sen}\\,L=n_2/n_1$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OPT-12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-3",
+     "statement": "Calcular ángulos límite y decidir, dado un par de medios y un ángulo de incidencia, si hay refracción o reflexión total.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-12",
+      "C-OPT-13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-5",
+     "statement": "Reconocer que un seno mayor que 1 no es un error de cuenta, sino la fórmula afirmando que el fenómeno **no existe** en ese sentido.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-OPT-13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-2",
+     "statement": "Enunciar la **condición doble** de la reflexión total —del medio más refringente al menos refringente **y** con $\\hat\\imath>L$— y justificar por qué si $n_1<n_2$ no existe ángulo límite.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-4",
+     "statement": "Explicar el funcionamiento de la fibra óptica, midiendo el ángulo con la **normal a la pared**, que es perpendicular al eje.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-6",
+     "statement": "Definir el **ángulo de Brewster** como aquel para el cual el rayo reflejado y el refractado son perpendiculares, y deducir $\\mathrm{tg}\\,\\theta_B=n_2/n_1$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OPT-15"
+     ],
+     "scope": "ENRICHMENT"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "L02",
+     "statement": "La ley de Snell con índices, $n_1\\,\\mathrm{sen}\\,\\hat\\imath=n_2\\,\\mathrm{sen}\\,\\hat r$, y saber despejar de ella el ángulo de refracción.",
+     "blocking": true,
+     "why_it_matters": "Esta lección no introduce ninguna fórmula nueva: el ángulo límite sale de poner $\\hat r=90^\\circ$ en la ley de Snell. Sin la ley, no hay nada de donde partir."
+    },
+    {
+     "id": "P-OPT-08",
+     "statement": "El arcoseno y, sobre todo, la cota $|\\mathrm{sen}\\,\\theta|\\le1$: no existe ningún ángulo cuyo seno valga más de 1.",
+     "blocking": true,
+     "why_it_matters": "Es el contenido central de la lección, no un detalle de cálculo. Toda la reflexión total consiste en interpretar qué significa que un seno se salga de ese intervalo."
+    },
+    {
+     "id": "P-OPT-14",
+     "statement": "Qué es la **polarización** de una onda y que solo se da en ondas transversales.",
+     "blocking": false,
+     "why_it_matters": "Solo se necesita para el bloque de ampliación sobre el ángulo de Brewster. El resto de la lección no lo usa."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Ángulo límite",
+     "definition": "Ángulo de incidencia para el cual el rayo refractado sale rasante a la superficie ($\\hat r=90^\\circ$). Vale $\\operatorname{arcsen}(n_2/n_1)$ y solo existe si $n_1>n_2$.",
+     "concept_id": "C-OPT-12"
+    },
+    {
+     "term": "Ángulo crítico",
+     "definition": "Otro nombre del ángulo límite.",
+     "concept_id": "C-OPT-12"
+    },
+    {
+     "term": "Reflexión total",
+     "definition": "Fenómeno por el cual, superado el ángulo límite, no existe rayo refractado y toda la energía incidente se refleja.",
+     "concept_id": "C-OPT-13"
+    },
+    {
+     "term": "Medio más refringente",
+     "definition": "De dos medios, el de mayor índice de refracción. La reflexión total solo ocurre yendo del más refringente al menos refringente.",
+     "concept_id": "C-OPT-13"
+    }
+   ],
+   "summary": {
+    "big_idea": "Al pasar del medio lento al rápido, el rayo refractado se va tumbando sobre la superficie hasta desaparecer. El ángulo de incidencia en que eso ocurre es el ángulo límite, y a partir de él toda la luz vuelve: reflexión total. Y todo se decide con la misma cota de siempre, que un seno no puede valer más de 1.",
+    "key_points": [
+     "**Ángulo límite:** $\\mathrm{sen}\\,L=n_2/n_1$, con $n_1>n_2$. Sale de poner $\\hat r=90^\\circ$ en la ley de Snell.",
+     "**Condición DOBLE de la reflexión total:** del medio más refringente al menos refringente **y** con $\\hat\\imath>L$. Las dos son necesarias.",
+     "**Un seno mayor que 1 no es un error de cuenta:** es la fórmula diciendo que el fenómeno no existe. Si se despeja $\\hat r$, significa reflexión total; si se despeja $L$, significa que no hay ángulo límite en ese sentido.",
+     "**Mayor $n_1$ ⟹ menor $L$ ⟹ más fácil atrapar la luz.** Agua $48{,}8^\\circ$, vidrio $41{,}8^\\circ$, diamante $24{,}4^\\circ$."
+    ],
+    "formulas": [
+     "\\mathrm{sen}\\,L=\\frac{n_2}{n_1}\\quad (n_1>n_2)",
+     "\\hat\\imath>L\\ \\Longrightarrow\\ \\text{reflexión total}"
+    ],
+    "what_to_remember_if_nothing_else": "$\\mathrm{sen}\\,L=n_2/n_1$ solo existe si $n_1>n_2$; y si al despejar un seno sale mayor que 1, el fenómeno no ocurre."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-03-0",
+     "type": "intuition",
+     "title": "La pregunta que quedó abierta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-12",
+      "C-OPT-13"
+     ],
+     "objective_ids": [
+      "LO-03-1",
+      "LO-03-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La lección anterior terminó con una pregunta, y conviene volver a hacerla porque la respuesta es toda esta lección:\n\n$$\n\n\\mathrm{sen}\\,\\hat r=\\frac{n_1}{n_2}\\,\\mathrm{sen}\\,\\hat\\imath\\qquad\\textbf{¿y si al despejar sale un seno mayor que 1?}\n\n$$\n\nPongamos números. Un rayo viaja **dentro** de un vidrio de $n=1{,}50$ y llega a la superficie que lo separa del aire.\n\nEs el caso 2: el segundo medio es más rápido, así que el rayo se **aleja** de la normal y el ángulo de refracción es mayor que el de incidencia. Vamos aumentando la incidencia:\n\n| $\\hat\\imath$ | $\\mathrm{sen}\\,\\hat r=1{,}50\\,\\mathrm{sen}\\,\\hat\\imath$ | $\\hat r$ |\n|---|---|---|\n| $10^\\circ$ | $0{,}260$ | $15{,}1^\\circ$ |\n| $20^\\circ$ | $0{,}513$ | $30{,}9^\\circ$ |\n| $30^\\circ$ | $0{,}750$ | $48{,}6^\\circ$ |\n| $40^\\circ$ | $0{,}964$ | $74{,}6^\\circ$ |\n| $41{,}8^\\circ$ | $1{,}000$ | $90^\\circ$ |\n| $45^\\circ$ | $1{,}061$ | **no existe** |\n\nMira la última columna. El rayo refractado se va tumbando sobre la superficie, y en $41{,}8^\\circ$ sale **rasante**, pegado a ella.\n\nUn grado más y el despeje pide un ángulo cuyo seno vale más de 1, que no existe.\n\n> **Eso no es un error de cuenta ni un fallo de la calculadora.** Es la fórmula diciendo que **no hay rayo refractado**. Y si no hay rayo refractado, toda la luz tiene que volver: se refleja. Eso es la **reflexión total**.\n\nLa lección no necesita ninguna fórmula nueva. Lo único que hace falta es tomarse en serio un resultado imposible.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-1",
+     "type": "formalisation",
+     "title": "El ángulo límite",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-12"
+     ],
+     "objective_ids": [
+      "LO-03-1",
+      "LO-03-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En el **caso 2**, si se aumenta el ángulo de incidencia el rayo refractado se va acercando a la superficie de separación.\n\nExiste un ángulo de incidencia para el cual el rayo refractado **sale rasante**, es decir, $\\hat r=90^\\circ$. Ese ángulo se llama **ángulo límite** ($L$) o **ángulo crítico**.\n\nY se obtiene sin más que poner $\\hat r=90^\\circ$ en la ley de Snell:\n\n$$\n\nn_1\\,\\mathrm{sen}\\,L=n_2\\,\\mathrm{sen}\\,90^\\circ=n_2\\qquad\\Longrightarrow\\qquad\\boxed{\\;\\mathrm{sen}\\,L=\\frac{n_2}{n_1}\\;}\\quad\\text{con }n_1>n_2\n\n$$\n\n**Esa condición de la derecha no es un adorno.** Para que la fórmula tenga sentido, el cociente $n_2/n_1$ tiene que ser menor o igual que 1, y eso exige $n_1>n_2$: el primer medio, el del rayo incidente, tiene que ser el **más refringente** (el de mayor índice, el más lento).\n\n**Ejemplo: vidrio de $n=1{,}50$ frente al aire.**\n\n$$\n\n\\mathrm{sen}\\,L=\\frac{n_2}{n_1}=\\frac{1{,}00}{1{,}50}=0{,}667\\qquad L=\\operatorname{arcsen}0{,}667=41{,}8^\\circ\n\n$$\n\nComo $n=c/v$, el cociente de índices es también el cociente, invertido, de las velocidades: \n\n$$\\mathrm{sen}\\,L=\\dfrac{n_2}{n_1}=\\dfrac{v_1}{v_2}$$\n\n.\n\nEn el ejemplo anterior, $v_1=c/1{,}50=2{,}00\\cdot10^{8}\\,\\mathrm{m/s}$ y $v_2=c/1{,}00=3{,}00\\cdot10^{8}\\,\\mathrm{m/s}$,\n\ny su cociente $v_1/v_2=0{,}667$ coincide con $\\mathrm{sen}\\,L$: útil cuando el enunciado da velocidades (o longitudes de onda) en vez de índices.\n\n> **Aviso para toda la unidad.** Antes de usar $\\mathrm{sen}\\,L=n_2/n_1$, comprueba que $n_1>n_2$ y que el cociente queda entre 0 y 1; si no, no existe ángulo límite en ese sentido.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-2",
+     "type": "formalisation",
+     "title": "La reflexión total y su condición doble",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-13"
+     ],
+     "objective_ids": [
+      "LO-03-2",
+      "LO-03-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Si se sigue aumentando el ángulo de incidencia por encima del ángulo límite, no existe refracción: toda la luz se refleja en la superficie de separación.** Eso es la **reflexión total**.\n\n> **Condición doble.** Las dos partes son necesarias y hay que comprobar las dos:\n\n> 1. La luz va del medio **más refringente** al **menos refringente**: $n_1>n_2$.\n\n> 2. El ángulo de incidencia supera el límite: $\\hat\\imath>L$.\n\n**Por qué la primera condición es imprescindible**, y es lo que la mayoría no retiene.\n\nSi $n_1<n_2$, la fórmula $\\mathrm{sen}\\,L=n_2/n_1$ daría un seno mayor que 1: **no hay ángulo límite**.\n\nY eso tampoco es un fallo de la fórmula, es la fórmula diciendo que el fenómeno no existe en ese sentido.\n\nY tiene que ser así, por una razón geométrica que no necesita fórmulas: **al pasar a un medio más lento el rayo se acerca a la normal**,\n\nde modo que el ángulo de refracción es siempre menor que el de incidencia y nunca puede llegar a $90^\\circ$ — ni siquiera con incidencia rasante.\n\nEl rayo refractado siempre existe. Para que el rayo refractado pueda «tumbarse» hasta desaparecer hay que ir en el otro sentido.\n\n> Nótese que es **el mismo razonamiento** que permite detectar un seno mayor que 1 impreso por error en un libro (lo verás en el ejercicio de detección de errores): un seno mayor que 1 es imposible. Allí delata una errata; aquí, un hecho físico: no hay rayo refractado.\n\n**Y una precisión importante, porque la palabra «total» engaña.** Siempre hay rayo reflejado.\n\nMientras $\\hat\\imath<L$ hay además rayo refractado y la energía se reparte entre ambos; para $\\hat\\imath>L$ el refractado desaparece y el reflejado se lleva toda la energía.\n\nAl acercarse al límite, el rayo reflejado se lleva una fracción cada vez mayor y el refractado se desvanece; a partir de $L$, la refracción desaparece y el reflejado se lleva **toda** la energía.\n\n«Total» se refiere a eso, no a que el reflejo sea «más fuerte» por alguna propiedad especial de la superficie.\n\nLa superficie no cambia en nada entre $41^\\circ$ y $42^\\circ$ de incidencia: lo que cambia es que ya no cabe un ángulo de refracción.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-3",
+     "type": "connection",
+     "title": "Mayor índice, menor ángulo límite",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-12",
+      "C-OPT-14"
+     ],
+     "objective_ids": [
+      "LO-03-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El ángulo límite no es una constante: depende de los dos medios. Y conviene calcular varios y ponerlos en la misma tabla, porque de ahí sale una regla de diseño:\n\n| Medio (frente al aire, $n_2=1{,}00$) | $n_1$ | $\\mathrm{sen}\\,L=n_2/n_1$ | $L$ |\n|---|---|---|---|\n| Agua | $1{,}33$ | $0{,}752$ | $48{,}8^\\circ$ |\n| Vidrio común | $1{,}50$ | $0{,}667$ | $41{,}8^\\circ$ |\n| Vidrio denso | $1{,}70$ | $0{,}588$ | $36{,}0^\\circ$ |\n| Diamante | $2{,}42$ | $0{,}413$ | $24{,}4^\\circ$ |\n\n> **Cuanto mayor es $n_1$, menor es el ángulo límite**, y por tanto **más fácil es que la luz quede atrapada dentro**: hay un abanico mayor de direcciones que cumplen $\\hat\\imath>L$.\n\nEso se lee directamente en la fórmula —si $n_1$ crece, el cociente $n_2/n_1$ baja y su arcoseno también— y es exactamente el criterio de diseño de una fibra óptica.\n\nY es también, en una sola línea, la razón de que un diamante tallado brille tanto más que una imitación de vidrio con la misma talla: con $L=24{,}4^\\circ$,\n\ncasi cualquier rayo que entre queda rebotando dentro de la piedra hasta salir por la cara superior.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-4",
+     "type": "formalisation",
+     "title": "La fibra óptica, y su trampa geométrica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-14"
+     ],
+     "objective_ids": [
+      "LO-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**La luz se puede guiar a través de un filamento de vidrio o de plástico**: si incide sobre las paredes con un ángulo superior al límite se produce reflexión total y queda **confinada en su interior**, rebotando de pared a pared.\n\nEste es el fundamento de la **fibra óptica**.\n\n> **Y aquí está la trampa geométrica de la lección.** El ángulo que decide es el que forma el rayo con la **normal a la pared**, y la normal a la pared es **perpendicular al eje** de la fibra. Por tanto:\n\n> **un rayo «casi paralelo al eje» incide sobre la pared con un ángulo GRANDE, cercano a $90^\\circ$.**\n\nEs justo al revés de lo que sugiere la intuición. Si un rayo avanza formando $30^\\circ$ con el eje, el ángulo que hay que comparar con $L$ no es $30^\\circ$: es $90^\\circ-30^\\circ=60^\\circ$.\n\nLos dos ángulos son **complementarios**, y quien no dibuje la normal se equivoca de complementario y concluye lo contrario de la verdad.\n\n**La consecuencia práctica:** cuanto **más paralelo al eje** entre el rayo, **mejor** queda confinado. Los rayos que se escapan son los que entran muy inclinados.\n\nCon un filamento de vidrio de $n_1=1{,}52$ rodeado de aire, $L=\\operatorname{arcsen}(1{,}00/1{,}52)=41{,}1^\\circ$,\n\nde modo que un rayo que avance a $30^\\circ$ del eje incide a $60^\\circ$ con la normal a la pared: $60^\\circ>41{,}1^\\circ$ y queda atrapado.\n\nEn la práctica, una fibra no es un filamento desnudo: tiene un **núcleo** de índice $n_1$ y, alrededor, un **revestimiento** de índice $n_2<n_1$ (en vez de aire), que protege la fibra y fija con precisión el ángulo límite.\n\nLa condición en la pared sigue siendo la misma: $\\mathrm{sen}\\,L=n_2/n_1$.\n\nFalta, además, la condición en la **cara de entrada** del extremo de la fibra, donde la normal es paralela al eje.\n\nUn rayo que llega del aire ($n_0=1{,}00$) con un ángulo $\\theta$ respecto al eje se refracta hacia un ángulo $\\alpha$ dentro del núcleo: $n_0\\,\\mathrm{sen}\\,\\theta=n_1\\,\\mathrm{sen}\\,\\alpha$.\n\nEl mayor $\\theta$ admisible, el llamado **cono de aceptación**, es el que hace que $\\alpha$ sea justo el complementario de $L$: $n_0\\,\\mathrm{sen}\\,\\theta_\\text{máx}=n_1\\,\\mathrm{sen}(90^\\circ-L)=n_1\\cos L=\\sqrt{n_1^2-n_2^2}$.\n\nCon $n_1=1{,}52$ y $n_2=1{,}48$ (los mismos valores del ejemplo resuelto): $\\sqrt{1{,}52^2-1{,}48^2}=0{,}346\\Rightarrow\\theta_\\text{máx}=20{,}3^\\circ$.",
+     "tiene_figura": true
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__optica.json",
+   "lesson_key": "11_El_ojo_como_lente_de_focal_variable.json",
+   "title": "El ojo como lente de focal variable",
+   "course_label": "Física 2.º Bachillerato · Óptica",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "media",
+     "det": "2 formulas destacadas sin explicar sus simbolos"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 6→7 (coh 0.037)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 989 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 8.8,
+   "objectives": [
+    {
+     "id": "LO-11-1",
+     "statement": "Nombrar las partes del ojo con papel óptico y decir cuál es: córnea (primera refracción), iris (diafragma), cristalino (lente de focal variable) y retina (pantalla fija).",
+     "bloom": "recordar",
+     "concept_ids": [
+      "C-OPT-54"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-11-2",
+     "statement": "Justificar que, como la retina está a distancia fija, la única magnitud que puede variar al cambiar la distancia del objeto es $f'$, y que eso ES la acomodación.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-53"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-11-3",
+     "statement": "Enunciar el límite de la acomodación: el punto próximo, a unos 25 cm en un ojo normal, y explicar qué lo fija.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OPT-55"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-11-4",
+     "statement": "Describir la miopía, la hipermetropía y el astigmatismo: dónde se forma la imagen, qué se ve mal y con qué lente se corrige cada una.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OPT-56"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-11-5",
+     "statement": "Justificar el signo de la lente correctora con una sola regla —aporta la convergencia que falta o quita la que sobra— en lugar de memorizar la tabla.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-56"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-11-6",
+     "statement": "Calcular en dioptrías la lente correctora a partir del punto remoto o del punto próximo del ojo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-56"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-11-7",
+     "statement": "Explicar la teoría tricromática y la síntesis aditiva, y predecir de qué color se ve un objeto bajo una iluminación dada.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-57",
+      "C-OPT-58",
+      "C-OPT-S6"
+     ],
+     "scope": "ENRICHMENT"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-OPT-L09b",
+     "statement": "Aplicar $\\frac{1}{s'}-\\frac{1}{s}=\\frac{1}{f'}$ y la potencia $P=1/f'$ con la focal en metros y con signo.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección es esa ecuación con una restricción nueva. Y el signo de la potencia no es un adorno: es exactamente la respuesta a «¿qué lente corrige una miopía?»."
+    },
+    {
+     "id": "P-OPT-10",
+     "statement": "Despejar una incógnita que está en un denominador, con signos.",
+     "blocking": true,
+     "why_it_matters": "El cálculo de la lente correctora es un despeje de ese tipo con uno de los términos en el infinito. Sin soltura, el bloque avanzado es impracticable."
+    },
+    {
+     "id": "P-OPT-12",
+     "statement": "Pasar centímetros a metros y manejar el inverso de una longitud.",
+     "blocking": false,
+     "why_it_matters": "Los puntos próximo y remoto se dan en centímetros y las dioptrías exigen metros. Es la pérdida de puntos más frecuente de todo el bloque de óptica."
+    },
+    {
+     "id": "P-OPT-COLOR",
+     "statement": "Recordar que un objeto se ve de un color porque absorbe las demás componentes de la luz blanca y refleja esa.",
+     "blocking": false,
+     "why_it_matters": "Es la pieza que, unida a los tres tipos de cono, cierra el arco del color: lo que se ve depende de qué luz llega, qué absorbe el objeto y qué conos tiene el observador."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Acomodación",
+     "definition": "Capacidad del ojo de variar la distancia focal del cristalino, deformándolo con los músculos ciliares, para enfocar objetos a distintas distancias con la retina fija.",
+     "concept_id": "C-OPT-53"
+    },
+    {
+     "term": "Córnea",
+     "definition": "Capa externa transparente del ojo, donde la luz sufre la primera y mayor refracción.",
+     "concept_id": "C-OPT-54"
+    },
+    {
+     "term": "Cristalino",
+     "definition": "Lente convergente biconvexa y deformable del ojo; es el único elemento de distancia focal ajustable del sistema.",
+     "concept_id": "C-OPT-54"
+    },
+    {
+     "term": "Retina",
+     "definition": "Tejido fotosensible del fondo del ojo que actúa de pantalla. Está a distancia fija del sistema óptico, y de ahí sale toda la lección.",
+     "concept_id": "C-OPT-54"
+    },
+    {
+     "term": "Fóvea",
+     "definition": "Zona central de la retina, de aproximadamente 1,5 mm de diámetro, donde se concentran los conos y la visión es nítida y en color.",
+     "concept_id": "C-OPT-57"
+    },
+    {
+     "term": "Bastones y conos",
+     "definition": "Células fotosensibles de la retina. Los bastones (unos 120 millones) son muy sensibles pero no detectan color; los conos (unos 6,5 millones) sí, y hay tres tipos, sensibles al rojo, al verde y al azul.",
+     "concept_id": "C-OPT-57"
+    },
+    {
+     "term": "Punto próximo",
+     "definition": "Objeto más cercano que un ojo puede enfocar. En un ojo normal, unos 25 cm. Marca el límite de la acomodación.",
+     "concept_id": "C-OPT-55"
+    },
+    {
+     "term": "Punto remoto",
+     "definition": "Objeto más lejano que un ojo enfoca con los músculos relajados. En un ojo normal, el infinito.",
+     "concept_id": "C-OPT-55"
+    },
+    {
+     "term": "Ametropía",
+     "definition": "Defecto de enfoque del ojo. Las principales son la miopía, la hipermetropía y el astigmatismo.",
+     "concept_id": "C-OPT-56"
+    },
+    {
+     "term": "Miopía",
+     "definition": "Exceso de convergencia: la imagen se forma antes de la retina. Se ve mal de lejos y se corrige con una lente divergente ($P<0$).",
+     "concept_id": "C-OPT-56"
+    },
+    {
+     "term": "Hipermetropía",
+     "definition": "Convergencia insuficiente: la imagen se formaría detrás de la retina. Se ve mal de cerca y se corrige con una lente convergente ($P>0$).",
+     "concept_id": "C-OPT-56"
+    },
+    {
+     "term": "Presbicia",
+     "definition": "Pérdida de amplitud de acomodación con la edad: el punto próximo se aleja mientras el remoto no cambia. Exige corrección solo para cerca.",
+     "concept_id": "C-OPT-55"
+    },
+    {
+     "term": "Astigmatismo",
+     "definition": "Defecto en el que la córnea tiene distinta curvatura en dos planos perpendiculares, de modo que no hay una sola potencia. Se corrige con lentes cilíndricas.",
+     "concept_id": "C-OPT-56"
+    },
+    {
+     "term": "Teoría tricromática",
+     "definition": "Explicación de la visión del color basada en tres tipos de cono sensibles al rojo, al verde y al azul, propuesta por Young y desarrollada por Helmholtz.",
+     "concept_id": "C-OPT-58"
+    },
+    {
+     "term": "Síntesis aditiva",
+     "definition": "Combinación de luces de los tres colores primarios: verde + rojo = amarillo, rojo + azul = magenta, verde + azul = cian, y los tres juntos = blanco.",
+     "concept_id": "C-OPT-58"
+    },
+    {
+     "term": "Código RGB",
+     "definition": "Notación hexadecimal de seis dígitos precedida de #, en la que cada par da la intensidad de rojo, verde y azul, de 00 a FF.",
+     "concept_id": "C-OPT-S6"
+    }
+   ],
+   "summary": {
+    "big_idea": "El ojo es la ecuación de las lentes con una restricción: la retina no se mueve. De esa única restricción salen la acomodación, el punto próximo, las ametropías y el signo de la lente que las corrige.",
+    "key_points": [
+     "**$s'$ es fijo**, porque la retina es el fondo del globo ocular. Como $s$ varía con el objeto y la ecuación debe cumplirse, **$f'$ está obligada a variar**: eso es la **acomodación**, y es la única solución posible.",
+     "**Papeles ópticos:** córnea (primera y mayor refracción), iris (diafragma), cristalino (la lente **variable**), retina (la pantalla **fija**).",
+     "**Punto próximo**, unos 25 cm, y **punto remoto**, el infinito. La diferencia de potencia entre ambos extremos —unas 4 D en un ojo normal— es la amplitud de acomodación. Mirar de lejos **relaja** el ojo; mirar de cerca lo tensa.",
+     "**Una sola regla para las ametropías:** la lente correctora **aporta la convergencia que falta o quita la que sobra**. Miope ⟹ divergente, $P<0$. Hipermétrope ⟹ convergente, $P>0$. El astigmatismo es distinto: la potencia no es la misma en todas las direcciones, y se corrige con lentes cilíndricas.",
+     "**El cálculo de la correctora** es la ecuación de siempre: la lente lleva el objeto que el ojo no enfoca hasta el punto donde sí enfoca. La imagen que forma es **virtual**, luego $s'<0$, y las distancias van **en metros**.",
+     "**El color no está en el objeto.** Depende de qué luz llega, qué absorbe el objeto y qué conos tiene quien mira. Un objeto amarillo iluminado con luz azul se ve **negro**: no es negro, pero lo parece.",
+     "**Y así se cierra la unidad.** La imagen es el punto donde se cortan los rayos. En un espejo plano se cortan sus prolongaciones; en una lente convergente, los rayos mismos; en una lupa, otra vez las prolongaciones; en un microscopio, dos veces seguidas; en una lente con aberración, en ningún sitio, y entonces no hay imagen; y en un ojo sano, exactamente sobre la retina. **Ha sido siempre el mismo gesto: trazar dos rayos y cortarlos.**"
+    ],
+    "formulas": [
+     "\\frac{1}{s'}-\\frac{1}{s}=\\frac{1}{f'}\\quad\\text{con } s' \\text{ FIJO}",
+     "P=\\frac{1}{f'}\\quad [\\mathrm{D}=\\mathrm{m^{-1}}]",
+     "P_{\\text{miopía}}=\\frac{1}{-R}\\quad (R=\\text{punto remoto, en metros})",
+     "P_{\\text{hiper}}=\\frac{1}{d_{\\text{lectura}}}-\\frac{1}{PP}\\quad (\\text{distancias en metros, valor absoluto})",
+     "\\text{R}+\\text{V}=\\text{amarillo},\\ \\text{R}+\\text{A}=\\text{magenta},\\ \\text{V}+\\text{A}=\\text{cian}"
+    ],
+    "what_to_remember_if_nothing_else": "La retina no se mueve, así que lo que cambia es la focal del cristalino: eso es acomodar. Y la lente que corrige un ojo aporta la convergencia que le falta o le quita la que le sobra; el signo de las dioptrías es la respuesta entera."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-11-0",
+     "type": "intuition",
+     "title": "Una cámara que no puede mover su objetivo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-53"
+     ],
+     "objective_ids": [
+      "LO-11-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para enfocar con una cámara se **mueve la lente**: se acerca o se aleja del sensor hasta que la imagen cae justo sobre él.\n\nDicho con la ecuación de las lentes, cambia $s$ (la distancia al objeto) y se compensa cambiando $s'$ (la distancia al sensor), con $f'$ fija.\n\n**En el ojo eso no se puede hacer.** La retina está en el fondo del globo ocular, y el globo ocular no se estira: **$s'$ es fijo**.\n\nY sin embargo el ojo enfoca de lejos y de cerca. ¿Cómo?\n\nNo hay más que una posibilidad, y sale de leer la ecuación. Si\n\n$$\n\n\\frac{1}{s'}-\\frac{1}{s}=\\frac{1}{f'}\n\n$$\n\ntiene que cumplirse siempre, y $s$ cambia con el objeto mientras $s'$ no puede cambiar, entonces **lo único que queda es que cambie $f'$**.\n\n> Y eso es exactamente lo que ocurre: el cristalino es una lente **deformable**, y unos músculos modifican su curvatura para cambiar su distancia focal. Ese mecanismo se llama **acomodación**.\n\nMerece la pena detenerse aquí, porque cambia por completo cómo se lee el resto de la lección.\n\n**La acomodación no es un detalle de biología que haya que memorizar: es la única solución posible de la ecuación de las lentes con $s'$ constante.** Todo lo que viene —el punto próximo, la miopía, la hipermetropía, la vista cansada— son consecuencias de esa restricción.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-11-1",
+     "type": "formalisation",
+     "title": "El ojo como sistema óptico",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-54",
+      "C-OPT-57",
+      "C-OPT-24"
+     ],
+     "objective_ids": [
+      "LO-11-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El ojo humano es un órgano aproximadamente esférico, de unos **25 mm de diámetro**, cuya función es transformar la luz visible en impulsos que se envían al cerebro por el nervio óptico.\n\nDe todas sus partes, estas son las que tienen un papel óptico:\n\n| Parte | Qué es | Papel óptico |\n|---|---|---|\n| **Córnea** | La capa más externa y transparente; protege el iris y el cristalino y deja pasar la luz, que sufre en ella una primera refracción | **El dioptrio más potente del ojo.** El salto de índice de aire a tejido es el mayor del sistema |\n| **Iris** | Membrana coloreada con un orificio central, la **pupila**, cuyo tamaño se modifica para dejar entrar más o menos luz | **Diafragma.** Controla la luz y, al cerrarse, también la aberración esférica |\n| **Cristalino** | Lente convergente biconvexa **cuya curvatura pueden modificar los músculos ciliares** | **La lente de focal VARIABLE.** Es la pieza que hace del ojo un sistema único |\n| **Humores acuoso y vítreo** | Líquidos transparentes que rellenan el interior | Medios de índice mayor que 1 |\n| **Retina** | Tejido sensible a la luz que tapiza el fondo; las reacciones químicas que la luz provoca generan impulsos eléctricos | **La pantalla.<br><br>Y está a distancia FIJA** |\n\nEn la retina hay dos tipos de células sensibles: unos **120 millones de bastones**, muy sensibles a la luz, que permiten ver con poca luminosidad pero **no detectan el color**, repartidos por la periferia;\n\ny unos **6,5 millones de conos**, que **sí** detectan el color, concentrados en una zona central llamada **fóvea**.\n\nHay tres tipos de conos, con sensibilidad máxima en el rojo, el verde y el azul (más exactamente, longitudes de onda largas, medias y cortas).\n\n> **La fóvea es diminuta:** mide alrededor de **1,5 mm de diámetro**, es decir, apenas **1,8 mm²** de superficie. Eso significa que el área donde la visión es realmente nítida y en color abarca solo unos pocos grados del campo visual. Es la razón de que haya que **mover los ojos continuamente para leer**: no se lee una línea de un vistazo, se lee a saltos.\n\n**Y nótese dónde se cortan los rayos** en el esquema: exactamente sobre la retina.\n\nUn ojo que ve con nitidez es un ojo en el que los rayos procedentes de un punto del objeto vuelven a juntarse en un punto de la retina. Es el mismo criterio de siempre.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-11-2",
+     "type": "derivation",
+     "title": "La acomodación, con números",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-53",
+      "C-OPT-55"
+     ],
+     "objective_ids": [
+      "LO-11-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para hacer visible el argumento, conviene un modelo mínimo: un **ojo reducido** a una sola lente con la retina a $s'=+25$ mm $=+0{,}025$ m, que es aproximadamente el diámetro del globo ocular.\n\nEs una simplificación —en el ojo real hay dos refracciones y la distancia útil es algo menor, pero conserva lo esencial: **$s'$ no cambia**.\n\nEn este modelo salen 40 D; la potencia real del ojo es de unas 60 D (unas 43 D la córnea y el resto el cristalino), pero las diferencias de potencia entre enfocar cerca y lejos —los 4 D de amplitud de acomodación— sí son realistas.\n\n**Objeto en el infinito.** \n\n$$\\dfrac{1}{f'}=\\dfrac{1}{0{,}025}-0=40\\ \\mathrm{m^{-1}}$$\n\n, luego $P=40$ D y $f'=25$ mm.\n\n**Objeto a 25 cm** (el punto próximo de un ojo normal), es decir, $s=-0{,}25$ m:\n\n$$\n\n\\frac{1}{f'}=\\frac{1}{0{,}025}-\\frac{1}{-0{,}25}=40+4=44\\ \\mathrm{m^{-1}}\\ \\Longrightarrow\\ P=44\\ \\mathrm{D},\\quad f'=22{,}7\\ \\mathrm{mm}\n\n$$\n\n**El ojo ha tenido que aumentar su potencia en 4 dioptrías**, acortando su distancia focal de 25 a 22,7 mm. Eso lo consigue el cristalino curvándose más.\n\nA esa diferencia, $44-40=4$ D, se la llama **amplitud de acomodación**.\n\nY hay un detalle contraintuitivo que conviene subrayar: **mirar de lejos es lo que RELAJA el ojo**.\n\nPara enfocar el infinito los músculos ciliares se relajan y el cristalino adopta su **mínima** curvatura; para mirar de cerca se tensan y lo curvan más.\n\nDe ahí la recomendación de descansar la vista mirando lejos: no es una metáfora, es el estado de reposo del músculo.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-11-3",
+     "type": "formalisation",
+     "title": "El límite: el punto próximo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-55"
+     ],
+     "objective_ids": [
+      "LO-11-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La acomodación tiene un límite, porque el cristalino no puede curvarse indefinidamente.\n\nEl objeto más cercano que un ojo puede enfocar se llama **punto próximo**, y en un ojo normal está a unos **25 cm**.\n\nSi se acerca más, el cristalino ya no puede dar más potencia: los rayos se cortarían **detrás** de la retina y la imagen se ve borrosa.\n\nCualquiera puede comprobarlo acercándose un texto a los ojos.\n\nEn el otro extremo está el **punto remoto**: el objeto más lejano que el ojo enfoca con los músculos relajados. En un ojo normal está en el **infinito**.\n\nCuando el ojo no enfoca correctamente, se habla de **ametropía**. Las principales son la miopía, la hipermetropía y el astigmatismo, y todas se corrigen con lentes.\n\n> **Y hay un cuarto caso, el más común en adultos, que conviene nombrar: la presbicia o vista cansada.** Con la edad el cristalino pierde elasticidad y su amplitud de acomodación disminuye: el punto próximo **se aleja** —a los 50 años puede estar a 50 cm o más— mientras el punto remoto sigue en el infinito. Por eso un présbita ve bien de lejos y necesita gafas **solo para cerca**, y por eso aleja el periódico para leerlo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-11-4",
+     "type": "worked_rule",
+     "title": "Las tres ametropías, y la regla que evita memorizarlas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-56"
+     ],
+     "objective_ids": [
+      "LO-11-4",
+      "LO-11-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "| | **Miopía** | **Hipermetropía** | **Astigmatismo** |\n|---|---|---|---|\n| **Dónde se forma la imagen** | **antes** de la retina | **detrás** de la retina | en varios sitios a la vez |\n| **Causa** | exceso de convergencia | convergencia insuficiente | la córnea tiene distinta curvatura en el plano horizontal y en el vertical |\n| **Qué se ve mal** | sobre todo lo lejano | lo cercano; lo lejano puede verse casi normal | los objetos se ven deformados, las letras como con sombras |\n| **Punto próximo** | **más cerca** de lo normal (acercan el texto) | **más alejado** de lo normal (alejan el texto) | — |\n| **Corrección** | lente **divergente** ($P<0$) | lente **convergente** ($P>0$) | lentes **cilíndricas** |\n\nEsa tabla no hay que memorizarla. Sale entera de **una regla de una línea**:\n\n> **La lente correctora aporta la convergencia que falta o quita la que sobra.**\n\n- **Miope** = ojo **demasiado** potente (enfoca antes de tiempo) $\\Rightarrow$ hay que **restarle** potencia $\\Rightarrow$ lente **divergente**, $P<0$.\n\n- **Hipermétrope** = ojo **poco** potente (enfocaría más allá) $\\Rightarrow$ hay que **sumarle** $\\Rightarrow$ lente **convergente**, $P>0$.\n\nEl hipermétrope, relajado, no enfoca ni el infinito; lo consigue acomodando, y por eso se cansa y le queda menos acomodación para cerca.\n\nY todo lo demás se sigue: si el miope tiene convergencia de sobra, enfoca de cerca sin esfuerzo y su punto próximo está más cerca; lo que no consigue es relajar lo suficiente para el infinito, y por eso ve mal de lejos.\n\n**El signo de $P$ es, literalmente, la respuesta completa a la pregunta.** Una receta de $-2{,}5$ D corrige una miopía; una de $+2{,}5$ D, una hipermetropía.\n\nSin signo, la receta no dice nada.\n\n> El astigmatismo es distinto en naturaleza: no es que la potencia sea excesiva o escasa, es que **no es la misma en todas las direcciones**. Por eso no se corrige con una lente esférica, sino con una cilíndrica, que tiene potencia en un solo plano.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-11-5",
+     "type": "derivation",
+     "title": "Calcular la lente correctora",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OPT-56",
+      "C-OPT-45"
+     ],
+     "objective_ids": [
+      "LO-11-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Con la ecuación de las lentes y la suma de potencias se puede calcular **qué graduación** necesita un ojo.\n\nSe supone la lente **pegada al ojo** (lente de contacto, o distancia gafa-ojo despreciable);\n\nsi en un problema se da esa distancia, las posiciones hay que medirlas desde la gafa, no desde el ojo (por ejemplo, con el punto remoto a 50 cm del ojo y la gafa a 2 cm de él, $s'=-0{,}48$ m).\n\nEl planteamiento es siempre el mismo y cabe en una frase:\n\n> **La lente correctora debe formar, del objeto que el ojo no puede enfocar, una imagen situada exactamente donde el ojo sí puede enfocar.** Esa imagen es entonces el objeto del ojo, que la ve nítida.\n\nEs el principio de composición de la lección anterior, aplicado a un sistema de dos elementos: la lente y el ojo.\n\n**Caso miopía.** El miope no ve más allá de su **punto remoto**.\n\nHay que llevarle el infinito hasta ahí: $s=\\infty$ y $s'=-(\\text{punto remoto})$, negativo porque la imagen que forma la lente debe ser **virtual** y quedar delante del ojo.\n\nPara un punto remoto de 50 cm:\n\n$$\n\n\\frac{1}{f'}=\\frac{1}{s'}-\\frac{1}{s}=\\frac{1}{-0{,}50}-0=-2{,}0\\ \\mathrm{m^{-1}}\\ \\Longrightarrow\\ \\boxed{P=-2{,}0\\ \\mathrm{D}}\n\n$$\n\nNegativa: **divergente**, como anticipaba la regla.\n\n**Caso hipermetropía (y presbicia).** El hipermétrope no ve más cerca que su **punto próximo**.\n\nHay que llevarle hasta ahí el objeto que quiere mirar, normalmente a 25 cm: $s=-0{,}25$ m y $s'=-(\\text{punto próximo})$.\n\nPara un punto próximo de 100 cm:\n\n$$\n\n\\frac{1}{f'}=\\frac{1}{-1{,}00}-\\frac{1}{-0{,}25}=-1+4=+3{,}0\\ \\mathrm{m^{-1}}\\ \\Longrightarrow\\ \\boxed{P=+3{,}0\\ \\mathrm{D}}\n\n$$\n\nPositiva: **convergente**.\n\n**La suma de potencias, vista de otro modo.** Si el ojo miope del primer caso tiene en reposo una potencia de 42 D, al ponerle la gafa de $-2{,}0$ D la potencia conjunta es $42-2{,}0=40$ D: la de un ojo normal relajado, que enfoca el infinito sin esfuerzo.\n\n**Las dos cosas que hacen fallar este cálculo**, y son siempre las mismas: usar centímetros en vez de metros, y poner $s'$ positiva.\n\nLa imagen que forma la lente correctora es **virtual** en los dos casos —está del lado del objeto, de modo que $s'<0$ siempre.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-11-6",
+     "type": "connection",
+     "title": "El color no está en el objeto",
+     "scope": "ENRICHMENT",
+     "concept_ids": [
+      "C-OPT-57",
+      "C-OPT-58",
+      "C-OPT-S6"
+     ],
+     "objective_ids": [
+      "LO-11-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Queda una pieza, y cierra algo que empezó al principio de la unidad.\n\nAl hablar de por qué vemos los objetos se dijo que un cuerpo que **absorbe todos los colores de la luz blanca excepto el rojo**, y refleja ese, se nos aparece rojo.\n\nAl describir la retina se dijo que hay **tres tipos de conos**, sensibles al rojo, al verde y al azul. Juntando las dos cosas sale una sola frase:\n\n> **El color es el resultado de qué luz llega, qué absorbe el objeto y qué conos tiene quien mira.** No es una propiedad del objeto.\n\nEsa es la **teoría tricromática**, propuesta por Thomas Young a principios del siglo XIX y desarrollada por Helmholtz a mediados del siglo XIX: la retina tiene tres tipos de cono sensibles a los tres **colores primarios**,\n\ny todos los demás colores resultan de su mezcla.\n\nNewton ya lo había advertido: *«si en todo momento hablo de luz y de rayos como coloreados, se debe entender que hablo no filosóficamente y con propiedad, sino groseramente, porque los rayos, por hablar con propiedad, no son coloreados.»*\n\n**Síntesis aditiva.** Con intensidades iguales:\n\n$$\n\n\\text{Verde}+\\text{Rojo}=\\text{Amarillo}\\qquad\\text{Rojo}+\\text{Azul}=\\text{Magenta}\\qquad\\text{Verde}+\\text{Azul}=\\text{Cian}\n\n$$\n\n$$\n\n\\text{Rojo}+\\text{Verde}+\\text{Azul}=\\text{Blanco}\n\n$$\n\nY al revés, lo que un objeto refleja es lo que no absorbe:\n\n| Si absorbe… | …se ve |\n|---|---|\n| verde y azul | rojo |\n| azul y rojo | verde |\n| verde y rojo | azul |\n| azul | **amarillo** (verde + rojo) |\n| verde | **magenta** (azul + rojo) |\n| rojo | **cian** (azul + verde) |\n\n> **Y esto se puede comprobar en casa.** El código **RGB** que usan los ordenadores escribe cada color con seis dígitos hexadecimales precedidos de `#`: los dos primeros dan la intensidad del rojo, los dos siguientes la del verde y los dos últimos la del azul, de `00` (nada) a `FF` (máximo). Así, `#FF0000` es rojo puro, `#FFFF00` es amarillo (rojo y verde al máximo, azul a cero) y `#00FFFF` es cian. Una lupa sobre la pantalla de un móvil muestra los tres puntos de color por separado: la síntesis aditiva ocurre en el ojo, no en la pantalla.",
+     "tiene_figura": true
+    }
+   ]
+  }
+ ]
+}

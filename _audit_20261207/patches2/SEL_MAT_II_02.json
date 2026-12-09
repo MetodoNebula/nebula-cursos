@@ -1,0 +1,199 @@
+{
+ "paquete": "SEL_MAT_II_02",
+ "patches": [
+  {
+   "bundle": "selectividad_matematicas__mat_limites.json",
+   "lesson_key": "06_Continuidad_en_un_punto_y_continuidad_lateral.json",
+   "diagnostico_propio": "La escalera está casi completa, pero tres bloques seguidos entran directamente en notación sin recoger lo que el alumno acaba de leer: el de continuidad lateral aparece después del de parámetros sin explicar para qué sirve mirar un solo lado, y el de funciones elementales llega sin decir qué problema resuelve. El contenido es correcto; lo que falta son los peldaños de entrada.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML06-2",
+     "body": "Las tres condiciones que acaban de enunciarse no se comprueban en cualquier orden: conviene fijar uno y repetirlo siempre, primero el valor y después el límite. Así, cuando algo falla, ya sabes **cuál** de las tres ha fallado, que es justo lo que después hay que decir en el examen.\n\nPara estudiar si $f$ es continua en $a$:\n\n1. Calcula $f(a)$ (o comprueba que no existe).\n2. Calcula $\\lim_{x\\to a^-} f(x)$ y $\\lim_{x\\to a^+} f(x)$ (o, si la función no es a trozos cerca de $a$, el límite directamente).\n3. Compara los tres valores. Si los tres coinciden, la función es continua en $a$; si no, es discontinua, y conviene decir **por qué** falla (qué condición exactamente no se cumple)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML06-4",
+     "body": "Para fijar el parámetro del empalme has usado un solo límite lateral: el de la rama que llega al punto por un lado. Esa manera de mirar —un lado cada vez— tiene nombre propio, y es lo único que se puede exigir en los sitios donde la función no tiene «otro lado».\n\nPiensa en una función definida solo entre $0$ y $10$. En $x=10$ no tiene sentido preguntar si la gráfica llega bien por la derecha, porque a la derecha de $10$ no hay gráfica. Lo que sí se puede pedir es que llegue bien por la izquierda.\n\nUna función es **continua por la izquierda** en $a$ si $\\lim_{x\\to a^-} f(x) = f(a)$, y **continua por la derecha** si $\\lim_{x\\to a^+} f(x) = f(a)$.\n\nCon esto:\n\n- $f$ es **continua en el intervalo abierto $(a,b)$** si lo es en cada punto de ese intervalo.\n- $f$ es **continua en el intervalo cerrado $[a,b]$** si es continua en $(a,b)$, **y además** continua por la derecha en $a$ y por la izquierda en $b$ (los dos únicos lados del extremo que tienen sentido dentro del intervalo)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ML06-5",
+     "body": "La continuidad en un intervalo, tal como se acaba de definir, exige continuidad en cada uno de sus puntos, y un intervalo tiene infinitos puntos: comprobar las tres condiciones una por una sería imposible. No hace falta, porque las funciones que se manejan en el curso vienen ya con la continuidad garantizada en bloque.\n\nLas funciones que se usan habitualmente son continuas en **todo su dominio** (no hace falta demostrarlo caso por caso, se da por sabido):\n\n- Las **polinómicas** son continuas en todo $\\mathbb{R}$.\n- Las **racionales** son continuas en todo su dominio, es decir, en todo punto donde el denominador no se anula.\n- Las **radicales de índice par** son continuas donde el radicando es $\\geq0$; las de índice impar, en todo $\\mathbb{R}$.\n- Las **exponenciales** son continuas en todo $\\mathbb{R}$.\n- Las **logarítmicas** son continuas donde el argumento es $>0$.\n- Las **trigonométricas** seno y coseno son continuas en todo $\\mathbb{R}$; tangente y secante, donde no se anula el coseno.\n\nPor eso, para localizar posibles discontinuidades de una función «normal» no hace falta calcular ningún límite en los puntos de su dominio: solo hay que mirar **fuera** del dominio, o en los puntos de empalme de una función a trozos."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_derivadas.json",
+   "lesson_key": "05_La_regla_de_la_cadena_y_la_derivación_implícita.json",
+   "diagnostico_propio": "El hilo de la lección es bueno (intuición, regla, tabla, anidadas, implícita), pero el bloque de avisos aterriza sin recoger la derivación logarítmica que lo precede, y el cuadro de decisión final apila cinco reglas en un único párrafo de 764 caracteres que se lee de un tirón. No le falta contenido: le falta respiro y un enlace.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD05-4",
+     "body": "La derivación logarítmica y la implícita funcionan las dos por la misma razón: en cuanto algo está metido dentro de otra cosa, al derivar aparece el factor de la derivada interior. Ahí está, precisamente, el agujero por el que se cuela el fallo más repetido del tema.\n\nEl error más frecuente de esta lección es derivar solo la función de fuera y olvidar multiplicar por la derivada de la de dentro.\n\nComprobación rápida: si la función interior fuera, simplemente, $x$ (la identidad), su derivada sería $1$ y el factor \"desaparecería\" sin cambiar nada; en cuanto la función interior es cualquier otra cosa, ese factor **nunca** puede omitirse. En derivación implícita, ese mismo factor es precisamente $y'$, que aparece multiplicando cada término donde interviene $y$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MD05-SEL",
+     "body": "Derivar es casi siempre **reconocer la estructura** de la función y aplicar la regla que le toca. Lee la función de fuera hacia dentro y pregúntate:\n\n1. **¿Es una suma o una resta** (o una constante por una función)? Deriva **término a término**; la constante multiplicativa se conserva.\n2. **¿Es un producto de dos funciones** que dependen de $x$ (y ninguna es constante)? **Regla del producto**: $(u\\cdot v)'=u'v+uv'$.\n3. **¿Es un cociente?** **Regla del cociente**: $\\left(\\dfrac{u}{v}\\right)'=\\dfrac{u'v-uv'}{v^{2}}$.\n\nSi la operación más externa no es ninguna de esas tres, lo que tienes delante es una composición, y entonces entra en juego la regla de esta lección:\n\n4. **¿Hay una función dentro de otra** (una composición, como $(\\ \\cdot\\ )^{n}$, $e^{(\\cdot)}$, $\\ln(\\cdot)$ o $\\operatorname{sen}(\\cdot)$)? **Regla de la cadena**: deriva la de fuera **y multiplica** por la derivada de lo de dentro. Es la que más se olvida.\n5. Para las piezas básicas usa las **derivadas inmediatas** (potencia $x^{n}\\to nx^{n-1}$, $e^{x}$, $a^{x}$, $\\ln x$, seno, coseno…).\n\n[[blue:Clave]]: muchas funciones combinan varias reglas (un producto con una composición dentro). Identifica primero la operación **más externa** y aplica su regla; las de dentro se aplican después, en cadena."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_vectores.json",
+   "lesson_key": "03_El_producto_escalar_ángulos_y_cosenos_directores.json",
+   "diagnostico_propio": "La intuición de partida es buena, pero a partir de ahí cada bloque abre con el símbolo antes que con la idea: la definición analítica, la proyección y los cosenos directores empiezan los tres en notación y dejan los símbolos sin glosar. Además hay una frase del bloque del ángulo cortada en dos por una línea en blanco, que el visor convierte en dos párrafos sueltos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV03-1",
+     "body": "Ese «único número» que sale de dos vectores tiene una receta sorprendentemente sencilla: se calcula componente a componente, sin medir ningún ángulo ni dibujar nada.\n\nDados $u=(u_1,u_2,u_3)$ y $v=(v_1,v_2,v_3)$, su **producto escalar** es\n\n$$u\\cdot v=u_1v_1+u_2v_2+u_3v_3,$$\n\nun número real (nunca otro vector): se multiplican las componentes correspondientes y se suman los tres productos.\n\nEn esa expresión, $u_1,u_2,u_3$ son las coordenadas de $u$ y $v_1,v_2,v_3$ las de $v$, y cada componente se multiplica por la que ocupa su misma posición; el resultado es un número con signo, sin dirección ni sentido, y por eso no se le pone flecha encima.\n\n**Propiedades.** El producto escalar es conmutativo, $u\\cdot v=v\\cdot u$; distributivo respecto de la suma, $u\\cdot(v+w)=u\\cdot v+u\\cdot w$; y saca escalares, $(\\lambda u)\\cdot v=\\lambda(u\\cdot v)$. Además, $u\\cdot u=|u|^2\\geq0$, de donde $|u|=\\sqrt{u\\cdot u}$: el módulo de la lección 1 no es más que un caso particular del producto escalar. Por ejemplo, desarrollando $(u+v)\\cdot(u+v)$ con estas propiedades se obtiene $|u+v|^2=|u|^2+2\\,u\\cdot v+|v|^2$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MV03-2",
+     "body": "El producto escalar se relaciona con el ángulo $\\theta\\in[0°,180°]$ entre $u$ y $v$ (el ángulo entre dos vectores se toma siempre en ese rango, nunca reflejo ni superior a $180°$) mediante\n\n$$u\\cdot v=|u|\\,|v|\\,\\cos\\theta \\quad\\Longrightarrow\\quad \\cos\\theta=\\dfrac{u\\cdot v}{|u|\\,|v|}.$$\n\ndonde $\\theta$ es el ángulo que forman $u$ y $v$, y $|u|$ y $|v|$ son sus módulos, que han de ser no nulos: si uno de los dos vectores es $\\vec0$, no hay ángulo que medir.\n\nIntuitivamente, $|v|\\cos\\theta$ es lo que $v$ \"avanza\" en la dirección de $u$ (su proyección sobre $u$), así que $u\\cdot v$ combina esa proyección con el módulo de $u$; por eso codifica a la vez el módulo de ambos vectores y el ángulo entre ellos.\n\nPara hallar $\\theta$: se calcula $u\\cdot v$ (analíticamente) y $|u|,|v|$ (lección 1), se forma el cociente, y se invierte el coseno (como $\\theta\\in[0°,180°]$, el arcocoseno siempre da un único ángulo, sin ambigüedad).\n\nEl signo de $u\\cdot v$ ya anticipa si $\\theta$ es agudo (positivo), obtuso (negativo) o recto (cero) — pero el signo por sí solo no dice nada sobre paralelismo, que es un criterio distinto (proporcionalidad de componentes, lección 2)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV03-4",
+     "body": "Al calcular el ángulo apareció de paso una idea que conviene recuperar: $|v|\\cos\\theta$ era lo que $v$ «avanza» en la dirección de $u$. Esa cantidad se usa tanto que tiene nombre y fórmula propios.\n\nLa **proyección escalar** de $v$ sobre $u$ es\n\n$$\\operatorname{proy}_u(v)=\\dfrac{u\\cdot v}{|u|},$$\n\nun número que mide cuánto de $v$ se extiende en la dirección de $u$ (el resultado se refiere siempre a la dirección de $u$, no a la de $v$).\n\nEn esa fórmula, $u\\cdot v$ es el producto escalar de los dos vectores y $|u|$ el módulo de $u$, el vector **sobre el que** se proyecta; si por descuido se divide entre $|v|$, lo que se obtiene es la proyección de $u$ sobre $v$, que en general es otro número distinto.\n\nSi además interesa el **vector proyección** (con la dirección de $u$), se multiplica este número por el vector unitario de $u$: $\\operatorname{proy}_u(v)\\cdot\\dfrac{u}{|u|}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV03-5",
+     "body": "Para decir hacia dónde apunta una rampa, un cable o un rayo de luz muchas veces no interesa su longitud, sino solo su orientación respecto de las tres direcciones de referencia. Los cosenos directores son la forma estándar de dar esa orientación con tres números.\n\nLos **cosenos directores** de un vector $v=(v_1,v_2,v_3)$ son los cosenos de los ángulos que forma con cada uno de los tres ejes, y se calculan como $\\cos\\alpha=\\dfrac{v_1}{|v|}$, $\\cos\\beta=\\dfrac{v_2}{|v|}$, $\\cos\\gamma=\\dfrac{v_3}{|v|}$ (el producto escalar de $v$ con cada vector de la base canónica, dividido entre $|v|$).\n\nAquí $\\alpha$ es el ángulo que $v$ forma con el eje $X$, $\\beta$ el que forma con el eje $Y$ y $\\gamma$ el que forma con el eje $Z$, y $|v|$ es el módulo de $v$; los tres cosenos son números sin unidades, siempre entre $-1$ y $1$.\n\nCumplen siempre\n\n$$\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1,$$\n\nuna identidad útil para comprobar el cálculo.\n\nDicho de otro modo: la terna $(\\cos\\alpha,\\cos\\beta,\\cos\\gamma)$, formada por los cosenos de los tres ángulos $\\alpha$, $\\beta$ y $\\gamma$ con los ejes, es exactamente el vector unitario en la dirección de $v$; y la identidad anterior no dice más que eso, que su módulo vale $1$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "04_Variables_aleatorias_continuas_y_función_de_densidad.json",
+   "diagnostico_propio": "El bloque de condiciones mete definición, las dos condiciones y la fórmula de la probabilidad en un único párrafo sin glosar ni un símbolo, y los dos bloques finales (media/varianza y función de distribución) entran en integrales sin decir antes qué problema resuelven. Falta el peldaño de «por qué hace falta esto» en los tres.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MN04-1",
+     "body": "No cualquier curva sirve como función de densidad. Para que el área bajo ella pueda leerse como una probabilidad hacen falta dos cosas: que la curva no baje nunca por debajo de cero, porque no hay probabilidades negativas, y que el área total valga exactamente $1$, porque algún valor tiene que ocurrir con seguridad.\n\nUna función $f(x)$ es una función de densidad de una variable aleatoria continua $X$ en un dominio (por ejemplo, $[a,b]$) si: (1) $f(x)\\geq0$ para todo $x$ del dominio; (2) el área total bajo la curva en todo el dominio vale 1, es decir $\\int_a^b f(x)\\,dx=1$. Fuera de $[a,b]$, $f(x)=0$.\n\nCon estas condiciones: $$P(c<X<d)=\\int_c^d f(x)\\,dx \\qquad (\\text{área bajo la curva entre } c \\text{ y } d)$$\n\ndonde $f$ es la densidad y $c$ y $d$ son los dos extremos del intervalo que interesa: la integral mide el área encerrada bajo la curva entre ellos, y esa área es la probabilidad buscada, un número entre $0$ y $1$ y sin unidades."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MN04-3",
+     "body": "Si las probabilidades son áreas, falta todavía resumir la variable en los dos números de siempre: alrededor de qué valor se mueve y cuánto se separa de él. Las ideas son las mismas que en la lección 1, pero ya no se puede ir sumando valor por valor, porque ahora los valores son infinitos.\n\nLas fórmulas de la lección 1 se generalizan cambiando la suma por una integral, y $x_ip_i$ por $x\\,f(x)\\,dx$: $$E(X)=\\int_a^b x\\,f(x)\\,dx \\qquad Var(X)=E(X^2)-[E(X)]^2=\\int_a^b x^2f(x)\\,dx-[E(X)]^2$$ integrando sobre todo el dominio de la densidad (en general, $\\int_{-\\infty}^{\\infty}$).\n\nEn esas dos fórmulas, $f(x)$ es la función de densidad, $a$ y $b$ son los extremos del dominio en el que $f$ no es nula, $E(X)$ es la media (en las mismas unidades que $X$) y $Var(X)$ la varianza (en esas unidades al cuadrado); $E(X^2)$ es la misma integral pero con $x^2$ en lugar de $x$.\n\nLa estructura es exactamente la misma idea que en el caso discreto; solo cambia la herramienta (integral en vez de suma) porque ahora hay infinitos valores posibles."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MN04-4",
+     "body": "Calcular una integral nueva cada vez que se pide una probabilidad es trabajoso, y un mismo problema suele pedir varias. Sale más barato integrar una sola vez y guardar la probabilidad **acumulada** como una función de $x$.\n\nLa **función de distribución** $F(x)=P(X\\leq x)=\\int_{-\\infty}^{x}f(t)\\,dt$ acumula la probabilidad hasta cada valor $x$, y cumple $dF/dx=f(x)$.\n\nEn esa expresión, $F(x)$ es la probabilidad acumulada desde el principio del recorrido hasta $x$ (un número entre $0$ y $1$), $f$ es la densidad, $t$ es solo la variable con la que se recorre el intervalo al integrar, y la igualdad $dF/dx=f(x)$ dice que derivar lo acumulado devuelve la densidad de partida.\n\nPermite calcular directamente $P(X\\leq a)$, y por complementario $P(X>a)=1-F(a)$, o $P(c<X<d)=F(d)-F(c)$. La **mediana** es el valor $x$ tal que $F(x)=0{,}5$.\n\nEjemplo: para $f(x)=x/8$ en $[0,4]$ (y $f(x)=0$ fuera), $F(x)=0$ si $x<0$; $F(x)=x^2/16$ si $0\\leq x\\leq4$; $F(x)=1$ si $x>4$. Así, $P(1<X<3)=F(3)-F(1)=9/16-1/16=1/2$; la mediana cumple $x^2/16=1/2\\Rightarrow x=2\\sqrt2\\approx2{,}83$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_rectas_planos.json",
+   "lesson_key": "07_Haces_de_planos_y_rectas_definidas_por_intersección.json",
+   "diagnostico_propio": "La imagen del libro abierto es excelente, pero el bloque siguiente abre con el sistema de dos ecuaciones y los coeficientes sin traducir, y el haz de planos perpendiculares aparece al final sin recordar que ya estaba anunciado en la intuición. Hay también una frase del bloque de aviso partida en dos párrafos por una línea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MR07-1",
+     "body": "Pasemos del libro abierto a las coordenadas. El lomo, es decir la recta $r$, llega casi siempre dado como intersección de dos planos: dos ecuaciones que se cumplen a la vez en todos los puntos de la recta. Esos dos planos son dos páginas concretas del abanico, y lo notable es que con ellas dos se consiguen todas las demás.\n\nSi $r:\\{Ax+By+Cz+D=0,\\ A'x+B'y+C'z+D'=0\\}$, el haz de planos secantes a $r$ es $\\alpha(Ax+By+Cz+D)+\\beta(A'x+B'y+C'z+D')=0$, con $(\\alpha,\\beta)\\neq(0,0)$.\n\nAquí, $Ax+By+Cz+D=0$ y $A'x+B'y+C'z+D'=0$ son los dos planos que definen $r$, y $\\alpha$ y $\\beta$ son dos números cualesquiera que no sean cero a la vez: cada pareja $(\\alpha,\\beta)$ elige un plano del haz, y dos parejas proporcionales eligen el mismo.\n\nCada miembro del haz es un plano (su normal $\\alpha\\vec n_1+\\beta\\vec n_2\\neq\\vec0$, porque $\\vec n_1$ y $\\vec n_2$ no son proporcionales) y contiene a $r$: en cualquier punto de $r$ ambos paréntesis valen 0, así que toda combinación suya también vale 0.\n\nRecíprocamente, todo plano que contiene a $r$ es de esta forma (se demuestra en el reto C1). Cuando $\\alpha\\neq0$, dividiendo entre $\\alpha$ se obtiene la forma simplificada $\\pi_1+\\lambda\\pi_2=0$, con $\\lambda=\\beta/\\alpha$.\n\nSi $r$ viene dada en forma continua, hay que pasarla primero a implícitas: igualando cada par de fracciones de $\\dfrac{x-x_0}{v_1}=\\dfrac{y-y_0}{v_2}=\\dfrac{z-z_0}{v_3}$ se obtienen las dos ecuaciones $\\pi_1$ y $\\pi_2$ que definen el haz."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MR07-1B",
+     "body": "El haz tiene infinitos miembros, pero en un examen se pide siempre uno concreto: el que además pasa por un punto, o el que además es paralelo o perpendicular a algo. Para imponer ese «además» hay que saber cómo es el vector normal de un miembro cualquiera del haz.\n\nEl normal genérico de un miembro del haz (forma simplificada $\\pi_1+\\lambda\\pi_2=0$) es $\\vec n(\\lambda)=\\vec n_1+\\lambda\\vec n_2$. Las condiciones habituales en PAU se traducen así:\n\n- **Pasar por un punto $P$:** sustituir $P$ en $\\pi_1+\\lambda\\pi_2=0$ y despejar $\\lambda$.\n- **Ser paralelo a una recta de director $\\vec u$:** $\\vec n(\\lambda)\\cdot\\vec u=0$.\n- **Ser perpendicular a un plano $\\pi_0$ de normal $\\vec n_0$:** $\\vec n(\\lambda)\\cdot\\vec n_0=0$.\n\nCualquiera de las tres da, en general, una ecuación lineal en $\\lambda$ con uno de estos tres resultados posibles: un valor único de $\\lambda$ (el plano buscado); una ecuación imposible, del tipo $k=0$ con $k\\neq0$ (entonces el plano buscado es, en realidad, el propio $\\pi_2$, el miembro que la forma simplificada deja fuera); o una identidad $0=0$ (la condición la cumplen TODOS los planos del haz, por ejemplo cuando el punto dado ya está sobre $r$)."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MR07-2",
+     "body": "La versión simplificada del haz (bloque anterior) tiene un precio: para escribirla hizo falta dividir entre $\\alpha$, lo cual exige $\\alpha\\neq0$.\n\nPero dentro del haz SÍ existe el caso $\\alpha=0,\\beta\\neq0$: el propio segundo plano, $A'x+B'y+C'z+D'=0$. Ese plano jamás aparece para ningún valor FINITO de $\\lambda$ en la fórmula simplificada (correspondería, informalmente, a $\\lambda\\to\\infty$).\n\nEn la práctica: si al imponer una condición (pasar por un punto, ser paralelo a algo, etc.) la ecuación en $\\lambda$ resulta **sin solución** (del tipo $k=0$ con $k\\neq0$), no hay que concluir que 'no existe tal plano'.\n\nHay que comprobar, aparte, si el segundo plano, $A'x+B'y+C'z+D'=0$, cumple él mismo la condición pedida: y en ese caso el plano buscado es exactamente $\\pi_2$, porque la ecuación $c_1+\\lambda c_2=0$ es imposible justo cuando $c_2=0$, es decir, cuando $\\pi_2$ ya cumple la condición."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MR07-3",
+     "body": "Hasta aquí todos los planos giraban alrededor de la recta, como las páginas sobre el lomo. Queda el segundo haz anunciado al principio, el de las lonchas perpendiculares al eje: esos planos no contienen a $r$, la atraviesan en ángulo recto, y eso intercambia los papeles del vector director y del normal.\n\nEl haz de planos perpendiculares a una recta $r$ está formado por TODOS los planos cuyo vector normal es, precisamente, el vector director $\\vec v=(v_1,v_2,v_3)$ de $r$ (son planos paralelos entre sí, uno por cada valor de $D$):\n\n$$v_1x+v_2y+v_3z+D=0,\\qquad D\\in\\mathbb R$$\n\ndonde $\\vec v=(v_1,v_2,v_3)$ es el vector director de $r$, que hace de normal común a todos los planos del haz, y $D$ es el término independiente: cada valor de $D$ da una loncha distinta, y es lo único que distingue a un miembro del haz de otro.\n\nSi $r$ viene dada como intersección de dos planos $\\pi_1,\\pi_2$ (normales $\\vec n_1,\\vec n_2$), primero hay que calcular su director: $\\vec v=\\vec n_1\\times\\vec n_2$.\n\nPara el plano de este haz que pasa por un punto $P(x_0,y_0,z_0)$ dado, basta sustituir: $D=-(v_1x_0+v_2y_0+v_3z_0)$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_vectores.json",
+   "lesson_key": "06_Coordenadas_sistemas_de_referencia_y_puntos_del_espacio.json",
+   "diagnostico_propio": "El bloque del punto medio, que es la fórmula más usada del tema, abre con la cadena algebraica de la deducción antes de decir de qué se está hablando, y suma 813 caracteres casi todos en notación. Además hay tres frases cortadas por líneas en blanco (en alineación y en cuarto vértice), una de ellas en mitad de una expresión entre comillas.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MV06-1",
+     "body": "El punto medio de un segmento es el único de esta lección que se ve a simple vista en el dibujo: está a mitad de camino de $A$ a $B$. Lo que hay que traducir a coordenadas es ese «a mitad de camino», y la traducción es un promedio, no una resta.\n\nPara llegar al punto medio se parte de $A$ y se recorre la mitad del vector $\\vec{AB}$: $M=A+\\tfrac12\\vec{AB}=A+\\tfrac12(B-A)=\\tfrac{A+B}{2}$. Así, el **punto medio** $M$ del segmento de extremos $A(a_1,a_2,a_3)$ y $B(b_1,b_2,b_3)$ es\n\n$$M=\\dfrac{A+B}{2}=\\left(\\dfrac{a_1+b_1}{2},\\dfrac{a_2+b_2}{2},\\dfrac{a_3+b_3}{2}\\right)$$\n\ndonde $a_1,a_2,a_3$ son las coordenadas de $A$ y $b_1,b_2,b_3$ las de $B$: cada coordenada de $M$ es la media de las dos que le corresponden, y el resultado es un punto del espacio, no un desplazamiento.\n\n(Error frecuente: confundirlo con la resta $B-A$, que da el vector $\\vec{AB}$, no un punto.)\n\nLa misma idea se generaliza a **dividir un segmento en partes**: el punto que divide $AB$ en la razón $\\lambda$ desde $A$ (con $\\lambda\\in[0,1]$) es $P=A+\\lambda\\,\\vec{AB}$.\n\nPor ejemplo, para trisecar $AB$ se toman $\\lambda=\\tfrac13$ y $\\lambda=\\tfrac23$: con $A(1,-2,0)$ y $B(4,1,6)$, $\\vec{AB}=(3,3,6)$, los puntos son $P_1=A+\\tfrac13\\vec{AB}=(2,-1,2)$ y $P_2=A+\\tfrac23\\vec{AB}=(3,0,4)$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MV06-3",
+     "body": "Tres puntos $A,B,C$ están **alineados** (en la misma recta) si y solo si los vectores $\\vec{AB}$ y $\\vec{AC}$ tienen **rango 1**, es decir, son proporcionales: $\\vec{AC}=k\\cdot\\vec{AB}$ para algún número $k$.\n\nSi el rango es 2 (no son proporcionales), los puntos **no** están alineados y determinan un verdadero plano, no una recta (no basta con que «parezcan» alineados en un dibujo).\n\nEn la práctica, para comprobar la proporcionalidad conviene mirar los tres menores de orden $2$ de la matriz $2\\times3$ formada por $\\vec{AB}$ y $\\vec{AC}$: rango $1$ $\\Leftrightarrow$ los tres menores valen $0$ (equivalentemente, $\\vec{AB}\\times\\vec{AC}=\\vec0$).\n\nSi alguna componente de $\\vec{AB}$ es $0$, la componente correspondiente de $\\vec{AC}$ también debe serlo para que sean proporcionales: por ejemplo, $\\vec{AB}=(2,0,4)$ y $\\vec{AC}=(1,0,2)$ sí son proporcionales ($\\vec{AC}=\\tfrac12\\vec{AB}$), pero $\\vec{AB}=(2,0,4)$ y $\\vec{AC}=(1,1,2)$ no lo son, porque la segunda componente de $\\vec{AB}$ es $0$ y la de $\\vec{AC}$ no."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MV06-4",
+     "body": "Si $A,B,C$ son tres vértices consecutivos de un paralelogramo $ABCD$ (y no están alineados, pues de lo contrario no habría paralelogramo), el cuarto vértice $D$ se obtiene de la condición de que los lados opuestos sean el mismo vector: $\\vec{AB}=\\vec{DC}$, de donde\n\n$$D=C-\\vec{AB}=C-(B-A)=A+C-B$$\n\ndonde $A$, $B$ y $C$ son los tres vértices conocidos, tomados consecutivos en ese orden, y $D$ el que falta; fíjate en que el vértice que aparece restado, $B$, es precisamente el opuesto a $D$ en el paralelogramo.\n\n(Error frecuente: confundirlo con un punto medio o con el baricentro de $A,B,C$, fórmulas que no corresponden a esta figura.)\n\nEsta forma $D=A+C-B$ también se lee como «las diagonales $AC$ y $BD$ tienen el mismo punto medio»: $\\tfrac{A+C}{2}=\\tfrac{B+D}{2}$.\n\nSi en el enunciado no se indica el orden de los vértices, hay **tres** paralelogramos posibles según qué dos vértices se tomen como opuestos: $D_1=A+C-B$ (si $B$ y $D_1$ son los opuestos), $D_2=A+B-C$ (si $C$ y $D_2$ son los opuestos) y $D_3=B+C-A$ (si $A$ y $D_3$ son los opuestos)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_derivadas.json",
+   "lesson_key": "06_Derivabilidad_y_continuidad_qué_implica_qué.json",
+   "diagnostico_propio": "La lección sube bien y el orden continuidad-antes-que-derivabilidad está bien justificado, pero el procedimiento para funciones a trozos encierra los tres pasos y la justificación del atajo en un solo párrafo de 864 caracteres. El bloque del teorema tiene además su demostración intuitiva partida en dos párrafos a media frase.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MD06-1",
+     "body": "**Teorema**: si $f$ es derivable en $a$, entonces $f$ es continua en $a$.\n\nIntuición de por qué es cierto: si existe el límite que define $f'(a)$ (un número finito), entonces $f(a+h)-f(a)=\\dfrac{f(a+h)-f(a)}{h}\\cdot h$ tiende a (número finito)$\\cdot0=0$ cuando $h\\to0$, así que $f(a+h)\\to f(a)$: eso es, exactamente, la condición de continuidad."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MD06-4",
+     "body": "Para estudiar la derivabilidad de una función a trozos en su punto de unión $x=a$:\n\n1. Comprueba primero la **continuidad** en $a$ (las dos piezas deben dar el mismo valor ahí). Si falla, la función **no es derivable** en $a$, sin necesidad de ningún otro cálculo.\n2. Si es continua, calcula las dos **derivadas laterales** (derivando cada pieza por separado con las reglas de las lecciones 4 y 5, y evaluando en $a$).\n3. Si las dos derivadas laterales coinciden, $f$ es derivable en $a$ (y ese valor común es $f'(a)$); si no coinciden, no lo es.\n\nEl atajo del paso 2 funciona precisamente porque $f$ es continua en $a$: entonces $f'(a^-)=\\lim_{x\\to a^-}f'(x)$ y $f'(a^+)=\\lim_{x\\to a^+}f'(x)$, así que basta con derivar la expresión de cada pieza y sustituir $x=a$. Sin continuidad, el atajo no vale: al calcular por definición, alguna derivada lateral sería infinita (como en WE-MD06-4, donde la discontinuidad impide siquiera llegar a comparar derivadas)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "01_Variable_aleatoria_discreta_media_varianza_y_desviación.json",
+   "diagnostico_propio": "El bloque central suelta de golpe las tres fórmulas (media, varianza y desviación típica) en el primer párrafo, sin decir antes qué pregunta responden ni qué es cada símbolo, y el de transformaciones lineales hace lo mismo con 445 caracteres de un tirón. La tabla de cálculo, en cambio, está bien: solo tiene una frase partida por una línea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MN01-1",
+     "body": "Con la tabla de la distribución delante, la pregunta es la de siempre ante un conjunto de datos: ¿alrededor de qué valor se mueve $X$ y cuánto se aleja de él? La única diferencia es que aquí los valores no cuentan todos lo mismo: cada uno pesa lo que vale su probabilidad.\n\nDada la tabla de distribución $(x_i, p_i)$ de una variable aleatoria discreta $X$, con media $\\mu=E(X)$: $$E(X)=\\sum_i x_i\\,p_i \\qquad Var(X)=\\sum_i (x_i-\\mu)^2\\,p_i \\qquad \\sigma(X)=\\sqrt{Var(X)}$$\n\ndonde $x_i$ son los valores posibles de $X$, $p_i=P(X=x_i)$ sus probabilidades (que suman $1$), $\\mu=E(X)$ la media, $Var(X)$ la varianza y $\\sigma(X)$ la desviación típica; $E(X)$ y $\\sigma(X)$ se expresan en las mismas unidades que $X$, y $Var(X)$ en esas unidades al cuadrado.\n\nLa **esperanza** $E(X)$ (también llamada media) es el promedio de los valores de $X$, ponderado por sus probabilidades: resume 'el valor típico a largo plazo' si el experimento se repitiera muchas veces.\n\nLa **varianza** $Var(X)$ es la media ponderada de las desviaciones al cuadrado respecto de la media: mide cuánto se dispersan los valores alrededor de ella (cuanto mayor, más dispersos) y, por ser una suma de términos no negativos, siempre cumple $Var(X)\\geq0$, con igualdad solo si $X$ es constante.\n\nDesarrollando el cuadrado se obtiene una fórmula equivalente, más cómoda para calcular: $$Var(X)=E(X^2)-[E(X)]^2=\\sum_i x_i^2\\,p_i-[E(X)]^2$$ la **desviación típica** $\\sigma(X)$ es su raíz cuadrada, en las mismas unidades que $X$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-MN01-2",
+     "body": "Para no perderse entre tantos números, conviene organizar el cálculo en una tabla con columnas $x_i$, $p_i$, $x_i\\,p_i$ y $x_i^2\\,p_i$. Sumando la columna $x_i\\,p_i$ se obtiene $E(X)$; sumando la columna $x_i^2\\,p_i$ se obtiene $E(X^2)$, que luego se combina con $E(X)$ para dar $Var(X)$. Esta tabla, además, permite comprobar de un vistazo que $\\sum_i p_i=1$ antes de seguir calculando.\n\nPor ejemplo, para $X$ con valores $-1,2,5$ y probabilidades $1/4,1/2,1/4$:\n\n| $x_i$ | $p_i$ | $x_i\\,p_i$ | $x_i^2\\,p_i$ |\n|---|---|---|---|\n| $-1$ | $1/4$ | $-1/4$ | $1/4$ |\n| $2$ | $1/2$ | $1$ | $2$ |\n| $5$ | $1/4$ | $5/4$ | $25/4$ |\n| **Suma** | $1$ | $2$ | $17/2$ |\n\nDe la fila de sumas se lee directamente $E(X)=2$ y $E(X^2)=17/2$, de donde $Var(X)=17/2-2^2=9/2$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MN01-3",
+     "body": "Cambiar de unidades no obliga a rehacer la tabla: pasar de euros a céntimos, o de notas sobre $10$ a notas sobre $100$, es multiplicar y sumar lo mismo a todos los valores, y tanto la media como la varianza se pueden corregir directamente.\n\nSi se transforma $X$ linealmente en $Y=aX+b$, la media y la varianza cambian según $$E(aX+b)=aE(X)+b \\qquad Var(aX+b)=a^2\\,Var(X)$$\n\ndonde $a$ es el factor por el que se multiplica la variable (un cambio de escala) y $b$ la cantidad que se le suma (un desplazamiento), ambos constantes.\n\nSumar una constante $b$ desplaza todos los valores por igual (y desplaza la media lo mismo), pero no cambia cuánto se dispersan ENTRE SÍ, así que no afecta a la varianza; multiplicar por $a$ sí estira o encoge esa dispersión, y como la varianza está en unidades al cuadrado, el factor de escala es $a^2$ (no $a$).\n\nPor otro lado, la **función de distribución** $F(x)=P(X\\leq x)$ acumula probabilidad hasta cada valor: permite calcular directamente $P(X\\leq k)$ y, por complementario, $P(X>k)=1-F(k)$.\n\nPor ejemplo, para $X=$ número de caras al lanzar dos monedas: $F(0)=1/4$, $F(1)=3/4$, $F(2)=1$."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "TH-ML06-0 (continuidad, ARRANQUE_FRIO al 11%): falso positivo. El bloque abre con «Sin levantar el lápiz» y usa $f(x)=\\tfrac{x^{2}-1}{x-1}$ como contraejemplo concreto para justificar que hace falta algo comprobable; es un anclaje, no notación fría. Sin tocar.",
+  "TH-ML06-2 (continuidad, ENTRADA_SECA al 27%): la notación venía de la lista numerada de pasos, no de la entrada, que ya era texto llano. Solo se le ha añadido la frase de enlace con las tres condiciones del bloque anterior; la lista se ha dejado intacta.",
+  "TH-MD05-0 (regla de la cadena, ARRANQUE_FRIO al 14%): falso positivo. Abre con «metiendo una función dentro de otra» y $\\operatorname{sen}(x^2)$ como caso concreto; es exactamente el anclaje que pide la escalera. Sin tocar.",
+  "TH-MD05-1B (regla de la cadena, ENTRADA_SECA al 35%): es deliberadamente una tabla de consulta de derivadas compuestas, y su primera frase ya enlaza con la regla del bloque anterior. La notación es el contenido del bloque. Sin tocar.",
+  "TH-MD05-SEL: el párrafo de 764 caracteres se ha partido en dos listas con una frase de bisagra en medio; la segunda lista conserva los números 4 y 5 del original. Si el visor renumera las listas que no empiezan en 1, esos dos puntos se verán como 1 y 2, lo que no rompe el texto pero conviene saberlo.",
+  "TH-MV03-2 (producto escalar): había una frase cortada por una línea en blanco («...el módulo de $u$;» / «por eso codifica...»). Se ha recompuesto sin cambiar ninguna palabra y se ha separado aparte el procedimiento para hallar el ángulo.",
+  "TH-MN04-1 (v.a. continuas): el enunciado numera las dos condiciones como «(1)» y «(2)» dentro del texto corrido. No se ha convertido en lista para no alterar la frase original; solo se ha separado la fórmula de la probabilidad en su propio párrafo con su glosa.",
+  "TH-MR07-1B (haces de planos): su campo type es «procedure», que no está en la lista de tipos permitidos del briefing. No se ha tocado (es un bloque existente), pero conviene revisar si el visor lo renderiza bien.",
+  "TH-AUTOTEST de la lección de haces de planos (SALTO_SIN_ENLACE, cohesión 0.056): falso positivo por formato. Es un bloque de autoevaluación con estructura fija pregunta/respuesta y su contenido sí retoma el haz y el vector director. Sin tocar.",
+  "TH-MV06-0b (coordenadas, ENTRADA_SECA al 30%): la entrada es la definición formal de sistema de referencia, pero el bloque de intuición inmediatamente anterior ya la anuncia con palabras («un sistema de referencia con origen y tres ejes»). El peldaño existe y está en su sitio; añadir otra entrada solo repetiría. Sin tocar.",
+  "TH-MN01-4 (v.a. discreta, FORMULA_SIN_GLOSA): falso positivo. La frase inmediatamente anterior a la fórmula ya dice «si $a$ y $b$ son constantes», y el párrafo siguiente explica el papel de cada una. Sin tocar.",
+  "TH-MD06-1 (derivabilidad, ENTRADA_SECA al 28%): la entrada es el enunciado del teorema, y el bloque de intuición anterior ya lo anuncia con palabras y explica por qué importa el orden. Se ha recompuesto únicamente la frase de la demostración intuitiva, que estaba partida en dos párrafos a media frase; la entrada se deja como está.",
+  "TH-MD06-4 (derivabilidad): el párrafo de 864 caracteres se ha partido dejando los tres pasos en la lista y la justificación del atajo en un párrafo aparte. Como ese párrafo queda ahora después del paso 3, su arranque «Este atajo funciona» pasa a ser «El atajo del paso 2 funciona»: es el único cambio de palabras del parche, y es puramente de enlace.",
+  "POSIBLE INCOHERENCIA DE CONTENIDO (no corregida): en la lección de derivabilidad, TH-MD06-0 y TH-MD06-3 dan como tercer motivo de no derivabilidad la **oscilación**, mientras que la respuesta 3 de TH-AUTOTEST dice «punto de retroceso o cúspide». Son tres motivos distintos según el bloque; habría que unificarlo en origen.",
+  "POSIBLE REDUNDANCIA (no corregida): en la lección de v.a. discreta, TH-MN01-3 y TH-MN01-4 enuncian las mismas dos fórmulas de transformación lineal, $E(aX+b)=aE(X)+b$ y $Var(aX+b)=a^2Var(X)$, con explicaciones casi idénticas. No se ha borrado nada, pero el alumno lee lo mismo dos veces en dos bloques seguidos.",
+  "POSIBLE ERRATA DE REFERENCIA (no corregida): TH-MD06-4 (derivabilidad) remite a «WE-MD06-4» en medio del texto; es un identificador interno de ejercicio y queda visible para el alumno."
+ ]
+}

@@ -1,0 +1,2568 @@
+{
+ "paquete": "SEL_FISICA_02",
+ "area": "SEL_FISICA",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_fisica__cuantica.json",
+   "lesson_key": "06b_La_nueva_mecánica_cuántica_Schrödinger_y_Born.json",
+   "title": "Indeterminación y la nueva mecánica cuántica (II) — Schrödinger, Born y el cierre",
+   "course_label": "Física 2.º Bachillerato · Física cuántica",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-06-5",
+     "det": "los primeros 220 caracteres van al 31% de notacion"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-06-5",
+     "det": "la leccion abre al 23% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-06-8",
+     "det": "cohesion 0.057 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-06-9",
+     "det": "cohesion 0.050 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 7.6,
+   "objectives": [
+    {
+     "id": "LO-06-1",
+     "statement": "Enunciar el principio de indeterminación en sus dos formas, posición-momento y energía-tiempo, y reconocer que $h/4\\pi$ y $\\hbar/2$ son el mismo número.",
+     "bloom": "recordar",
+     "concept_ids": [
+      "C-CU-31",
+      "C-CU-43"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-3",
+     "statement": "Aplicar el principio numéricamente para estimar la indeterminación mínima en la velocidad de un electrón confinado en un átomo, y comprobar que para un objeto macroscópico resulta inapreciable.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-CU-31"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-5",
+     "statement": "Explicar por qué el principio hace insostenible la imagen del átomo planetario, y qué sobrevive del modelo de Bohr.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-CU-34"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-2",
+     "statement": "Usar el criterio dimensional (que el producto tenga dimensiones de J$\\cdot$s) como filtro **necesario pero no suficiente** para descartar pares no conjugados, y reconocer los pares realmente conjugados de este curso (posición-momento en la misma dirección, energía-tiempo, ángulo-momento angular) sin generalizar a cualquier par que pase el filtro dimensional.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-CU-31"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-4",
+     "statement": "Distinguir la indeterminación intrínseca de la perturbación causada por el aparato de medida, reconociendo el argumento del microscopio como una analogía útil y no como la razón del principio.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-CU-32"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-6",
+     "statement": "Enunciar la interpretación de Born y expresar correctamente que el módulo al cuadrado de la función de onda es la densidad de probabilidad de encontrar al electrón, y que la probabilidad en una **región** del espacio se obtiene integrándola en esa región.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-CU-33"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-7",
+     "statement": "Formular la diferencia esencial entre el tratamiento de Bohr y el de Schrödinger: en uno la cuantización se impone y en el otro surge de la propia teoría.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-CU-30"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-CU-03",
+     "statement": "Comparar y operar con potencias de diez negativas, y saber cuántas veces mayor es $10^{-19}$ que $10^{-34}$.",
+     "blocking": true,
+     "why_it_matters": "Toda esta lección consiste en comparar números minúsculos. Sin esa intuición, «la indeterminación es inapreciable en el mundo macroscópico» es una frase vacía en vez de una conclusión."
+    },
+    {
+     "id": "P-CU-07",
+     "statement": "Momento lineal $p = mv$, y por tanto que una indeterminación en el momento, $\\Delta p$, se traduce en una indeterminación en la velocidad $\\Delta v = \\Delta p/m$.",
+     "blocking": true,
+     "why_it_matters": "Es el paso que convierte el resultado del principio en algo interpretable. Sin él, $\\Delta p$ es un número sin significado."
+    },
+    {
+     "id": "P-CU-26",
+     "statement": "La hipótesis de de Broglie: toda partícula en movimiento lleva asociada una onda de longitud $\\lambda = h/mv$.",
+     "blocking": true,
+     "why_it_matters": "Es la razón de ser de esta lección. Si una partícula es también una onda, preguntar dónde está exactamente deja de tener sentido: una onda no está en un punto."
+    },
+    {
+     "id": "P-CU-16",
+     "statement": "El modelo de Bohr: órbitas de radio definido, con el electrón girando a una velocidad determinada.",
+     "blocking": false,
+     "why_it_matters": "Hace falta tener el modelo instalado para poder retirarlo. El cierre de la unidad consiste precisamente en volver a esa imagen y decir qué parte de ella se cae."
+    },
+    {
+     "id": "P-SPLIT-L06",
+     "statement": "Haber completado la parte (I) de esta misma lección (Indeterminación y la nueva mecánica cuántica (I) — el principio de indeterminación).",
+     "blocking": true,
+     "why_it_matters": "Esta parte continua directamente la deduccion y el vocabulario de la parte (I); no es una leccion independiente."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Función de onda",
+     "definition": "Solución $\\psi$ de la ecuación de onda de Schrödinger para un electrón ligado. También llamada orbital atómico.",
+     "concept_id": "C-CU-29"
+    },
+    {
+     "term": "Orbital atómico",
+     "definition": "Función de onda de un electrón en un átomo. No es una órbita: describe una distribución de probabilidad, no una trayectoria.",
+     "concept_id": "C-CU-29"
+    },
+    {
+     "term": "Números cuánticos",
+     "definition": "Valores enteros $n$, $l$ y $m$ que la función de onda debe cumplir para ser físicamente admisible. En la mecánica ondulatoria no se postulan: aparecen al resolver la ecuación.",
+     "concept_id": "C-CU-41"
+    },
+    {
+     "term": "Interpretación de Born",
+     "definition": "$|\\psi|^2$ es la densidad de probabilidad de encontrar al electrón; da significado físico a la función de onda (Born, 1926). La probabilidad de encontrarlo en una región se obtiene integrando $|\\psi|^2$ en esa región; en un punto exacto es siempre cero.",
+     "concept_id": "C-CU-33"
+    },
+    {
+     "term": "Mecánica ondulatoria",
+     "definition": "Rama de la física cuántica desarrollada por Schrödinger a partir de la idea de de Broglie, basada en la función de onda.",
+     "concept_id": "C-CU-29"
+    },
+    {
+     "term": "Mecánica de matrices",
+     "definition": "Rama desarrollada por Heisenberg, con un formalismo matemático riguroso y sin recurrir a imágenes ni modelos. Es equivalente a la mecánica ondulatoria.",
+     "concept_id": "C-CU-42"
+    },
+    {
+     "term": "Constante reducida de Planck",
+     "definition": "$\\hbar = h/2\\pi = 1{,}05\\cdot10^{-34}$ J$\\cdot$s, que se lee «hache cruzada». Permite escribir el principio como $\\Delta x\\cdot\\Delta p \\ge \\hbar/2$.",
+     "concept_id": "C-CU-31"
+    }
+   ],
+   "summary": {
+    "big_idea": "El electrón no tiene una trayectoria que no podamos medir: no tiene trayectoria. Y la cuantización, que durante toda la unidad fue una hipótesis puesta a mano, resulta ser una consecuencia inevitable de describir al electrón como una onda ligada.",
+    "key_points": [
+     "**Born:** $|\\psi|^2$ es la densidad de probabilidad de encontrar al electrón; integrada en un volumen da la probabilidad en esa región, nunca en un punto exacto. No hay órbitas definidas, pero sí regiones donde es muy probable encontrarlo.",
+     "**El hilo de la unidad se cierra:** en $\\Delta x\\cdot\\Delta p \\ge h/4\\pi$, la constante de Planck ya no convierte una magnitud de onda en una de partícula: **limita** cuánto se pueden tener las dos a la vez. El tipo de cambio se ha convertido en una frontera, que es exactamente lo que se dijo de $h$ en la primera lección.",
+     "**Y la respuesta a la pregunta que abrió la unidad:** en la mecánica ondulatoria los números cuánticos no se postulan, aparecen. La discontinuidad no era un truco de cálculo."
+    ],
+    "formulas": [
+     "\\Delta v = \\frac{\\Delta p}{m}",
+     "\\nabla^2\\psi + \\frac{8\\pi^2 m}{h^2}(E-V)\\,\\psi = 0 \\quad\\text{(se muestra, no se usa)}"
+    ],
+    "what_to_remember_if_nothing_else": "La cuantización de la energía surge de la propia teoría, no se impone."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-06-5",
+     "type": "connection",
+     "title": "El hilo de la unidad: $h$ cambia de papel",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-06",
+      "C-CU-31"
+     ],
+     "objective_ids": [
+      "LO-06-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Durante cinco lecciones la constante de Planck ha hecho siempre lo mismo.\n\nEn $E = hf$, en $E_c = hf - W$, en $E_2-E_1 = hf$, en $p = h/\\lambda$ y en $\\lambda = h/p$, $h$ ha estado siempre en la frontera entre una magnitud que solo tiene sentido para una onda y otra que solo tiene sentido para una partícula.\n\nHa sido el **tipo de cambio** entre las dos monedas.\n\nMírese ahora dónde aparece:\n\n$$\n\n\\Delta x\\cdot\\Delta p \\ge \\frac{h}{4\\pi}\n\n$$\n\n**Aquí $h$ ya no convierte nada. Aquí limita.** No está transformando una longitud de onda en un momento: está diciendo cuánto se pueden tener a la vez dos magnitudes conjugadas: la localización $\\Delta x$, asociada al carácter corpuscular, y el momento $\\Delta p$, relacionado con la longitud de onda de de Broglie.\n\nEl tipo de cambio se ha convertido en una **frontera**.\n\nY es la misma frontera de la que se habló en la primera lección, cuando se dijo que el valor de $h$ separa nuestro mundo del mundo cuántico.\n\nEntonces era una afirmación que había que aceptar. Ahora es un número con consecuencias calculables:\n\n- Para un electrón en un átomo, $h/4\\pi$ dividido por $10^{-10}$ m da una indeterminación de velocidad comparable a la velocidad misma: **el mundo clásico no llega hasta aquí.**\n\n- Para una pelota de 100 g localizada en una micra, el mismo cálculo da $\\Delta v\\ge5{,}3\\cdot10^{-28}$ m/s: **el mundo clásico funciona perfectamente.**\n\nEs el mismo número, $6{,}63\\cdot10^{-34}$, haciendo su último trabajo: marcar hasta dónde llega la descripción clásica de las cosas.\n\nSi $h$ fuese mayor, la indeterminación afectaría a objetos cotidianos.\n\nSi fuese cero, no habría cuantos, ni ondas de materia, ni indeterminación: el mundo sería exactamente como lo describe la física clásica.\n\n**No lo es, y la medida de cuánto no lo es, es $h$.**",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-6",
+     "type": "formalisation",
+     "title": "Schrödinger: la cuantización deja de imponerse",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-29",
+      "C-CU-30",
+      "C-CU-40",
+      "C-CU-41"
+     ],
+     "objective_ids": [
+      "LO-06-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Mientras Heisenberg demolía la imagen del átomo, Erwin Schrödinger construía la descripción que iba a sustituirla.\n\nDesarrollando la idea de de Broglie, trató al electrón **como una onda** y buscó la ecuación que esa onda debía cumplir. La publicó en 1926:\n\n$$\n\n\\nabla^2\\psi + \\frac{8\\pi^2m}{h^2}\\,(E-V)\\,\\psi = 0\n\n$$\n\nNo hace falta saber resolverla, ni se va a usar aquí para calcular nada. Lo que hay que retener es qué sale de ella:\n\n- Su solución es la **función de onda** $\\psi$, también llamada **orbital atómico**, junto con la energía $E$ del electrón.\n\n- Esa función lleva asociados unos **números cuánticos** $n$, $l$ y $m$, que no pueden tomar valores cualesquiera: solo para ciertos valores enteros la solución es físicamente admisible.\n\n- Y por tanto **la energía del electrón en el átomo está cuantizada**.\n\n> ### Y aquí está la diferencia que cierra la unidad\n\n> Bohr tuvo que **introducir** el número cuántico a mano, porque era lo que hacía falta para obtener las rayas que se observaban. Era un postulado afortunado, no una explicación: funcionaba, y nadie sabía por qué.\n\n> En el tratamiento de Schrödinger, los números cuánticos **aparecen solos**, como consecuencia de las condiciones que debe cumplir una onda ligada a un núcleo. Nadie los pone. Son lo que queda cuando se exige que la solución sea continua, finita y que no se escape al infinito.\n\n> Ocurre lo mismo con una cuerda de guitarra: sujeta por los dos extremos, solo admite ciertas frecuencias, y nadie las impone. Salen de la geometría del problema. **La cuantización de un electrón ligado tiene exactamente ese carácter.**\n\nEste bloque se muestra, no se usa: no hay ningún cálculo que hacer con la ecuación de Schrödinger en este curso. Lo examinable es la conclusión, y es la más importante del tema.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-7",
+     "type": "formalisation",
+     "title": "Born: lo que significa $\\psi$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-33",
+      "C-CU-42",
+      "C-CU-44"
+     ],
+     "objective_ids": [
+      "LO-06-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Queda una pregunta: si el electrón es una onda, ¿una onda **de qué**? No de desplazamiento, como la de una cuerda; no de campo eléctrico, como la luz.\n\nEn 1926 Schrödinger demostró que su mecánica ondulatoria y la mecánica de matrices de Heisenberg, desarrolladas en paralelo, son dos formas equivalentes de la misma teoría.\n\nEse mismo año Max Born propuso la interpretación de la función de onda:\n\n> **$|\\psi|^2$ es la densidad de probabilidad: $|\\psi|^2\\,\\Delta V$ es la probabilidad de encontrar al electrón en un volumen pequeño $\\Delta V$ alrededor de un punto. La probabilidad en un punto exacto (de volumen cero) es siempre cero; lo que tiene sentido es la probabilidad en una región.**\n\nY de ahí la frase que sustituye a la imagen de la órbita:\n\n> **No es posible hablar de órbitas definidas, pero sí de regiones del espacio en las que es muy probable encontrar al electrón.**\n\n**Una precisión que conviene hacer bien.** Se lee a menudo, sin matizar, que $\\psi^2$ da la probabilidad de encontrar al electrón **en un punto**.\n\nDicho así puede inducir a error: $|\\psi|^2$ en un punto es una densidad, no una probabilidad, y la probabilidad de encontrar al electrón exactamente en ese punto (un volumen cero) sí es cero, igual que la probabilidad de que una persona elegida al azar mida exactamente $1{,}7000\\dots$ m es cero.\n\nLo que tiene sentido es la probabilidad en una **región**: en un volumen, en una capa, entre dos distancias.\n\n**Y el cierre.** Para el estado fundamental del hidrógeno, la curva de la figura no es $|\\psi|^2$, sino la probabilidad $P(r)$ de encontrar al electrón en una capa esférica fina de radio $r$: $P(r)=4\\pi r^2|\\psi|^2$.\n\n$|\\psi|^2$ es máxima justo en el núcleo, pero el volumen de esa capa ($4\\pi r^2\\,dr$) tiende a cero al acercarse a $r=0$; por eso el producto $P(r)$ vale cero en el núcleo, crece, alcanza un máximo y decae.\n\nEse máximo está exactamente en\n\n$$\n\nr = a_0 = 5{,}29\\cdot10^{-11}\\ \\mathrm{m}\n\n$$\n\nque es **el radio de la primera órbita de Bohr**.\n\nMerece la pena detenerse en lo que acaba de ocurrir. El modelo que calculó ese número se ha venido abajo: no hay órbita, no hay trayectoria, el electrón no gira.\n\nY sin embargo **el número sobrevive**, cambiando de significado: ya no es dónde **está** el electrón, sino dónde es **más probable encontrarlo**.\n\nEso es lo que suele pasar con los buenos modelos equivocados: lo que falla es la imagen, no las magnitudes que supieron identificar.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-06-8",
+     "type": "connection",
+     "title": "Doce horas después: la respuesta a la pregunta de la primera lección",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-30"
+     ],
+     "objective_ids": [
+      "LO-06-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Esta unidad empezó con un problema que la física clásica no sabía resolver, y con una hipótesis que Planck introdujo sin creérsela del todo: que la energía se intercambia en paquetes.\n\nDesde entonces, la cuantización ha funcionado siempre. Ha explicado el cuerpo negro, el efecto fotoeléctrico, los espectros de los gases y los niveles del átomo de hidrógeno con tres cifras significativas de acuerdo.\n\nY durante todo ese recorrido ha quedado flotando una incomodidad que conviene nombrar: **la cuantización era siempre una hipótesis puesta a mano.** Planck la postuló porque le cuadraban los números.\n\nBohr postuló la del momento angular porque le salían las rayas.\n\nFuncionaba, y seguía sin haber ninguna razón para que la naturaleza se comportara así.\n\nUn alumno podía recorrer toda la unidad convencido de que la cuantización era **un truco de cálculo**: una receta afortunada, no un hecho del mundo.\n\nLa mecánica ondulatoria responde a eso, y la respuesta es de una línea:\n\n> ### **La cuantización de la energía surge de la propia teoría, no se impone.**\n\nNo hay que postular nada. Basta con tratar al electrón como lo que es —una onda ligada a un núcleo— y exigir que su descripción sea físicamente admisible.\n\nLos números enteros aparecen solos, igual que aparecen en una cuerda sujeta por los dos extremos.\n\nLa discontinuidad deja de ser una hipótesis de cálculo y pasa a ser una **consecuencia de la naturaleza ondulatoria de la materia**.\n\nY eso es lo que la unidad tenía que demostrar. El paquete no es cómo contamos la energía: **el paquete es lo que hay.**",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-9",
+     "type": "self_explanation",
+     "title": "Compruébalo contigo mismo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-31",
+      "C-CU-32",
+      "C-CU-33",
+      "C-CU-34",
+      "C-CU-30"
+     ],
+     "objective_ids": [
+      "LO-06-1",
+      "LO-06-4",
+      "LO-06-5",
+      "LO-06-6",
+      "LO-06-7"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Última comprobación de la unidad. Responde en voz alta, sin mirar atrás.\n\n1. ¿Por qué una onda bien localizada no tiene una longitud de onda bien definida? ¿Y qué tiene eso que ver con el momento lineal?\n\n2. Escribe las dos formas del principio. ¿Cuánto vale $h/4\\pi$, y por qué es el mismo número que $\\hbar/2$?\n\n3. ¿Están sujetos al principio la fuerza y el tiempo? Decídelo con el criterio dimensional, no de memoria.\n\n4. ¿Qué diferencia hay entre «no podemos medir la trayectoria del electrón» y «el electrón no tiene trayectoria»? ¿Cuál de las dos afirma el principio?\n\n5. El argumento del microscopio de Heisenberg, ¿es la razón del principio o una analogía? ¿Qué predice cada una de las dos lecturas sobre el futuro de la tecnología?\n\n6. ¿Por qué no se puede decir que $|\\psi|^2$ dé la probabilidad de encontrar al electrón en un punto?\n\n7. Del modelo de Bohr, ¿qué sobrevive y qué no? ¿Y qué le ha pasado al radio de Bohr?\n\n8. ¿Cuál es la diferencia esencial entre el modo en que Bohr obtiene la cuantización y el modo en que la obtiene Schrödinger?",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__ondas.json",
+   "lesson_key": "12_Armónicos_cuerdas_tubos_y_el_timbre.json",
+   "title": "Armónicos: cuerdas, tubos y el timbre",
+   "course_label": "Física 2.º Bachillerato · Vibraciones y ondas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-12-2",
+     "det": "los primeros 220 caracteres van al 34% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-12-3",
+     "det": "los primeros 220 caracteres van al 27% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-12-3",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-12-4",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    }
+   ],
+   "prioridad": 7.6,
+   "objectives": [
+    {
+     "id": "LO-12-1",
+     "statement": "Deducir, a partir de la condición de contorno, $\\lambda=\\dfrac{2L}{n}$ para una cuerda fija por los dos extremos y $\\lambda=\\dfrac{4L}{2n+1}$ para una fija por uno solo.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-63",
+      "C-OND-64",
+      "C-OND-65"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-12-2",
+     "statement": "Construir la serie de armónicos de cada caso, con sus longitudes de onda, sus frecuencias y su número de nodos y vientres.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-64",
+      "C-OND-65"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-12-3",
+     "statement": "Justificar por qué en una cuerda fija-libre (o en un tubo con un extremo cerrado) **solo existen los armónicos impares**.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-64"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-12-4",
+     "statement": "Calcular la frecuencia fundamental de una cuerda a partir de su longitud y de la velocidad de propagación, y predecir el efecto de acortarla, tensarla o engrosarla.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OND-65",
+      "C-OND-14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-12-5",
+     "statement": "Determinar la longitud mínima de un medio capaz de albergar una onda estacionaria dada, y decidir razonadamente si esa misma onda cabe en medios más largos.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-OND-67"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-12-6",
+     "statement": "Explicar el intercambio de nodos y vientres en los tubos a partir del desfase $\\pi/2$ entre presión y desplazamiento.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OND-66",
+      "C-OND-37"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-12-7",
+     "statement": "Explicar el **timbre** como mezcla de armónicos y relacionarlo con la forma de la onda.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OND-68",
+      "C-OND-40"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "C-OND-58",
+     "statement": "La ecuación de una onda estacionaria, $y=2A\\,\\mathrm{sen}(kx)\\cos(\\omega t)$, y la separación de variables de la que salen los nodos (lección 11).",
+     "blocking": true,
+     "why_it_matters": "Esta lección no introduce maquinaria nueva: aplica esa ecuación con una condición en los extremos. Sin ella, las dos series de armónicos son dos fórmulas que memorizar."
+    },
+    {
+     "id": "C-OND-60",
+     "statement": "Nodos en $n\\lambda/2$, vientres en $(2n+1)\\lambda/4$, y las tres distancias ($\\lambda/2$, $\\lambda/2$, $\\lambda/4$) (lección 11).",
+     "blocking": true,
+     "why_it_matters": "La condición de contorno se escribe imponiendo una de esas dos posiciones en $x=L$. Quien crea que entre dos nodos hay una $\\lambda$ obtendrá el doble de todas las longitudes de onda."
+    },
+    {
+     "id": "C-OND-40",
+     "statement": "El **timbre** es la cualidad del sonido relacionada con la forma de la onda; permite distinguir la misma nota tocada por dos instrumentos (lección 7).",
+     "blocking": false,
+     "why_it_matters": "Allí quedó como una definición sin mecanismo. Aquí se explica por fin de dónde sale la forma de la onda."
+    },
+    {
+     "id": "C-OND-37",
+     "statement": "En una onda sonora, la onda de **presión** va desfasada $\\pi/2$ respecto de la de **desplazamiento** (lección 7).",
+     "blocking": false,
+     "why_it_matters": "Es la razón, y no un capricho, de que en un tubo los nodos y los vientres salgan intercambiados respecto de una cuerda."
+    },
+    {
+     "id": "C-OND-14",
+     "statement": "La velocidad de propagación en una cuerda depende de la tensión y de la densidad lineal: $v=\\sqrt{F/\\eta}$ (ampliación de la lección 2).",
+     "blocking": false,
+     "why_it_matters": "Es lo que convierte «acortar, tensar o engrosar» en tres predicciones cuantitativas en lugar de tres observaciones sueltas."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Condición de contorno",
+     "definition": "Exigencia que los extremos del medio imponen a la onda estacionaria: nodo en un extremo fijo o cerrado, vientre en uno libre o abierto. Es lo que selecciona las longitudes de onda permitidas.",
+     "concept_id": "C-OND-63"
+    },
+    {
+     "term": "Modo normal",
+     "definition": "Cada una de las ondas estacionarias que caben en un medio limitado. Se numeran con $n$ y forman una serie discreta.",
+     "concept_id": "C-OND-65"
+    },
+    {
+     "term": "Frecuencia fundamental $f_1$",
+     "definition": "La más baja de la serie de modos. En una cuerda fija-fija vale $v/2L$; en una fija-libre, $v/4L$.",
+     "concept_id": "C-OND-65"
+    },
+    {
+     "term": "Armónico",
+     "definition": "Cada modo de la serie, nombrado por el número de veces que su frecuencia contiene a la fundamental: $f_n=n f_1$ en una cuerda fija-fija.",
+     "concept_id": "C-OND-65"
+    },
+    {
+     "term": "Armónicos impares",
+     "definition": "La serie $f_1$, $3f_1$, $5f_1$... característica de los medios con un extremo fijo y otro libre (y de los tubos cerrados por un extremo).",
+     "concept_id": "C-OND-64"
+    },
+    {
+     "term": "Huso",
+     "definition": "Cada bulto que vibra entre dos nodos consecutivos. Mide $\\lambda/2$: una cuerda con $n$ husos mide $n\\lambda/2$.",
+     "concept_id": "C-OND-60"
+    },
+    {
+     "term": "Tubo abierto / cerrado",
+     "definition": "Tubo sonoro con las dos bocas abiertas (serie completa, $\\lambda=2L/n$) o con una tapada (solo impares, $\\lambda=4L/(2n+1)$).",
+     "concept_id": "C-OND-66"
+    },
+    {
+     "term": "Vientre de desplazamiento / nodo de presión",
+     "definition": "El mismo punto de un tubo, descrito con las dos magnitudes que van desfasadas $\\pi/2$. Donde el aire más se mueve es donde menos varía la presión.",
+     "concept_id": "C-OND-66"
+    },
+    {
+     "term": "Timbre",
+     "definition": "Cualidad del sonido asociada a la forma de la onda. Procede de la mezcla concreta de armónicos con que vibra cada instrumento.",
+     "concept_id": "C-OND-68"
+    },
+    {
+     "term": "Densidad lineal $\\eta$",
+     "definition": "Masa por unidad de longitud de una cuerda. Junto con la tensión fija la velocidad de propagación, $v=\\sqrt{F/\\eta}$.",
+     "concept_id": "C-OND-14"
+    },
+    {
+     "term": "Modo fundamental",
+     "definition": "El modo de orden más bajo, con el menor número de husos. Suponerlo sin que el enunciado lo exija es la causa de creer que una onda solo cabe en una cuerda.",
+     "concept_id": "C-OND-67"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un medio limitado no admite cualquier onda estacionaria: solo las que encajan con sus extremos. Y de esa selección salen las notas, los instrumentos y el timbre.",
+    "key_points": [
+     "**La regla que genera todo:** extremo fijo o cerrado $\\Rightarrow$ nodo; extremo libre o abierto $\\Rightarrow$ vientre. Lo demás es contar.",
+     "**Fija-fija (o tubo abierto-abierto):** $\\lambda_n=\\dfrac{2L}{n}$ y $f_n=n f_1$ con $f_1=\\dfrac{v}{2L}$. Existen **todos** los armónicos.",
+     "**Fija-libre (o tubo cerrado por un extremo):** $\\lambda_{2n+1}=\\dfrac{4L}{2n+1}$ y $f_{2n+1}=(2n+1)f_1$ con $f_1=\\dfrac{v}{4L}$. **Solo los impares**, y por una razón geométrica: entre un nodo y un vientre nunca cabe $\\lambda/2$.",
+     "**Un huso mide $\\lambda/2$:** una cuerda con $n$ husos mide $n\\lambda/2$, y en el fundamental $\\lambda_1=2L$.",
+     "**Los tres mandos de una cuerda:** acortar sube la nota, tensar la sube (con raíz cuadrada) y engrosar la baja, porque $f_1=\\dfrac{1}{2L}\\sqrt{F/\\eta}$.",
+     "**La onda no es el modo:** una onda estacionaria dada cabe en toda cuerda con $L=n\\lambda/2$; lo que cambia es qué armónico es. Ni una sola longitud ni todas.",
+     "**El timbre, por fin explicado:** un medio real vibra a la vez en varios armónicos, y la proporción entre ellos da la forma de la onda. Mismo $f_1$, mismo tono; distinta receta, distinto timbre.",
+     "**Y así se cierra el bloque.** Toda la unidad ha sido una función de dos variables, $y(x,t)$, y el gesto de congelar una de las dos: la foto con su $\\lambda$, la película con su $T$, las diferencias de fase, las condiciones de interferencia. La onda estacionaria fue el único caso en que las dos **se separaron** de verdad, y de esa separación salieron los nodos quietos. Aquí hemos preguntado cuáles de esas ondas caben en un medio concreto, y la respuesta —una serie discreta de frecuencias— es, literalmente, por qué existe la música."
+    ],
+    "formulas": [
+     "\\lambda_n=\\frac{2L}{n}\\quad(\\text{fija-fija})",
+     "f_n=n\\,f_1=n\\,\\frac{v}{2L}",
+     "\\lambda_n=\\frac{4L}{2n+1}\\quad(\\text{fija-libre})",
+     "f_{2n+1}=(2n+1)\\,f_1=(2n+1)\\,\\frac{v}{4L}",
+     "f_1=\\frac{1}{2L}\\sqrt{\\frac{F}{\\eta}}"
+    ],
+    "what_to_remember_if_nothing_else": "Extremo fijo, nodo; extremo libre, vientre. Y un huso mide media longitud de onda."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-12-0",
+     "type": "intuition",
+     "title": "La última pregunta de la unidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-63"
+     ],
+     "objective_ids": [
+      "LO-12-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La lección anterior construyó una onda estacionaria y la describió entera: su ecuación, sus nodos, su energía.\n\nPero lo hizo sobre una cuerda indefinida, con una sola frontera.\n\nUn instrumento real no es eso: una cuerda de guitarra tiene **dos** extremos sujetos, y un tubo de flauta tiene **dos** bocas.\n\nEso cambia la pregunta. Ya no es «¿cómo es una onda estacionaria?», sino **«¿cuáles de todas las ondas estacionarias posibles caben en este medio concreto?»**.\n\nY la respuesta no es «todas»: solo unas pocas, perfectamente seleccionadas, y por eso una cuerda tiene **notas** y no un ruido continuo.\n\nEsta lección no introduce ninguna maquinaria nueva. Toma la ecuación de la lección anterior y le añade una exigencia sobre los extremos.\n\nDe ahí salen dos series de valores permitidos, el motivo de que una guitarra se afine con una clavija, la razón de que un clarinete y una flauta no se comporten igual, y la explicación —por fin— de por qué un violín y un piano que tocan la misma nota suenan distintos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-12-1",
+     "type": "formalisation",
+     "title": "La regla generadora: extremo fijo, nodo; extremo libre, vientre",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-63",
+      "C-OND-12"
+     ],
+     "objective_ids": [
+      "LO-12-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Toda la lección sale de una frase, y conviene aprendérsela en lugar de las dos tablas que vienen después:\n\n> **Un extremo fijo o cerrado obliga a un NODO. Un extremo libre o abierto obliga a un VIENTRE. Lo demás es contar.**\n\nLas dos mitades tienen una razón física, y ninguna es un convenio:\n\n- **Extremo fijo $\\Rightarrow$ nodo.** Ese punto está sujeto: no puede moverse. Como la elongación tiene que valer cero allí en todo instante, por definición es un nodo. Es también la razón del salto de fase $\\pi$ de la reflexión: la pared devuelve el pulso invertido precisamente para que la suma se anule en ella.\n\n- **Extremo libre $\\Rightarrow$ vientre.** Ahí no hay nada que se oponga al movimiento. La onda se refleja **sin** cambio de fase, la incidente y la reflejada llegan en concordancia y el extremo oscila con la máxima amplitud posible: un vientre.\n\nCon esa regla, construir cualquier serie de armónicos es un problema de contar husos. Se impone la condición en $x=L$ y se despeja $\\lambda$:\n\n- si en $x=L$ hay un **nodo**, se usa $L=n\\dfrac{\\lambda}{2}$;\n\n- si en $x=L$ hay un **vientre**, se usa $L=(2n+1)\\dfrac{\\lambda}{4}$.\n\nY nada más. Las dos tablas de los apartados siguientes son el resultado de hacer esa cuenta, no información adicional que haya que memorizar.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-12-2",
+     "type": "derivation",
+     "title": "Cuerda fija por los dos extremos (y tubo abierto por los dos)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-65"
+     ],
+     "objective_ids": [
+      "LO-12-1",
+      "LO-12-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Los dos extremos son nodos. Tomando el origen en uno de ellos, la condición es que en $x=L$ haya también un nodo:\n\n$$\n\nL=n\\frac{\\lambda}{2}\\qquad\\Longrightarrow\\qquad\\boxed{\\;\\lambda_n=\\frac{2L}{n}\\;}\\qquad n=1,2,3,\\dots\n\n$$\n\ny como $f=v/\\lambda$ y la velocidad $v$ es la misma para todos los modos —la fija el medio, no la onda,\n\n$$\n\nf_n=\\frac{v}{\\lambda_n}=n\\,\\frac{v}{2L}=n\\,f_1\n\n$$\n\n| $n$ | Modo | $\\lambda_n$ | $f_n$ | Nodos / vientres |\n|---|---|---|---|---|\n| 1 | **Fundamental** | $2L$ | $f_1=\\dfrac{v}{2L}$ | 2 / 1 |\n| 2 | 2.º armónico | $L$ | $2f_1$ | 3 / 2 |\n| 3 | 3.er armónico | $\\dfrac{2L}{3}$ | $3f_1$ | 4 / 3 |\n| 4 | 4.º armónico | $\\dfrac{L}{2}$ | $4f_1$ | 5 / 4 |\n\n**Existen todos los armónicos**, y sus frecuencias son múltiplos enteros del fundamental. Tres lecturas que conviene hacer sobre la tabla:\n\n- $\\lambda_1=2L$: la longitud de onda del fundamental es **el doble** de la cuerda, no la cuerda. En el fundamental cabe medio ciclo.\n\n- El modo $n$ tiene $n$ husos, $n$ vientres y $n+1$ nodos. Los nodos son siempre uno más, porque hay que contar los dos extremos.\n\n- La numeración empieza en $n=1$ y no en $n=0$: el valor $n=0$ correspondería al nodo del propio extremo de partida, que es por donde se empieza a contar.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-12-3",
+     "type": "derivation",
+     "title": "Cuerda fija por un extremo (y tubo cerrado por uno solo)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-64"
+     ],
+     "objective_ids": [
+      "LO-12-1",
+      "LO-12-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ahora un extremo está fijo y el otro libre. Tomando el origen en el fijo, hay un **nodo** en $x=0$ y la condición es que en $x=L$ haya un **vientre**:\n\n$$\n\nL=(2n+1)\\frac{\\lambda}{4}\\qquad\\Longrightarrow\\qquad\\boxed{\\;\\lambda_{2n+1}=\\frac{4L}{2n+1}\\;}\\qquad n=0,1,2,\\dots\n\n$$\n\n$$\n\nf_{2n+1}=\\frac{v}{\\lambda_{2n+1}}=(2n+1)\\,\\frac{v}{4L}=(2n+1)\\,f_1\\qquad(n=0,1,2,\\dots\\text{ indexa el modo; }2n+1\\text{ es el número de armónico})\n\n$$\n\n| $n$ | Modo | $\\lambda_n$ | $f_n$ | Nodos / vientres |\n|---|---|---|---|---|\n| 0 | **Fundamental** (1.er armónico) | $4L$ | $f_1=\\dfrac{v}{4L}$ | 1 / 1 |\n| 1 | 3.er armónico | $\\dfrac{4L}{3}$ | $3f_1$ | 2 / 2 |\n| 2 | 5.º armónico | $\\dfrac{4L}{5}$ | $5f_1$ | 3 / 3 |\n| 3 | 7.º armónico | $\\dfrac{4L}{7}$ | $7f_1$ | 4 / 4 |\n\n**Solo existen los armónicos impares**, y la razón es puramente geométrica: entre un nodo y un vientre caben $\\lambda/4$, $3\\lambda/4$, $5\\lambda/4$...\n\npero nunca $2\\lambda/4=\\lambda/2$, porque a media longitud de onda de un nodo hay **otro nodo**, no un vientre.\n\nEl segundo armónico no es que esté prohibido por un decreto: es que no cabe.\n\nConsecuencias que conviene fijar comparando las dos tablas:\n\n- Con la **misma** longitud y el mismo medio, el fundamental de la fija-libre tiene **la mitad** de frecuencia que el de la fija-fija ($v/4L$ frente a $v/2L$): suena una octava más grave.\n\n- Aquí nodos y vientres salen **iguales en número**, no uno más, porque cada extremo aporta uno de cada clase.\n\n- **Comprobación de coherencia, y conviene hacerla siempre:** $\\lambda_n\\,f_n$ tiene que dar $v$ en todas las filas. Un par como «$\\lambda=4L/3$ junto a \n\n$$f=5f_1$» es imposible, porque su producto daría $\\dfrac{5}{3}v$$\n\n en lugar de $v$. Es un error fácil de cometer al copiar una tabla y fácil de detectar en tres segundos.\n\n- **Para saber de qué tipo es un tubo o una cuerda a partir de datos experimentales:** si se miden dos frecuencias de resonancia consecutivas y su diferencia es $f_1$ (el valor más pequeño posible), la serie es completa (fija-fija o tubo abierto-abierto); si la diferencia es $2f_1$, la serie contiene solo los armónicos impares (fija-libre o tubo abierto-cerrado). Con ese dato y el valor de $v$ se puede además despejar $L$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-12-4",
+     "type": "worked_rule",
+     "title": "Qué hacer con una cuerda real: acortar, tensar, engrosar",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-65",
+      "C-OND-14",
+      "C-OND-39"
+     ],
+     "objective_ids": [
+      "LO-12-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La frecuencia fundamental de una cuerda sujeta por los dos extremos es\n\n$$\n\nf_1=\\frac{v}{2L}\n\n$$\n\ny en esa expresión hay **dos** cosas que se pueden tocar: la longitud y la velocidad de propagación.\n\nDe ahí salen las tres maneras de afinar un instrumento de cuerda, y las tres aparecen en los enunciados:\n\n**1. Acortar la cuerda.** $L$ está en el denominador: si $L$ disminuye, $f_1$ aumenta.\n\nY como el **tono** es la cualidad asociada a la frecuencia, un $f_1$ mayor se oye **más agudo**.\n\nEso es exactamente lo que hace un guitarrista al pisar un traste: no cambia la cuerda, cambia la longitud que vibra.\n\nPisar a la mitad de la cuerda duplica $f_1$, es decir, sube una octava.\n\n**2. Tensar más.** Afecta a $v$, no a $L$. La velocidad de propagación en una cuerda depende de la tensión $F$ y de la densidad lineal $\\eta$ según $v=\\sqrt{F/\\eta}$.\n\nMás tensión, más velocidad, más frecuencia: **es lo que hace la clavija**.\n\nNótese que la dependencia es con la raíz cuadrada: para duplicar la frecuencia habría que **cuadruplicar** la tensión.\n\n**3. Usar una cuerda más gruesa.** Más gruesa significa mayor densidad lineal $\\eta$, que está en el denominador de la raíz: más $\\eta$, menos $v$, menos $f_1$.\n\n**Por eso las cuerdas graves de una guitarra son las gordas**, y por eso están todas a la misma tensión aproximada y miden lo mismo: lo que cambia entre ellas es el grosor.\n\n> La relación $v=\\sqrt{F/\\eta}$ no figura en todos los temarios, pero aparece en muchos enunciados de PAU y conviene saber usarla tanto para razonar como para calcular. Sirve sobre todo para **razonar**, que es lo que sí se pregunta: cualquier predicción sobre tensar o engrosar una cuerda sale de mirar dónde está cada magnitud dentro de la raíz.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-12-5",
+     "type": "formalisation",
+     "title": "Tubos sonoros: por qué los nodos y los vientres salen cambiados",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-66",
+      "C-OND-37"
+     ],
+     "objective_ids": [
+      "LO-12-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Las dos series valen igual para los tubos: un tubo abierto por los dos extremos se comporta como una cuerda fija-fija ($\\lambda=2L/n$, todos los armónicos) y un tubo cerrado por uno de ellos, como una cuerda fija-libre ($\\lambda=4L/(2n+1)$, solo los impares).\n\nPero hay un detalle que desconcierta: en el segundo armónico de una **cuerda** hay 3 nodos y 2 vientres, mientras que en el segundo armónico de un **tubo abierto** se cuentan 3 vientres y 2 nodos.\n\nLos papeles están cambiados.\n\nLa razón está en **qué magnitud se está dibujando**, y es una idea que ya apareció al estudiar el sonido.\n\nEn una cuerda se dibuja el **desplazamiento transversal**. En un tubo lo que oscila es el aire, longitudinalmente, y hay dos descripciones de la misma onda:\n\n- el **desplazamiento** de las moléculas respecto de su posición de equilibrio;\n\n- la **presión**, es decir, cuánto se aprieta o se enrarece el aire.\n\nLas dos están desfasadas $\\pi/2$. Donde el aire se mueve mucho no se comprime (las moléculas se desplazan todas juntas) y donde no se mueve nada es donde más se comprime (unas llegan mientras otras ya no avanzan).\n\nPor tanto:\n\n$$\n\n\\textbf{vientre de desplazamiento}=\\textbf{nodo de presión}\\qquad\\text{y viceversa}\n\n$$\n\nAhora el extremo abierto se explica solo: ahí el aire puede moverse libremente, luego es un **vientre de desplazamiento**; y como está en contacto con la atmósfera, su presión no puede variar, luego es un **nodo de presión**.\n\nLas dos descripciones dicen lo mismo. En el extremo cerrado ocurre lo contrario: el aire choca con la tapa y no puede desplazarse (nodo de desplazamiento), pero es justo donde más varía la presión (vientre de presión).\n\n> Las figuras de abajo representan el **desplazamiento** del aire. Si se dibujara la presión, los nodos y los vientres aparecerían exactamente intercambiados, y la física sería la misma. Conviene mirar siempre el pie de una figura de tubo antes de contar nada.\n\nUn tubo **cerrado por los dos extremos** (poco habitual como instrumento, pero posible como ejercicio) tiene nodo de desplazamiento en ambos extremos y sigue también la serie fija-fija: $\\lambda=2L/n$, con todos los armónicos.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-12-6",
+     "type": "caveat",
+     "title": "La onda no es el modo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-67"
+     ],
+     "objective_ids": [
+      "LO-12-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Hay una distinción fina que separa a quien ha entendido esta lección de quien se ha aprendido dos fórmulas, y conviene enunciarla antes de que aparezca en un examen.\n\n**Una onda** es una función: tiene su $\\lambda$, su $\\omega$ y su amplitud, y existe por sí misma.\n\n**Un modo** es una relación entre esa función y un medio concreto: es el número $n$ que dice cuántos husos caben en esa cuerda.\n\nSupongamos una onda estacionaria de $\\lambda=0{,}5$ m. ¿En qué cuerdas sujetas por los dos extremos puede existir? En todas las que cumplan $L=n\\lambda/2$, es decir:\n\n$$\n\nL=0{,}25\\ \\mathrm{m}\\;(n=1)\\quad 0{,}50\\ \\mathrm{m}\\;(n=2)\\quad 0{,}75\\ \\mathrm{m}\\;(n=3)\\quad 1{,}00\\ \\mathrm{m}\\;(n=4)\\dots\n\n$$\n\nEn las cuatro es **exactamente la misma onda**: la misma longitud de onda, la misma frecuencia, el mismo dibujo.\n\nLo único que cambia es **cuántas veces se repite** ese dibujo, es decir, qué armónico es de cada cuerda.\n\nEn la de 0,25 m es el fundamental; en la de 0,50 m es el segundo armónico; en la de 1,00 m, el cuarto.\n\nEs tentador el razonamiento contrario: «$L=n\\lambda/2$ dice que $L$ es proporcional a $\\lambda$; si cambia $L$, cambia $\\lambda$, luego ya no es la misma onda».\n\nEl fallo está en que ese argumento **fija $n=1$ sin decirlo**.\n\nEs verdad que si la cuerda tiene que vibrar en su modo fundamental, alargarla obliga a cambiar $\\lambda$. Pero nadie ha exigido el modo fundamental.\n\n> **Lo que sí es cierto:** una onda dada no cabe en **cualquier** cuerda. Con $\\lambda=0{,}5$ m, una cuerda de 0,30 m no sirve, porque $0{,}30$ no es múltiplo de $0{,}25$ y el factor espacial no se anula en el extremo. Las longitudes permitidas forman un conjunto **discreto**, no uno solo y tampoco todos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-12-7",
+     "type": "connection",
+     "title": "Y aquí vuelve el timbre",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-68",
+      "C-OND-40",
+      "C-OND-65"
+     ],
+     "objective_ids": [
+      "LO-12-7"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Al estudiar las cualidades del sonido quedó una definición sin mecanismo: el **timbre** es lo que permite distinguir un violín de un piano tocando la misma nota con la misma intensidad, y está relacionado con **la forma de la onda**.\n\nFaltaba decir de dónde sale esa forma. Sale de aquí.\n\nUna cuerda real **no vibra en un solo modo**. Al pulsarla vibra a la vez en el fundamental y en varios armónicos, cada uno con su intensidad.\n\nLo que llega al oído es la **suma** de todos ellos, y esa suma es una onda periódica que ya no es una sinusoide: tiene la forma que le dé la receta concreta de armónicos.\n\nDe ahí salen las tres cosas que se oyen, cada una con su causa:\n\n- **El tono** lo pone el fundamental $f_1$, porque la suma de todos los armónicos tiene exactamente el periodo del fundamental (los demás son múltiplos enteros suyos y caben un número entero de veces en cada ciclo).\n\n- **La intensidad** la pone la amplitud total.\n\n- **El timbre** lo pone **la proporción entre los armónicos**: cuánto segundo, cuánto tercero, cuánto quinto. Dos instrumentos con el mismo $f_1$ y recetas distintas producen ondas con el mismo periodo y distinta forma. Y eso es, literalmente, la definición de timbre.\n\nHay una propiedad que conviene no pasar por alto, porque explica algo que se da por supuesto: en una cuerda $f_n=n\\,f_1$, de modo que los armónicos forman una **progresión aritmética**.\n\nEso es lo que hace que una cuerda suene *afinada*, con una nota reconocible.\n\nUna membrana de tambor también tiene modos propios, pero sus frecuencias **no** son múltiplos enteros de la más baja, y por eso un tambor suena a golpe y no a nota.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-12-8",
+     "type": "self_explanation",
+     "title": "Comprueba que lo tienes, y cierra la unidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OND-63",
+      "C-OND-64",
+      "C-OND-67",
+      "C-OND-58",
+      "C-OND-13"
+     ],
+     "objective_ids": [
+      "LO-12-1",
+      "LO-12-3",
+      "LO-12-5",
+      "LO-12-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Seis preguntas. Las cuatro primeras son de esta lección; las dos últimas recorren toda la unidad.\n\n1. Sin mirar ninguna tabla: una cuerda fija por los dos extremos y otra fija solo por uno, de la misma longitud y el mismo material. ¿Cuál suena más grave, y cuánto?\n\n2. ¿Por qué en la fija-libre no existe el segundo armónico? La respuesta buena es geométrica, no normativa.\n\n3. Una onda estacionaria de $\\lambda=0{,}8$ m, ¿en qué cuerdas sujetas por los dos extremos puede existir? ¿Y en una de 0,5 m?\n\n4. ¿Por qué la clavija de una guitarra sube el tono, y por qué las cuerdas graves son las gordas?\n\n5. Mira la ecuación de una onda estacionaria y señala con el dedo dónde está $x$ y dónde está $t$. ¿Qué consecuencia tiene que no estén juntas?\n\n6. Y la que resume la unidad entera: **¿qué hace falta saber antes de medir nada en una gráfica sinusoidal?**\n\n**Respuestas:** 1) La fija-libre suena una octava más grave: su $f_1=v/4L$ es la mitad de la $f_1=v/2L$ de la fija-fija. 2) Porque un extremo es nodo y el otro vientre, lo que exige $L=(2n+1)\\lambda/4$; el modo con $\\lambda=L$ (el «segundo armónico») no cumple esa condición, solo caben los impares. 3) $L=n\\lambda/2=0{,}4n$ m: 0,4; 0,8; 1,2 m...\n\nEn 0,5 m no cabe (0,5/0,4 no es entero). 4) Tensar sube $F$, sube $v=\\sqrt{F/\\eta}$, sube $f_1$; engrosar sube $\\eta$, baja $v$ y $f_1$: por eso las cuerdas graves son las gordas.\n\n5) $x$ está en $\\mathrm{sen}(kx)$ y $t$ en $\\cos(\\omega t)$, en factores distintos: no hay retardo entre puntos, así que la onda no viaja. 6) Si el eje horizontal está en metros (se lee $\\lambda$) o en segundos (se lee $T$).",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__cuantica.json",
+   "lesson_key": "02_El_efecto_fotoeléctrico_y_el_fotón.json",
+   "title": "El efecto fotoeléctrico y el fotón",
+   "course_label": "Física 2.º Bachillerato · Física cuántica",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-02-3",
+     "det": "parrafo de 958 caracteres"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-02-2",
+     "det": "cohesion 0.057 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-02-5",
+     "det": "cohesion 0.040 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-02-6",
+     "det": "cohesion 0.028 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-02-8",
+     "det": "cohesion 0.044 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-02-11",
+     "det": "cohesion 0.053 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.050 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 7.4,
+   "objectives": [
+    {
+     "id": "LO-02-1",
+     "statement": "Enunciar los tres hechos experimentales del efecto fotoeléctrico y explicar qué predicción de la teoría ondulatoria destruye cada uno.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-CU-07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-2",
+     "statement": "Formular la diferencia entre la hipótesis de Planck y la de Einstein, distinguiendo entre cuantizar **el intercambio** y cuantizar **el objeto**.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-CU-08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-3",
+     "statement": "Definir el trabajo de extracción $W$ como energía **mínima** de ligadura y justificar por qué la ecuación de Einstein da la energía cinética **máxima**.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-CU-09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-4",
+     "statement": "Aplicar $E_{c,\\max}=hf-W$ y $E_{c,\\max}=h(f-f_0)$ en problemas directos e inversos, en julios y en electronvoltios.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-CU-10",
+      "C-CU-37"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-5",
+     "statement": "Decidir si hay emisión a partir de $f$ o de $\\lambda$, aplicando correctamente la inversión $f>f_0 \\Leftrightarrow \\lambda<\\lambda_0$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-CU-11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-6",
+     "statement": "Relacionar el potencial de detención con la energía cinética máxima ($eV_0 = E_{c,\\max}$) y usarlo como técnica de medida.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-CU-12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-7",
+     "statement": "Obtener $h$ y $W$ a partir de dos puntos de la gráfica $E_{c,\\max}$ frente a $f$, e interpretar que la pendiente sea la misma para todos los metales.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-CU-13"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-CU-02",
+     "statement": "Manejar $E_c=\\tfrac12 mv^{2}$ y despejar $v$ de ella.",
+     "blocking": true,
+     "why_it_matters": "La mitad de los problemas de esta lección terminan pidiendo la velocidad de los fotoelectrones. Sin el despeje, se puede plantear el balance de energía y no se puede cerrar."
+    },
+    {
+     "id": "P-CU-10",
+     "statement": "Identificar pendiente y ordenada en el origen de una recta $y=mx+n$ a partir de su gráfica.",
+     "blocking": true,
+     "why_it_matters": "La ecuación central de la lección **es** una recta: $E_{c,\\max}=hf-W$. Leerla como gráfica es, previsiblemente, el ejercicio más probable del tema."
+    },
+    {
+     "id": "P-CU-01",
+     "statement": "Pasar de longitud de onda a frecuencia y al revés con $c=\\lambda f$, sabiendo que son inversamente proporcionales.",
+     "blocking": true,
+     "why_it_matters": "Los datos llegan en nanómetros y la física está escrita en frecuencias. Además, la inversión es la que convierte la condición $f>f_0$ en $\\lambda<\\lambda_0$, que es el error de examen más frecuente del tema."
+    },
+    {
+     "id": "P-CU-04",
+     "statement": "Saber que un electrón acelerado o frenado por una diferencia de potencial $V$ intercambia una energía $E_p=eV$.",
+     "blocking": false,
+     "why_it_matters": "Es la base del potencial de detención y la razón de que exista el electronvoltio como unidad."
+    },
+    {
+     "id": "P-CU-11",
+     "statement": "Redondear al final y no en los pasos intermedios, y expresar el resultado con un número razonable de cifras significativas.",
+     "blocking": false,
+     "why_it_matters": "Aquí se encadenan tres operaciones con constantes de tres cifras. Redondear a mitad de camino cambia el resultado y escribir siete cifras finales es afirmar una precisión que los datos no tienen."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Fotoelectrón",
+     "definition": "Electrón emitido por un metal al ser iluminado con luz de frecuencia suficiente.",
+     "concept_id": "C-CU-07"
+    },
+    {
+     "term": "Fotón",
+     "definition": "Cuanto de luz, de energía $E=hf$. La luz está formada por fotones: su naturaleza es corpuscular además de ondulatoria. Tiene masa nula.",
+     "concept_id": "C-CU-08"
+    },
+    {
+     "term": "Trabajo de extracción",
+     "definition": "Energía mínima necesaria para arrancar un electrón de un metal. Se representa por $W$ y es característica de cada metal.",
+     "concept_id": "C-CU-09"
+    },
+    {
+     "term": "Frecuencia umbral",
+     "definition": "Frecuencia mínima de la luz para que haya emisión fotoeléctrica, $f_0 = W/h$. Por debajo de ella no hay emisión sea cual sea la intensidad.",
+     "concept_id": "C-CU-11"
+    },
+    {
+     "term": "Longitud de onda umbral",
+     "definition": "Longitud de onda correspondiente a la frecuencia umbral, $\\lambda_0 = hc/W$. Hay emisión si $\\lambda<\\lambda_0$.",
+     "concept_id": "C-CU-11"
+    },
+    {
+     "term": "Potencial de detención",
+     "definition": "Diferencia de potencial de frenado que anula la fotocorriente. Cumple $eV_0 = E_{c,\\max}$ y no depende de la intensidad de la luz.",
+     "concept_id": "C-CU-12"
+    },
+    {
+     "term": "Corriente de saturación",
+     "definition": "Valor al que se estabiliza la fotocorriente cuando todos los fotoelectrones emitidos alcanzan el ánodo. Su altura sí depende de la intensidad de la luz.",
+     "concept_id": "C-CU-07"
+    },
+    {
+     "term": "Electronvoltio",
+     "definition": "Energía que gana un electrón al atravesar una diferencia de potencial de un voltio: $1$ eV $= 1{,}60\\cdot10^{-19}$ J.",
+     "concept_id": "C-CU-37"
+    },
+    {
+     "term": "Intensidad de la luz",
+     "definition": "Energía que la luz transporta por unidad de superficie y de tiempo. Determina cuántos fotones llegan por segundo, no la energía de cada uno.",
+     "concept_id": "C-CU-07"
+    }
+   ],
+   "summary": {
+    "big_idea": "La luz no entrega su energía poco a poco: la entrega en golpes indivisibles. Un golpe o basta para arrancar un electrón, o no basta, y eso no se arregla con más luz ni con más tiempo.",
+    "key_points": [
+     "**Los tres hechos:** existe una frecuencia umbral (H1); la corriente es proporcional a la intensidad (H2); la energía de cada electrón depende solo de la frecuencia (H3).",
+     "**La frase que los ordena:** la intensidad controla **cuántos**, la frecuencia controla **con cuánta energía**.",
+     "**El fotón:** Einstein afirma que la luz misma está formada por cuantos de energía $hf$. Planck solo había cuantizado el intercambio. Es el primer cruce de esta unidad entre «así se calcula» y «así es».",
+     "**La ecuación:** $E_{c,\\max}=hf-W$, un balance. $W$ es la energía **mínima** de ligadura, y por eso la energía cinética es la **máxima**.",
+     "**El umbral:** $W = hf_0$, y hay emisión si $f>f_0$, es decir, si $\\lambda<\\lambda_0$. La desigualdad se invierte.",
+     "**La medida:** $eV_0 = E_{c,\\max}$. El potencial de detención no depende de la intensidad de la luz.",
+     "**La gráfica:** pendiente $h$, ordenada $-W$, corte $f_0$. Dos metales dan rectas **paralelas**, y eso prueba que $h$ es universal."
+    ],
+    "formulas": [
+     "E_{c,\\max} = h f - W",
+     "W = h f_0",
+     "E_{c,\\max} = h\\,(f - f_0)",
+     "e V_0 = E_{c,\\max}",
+     "\\lambda < \\lambda_0 \\iff f > f_0"
+    ],
+    "what_to_remember_if_nothing_else": "$E_{c,\\max}=hf-W$ es un balance: entra $hf$, cuesta $W$, queda $E_{c,\\max}$. Y hay emisión solo si $\\lambda<\\lambda_0$, nunca al revés."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-02-1",
+     "type": "intuition",
+     "title": "Una chispa que mejora cuando la iluminan",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-07"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En 1887, Heinrich Hertz estaba haciendo saltar chispas entre dos electrodos para producir ondas electromagnéticas.\n\nObservó algo que no buscaba: **las chispas eran más intensas cuando iluminaba los electrodos con luz ultravioleta**.\n\nLo que ocurría es que la luz estaba arrancando electrones del metal.\n\nEl fenómeno se comprobó después en cinc, rubidio, potasio y sodio, y recibió el nombre de **efecto fotoeléctrico**: la emisión de electrones por algunos metales cuando se los ilumina.\n\nA los electrones emitidos se les llama **fotoelectrones**.\n\nEste es el segundo de los tres fenómenos que la física clásica no supo explicar.\n\nEl primero, el cuerpo negro, terminó con Planck afirmando que la energía se **intercambia** en paquetes. Este segundo va a terminar con algo bastante más fuerte.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-2",
+     "type": "formalisation",
+     "title": "Qué predecía la teoría ondulatoria",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-07"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La explicación de partida era razonable, y una parte de ella sigue siendo correcta hoy: los electrones del metal absorben energía de la luz incidente y, si la energía absorbida es suficiente, consiguen escapar venciendo las fuerzas que los mantienen ligados.\n\nEl problema está en lo que la teoría ondulatoria dice sobre **cuánta** energía se absorbe.\n\nEn una onda electromagnética, la intensidad es proporcional al cuadrado de la amplitud del campo eléctrico, $I\\propto E_0^2$, y no depende de la frecuencia.\n\nLa energía que un electrón absorbe por unidad de tiempo es proporcional a esa intensidad: **más intensidad significa más energía entregada a cada electrón, con cualquier frecuencia**.\n\n> **La predicción clásica, en una frase:** el efecto fotoeléctrico debería producirse con cualquier frecuencia si la luz es lo bastante intensa, la energía cinética de los electrones debería crecer con la intensidad, y con luz muy débil debería haber un retraso apreciable mientras el electrón acumula energía poco a poco.\n\nLéela otra vez antes de seguir y tenla presente. Es una predicción clara, cuantitativa y perfectamente razonable. Y es falsa.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-3",
+     "type": "formalisation",
+     "title": "Los tres hechos experimentales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-07"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Esto es lo que se mide. Compáralo punto por punto con la predicción clásica anterior.\n\n| | Hecho experimental | Qué nos dice frente a la teoría ondulatoria |\n|---|---|---|\n| **H1** | Para cada metal existe una **frecuencia umbral** por debajo de la cual, **por muy intensa que sea la luz**, no hay emisión. | Destruye la predicción clásica de raíz: la intensidad no basta. |\n| **H2** | Si el efecto se produce, la intensidad de la corriente eléctrica es proporcional a la intensidad de la luz. | No contradice a la teoría clásica, pero aclara qué controla la intensidad: el **número** de electrones arrancados. |\n| **H3** | La velocidad de los electrones no depende de la intensidad de la luz, sino de su **frecuencia**. | Destruye la predicción de que la energía cinética de los electrones crece con la intensidad: depende solo de $f$. |\n| **H4** | La emisión es prácticamente instantánea (menos de $1$ ns), incluso con luz muy débil. | Destruye la predicción de un tiempo de acumulación: con luz débil habría que esperar a reunir la energía. |\n\nH1 es demoledor. No dice que con luz roja cueste más arrancar electrones: dice que **no se arranca ninguno**, se ponga la intensidad que se ponga y se espere lo que se espere.\n\nUna onda continua no puede comportarse así: si la energía llegase repartida, bastaría con esperar a que se acumulase. Eso es justamente lo que H4 descarta de forma directa.\n\nLos cuatro hechos se ordenan solos con una sola frase, que conviene aprender antes que ninguna fórmula:\n\n> **La intensidad controla CUÁNTOS; la frecuencia controla CON CUÁNTA ENERGÍA.**\n\nCon esa frase, H1, H2, H3 y H4 dejan de ser datos sueltos y pasan a ser caras de lo mismo.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-02-4",
+     "type": "formalisation",
+     "title": "La fotocorriente, medida punto por punto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-07",
+      "C-CU-12"
+     ],
+     "objective_ids": [
+      "LO-02-1",
+      "LO-02-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si se registra la corriente del montaje anterior mientras se varía la tensión aplicada, se obtiene una curva muy informativa. Conviene leerla en dos direcciones.\n\n**Hacia la derecha (tensión positiva, acelerando los electrones).** La corriente crece y después se estabiliza en una **meseta de saturación**: a partir de cierta tensión, todos los fotoelectrones emitidos llegan al ánodo y no hay más que recoger.\n\nLa altura de esa meseta **sí** depende de la intensidad de la luz, porque la intensidad decide cuántos electrones se arrancan. Esto es H2.\n\n**Hacia la izquierda (tensión negativa, frenando los electrones).** La corriente disminuye hasta anularse en un valor concreto, el **potencial de detención** $V_0$.\n\nEse valor **no** cambia al cambiar la intensidad de la luz. Esto es H3.\n\nLas dos curvas de la figura corresponden a la misma luz con intensidades distintas.\n\nFíjate en lo que comparten y en lo que no: se aplanan a alturas distintas y cortan el eje horizontal en el **mismo** punto.\n\nMás luz no es más energía por electrón; es más electrones.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-02-5",
+     "type": "intuition",
+     "title": "Einstein, 1905: no es lo mismo cómo se vende que de qué está hecho",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-08"
+     ],
+     "objective_ids": [
+      "LO-02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Einstein propuso que la luz está formada por pequeños cuantos de energía, bautizados en 1926 con el nombre de **fotones**, y que la energía de cada uno viene dada por la fórmula de Planck, $E = hf$.\n\nLéelo despacio, porque aquí está el salto:\n\n> Mientras Planck afirmaba que **el intercambio** de energía entre la luz y la materia se produce de forma discontinua, Einstein sugiere que es **la propia luz** la que está cuantizada.\n\nEl propio Einstein explicó la diferencia con una comparación que no se ha mejorado desde entonces:\n\n> *No es lo mismo decir que la cerveza se vende en botellas de media pinta que decir que consta de unidades indivisibles de media pinta.*\n\nQue la cerveza **se venda** en botellas de media pinta es una afirmación sobre el comercio: sobre cómo se entrega.\n\nEl líquido sigue siendo continuo, y si quisieras podrías servir un tercio de botella. Eso es Planck: el intercambio viene en paquetes.\n\nQue la cerveza **conste** de unidades indivisibles de media pinta es una afirmación sobre la cerveza.\n\nSignifica que un tercio de botella no existe, no porque nadie lo venda, sino porque no hay tal cosa. Eso es Einstein: **la luz misma es granular**.\n\nConviene decir en voz alta qué deja de ser verdad a partir de aquí: **ya no se puede pensar la luz como una onda continua que entrega su energía poco a poco**.\n\nLa energía llega en golpes, y un golpe o basta o no basta.\n\nEsta es la primera de las tres veces que esta unidad va a cruzar la misma frontera: la que separa «así se calcula» de «así es».",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-6",
+     "type": "formalisation",
+     "title": "El mecanismo y el trabajo de extracción",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-09"
+     ],
+     "objective_ids": [
+      "LO-02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Con la luz convertida en fotones, el mecanismo se vuelve concreto: la extracción de un electrón es la **absorción** de un fotón por un electrón: el fotón desaparece y le entrega toda su energía $hf$ de una vez (no es un choque en el que el fotón rebote, como en el efecto Compton de una lección posterior).\n\nComo en un metal no todos los electrones están ligados con la misma fuerza, se define el **trabajo de extracción** $W$ (también llamado función trabajo) como la **energía mínima**\n\nnecesaria para arrancar un electrón del metal venciendo las fuerzas de ligadura.\n\nEsa palabra, **mínima**, es la más importante del bloque. Los electrones menos ligados necesitan exactamente $W$; los que están más adentro necesitan más.\n\nPor eso, cuando dentro de un momento aparezca una energía cinética en la ecuación, será la energía cinética **máxima**: la de los electrones que solo tuvieron que pagar el mínimo.\n\n$W$ es una propiedad **del metal**, no de la luz. Cada metal tiene el suyo, y se tabula en electronvoltios.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-7",
+     "type": "formalisation",
+     "title": "El electronvoltio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-37"
+     ],
+     "objective_ids": [
+      "LO-02-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Antes de escribir la ecuación conviene una unidad práctica. Un **electronvoltio** es la energía que gana un electrón al atravesar una diferencia de potencial de un voltio:\n\n$$\n\n1\\ \\mathrm{eV} = 1{,}60\\cdot10^{-19}\\ \\mathrm{J}\n\n$$\n\nNo es una unidad del SI, pero es la que se usa en la práctica porque evita arrastrar potencias de $10^{-19}$ en cada línea.\n\nLos trabajos de extracción de los metales van aproximadamente de $2$ eV (los alcalinos, como el sodio) a unos $6$ eV (el platino), y las energías de los fotones visibles, de $1{,}6$ a $3{,}3$ eV.\n\nCon esos dos rangos en la cabeza, se puede juzgar un resultado de un vistazo.\n\n**Atajo muy útil.** Combinando $E=hc/\\lambda$ con la definición del electronvoltio:\n\n$$\n\nE\\,(\\mathrm{eV}) \\approx \\frac{1240}{\\lambda\\,(\\mathrm{nm})}\n\n$$\n\nCon él, la energía de un fotón de $500$ nm son $1240/500 \\approx 2{,}5$ eV de cabeza.\n\nÚsalo para estimar y para comprobar, pero el resultado final de un problema se calcula con los datos que te den: si el enunciado te da $h$ y $c$,\n\nel producto $hc$ que obtengas puede diferir de $1240$ en la última cifra (por ejemplo, $1243$ con $h=6{,}63\\cdot10^{-34}$), y eso no es un error tuyo, es el redondeo de las constantes.\n\n**Dos reglas que ahorran disgustos:**\n\n1. Fija la unidad al principio del problema (todo en julios o todo en electronvoltios) y no la cambies a mitad.\n\n2. Usa el valor de $h$ que te den en los datos, y úsalo hasta el final.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-8",
+     "type": "formalisation",
+     "title": "La ecuación de Einstein",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-10"
+     ],
+     "objective_ids": [
+      "LO-02-3",
+      "LO-02-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si un fotón entrega su energía a un electrón, este escapa del metal con una energía cinética igual a la diferencia entre la energía absorbida y la empleada en romper las fuerzas de ligadura:\n\n$$\n\n\\boxed{\\,E_{c,\\max} = h f - W\\,}\n\n$$\n\n**Léela siempre como un balance**, nunca como una fórmula que hay que recordar:\n\n$$\n\n\\underbrace{h f}_{\\text{lo que entra}}\\;-\\;\\underbrace{W}_{\\text{lo que cuesta salir}}\\;=\\;\\underbrace{E_{c,\\max}}_{\\text{lo que queda}}\n\n$$\n\nLeída así, el signo menos deja de ser algo que memorizar: lo que cuesta salir se **resta**.\n\nY se entiende de paso por qué un metal con $W$ grande da fotoelectrones más lentos con la misma luz.\n\nLos tres hechos experimentales quedan explicados a la vez:\n\n- **H1.** Si $hf < W$, el balance da negativo: el fotón no alcanza y no hay emisión. Y como cada electrón interactúa con **un** fotón, añadir más fotones (más intensidad) no cambia nada.\n\n- **H2.** Más intensidad es más fotones por segundo, luego más electrones arrancados por segundo, luego más corriente.\n\n- **H3.** La energía de cada electrón depende de $hf$, es decir, solo de la frecuencia.\n\n**Cuántos fotones por segundo.** Si una fuente de potencia $P$ emite luz de frecuencia $f$ (o longitud de onda $\\lambda$), el número de fotones que salen cada segundo es\n\n$$\n\nN = \\frac{P}{hf} = \\frac{P\\lambda}{hc}\n\n$$\n\nY si cada fotón que llega arranca como mucho un electrón, la corriente de saturación (todos los fotoelectrones recogidos) es $I_{\\mathrm{sat}} = n_e\\,e$, con $n_e$ el número de electrones arrancados por segundo.\n\nEjemplo: un láser de $1{,}0$ mW a $633$ nm emite \n\n$$N = \\dfrac{1{,}0\\cdot10^{-3}\\cdot633\\cdot10^{-9}}{6{,}63\\cdot10^{-34}\\cdot3{,}00\\cdot10^{8}}\\approx3{,}2\\cdot10^{15}$$\n\n fotones por segundo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-9",
+     "type": "connection",
+     "title": "$h$, otra vez en la frontera",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-10",
+      "C-CU-12"
+     ],
+     "objective_ids": [
+      "LO-02-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Mira de nuevo los términos de $E_{c,\\max} = hf - W$ y pregúntate en qué moneda está escrito cada uno.\n\n- $f$ es **moneda ondulatoria**: una frecuencia solo tiene sentido para algo que oscila.\n\n- $E_{c,\\max}$ y $W$ son **moneda corpuscular**: son energías de un electrón, de una partícula contable.\n\n- Y entre unas y otras, otra vez, $h$.\n\nEs la misma casa de cambio de la lección anterior, haciendo el mismo trabajo.\n\nEl potencial de detención añadirá dentro de un momento una tercera ventanilla, $eV_0 = E_{c,\\max}$, que convierte energía en voltios.\n\nDe ahí la manera de atacar cualquier problema de esta unidad:\n\n> **Primero decide en qué moneda está cada dato y cada incógnita; después monta el balance.** Si el dato llega en nanómetros y la pregunta está en voltios, ya sabes que vas a necesitar un $hc$ y una $e$, y en qué orden.\n\nUn problema de esta lección es, casi siempre, **un cambio de moneda seguido de una resta**.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-10",
+     "type": "formalisation",
+     "title": "Frecuencia umbral y longitud de onda umbral",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-11"
+     ],
+     "objective_ids": [
+      "LO-02-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si la frecuencia de la luz se hace cada vez menor, los fotoelectrones escapan con menos energía cinética.\n\nCuando $E_{c,\\max}$ llega a cero, ni siquiera los electrones menos ligados consiguen escapar: ahí está el límite. Haciendo $E_{c,\\max}=0$:\n\n$$\n\nh f_0 - W = 0 \\;\\Longrightarrow\\; \\boxed{\\,W = h f_0\\,}\n\n$$\n\nA $f_0$ se la llama **frecuencia umbral**, y **por debajo de ella no hay emisión de fotoelectrones**. Como $W$ es una propiedad del metal, $f_0$ también lo es.\n\nDe aquí sale la forma más cómoda de la ecuación:\n\n$$\n\nE_{c,\\max} = h f - h f_0 = h\\,(f - f_0)\n\n$$\n\nque tiene la ventaja de no necesitar $W$ si se conoce $f_0$, y al revés.\n\n**Y ahora la trampa.** Los datos casi nunca llegan en frecuencias: llegan en longitudes de onda. Como $f = c/\\lambda$, al traducir la condición **la desigualdad se invierte**:\n\n$$\n\nf > f_0 \\quad\\Longleftrightarrow\\quad \\boxed{\\,\\lambda < \\lambda_0\\,}\n\n$$\n\nHay emisión con luz de longitud de onda **por debajo** de la umbral, es decir, con luz **más azul**. Escrito en una línea para no volver a dudar:\n\n> Más frecuencia es menos longitud de onda. El umbral se supera **por arriba** en $f$ y **por abajo** en $\\lambda$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-11",
+     "type": "formalisation",
+     "title": "El potencial de detención: cómo se mide todo esto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-12"
+     ],
+     "objective_ids": [
+      "LO-02-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La energía cinética de un electrón no se mide directamente. Lo que se hace es **frenarlo** con una diferencia de potencial y ver cuánta hace falta para pararlo.\n\nA medida que el fotoelectrón avanza hacia un electrodo negativo, pierde energía cinética a medida que se frena, y esa energía se transforma en energía potencial eléctrica, $E_p = eV$,\n\ndonde $e = 1{,}60\\cdot10^{-19}$ C es el **valor absoluto** de la carga del electrón (se escribe así, y no $q$, precisamente para no arrastrar signos: el electrón es negativo, pero $V_0$ se define como la magnitud de la tensión de frenado, siempre positiva).\n\nCuando se detiene, toda su energía cinética se ha convertido en potencial.\n\nSi se aumenta la tensión de frenado hasta que incluso los electrones más veloces son detenidos, el amperímetro marca cero y entonces:\n\n$$\n\n\\boxed{\\,E_{c,\\max} = e V_0 = h f - h f_0\\,}\n\n$$\n\nA ese valor $V_0$ para el cual la corriente se anula se le llama **potencial de detención** o de frenado.\n\nDos consecuencias prácticas:\n\n- Medir $V_0$ es medir $E_{c,\\max}$. Es toda la técnica experimental de este tema.\n\n- Si $E_{c,\\max}$ se expresa en electronvoltios, el número de $V_0$ en voltios **coincide** con él. Una energía cinética máxima de $1{,}20$ eV se detiene con $1{,}20$ V. No es casualidad: es la definición misma del electronvoltio.\n\n**Nota de notación.** En este curso el potencial de detención se escribe siempre $V_0$ y la frecuencia siempre $f$.\n\nEn algunos libros y exámenes la frecuencia se escribe $\\nu$ y el potencial de detención $V_f$ o $V_d$; antes de leer una gráfica, mira siempre qué magnitud y qué unidades lleva cada eje (Hz para la frecuencia, V para el potencial).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-12",
+     "type": "worked_rule",
+     "title": "La recta $E_{c,\\max}$ frente a $f$: cómo se lee",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-CU-13",
+      "C-CU-06"
+     ],
+     "objective_ids": [
+      "LO-02-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La ecuación de Einstein es una recta $y = mx + n$ con $y = E_{c,\\max}$ y $x = f$. Por tanto:\n\n| En la recta | En la física |\n|---|---|\n| pendiente | $h$, la constante de Planck |\n| ordenada en el origen | $-W$ |\n| corte con el eje horizontal | $f_0$, la frecuencia umbral |\n\n**Cómo se obtienen $h$ y $W$ de dos puntos.** Con $(f_1, E_1)$ y $(f_2, E_2)$:\n\n$$\n\nh = \\frac{E_2 - E_1}{f_2 - f_1}, \\qquad W = h f_0 \\quad\\text{o bien}\\quad W = h f_1 - E_1\n\n$$\n\nY aquí está lo importante, que no es una destreza gráfica sino un argumento físico.\n\nSi se repite el experimento con metales distintos se obtienen rectas distintas, con cortes en $f_0$ distintos y ordenadas $-W$ distintas.\n\nPero **la pendiente es idéntica para todos los metales**.\n\nPiensa en lo que eso significa. $W$ y $f_0$ son propiedades del sodio, del cinc o del aluminio: cambian con el material.\n\nLa pendiente no. Luego $h$ no es una propiedad de ningún metal: es una propiedad de **la naturaleza**.\n\nLas rectas paralelas de la figura son la prueba experimental de que la constante de Planck es universal.\n\nLa parte de puntos de cada recta, por debajo de $f_0$, no corresponde a nada medible: ahí no hay emisión.\n\nEstá dibujada solo para que se vea dónde cortaría al eje vertical, que es $-W$. La ordenada en el origen es una **extrapolación**, no una medida.\n\n**La misma recta, pero con $V_0$.** Como $eV_0=E_{c,\\max}$, basta dividir toda la ecuación por $e$ para obtener la recta que de verdad se mide en el laboratorio (la que midió Millikan):\n\n$$\n\nV_0 = \\frac{h}{e}\\,f - \\frac{W}{e}\n\n$$\n\nAhora la pendiente es $h/e\\approx4{,}14\\cdot10^{-15}$ V$\\cdot$s (no $h$: olvidar dividir por $e$ es un error de un factor $1{,}6\\cdot10^{-19}$),\n\nel corte con el eje horizontal sigue siendo $f_0$ y la ordenada en el origen es $-W/e$ (el trabajo de extracción en eV, con el mismo número).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_mejora_2026-10-26",
+     "body": "Tápate las respuestas y respóndelas de memoria: es la forma más rápida de saber si ya puedes con los ejercicios.\n\n**1. ¿Qué balance de energía expresa la ecuación de Einstein y bajo qué condición hay emisión?**\n\n> $E_{c,\\max}=hf-W$ es un balance: entra $hf$, cuesta $W$, queda $E_{c,\\max}$. Y hay emisión solo si $\\lambda<\\lambda_0$, nunca al revés.\n\n**2. ¿Reconoces la trampa que más puntos cuesta?**\n\n> Escribir $E_{c,\\max} = hf + W$ en vez de $hf - W$. Y, en la misma línea: Invertir la condición umbral al trabajar con longitudes de onda.\n\nSi las dos te salen solas, adelante con la práctica. Si alguna se resiste, relee la teoría de arriba antes de seguir.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-13",
+     "type": "caveat",
+     "title": "El fotón no tiene masa, y su momento no es $mv$",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-CU-08",
+      "C-CU-24"
+     ],
+     "objective_ids": [
+      "LO-02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una advertencia que conviene dejar puesta ahora, aunque su desarrollo llegue más adelante.\n\nEl fotón es un corpúsculo en el sentido de que su energía llega concentrada y entera, en un solo golpe.\n\nPero **no es una bolita**: su masa es **cero**, y además viaja siempre a $c$.\n\nUn error frecuente es aplicar al fotón, tras hablar de la colisión entre fotón y electrón, la expresión $p = mv$ del momento lineal.\n\nNo es aplicable: con $m=0$ daría $p=0$, y un objeto sin momento no podría empujar nada en un choque.\n\nEl fotón **sí** tiene momento lineal, pero ese momento no tiene su origen en la masa:\n\n$$\n\np = \\frac{E}{c} = \\frac{hf}{c}\n\n$$\n\nDe dónde viene esa relación y qué experimento la confirma es materia de más adelante.\n\nPor ahora basta con fijar la frontera: **la expresión $p = mv$ vale para partículas con masa; para el fotón, no.** Si alguna vez te ves calculando «la masa del fotón», hay un error de modelo detrás.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__electromagnetismo.json",
+   "lesson_key": "07_La_fuerza_de_Lorentz_sobre_una_carga_móvil.json",
+   "title": "La fuerza de Lorentz sobre una carga móvil",
+   "course_label": "Física 2.º Bachillerato · Campo eléctrico y campo magnético",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-07-2",
+     "det": "los primeros 220 caracteres van al 27% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-07-7",
+     "det": "los primeros 220 caracteres van al 32% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-07-7",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-07-5",
+     "det": "cohesion 0.033 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-07-6",
+     "det": "cohesion 0.048 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 7.4,
+   "objectives": [
+    {
+     "id": "LO-07-1",
+     "statement": "Enunciar $\\vec F=q(\\vec v\\times\\vec B)$, identificar las condiciones en que la fuerza es nula y en que es máxima, y calcular su módulo con $\\lvert q\\rvert$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-EM-22"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-2",
+     "statement": "Determinar el **sentido** de la fuerza con la regla del sacacorchos, invirtiéndolo cuando la carga es negativa, mediante un protocolo explícito de dos pasos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-EM-23"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-3",
+     "statement": "Leer e interpretar el convenio de representación: aspas $\\otimes$ = campo entrante en el papel, puntos $\\odot$ = campo saliente.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-EM-23"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-4",
+     "statement": "Definir el tesla a partir de la propia ley de Lorentz y manejar órdenes de magnitud de campos reales.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-EM-22"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-5",
+     "statement": "Justificar que la fuerza magnética no realiza trabajo y que, en consecuencia, la energía cinética no varía, distinguiendo «no conservativa» de «disipativa».",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-EM-24"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-6",
+     "statement": "Aplicar la fuerza total $\\vec F=q(\\vec v\\times\\vec B+\\vec E)$ cuando coexisten un campo eléctrico y uno magnético.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-EM-22"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-7",
+     "statement": "Explicar por qué la sonda del campo magnético es un vector ($q\\vec v$) y la del eléctrico un escalar ($q$), y qué consecuencia tiene eso en la forma de la ley.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-EM-22",
+      "C-EM-24"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-EM-02",
+     "statement": "Manejar el producto vectorial: módulo $ab\\operatorname{sen}\\alpha$, dirección perpendicular al plano de los dos vectores y sentido dado por la regla del sacacorchos o de la mano derecha.",
+     "blocking": true,
+     "why_it_matters": "La ley de esta lección **es** un producto vectorial. Sin él no hay nada que hacer aquí ni en las cuatro lecciones siguientes; es el prerrequisito que falla con más frecuencia de toda la unidad."
+    },
+    {
+     "id": "L02",
+     "statement": "Entender que la fuerza se obtiene multiplicando el campo por lo que se coloca en él: $\\vec F=q\\vec E$, y que el signo de $q$ decide el sentido.",
+     "blocking": true,
+     "why_it_matters": "El gesto es exactamente el mismo aquí; lo único que cambia es qué se coloca en el campo. Verlo así ahorra memorizar una ley nueva."
+    },
+    {
+     "id": "L06",
+     "statement": "Saber que el campo magnético no tiene fuentes y que, por tanto, no hay potencial magnético ni energía potencial magnética.",
+     "blocking": false,
+     "why_it_matters": "Evita que el alumno busque aquí un atajo escalar que no existe, y prepara el bloque sobre el carácter no conservativo de la fuerza."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Fuerza de Lorentz",
+     "definition": "Fuerza que un campo magnético ejerce sobre una carga en movimiento: $\\vec F=q(\\vec v\\times\\vec B)$.",
+     "concept_id": "C-EM-22"
+    },
+    {
+     "term": "Producto vectorial",
+     "definition": "Operación entre dos vectores cuyo resultado es perpendicular a ambos, de módulo $ab\\operatorname{sen}\\alpha$ y sentido dado por la regla del sacacorchos.",
+     "concept_id": "C-EM-22"
+    },
+    {
+     "term": "Regla del sacacorchos",
+     "definition": "Procedimiento para obtener el sentido de $\\vec v\\times\\vec B$: el sacacorchos gira del primer vector al segundo por el camino más corto y avanza en el sentido del resultado.",
+     "concept_id": "C-EM-23"
+    },
+    {
+     "term": "Campo entrante ($\\otimes$)",
+     "definition": "Campo perpendicular al plano del dibujo y dirigido hacia dentro, alejándose del lector. Se dibuja como la cola de una flecha.",
+     "concept_id": "C-EM-23"
+    },
+    {
+     "term": "Campo saliente ($\\odot$)",
+     "definition": "Campo perpendicular al plano del dibujo y dirigido hacia fuera, hacia el lector. Se dibuja como la punta de una flecha vista de frente.",
+     "concept_id": "C-EM-23"
+    },
+    {
+     "term": "Tesla (T)",
+     "definition": "Unidad SI de campo magnético: campo que ejerce 1 N sobre 1 C que se mueve perpendicularmente a él a 1 m/s.",
+     "concept_id": "C-EM-22"
+    },
+    {
+     "term": "Fuerza no conservativa",
+     "definition": "Fuerza a la que no se le puede asignar una energía potencial. La magnética lo es, por depender de la velocidad y no solo de la posición.",
+     "concept_id": "C-EM-24"
+    },
+    {
+     "term": "Fuerza disipativa",
+     "definition": "Fuerza que extrae energía mecánica del sistema, como el rozamiento. La fuerza magnética **no** lo es: no hace trabajo.",
+     "concept_id": "C-EM-24"
+    },
+    {
+     "term": "Sonda del campo",
+     "definition": "Lo que se coloca en el campo para obtener la fuerza. En el eléctrico es la carga $q$ (escalar); en el magnético, la carga en movimiento $q\\vec v$ (vector).",
+     "concept_id": "C-EM-22"
+    }
+   ],
+   "summary": {
+    "big_idea": "El campo magnético solo actúa sobre cargas en movimiento, y lo hace con una fuerza perpendicular a la velocidad y al campo. No es una ley nueva: es el gesto de siempre —campo por sonda— con una sonda que ahora es un vector.",
+    "key_points": [
+     "**La ley**: $\\vec F=q(\\vec v\\times\\vec B)$, con módulo $F=\\lvert q\\rvert vB\\operatorname{sen}\\alpha$. Nula si $\\vec v$ es paralela a $\\vec B$ (o si $v=0$); máxima si son perpendiculares.",
+     "**$\\lvert q\\rvert$ en todo módulo.** El signo de la carga no entra nunca en un módulo: entra en la decisión de sentido, y solo ahí.",
+     "**El convenio**: $\\otimes$ entrante, $\\odot$ saliente. Nunca «arriba» ni «abajo», que son direcciones dentro del papel.",
+     "**El protocolo de dos pasos**: primero el sacacorchos de $\\vec v$ a $\\vec B$ como si la carga fuera positiva; después, si es negativa, se invierte. Invertir $\\vec B$ y cambiar el signo de la carga hacen lo mismo.",
+     "**No hace trabajo nunca**, porque $\\vec F\\perp\\vec v$ siempre. La energía cinética se conserva exactamente. La fuerza es **no conservativa** (no admite energía potencial) pero **no disipativa** (no quita energía).",
+     "**Con los dos campos**: $\\vec F=q(\\vec v\\times\\vec B+\\vec E)$. La parte eléctrica no depende de $v$ y la magnética sí: de ahí saldrá el selector de velocidades.",
+     "**Por qué un producto vectorial**: porque la sonda es $q\\vec v$, un vector, y no $q$, un escalar."
+    ],
+    "formulas": [
+     "\\vec F = q\\,(\\vec v\\times\\vec B)",
+     "F = \\lvert q\\rvert\\,v\\,B\\operatorname{sen}\\alpha",
+     "\\vec F = q\\,(\\vec v\\times\\vec B+\\vec E)",
+     "\\vec F\\cdot\\vec v = 0\\quad\\text{y}\\quad \\vec F\\cdot\\vec B = 0",
+     "1\\ \\mathrm{T}=\\frac{1\\ \\mathrm{N}}{1\\ \\mathrm{C}\\cdot 1\\ \\mathrm{m/s}}"
+    ],
+    "what_to_remember_if_nothing_else": "Sin velocidad no hay fuerza; el módulo lleva $\\lvert q\\rvert$ y el signo solo decide el sentido; y la fuerza, por ser perpendicular a la velocidad, no hace trabajo jamás."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-07-0",
+     "type": "intuition",
+     "title": "La lógica no ha cambiado: ha cambiado la sonda",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-22"
+     ],
+     "objective_ids": [
+      "LO-07-7"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Toda esta unidad hace siempre lo mismo, en dos pasos y en este orden:\n\n> **El campo se calcula sin la sonda. La fuerza se obtiene multiplicando el campo por lo que se pone en él.**\n\n| lo que se pone en el campo | lo que se obtiene |\n|---|---|\n| una carga $q$ | $\\vec F=q\\vec E$ |\n| una carga $q$, para la energía | $E_p=qV$ |\n| una carga **en movimiento**, $q\\vec v$ | $\\vec F=q(\\vec v\\times\\vec B)$ |\n\nLa pregunta que todo alumno hace al llegar aquí es por qué la fuerza magnética necesita un producto vectorial y la eléctrica no.\n\nY la respuesta no es que el magnetismo sea más raro:\n\n**Porque la sonda ha cambiado.** La sonda del campo eléctrico es un **escalar**, $q$.\n\nLa del campo magnético es un **vector**, $q\\vec v$: no basta con decir cuánta carga hay, hay que decir también hacia dónde va.\n\nY multiplicar un vector por un escalar da un vector paralelo (por eso $\\vec F$ es paralela a $\\vec E$), mientras que «multiplicar» dos vectores obliga a decidir **cómo**.\n\nLa naturaleza eligió el producto vectorial, y de esa elección sale todo lo demás: que la fuerza sea perpendicular a los dos, que se anule cuando van en la misma dirección y que no haga trabajo nunca.\n\nSi guardas una sola frase de esta lección, que sea esta: **la lógica es la misma de siempre; lo que cambió es qué se mete en el campo.**",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-1",
+     "type": "formalisation",
+     "title": "La ley de Lorentz",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-22"
+     ],
+     "objective_ids": [
+      "LO-07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El hecho experimental, antes que la fórmula: si se coloca una carga **en reposo** en un campo magnético, no se detecta acción alguna sobre ella.\n\nPero si la carga **se mueve** en una dirección que no coincida con la del campo, su trayectoria se curva: hay una fuerza, y es perpendicular a la velocidad.\n\n$$\n\n\\boxed{\\ \\vec F = q\\,(\\vec v\\times\\vec B)\\ }\n\n$$\n\nLas tres piezas del producto vectorial, una por una:\n\n| | |\n|---|---|\n| **Módulo** | el producto de los módulos por el seno del ángulo que forman |\n| **Dirección** | perpendicular al plano definido por $\\vec v$ y $\\vec B$ |\n| **Sentido** | el del sacacorchos que gira **de $\\vec v$ a $\\vec B$** por el camino más corto, **si la carga es positiva**; el opuesto si es negativa |\n\n$$\n\nF=\\lvert q\\rvert\\,v\\,B\\,\\operatorname{sen}\\alpha\\qquad(\\alpha=\\text{ángulo entre }\\vec v\\text{ y }\\vec B)\n\n$$\n\n**Dos consecuencias inmediatas**, y las dos salen del seno sin añadir nada:\n\n- Si la carga se desplaza **en la misma dirección del campo** ($\\alpha=0^\\circ$ o $180^\\circ$), entonces $\\operatorname{sen}\\alpha=0$ y **no experimenta fuerza alguna**.\n\n- La fuerza es **máxima** cuando $\\vec v\\perp\\vec B$, y entonces $F=\\lvert q\\rvert vB$.\n\nY una tercera que conviene subrayar porque es la causa de media docena de errores: **si la carga está en reposo, no hay fuerza magnética**.\n\n$\\vec v=\\vec 0$ anula el producto vectorial. El campo magnético no actúa sobre la carga: actúa sobre la carga en movimiento.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-2",
+     "type": "caveat",
+     "title": "$\\lvert q\\rvert$ en todo módulo, sin excepción",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-23"
+     ],
+     "objective_ids": [
+      "LO-07-1",
+      "LO-07-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Es muy frecuente encontrar esta ley escrita como $F=q\\,v\\,B\\operatorname{sen}\\alpha$, sin valor absoluto.\n\nCon una carga positiva no pasa nada. Con un electrón, $q=-1{,}60\\cdot10^{-19}$ C, esa fórmula devuelve un **módulo negativo**, y en las lecciones siguientes devolverá también radios y periodos negativos.\n\nUn módulo negativo no quiere decir «hacia el otro lado». **No quiere decir nada.** Es la señal de que se ha metido en el sitio equivocado una información que va en otro sitio.\n\n**Convenio de esta unidad, vinculante de aquí al final:**\n\n$$\n\nF=\\lvert q\\rvert\\,v\\,B\\operatorname{sen}\\alpha\n\n$$\n\n> **El signo de la carga no entra nunca en un módulo. Entra en la decisión de sentido, y solo ahí.**\n\nEn la práctica significa escribir siempre dos líneas separadas:\n\n1. una para el **módulo**, con $\\lvert q\\rvert$, que da un número positivo con sus unidades;\n\n2. otra para el **sentido**, donde sí interviene el signo.\n\nQuien mezcle las dos líneas obtendrá antes o después un radio negativo, y eso es una buena noticia: es el error que más fácil resulta de cazar uno mismo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-3",
+     "type": "caveat",
+     "title": "El convenio $\\otimes$ / $\\odot$: entrante y saliente, nunca arriba ni abajo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-23"
+     ],
+     "objective_ids": [
+      "LO-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A partir de aquí casi todas las figuras tienen el campo magnético **perpendicular al papel**, y un vector perpendicular al papel no se puede dibujar con una flecha.\n\nSe dibuja mirándolo de frente:\n\n- **$\\otimes$ (aspa)**: la flecha vista **por la cola**, con sus plumas. El campo **entra** en el papel, se aleja del lector.\n\n- **$\\odot$ (punto)**: la flecha vista **por la punta**. El campo **sale** del papel, viene hacia el lector.\n\nHay que enunciarlo antes de la primera figura que lo use, porque sin este convenio no se puede leer ni un solo dibujo del resto de la unidad.\n\n> **Cuidado con una confusión muy extendida.** Conviene comprobar descripciones del tipo «un campo perpendicular al plano del papel y dirigido **hacia abajo**, representado por aspas». La expresión es desafortunada hasta el punto de impedir resolver el problema: **«abajo» es una dirección contenida en el plano del papel**, y es justamente la que el aspa **no** representa. Lee siempre $\\otimes$ como **entrante** y $\\odot$ como **saliente**, nunca como arriba o abajo.\n\nComprobación rápida que no falla: si en tu dibujo $\\vec B$ está dentro del plano del papel, la fuerza magnética sobre una carga que también se mueve en ese plano tiene que **salir** del papel.\n\nSi te sale dentro del plano, has leído mal un símbolo.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-4",
+     "type": "worked_rule",
+     "title": "El protocolo de dos pasos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-23"
+     ],
+     "objective_ids": [
+      "LO-07-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Aquí se pierden más puntos que en ninguna otra parte de la unidad, y casi nunca por el cálculo: por el **sentido**. El remedio es no hacer nunca las dos cosas a la vez.\n\n> **Paso 1 · El sacacorchos.** Gira de $\\vec v$ a $\\vec B$ por el camino más corto, **como si la carga fuera positiva**, y mira hacia dónde avanza el sacacorchos. Eso es $\\vec v\\times\\vec B$.\n\n> **Paso 2 · El signo.** Si la carga es **negativa**, invierte el resultado del paso 1. Si es positiva, déjalo como está.\n\nNunca intentes incorporar el signo mientras giras la mano: ahí es donde se produce el error. Primero el giro, después el signo, y escrito en dos líneas.\n\n**Cuando $\\vec v$ y $\\vec B$ vienen dados por componentes** (lo habitual en los problemas de selectividad), el sacacorchos se sustituye por un cálculo mecánico, el determinante:\n\n$$\n\n\\vec v\\times\\vec B=\\begin{vmatrix}\\hat\\imath&\\hat\\jmath&\\hat k\\\\ v_x&v_y&v_z\\\\ B_x&B_y&B_z\\end{vmatrix}=(v_yB_z-v_zB_y,\\ v_zB_x-v_xB_z,\\ v_xB_y-v_yB_x)\n\n$$\n\no, de forma equivalente, con la tabla cíclica de los vectores unitarios: $\\hat\\imath\\times\\hat\\jmath=\\hat k$, $\\hat\\jmath\\times\\hat k=\\hat\\imath$, $\\hat k\\times\\hat\\imath=\\hat\\jmath$ (y el orden contrario cambia el signo).\n\nCon los ejes habituales ($x$ a la derecha, $y$ hacia arriba, $z$ saliendo del papel, que es $\\odot$), un ejemplo tipo PAU: para $q=-1{,}6\\cdot10^{-19}$ C, $\\vec v=(2{,}0,\\,0,\\,0)\\cdot10^{5}$ m/s y $\\vec B=(0,\\,0,\\,0{,}5)$ T,\n\n$$\n\n\\vec v\\times\\vec B=(0,\\,-1{,}0,\\,0)\\cdot10^{5}\\ \\mathrm{V/m}\\ \\Longrightarrow\\ \\vec F=q(\\vec v\\times\\vec B)=(0,\\,1{,}6\\cdot10^{-14},\\,0)\\ \\mathrm N\n\n$$\n\n(la carga negativa invierte el signo de $v_yB_z-v_zB_y=-1{,}0\\cdot10^5$, dando $+1{,}6\\cdot10^{-14}$ N en $y$).\n\n**La tabla completa**, que es la que hay que saber reproducir y no memorizar:\n\n| carga | $\\vec B$ | $\\vec v\\times\\vec B$ | $\\vec F$ |\n|---|---|---|---|\n| $+$ | saliendo del plano | a un lado | el mismo lado |\n| $-$ | saliendo del plano | a un lado | el lado **contrario** |\n| $+$ | entrando en el plano | al lado contrario | ese lado contrario |\n| $-$ | entrando en el plano | al lado contrario | de vuelta al primer lado |\n\nObserva el patrón: **invertir $\\vec B$ y cambiar el signo de la carga hacen exactamente lo mismo.** Hacer las dos cosas a la vez deja la fuerza como estaba.\n\nEso convierte cuatro casos en uno solo más una regla.\n\n**Y una comprobación gratuita que conviene hacer siempre:**\n\n$$\n\n\\vec F\\cdot\\vec v = 0\\qquad\\text{en todo caso}\n\n$$\n\nSi tu resultado tiene alguna componente paralela a $\\vec v$, está mal, y lo puedes detectar tú solo sin mirar la solución.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-5",
+     "type": "formalisation",
+     "title": "El tesla, y qué tamaño tienen los campos de verdad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-22"
+     ],
+     "objective_ids": [
+      "LO-07-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La unidad de $\\vec B$ se define a partir de la propia ley:\n\n> **Un tesla** es la intensidad del campo magnético que ejerce una fuerza de **1 N** sobre una carga de **1 C** que se mueve **perpendicularmente** al campo con una velocidad de **1 m/s**.\n\n$$\n\n[B]=\\frac{[F]}{[q][v]}\\qquad\\Rightarrow\\qquad 1\\ \\mathrm{T}=\\frac{1\\ \\mathrm N}{1\\ \\mathrm C\\cdot 1\\ \\mathrm{m/s}}=\\frac{\\mathrm N}{\\mathrm{A\\,m}}=\\mathrm{kg\\,A^{-1}s^{-2}}\n\n$$\n\nFíjate en que la definición **exige** la palabra «perpendicularmente»: sin ella el seno no vale 1 y el número no queda fijado.\n\nEl tesla es una unidad **grande**, por lo que en la práctica se usa mucho el **gauss**: $1\\ \\mathrm T=10^{4}\\ \\mathrm G$.\n\n| situación | $B$ aproximado |\n|---|---|\n| campo magnético terrestre | $5\\cdot10^{-5}$ T (0,5 G) |\n| imán de nevera | $5\\cdot10^{-3}$ T |\n| electroimán de laboratorio | $1$ T |\n| resonancia magnética hospitalaria | 1,5 – 3 T |\n\nEstos cuatro números son la herramienta más barata de control de resultados que tienes: si un problema te da un campo de $10^{6}$ T o de $10^{-14}$ T, lo más probable es que haya un error de potencias de diez.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-6",
+     "type": "caveat",
+     "title": "No hace trabajo: no es conservativa, y tampoco es disipativa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-24"
+     ],
+     "objective_ids": [
+      "LO-07-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En muchos libros aparecen juntas, sin explicación, estas dos afirmaciones:\n\n> «El campo magnético **no es conservativo**.»\n\n> «La energía cinética de la carga **permanece invariable**.»\n\nPara quien ha aprendido que «fuerza no conservativa» es lo mismo que «fuerza que disipa energía, como el rozamiento», eso es una contradicción frontal.\n\nNo lo es, y deshacerla cuesta cuatro líneas.\n\n**El hecho de partida.** $\\vec F$ es siempre perpendicular a $\\vec v$. Por tanto\n\n$$\n\nW=\\int \\vec F\\cdot\\mathrm d\\vec r = 0\\qquad\\textbf{en todo camino}\n\n$$\n\nno solo en los cerrados. La fuerza magnética **no hace trabajo nunca**.\n\nCambia la **dirección** del vector velocidad, nunca su módulo, y por eso la energía cinética se conserva exactamente.\n\n**Y ahora las dos palabras, que no significan lo mismo:**\n\n| | qué significa | ¿lo es la fuerza magnética? |\n|---|---|---|\n| **conservativa** | se le puede asignar una energía potencial | **No**: depende de la velocidad, no solo de la posición |\n| **disipativa** | extrae energía mecánica del sistema | **No**: no extrae absolutamente nada |\n\nLa afirmación de los libros de que **“el campo magnético no es conservativo”** se refiere al **campo**, no a esta fuerza: como las líneas de $\\vec B$ son cerradas, la circulación de $\\vec B$ a lo largo de una línea cerrada no es nula (lo verás con la ley de Ampère en la lección 10), y por eso no existe un potencial escalar magnético.\n\nLa **fuerza** sobre la carga, en cambio, depende de la velocidad, así que tampoco puede derivar de una energía potencial que solo dependa de la posición; y como además es siempre perpendicular a $\\vec v$, su trabajo es nulo en todo camino: ni aporta ni disipa energía.\n\nNo es, por otro lado, el único caso de Bachillerato de una fuerza que no hace trabajo: la normal o la tensión en un movimiento circular uniforme tampoco lo hacen.\n\n> Una frase que lo cierra: **la fuerza magnética no da ni quita energía; solo cambia hacia dónde se va.**\n\nObserva que esto coordina con la lección anterior: allí viste que no hay carga magnética (por eso no hay ley de Coulomb magnética ni energía potencial entre polos) y que, además, la fuerza magnética depende de la velocidad (por eso no hay potencial escalar ni fuerza conservativa).\n\nSon dos causas distintas, no una.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-7",
+     "type": "formalisation",
+     "title": "Cuando coexisten los dos campos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-22"
+     ],
+     "objective_ids": [
+      "LO-07-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si en la misma región hay un campo eléctrico y uno magnético, la carga siente las dos fuerzas y se suman como vectores:\n\n$$\n\n\\boxed{\\ \\vec F = q\\,\\big(\\vec v\\times\\vec B+\\vec E\\big)\\ }\n\n$$\n\nNo hay nada nuevo: es $\\vec F=q\\vec E$ más $\\vec F=q(\\vec v\\times\\vec B)$, puestas juntas. Pero conviene fijarse en una asimetría que será el contenido entero de la lección 9:\n\n- la parte **eléctrica** no depende de la velocidad;\n\n- la parte **magnética** es proporcional a $v$.\n\nLuego, si las dos se oponen, **existe una y solo una velocidad para la que se cancelan**.\n\nLas partículas más rápidas sentirán más fuerza magnética que eléctrica, y las más lentas al revés. Esa es la idea del selector de velocidades.\n\n> Cuidado al operar: dentro del paréntesis se suman $\\vec v\\times\\vec B$ y $\\vec E$, que son los dos **campos efectivos** en V/m. Solo al final se multiplica por $q$, con su signo. Si la carga es negativa, **las dos** fuerzas se invierten a la vez, de modo que su relación no cambia.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-8",
+     "type": "self_explanation",
+     "title": "Cuatro preguntas antes de pasar a la lección siguiente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-EM-22",
+      "C-EM-23",
+      "C-EM-24"
+     ],
+     "objective_ids": [
+      "LO-07-2",
+      "LO-07-5",
+      "LO-07-7"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si fallas alguna, el apartado que la cubre está arriba.\n\n1. **¿Por qué la fuerza eléctrica es paralela a $\\vec E$ y la magnética no es paralela a $\\vec B$?** (La respuesta no es «porque hay un producto vectorial»: eso es el síntoma.\n\nLa respuesta está en qué se pone en el campo.)\n\n2. **Nombra las tres situaciones en que la fuerza magnética sobre una carga es nula.**\n\n3. **Una carga da una vuelta completa en un campo magnético. ¿Cuánto trabajo ha hecho la fuerza magnética?** ¿Y en un cuarto de vuelta?\n\n4. **Escribe de memoria el protocolo de dos pasos** y aplícalo a un electrón que se mueve hacia arriba en un campo saliente del papel.\n\nPara la 4: el sacacorchos de «arriba» a «saliente» avanza hacia la **derecha** ($\\hat{\\jmath}\\times\\hat{k}=\\hat{\\imath}$); como la carga es negativa, la fuerza va hacia la **izquierda**.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__optica.json",
+   "lesson_key": "10_Combinar_lentes_la_imagen_de_una_es_objeto_de_la_otra.json",
+   "title": "Combinar lentes: la imagen de una es objeto de la otra",
+   "course_label": "Física 2.º Bachillerato · Óptica",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-10-3",
+     "det": "parrafo de 777 caracteres"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-10-7",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-10-2",
+     "det": "cohesion 0.048 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.051 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-10-7",
+     "det": "cohesion 0.057 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 6.6,
+   "objectives": [
+    {
+     "id": "LO-10-1",
+     "statement": "Enunciar el principio de composición de sistemas ópticos: la imagen formada por un elemento es el OBJETO del siguiente, y aplicarlo encadenando la ecuación de las lentes dos veces.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-45"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-2",
+     "statement": "Explicar la cámara oscura y por qué añadirle una lente mejora a la vez la luminosidad y la nitidez.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-OPT-50"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-3",
+     "statement": "Describir la lupa como el caso «objeto dentro del foco» de la tabla de posiciones y calcular su aumento.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-46"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-4",
+     "statement": "Describir el microscopio como un objetivo que forma una imagen real, invertida y mayor seguido de un ocular usado como lupa, y justificar que la imagen final sale invertida.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-47"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-5",
+     "statement": "Distinguir el anteojo de Galileo del telescopio de Kepler y relacionar la diferencia con el signo del aumento angular.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-48"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-6",
+     "statement": "Aplicar $M=-f'_{ob}/f'_{oc}$ y leer en ella de qué depende y de qué no depende el aumento de un telescopio.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-OPT-49"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-10-7",
+     "statement": "Enunciar la aproximación paraxial como dominio de validez de toda la óptica geométrica estudiada, y cuantificar el error que se comete fuera de ella.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-OPT-51"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-10-8",
+     "statement": "Explicar la aberración esférica y la cromática, reconocer que la cromática ES la dispersión aplicada a una lente, y describir las dos como el fallo de «la imagen está donde se cortan los rayos».",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-OPT-52",
+      "C-OPT-24"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-OPT-L09",
+     "statement": "Resolver una lente con $\\frac{1}{s'}-\\frac{1}{s}=\\frac{1}{f'}$ y leer de los signos de $s'$ y $m$ las cuatro características de la imagen.",
+     "blocking": true,
+     "why_it_matters": "Aquí no hay fórmula nueva para las lentes: hay la misma, aplicada dos veces seguidas. Quien no la domine con una lente no podrá encadenarla."
+    },
+    {
+     "id": "P-OPT-TABLA",
+     "statement": "Recordar la tabla de posiciones: dónde está el objeto respecto del foco decide cómo es la imagen.",
+     "blocking": true,
+     "why_it_matters": "El microscopio es esa tabla aplicada dos veces (fila «entre $f'$ y $2f'$» y después fila «dentro del foco»). Sin la tabla, es un aparato que memorizar."
+    },
+    {
+     "id": "P-OPT-10",
+     "statement": "Manejar inversos y sumas de fracciones con signo.",
+     "blocking": true,
+     "why_it_matters": "Dos etapas significan dos despejes, y el segundo arrastra el resultado del primero."
+    },
+    {
+     "id": "P-OPT-DISP",
+     "statement": "Saber que el índice de refracción depende del color, y que es mayor para el violeta que para el rojo.",
+     "blocking": false,
+     "why_it_matters": "La aberración cromática no es un fenómeno nuevo: es exactamente la dispersión vista hace varias lecciones, aplicada a una lente. Sin ese recuerdo, se memoriza dos veces lo mismo."
+    },
+    {
+     "id": "P-OPT-12",
+     "statement": "Convertir unidades de longitud (mm, cm, m) y manejar cocientes.",
+     "blocking": false,
+     "why_it_matters": "Las focales de los telescopios se dan en milímetros y las de las lupas en centímetros; el aumento angular es un cociente y exige las dos en la misma unidad."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Sistema óptico",
+     "definition": "Conjunto de dos o más elementos ópticos (lentes, espejos) que actúan uno tras otro sobre la misma luz.",
+     "concept_id": "C-OPT-45"
+    },
+    {
+     "term": "Principio de composición",
+     "definition": "La imagen formada por un elemento del sistema es el objeto del siguiente. Permite resolver cualquier sistema aplicando la misma ecuación una vez por elemento.",
+     "concept_id": "C-OPT-45"
+    },
+    {
+     "term": "Objeto virtual",
+     "definition": "El que aparece cuando una lente intercepta rayos que iban a juntarse más allá de ella. Su coordenada es positiva, $s>0$.",
+     "concept_id": "C-OPT-45"
+    },
+    {
+     "term": "Cámara oscura",
+     "definition": "Caja cerrada con un orificio pequeño que forma en su pared opuesta una imagen invertida del objeto, sin ningún elemento óptico.",
+     "concept_id": "C-OPT-50"
+    },
+    {
+     "term": "Lupa",
+     "definition": "Lente convergente usada con el objeto situado entre el foco y la lente. Da imagen virtual, derecha y mayor.",
+     "concept_id": "C-OPT-46"
+    },
+    {
+     "term": "Objetivo",
+     "definition": "Lente de un instrumento óptico más próxima al objeto observado. Forma la imagen intermedia.",
+     "concept_id": "C-OPT-47"
+    },
+    {
+     "term": "Ocular",
+     "definition": "Lente más próxima al ojo. En el microscopio trabaja como lupa sobre la imagen que forma el objetivo.",
+     "concept_id": "C-OPT-47"
+    },
+    {
+     "term": "Aumento angular ($M$)",
+     "definition": "Cociente entre el ángulo que subtiende la imagen final y el que subtendría el objeto a simple vista: $M=-f'_{ob}/f'_{oc}$. Se usa cuando la imagen está en el infinito.",
+     "concept_id": "C-OPT-49"
+    },
+    {
+     "term": "Zona paraxial",
+     "definition": "Región de rayos próximos al eje óptico, donde $\\mathrm{sen}\\,\\theta\\approx\\mathrm{tg}\\,\\theta\\approx\\theta$ y valen las ecuaciones de la óptica geométrica.",
+     "concept_id": "C-OPT-51"
+    },
+    {
+     "term": "Aberración esférica",
+     "definition": "Defecto por el cual los rayos alejados del eje se cortan antes que los paraxiales, de modo que no hay un punto imagen sino una mancha. Se reduce diafragmando.",
+     "concept_id": "C-OPT-52"
+    },
+    {
+     "term": "Aberración cromática",
+     "definition": "Defecto por el cual cada color enfoca en un punto distinto, al depender el índice de refracción del color. Es la dispersión aplicada a una lente.",
+     "concept_id": "C-OPT-52"
+    },
+    {
+     "term": "Doblete acromático",
+     "definition": "Par de lentes de vidrios distintos pegadas, cuyas dispersiones se compensan y que reduce la aberración cromática.",
+     "concept_id": "C-OPT-52"
+    }
+   ],
+   "summary": {
+    "big_idea": "No hace falta nada nuevo para entender un microscopio, un anteojo o un telescopio: basta con una idea de una línea, que la imagen de un elemento es el objeto del siguiente, y con aplicar dos veces la ecuación que ya se sabía.",
+    "key_points": [
+     "**El principio de composición:** la imagen de un elemento es el **objeto** del siguiente. Mecánica: resolver la primera lente, trasladar el origen con $s_2=s'_1-d$, resolver la segunda, y multiplicar: $m=m_1m_2$.",
+     "**La lupa es la última fila de la tabla de posiciones:** una lente convergente con el objeto dentro de su foco. Los rayos salen divergentes y la imagen está donde se cortan sus prolongaciones.",
+     "**El microscopio es esa tabla dos veces:** objetivo con el objeto entre $f'$ y $2f'$ (real, invertida, mayor) y ocular trabajando como lupa. La imagen final sale **invertida**.",
+     "**Telescopio y anteojo:** $M=-f'_{ob}/f'_{oc}$ y $d=f'_{ob}+f'_{oc}$. **El aumento depende del cociente de focales, no del diámetro del objetivo.** El signo de $M$ decide derecha o invertida, y esa es la razón entera de que existan los dos diseños.",
+     "**La aproximación paraxial** es el dominio de validez de todo lo anterior: rayos próximos al eje, $\\mathrm{sen}\\,\\theta\\approx\\theta$.",
+     "**Y cuando se sale de ahí, falla lo esencial:** si los rayos no se cortan todos en el mismo punto, **no hay imagen, hay mancha**. Eso son las aberraciones: la esférica (depende de por dónde pasa el rayo) y la cromática (depende del color, y **es** la dispersión aplicada a una lente).",
+     "**Tapar media lente no parte la imagen por la mitad.** De cada punto salen infinitos rayos y los que quedan siguen cortándose en el mismo sitio: se pierde luz, no imagen."
+    ],
+    "formulas": [
+     "s_2=s'_1-d",
+     "m=m_1\\cdot m_2",
+     "M=-\\frac{f'_{ob}}{f'_{oc}}",
+     "d=f'_{ob}+f'_{oc}",
+     "\\mathrm{sen}\\,\\theta\\approx\\mathrm{tg}\\,\\theta\\approx\\theta\\ \\text{(zona paraxial)}"
+    ],
+    "what_to_remember_if_nothing_else": "La imagen de una lente es el objeto de la siguiente, y el origen se traslada con ella. Con eso, tres instrumentos son el mismo dibujo dos veces. Y si los rayos no se cortan en un punto, no hay imagen: hay mancha."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-10-0",
+     "type": "intuition",
+     "title": "Un microscopio no es un aparato nuevo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-45"
+     ],
+     "objective_ids": [
+      "LO-10-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Hasta aquí, todo lo que se ha hecho con la luz se reduce a un gesto repetido: **del extremo del objeto salen dos rayos cuyo destino se conoce de antemano, se trazan, y la imagen está donde se cortan.** Espejo plano, lente convergente, lente divergente: el mismo dibujo con otra forma.\n\nFalta un paso, y es el último. Hasta ahora había **un** elemento óptico. ¿Qué pasa si hay dos?\n\nLa respuesta cabe en una línea, y es toda la novedad de esta lección:\n\n> **La imagen que forma el primer elemento es el OBJETO del segundo.**\n\nNada más. No hay fórmula nueva, no hay fenómeno nuevo. Se resuelve la primera lente, se anota dónde ha quedado la imagen, se mide esa posición **desde la segunda lente**, y se vuelve a empezar.\n\nY con eso, el microscopio, el anteojo y el telescopio dejan de ser tres aparatos que memorizar y pasan a ser **tres veces el mismo dibujo**.\n\nEse es el cierre del arco que empezó varias lecciones atrás, cuando se dijo por primera vez que una imagen es el punto donde se cortan los rayos.\n\n> Y hay un sitio donde este gesto ya apareció sin nombrarse: dos espejos planos en ángulo, donde la imagen de uno se refleja en el otro. El caleidoscopio y el microscopio son el mismo truco.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-1",
+     "type": "worked_rule",
+     "title": "Cómo se encadenan dos lentes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-45"
+     ],
+     "objective_ids": [
+      "LO-10-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El procedimiento completo, y es mecánico:\n\n1. **Primera lente.** Con $s_1$ (coordenada del objeto respecto de la **primera** lente) y $f'_1$, se calcula $s'_1$ y $m_1=s'_1/s_1$.\n\n2. **Traslado de origen.** Si la separación entre lentes es $d$, la coordenada de esa imagen **respecto de la segunda lente** es\n\n$$\n\ns_2=s'_1-d\n\n$$\n\n3. **Segunda lente.** Con $s_2$ y $f'_2$ se calcula $s'_2$ y $m_2=s'_2/s_2$.\n\n4. **Aumento total:** $\\boxed{\\,m=m_1\\cdot m_2\\,}$, porque cada etapa multiplica el tamaño por su factor.\n\n**El paso 2 es el único que da problemas**, y conviene detenerse en él.\n\nEl convenio no cambia —origen en el centro óptico, positivo hacia la derecha, pero **el centro óptico es ahora otro**: toda coordenada se mide desde la lente que se está resolviendo.\n\nSi la imagen intermedia cae a la izquierda de la segunda lente, $s_2<0$ y es un objeto normal; si cayera a la derecha, $s_2>0$, y entonces se llama **objeto virtual**: la segunda lente intercepta unos rayos que iban a juntarse más allá.\n\n**Y un detalle sobre el signo del aumento total.** Que $m=m_1m_2$ significa que **dos inversiones se cancelan**: un sistema de dos lentes puede dar una imagen final derecha aunque cada etapa invierta.\n\nEs una consecuencia de multiplicar signos, no una regla que memorizar.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-2",
+     "type": "formalisation",
+     "title": "La cámara oscura, y qué aporta ponerle una lente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-50",
+      "C-OPT-24"
+     ],
+     "objective_ids": [
+      "LO-10-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El instrumento óptico más simple no tiene ningún elemento óptico: es una caja cerrada con un **agujero pequeño**.\n\nPor la propagación rectilínea de la luz, en la pared del fondo se forma una imagen **invertida del objeto**.\n\nYa **Aristóteles** describió el fenómeno (y, antes que él, el filósofo chino **Mozi**, en el siglo V a.\n\nC.); se le atribuye una cita de este tipo, aunque su autoría exacta es discutida: *«Se hace pasar la luz a través de un pequeño agujero hecho en un cuarto cerrado por todos sus lados.\n\nEn la pared opuesta al agujero se formará la imagen de lo que se encuentre enfrente»*.\n\n**Leonardo da Vinci** la redescubrió en el siglo XV y se usó para dibujar; en el XVI se le añadió una **lente biconvexa** (atribuida a **Cardano**), que **Giovanni Battista della Porta** popularizó y que mejoró notablemente la nitidez.\n\nDe ahí salió la cámara fotográfica, con la imagen formándose sobre una película sensible.\n\n**Por qué da imagen nítida sin lente**, que es la pregunta interesante: porque el agujero es tan pequeño que **de cada punto del objeto deja pasar prácticamente un solo rayo**.\n\nSi solo pasa un rayo por punto, la «intersección de rayos» es trivial y no hay nada que enfocar.\n\n**El precio es la luz**: casi toda se queda fuera, y por eso una cámara estenopeica necesita exposiciones larguísimas.\n\n**Y por eso della Porta puso una lente.** La lente permite abrir mucho el agujero sin perder nitidez, porque **recoge muchos rayos de cada punto y los vuelve a juntar en un punto**.\n\nEso es exactamente lo que una lente hace, y es la razón de que mejore a la vez la luminosidad y la nitidez, que parecen cosas opuestas.\n\n> El tamaño de la imagen en una cámara estenopeica sale de una semejanza de triángulos, como el aumento de una lente: una persona de 1,70 m a 5,0 m de una caja de 0,20 m de fondo da una imagen de $1{,}70\\cdot0{,}20/5{,}0=0{,}068$ m, es decir, 6,8 cm, invertida.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-10-3",
+     "type": "formalisation",
+     "title": "La lupa: la prueba de fuego",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-46",
+      "C-OPT-24"
+     ],
+     "objective_ids": [
+      "LO-10-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una sola lente convergente permite ver los objetos aumentados **si se sitúan entre el foco y la lente**.\n\nSe obtiene una imagen **virtual, derecha y de mayor tamaño**.\n\nLas lupas más potentes tienen la distancia focal más corta, lo que se consigue dando a la lente un radio de curvatura pequeño, es decir, curvándola mucho.\n\nNo hay nada nuevo: es la **última fila de la tabla de posiciones**. Con $f'=+5{,}0$ cm y el objeto a $s=-3{,}0$ cm:\n\n$$\n\n\\frac{1}{s'}=\\frac15+\\frac1{-3}=\\frac{3-5}{15}=-\\frac{2}{15}\\ \\Longrightarrow\\ s'=-7{,}5\\ \\mathrm{cm},\\qquad m=\\frac{-7{,}5}{-3{,}0}=+2{,}5\n\n$$\n\nImagen virtual, 7,5 cm a la izquierda de la lente —es decir, **al mismo lado que el objeto y más lejos de la lente que él**, derecha y dos veces y media mayor.\n\n> **Y esta es la pregunta que separa al que ha entendido del que no.** ¿Por qué «aumenta» una lupa? No porque agrande el objeto —el objeto no cambia— ni porque junte más luz, y tampoco porque la imagen, al estar lejos, subtienda por eso más ángulo: con el ojo pegado a la lente, la imagen virtual subtiende **exactamente el mismo ángulo** que tendría el objeto si lo vieras, sin lupa, a esa misma distancia pequeña a la que está. Lo que gana la lupa es otra cosa: te permite **acercar el objeto a menos del punto próximo** (25 cm) y seguir viéndolo nítido, porque su imagen virtual se forma lejos, donde el ojo sí enfoca. Al poder acercarlo tanto, lo ves bajo un ángulo mucho mayor que el que subtendería a los 25 cm a simple vista, que es la comparación que de verdad importa.\n\nQuien sepa decir eso ha cruzado. Quien diga «la lente agranda el objeto», no.\n\n**Aumento angular de la lupa.** A simple vista, el objeto más cerca que puedes enfocar nítido está en el **punto próximo**, a $25$ cm del ojo (se estudiará en la lección siguiente); ahí subtiende un ángulo $\\theta=y/0{,}25$.\n\nColocando el objeto justo en el foco de la lupa, los rayos emergen paralelos y el ojo los enfoca cómodamente, viéndolos bajo un ángulo $\\theta'=y/f'$.\n\nEl **aumento angular** es el cociente:\n\n$$\n\n\\boxed{\\;M=\\frac{\\theta'}{\\theta}=\\frac{0{,}25\\ \\mathrm{m}}{f'}\\;}\n\n$$\n\nPor ejemplo, con $f'=5$ cm $=0{,}05$ m: $M=0{,}25/0{,}05=5$ (una lupa «de 5 aumentos»).\n\nEs este aumento angular, no el lateral $m=s'/s$, el que de verdad compara lo que ves con lupa con lo que verías sin ella.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-10-4",
+     "type": "derivation",
+     "title": "El microscopio: la tabla de posiciones, dos veces",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-47",
+      "C-OPT-45"
+     ],
+     "objective_ids": [
+      "LO-10-4",
+      "LO-10-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un microscopio sirve para ver objetos muy pequeños y muy próximos.\n\nConsta de **dos lentes convergentes**: la más cercana al objeto es el **objetivo** y la más cercana al ojo, el **ocular**.\n\nEl objeto se coloca a una distancia **mayor** que la focal del objetivo, y su imagen —real y ampliada— sirve de objeto para la segunda lente; si esa imagen cae **entre el foco y el ocular**, la segunda lente la amplía otra vez.\n\nLeído con la tabla de posiciones, queda desmontado en dos renglones:\n\n1. **Objetivo:** objeto entre $f'$ y $2f'$ $\\Rightarrow$ imagen **real, invertida y mayor**. (Tercera fila.)\n\n2. **Ocular:** esa imagen cae **dentro** del foco del ocular $\\Rightarrow$ funciona **como una lupa** $\\Rightarrow$ imagen final **virtual, derecha respecto de la intermedia y todavía mayor**.\n\n(Última fila.)\n\n**El microscopio es una lente que amplía y una lupa que vuelve a ampliar.** Nada más.\n\n**Y la imagen final sale invertida respecto del objeto original**, porque la invierte el objetivo ($m_1<0$) y el ocular no vuelve a invertirla ($m_2>0$): el producto es negativo.\n\nEso no es un detalle: es la razón de que, al desplazar la platina de un microscopio hacia la derecha, la muestra parezca moverse hacia la izquierda.\n\nCualquiera que haya usado uno lo reconoce.\n\n**Aumento angular del microscopio.** Igual que con la lupa, lo que importa para comparar con la visión a simple vista es el ángulo, no el tamaño lineal de la imagen.\n\nCombinando el aumento lateral del objetivo con el aumento angular de la lupa que hace el ocular se obtiene, de forma aproximada,\n\n$$\n\nM\\approx-\\frac{L\\cdot0{,}25}{f'_{\\text{ob}}\\,f'_{\\text{oc}}}\n\n$$\n\ndonde $L$ es la **longitud óptica del tubo** (la distancia entre el foco imagen del objetivo y el foco objeto del ocular) y $0{,}25$ m es el punto próximo.\n\nEl signo negativo confirma que la imagen final está invertida.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-10-5",
+     "type": "formalisation",
+     "title": "Telescopio de Kepler y anteojo de Galileo: el aumento angular",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-48",
+      "C-OPT-49"
+     ],
+     "objective_ids": [
+      "LO-10-5",
+      "LO-10-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para mirar objetos muy lejanos, los rayos que llegan son prácticamente **paralelos**, de modo que el objetivo forma su imagen **en su plano focal imagen**.\n\nEn los dos instrumentos, el ocular se coloca de forma que **su foco objeto coincida con el foco imagen del objetivo**: así los rayos emergen otra vez paralelos y la imagen final queda en el infinito, que es como el ojo relajado mira sin esfuerzo.\n\n- **Telescopio de Kepler:** objetivo y ocular **convergentes**. La imagen final es **invertida y mayor**.\n\n- **Anteojo de Galileo:** objetivo convergente y ocular **divergente**. La imagen final es **derecha y mayor**.\n\nY la separación entre lentes, en los dos casos, es\n\n$$\n\nd=f'_{ob}+f'_{oc}\n\n$$\n\nque en Galileo, con $f'_{oc}<0$, **se reduce sola a una resta**: el tubo es más corto. No hay dos fórmulas, hay una.\n\nComo la imagen está en el infinito, no tiene sentido hablar de su tamaño, sino del **ángulo** que subtiende.\n\nSe define el **aumento angular** como el cociente entre el ángulo bajo el que se ve la imagen final y el ángulo bajo el que se vería el objeto a simple vista.\n\nSea $y$ la altura de la imagen que el objetivo forma en su plano focal imagen, que coincide con el plano focal objeto del ocular (es la **imagen intermedia**, real para el telescopio): el rayo que, procedente del objeto lejano, pasa por el centro del objetivo llega a esa imagen formando con el eje el ángulo $\\theta$ bajo el que se ve el objeto a simple vista; el mismo punto, visto a través del ocular como rayo paralelo emergente, define el ángulo $\\theta'$ de la imagen final.\n\nCon $\\mathrm{tg}\\,\\theta'\\approx\\theta'=y/f'_{oc}$ y $\\mathrm{tg}\\,\\theta\\approx\\theta=-y/f'_{ob}$ (remítase a la figura AS-10-4):\n\n$$\n\n\\boxed{\\ M=\\frac{\\theta'}{\\theta}=-\\frac{f'_{ob}}{f'_{oc}}\\ }\n\n$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-6",
+     "type": "connection",
+     "title": "Dos diseños, un signo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-OPT-49",
+      "C-OPT-48"
+     ],
+     "objective_ids": [
+      "LO-10-5",
+      "LO-10-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La fórmula $M=-f'_{ob}/f'_{oc}$ es corta y dice tres cosas que valen una pregunta de razonamiento entera.\n\n**Primera: el aumento de un telescopio no depende del diámetro de su objetivo, sino del COCIENTE de las dos focales.** Para aumentar más: objetivo de focal larga (tubo largo) y ocular de focal corta.\n\nUn objetivo de gran diámetro recoge más luz, pero no aumenta más por tener más diámetro.\n\n**Segunda, y es la que explica por qué existen los dos diseños: el signo de $M$ decide si la imagen sale derecha o invertida.**\n\n- En **Kepler** las dos focales son positivas, luego $M<0$: imagen **invertida**. Da igual para una estrella; es inaceptable para mirar un paisaje o un barco en el horizonte.\n\n- En **Galileo** el ocular es divergente, $f'_{oc}<0$, luego $M>0$: imagen **derecha**.\n\n**Esa es la razón entera de que existan los dos.** No son dos aparatos distintos: son la misma fórmula con el ocular de un signo o del otro.\n\nY el precio de Galileo es un campo de visión mucho más estrecho, que es por qué los telescopios astronómicos **refractores** usan el diseño de Kepler\n\n(los grandes telescopios astronómicos actuales son, de hecho, reflectores: usan espejos en vez de lentes).\n\n**Tercera:** con el mismo objetivo, cambiar de ocular cambia el aumento.\n\nUn objetivo de $f'_{ob}=1000$ mm con un ocular de 20 mm da $M=-50$ (cincuenta aumentos, invertido); con un ocular divergente de $-20$ mm daría $M=+50$ (cincuenta aumentos, derecho).\n\n> **Un apunte de notación.** Conviene escribir **siempre focales imagen**, con prima. Si se mezclan $f'_{oc}$ y $f_{oc}$ (que valen lo mismo con signo opuesto), la separación entre lentes cambia de signo y aparecen dos fórmulas donde hay una.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_mejora_2026-10-27",
+     "body": "Tápate las respuestas y respóndelas de memoria: es la forma más rápida de saber si ya puedes con los ejercicios.\n\n**1. ¿Cómo se encadena la imagen de una lente con la siguiente y cómo se combinan los aumentos?**\n\n> La imagen de una lente es el objeto de la siguiente, y el origen se traslada con ella. Con eso, tres instrumentos son el mismo dibujo dos veces. Y si los rayos no se cortan en un punto, no hay imagen: hay mancha.\n\n**2. ¿Reconoces la trampa que más puntos cuesta?**\n\n> Medir la distancia objeto de la segunda lente desde la primera. Y, en la misma línea: Sumar los aumentos de las dos etapas en vez de multiplicarlos.\n\nSi las dos te salen solas, adelante con la práctica. Si alguna se resiste, relee la teoría de arriba antes de seguir.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-7",
+     "type": "caveat",
+     "title": "Hasta dónde vale todo esto: la zona paraxial",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OPT-51"
+     ],
+     "objective_ids": [
+      "LO-10-7"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Todas las ecuaciones usadas desde que empezó la óptica geométrica valen en la llamada **zona paraxial**: la de los rayos que inciden **no muy alejados del centro óptico**.\n\nEn esa zona los ángulos son pequeños y, midiéndolos en radianes, se pueden hacer estas aproximaciones:\n\n$$\n\n\\mathrm{sen}\\,\\theta\\approx\\theta,\\qquad \\cos\\theta\\approx1,\\qquad \\mathrm{tg}\\,\\theta\\approx\\mathrm{sen}\\,\\theta\\approx\\theta\n\n$$\n\n**No es una licencia: es una condición medible.** Para $\\theta=5^\\circ=0{,}0873$ rad, $\\mathrm{sen}\\,\\theta=0{,}0872$ y el error es del $0{,}13\\ \\%$.\n\nPara $\\theta=20^\\circ$ el error ya es del $2\\ \\%$; para $45^\\circ$, del $11\\ \\%$.\n\nConviene saber que esta hipótesis estaba ahí desde el principio, aunque no se haya nombrado.\n\nJunto con la aproximación de **lente delgada** (grosor despreciable, que es lo que permite que el rayo se desvíe «en el centro», en un solo plano), es lo que hace que las fórmulas sean tan simples.\n\n**Fuera de ella, las ecuaciones dejan de valer**, y lo que ocurre entonces es el asunto del bloque siguiente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-10-8",
+     "type": "connection",
+     "title": "Las aberraciones: el concepto de imagen fallando",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-OPT-52",
+      "C-OPT-24"
+     ],
+     "objective_ids": [
+      "LO-10-8"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si los rayos **no** se cortan todos en el mismo punto, entonces, por definición, **no hay imagen**: hay una mancha.\n\nLas dos aberraciones de esta sección son exactamente eso, y por eso son la mejor comprobación de que se ha entendido qué es una imagen.\n\n**Aberración esférica.** Los rayos que inciden cerca del eje se cortan en un punto y forman una imagen nítida.\n\nLos que inciden en la periferia de la lente se cortan **antes**, más cerca de la lente, y cuanto más alejados del eje, más cerca.\n\nEn lugar de un punto de corte hay **una familia escalonada de cortes**, y en una pantalla aparece un disco borroso.\n\nEs un defecto puramente **geométrico**: ocurre con luz de un solo color y se debe a que las superficies esféricas son fáciles de fabricar pero no son la forma óptima.\n\nSe **reduce diafragmando**, es decir, tapando la periferia de la lente: lo que hace el diafragma de una cámara al cerrarse, y lo que hace el iris del ojo con mucha luz.\n\nEso solo la atenúa, a costa de perder luz; para corregirla de verdad se usan superficies asféricas o combinaciones de lentes.\n\n**Aberración cromática.** Los distintos colores tienen **distinto índice de refracción** en el vidrio, se refractan con ángulos diferentes y tampoco se cortan en un punto: las imágenes salen poco nítidas y con bordes coloreados.\n\n> **Y aquí hay que decir algo que se suele dejar sin decir: la aberración cromática ES la dispersión.** Es el mismo fenómeno que separa los colores en un prisma, aplicado a una lente. La cadena es directa: $n_{\\text{violeta}}>n_{\\text{rojo}}$ y, por la ecuación del constructor \n\n$$\\frac{1}{f'}=(n-1)\\left(\\frac{1}{R_1}-\\frac{1}{R_2}\\right)$$\n\n, un índice mayor da una focal menor; luego $f'_{\\text{violeta}}<f'_{\\text{rojo}}$ y **el violeta enfoca antes**. Una lente no tiene una distancia focal: tiene una por color.\n\nCon los índices de un vidrio real ($n_{\\text{rojo}}=1{,}50917$ y $n_{\\text{violeta}}=1{,}52136$) y una lente biconvexa de radios 20 cm, sale $f'_{\\text{rojo}}=19{,}64$ cm y $f'_{\\text{violeta}}=19{,}18$ cm: **4,6 mm de diferencia**.\n\nParece poco, y basta para arruinar una imagen.\n\n> El remedio es un objeto precioso: el **doblete acromático**, dos lentes de vidrios distintos pegadas, cuyas dispersiones se cancelan aunque sus potencias no. Está en casi todos los objetivos decentes desde el siglo XVIII.",
+     "tiene_figura": true
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__relatividad.json",
+   "lesson_key": "03_Dilatación_del_tiempo_el_tiempo_propio.json",
+   "title": "Dilatación del tiempo: el tiempo propio",
+   "course_label": "Física 2.º Bachillerato · Física relativista",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-03-4",
+     "det": "los primeros 220 caracteres van al 36% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-03-8",
+     "det": "los primeros 220 caracteres van al 30% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-03-5",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.034 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 6.4,
+   "objectives": [
+    {
+     "id": "LO-03-1",
+     "statement": "Definir **tiempo propio** y **tiempo impropio** por la geometría del suceso —¿para quién ocurren el inicio y el final en el mismo punto?, ¿quién puede medirlo con un solo reloj?— y no por el estado de movimiento del observador.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-REL-13",
+      "C-REL-14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-2",
+     "statement": "Identificar, en cualquier enunciado, cuál de los dos observadores mide el tiempo propio, justificándolo con ese criterio geométrico y no con «el que está quieto».",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-REL-13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-3",
+     "statement": "Calcular el factor de Lorentz para una velocidad dada y justificar, a partir de su expresión, que $\\gamma \\ge 1$ siempre y que crece sin límite cuando $v$ se acerca a $c$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REL-15"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-4",
+     "statement": "Aplicar $\\Delta t = \\gamma\\,\\Delta t_0$ en los dos sentidos: dado el tiempo propio hallar el impropio, y dado el impropio hallar el propio.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REL-16"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-5",
+     "statement": "Deducir la relación a partir del reloj de luz y el teorema de Pitágoras, señalando el punto exacto en que se usa el segundo postulado.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-REL-15",
+      "C-REL-16"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-03-6",
+     "statement": "Estimar a qué velocidades el efecto es apreciable y descartar con números que afecte de forma perceptible a un avión o a un satélite.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-REL-15"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-7",
+     "statement": "Explicar que el efecto es **recíproco** y que ningún observador nota nunca que su propio tiempo vaya despacio, reformulando correctamente las frases que lo sugieren.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-REL-17"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "C-REL-10",
+     "statement": "Saber que dos sucesos simultáneos para un observador pueden no serlo para otro, y que no se trata de un efecto del retardo de la luz.",
+     "blocking": true,
+     "why_it_matters": "La definición de tiempo propio descansa enteramente sobre esto: el que necesita dos relojes necesita sincronizarlos, y la sincronización depende del sistema. Sin esta idea, la fórmula de esta lección es una receta sin modelo."
+    },
+    {
+     "id": "C-REL-08",
+     "statement": "Saber que la velocidad de la luz es la misma para todos los observadores, se muevan como se muevan.",
+     "blocking": true,
+     "why_it_matters": "Es el único ingrediente físico de la deducción. Todo lo demás es geometría."
+    },
+    {
+     "id": "P-REL-04",
+     "statement": "Despejar en expresiones del tipo $a = b/\\sqrt{1-x^2}$ y decidir, sin calculadora, si el resultado es mayor o menor que el dato.",
+     "blocking": true,
+     "why_it_matters": "Sin esto se aplica $\\gamma$ al revés, que es el error más frecuente en examen y el que invierte el resultado físico."
+    },
+    {
+     "id": "P-REL-03",
+     "statement": "Manejar notación científica y potencias de diez.",
+     "blocking": true,
+     "why_it_matters": "Los órdenes de magnitud de esta lección van de $10^{-15}$ a $10^{1}$, y la mitad de las conclusiones son comparaciones entre potencias."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Tiempo propio",
+     "definition": "Intervalo entre dos sucesos que ocurren en el mismo lugar para quien lo mide; se determina con un solo reloj y es el menor de todos los posibles.",
+     "concept_id": "C-REL-13"
+    },
+    {
+     "term": "Tiempo impropio",
+     "definition": "Intervalo entre dos sucesos que ocurren en lugares distintos para quien lo mide; exige dos relojes sincronizados.",
+     "concept_id": "C-REL-14"
+    },
+    {
+     "term": "Factor de Lorentz",
+     "definition": "$\\gamma = 1/\\sqrt{1-v^2/c^2}$. Vale 1 para $v=0$, es siempre mayor o igual que 1 y crece sin límite cuando $v$ tiende a $c$.",
+     "concept_id": "C-REL-15"
+    },
+    {
+     "term": "Dilatación del tiempo",
+     "definition": "Resultado de que el intervalo medido con dos relojes sincronizados sea $\\gamma$ veces el medido con uno solo.",
+     "concept_id": "C-REL-16"
+    },
+    {
+     "term": "Reloj de luz",
+     "definition": "Montaje con un pulso que sube al techo y vuelve al suelo. Permite deducir $\\gamma$ con el teorema de Pitágoras usando solo la invariancia de $c$.",
+     "concept_id": "C-REL-15"
+    },
+    {
+     "term": "Reciprocidad",
+     "definition": "Propiedad de que cada uno de dos observadores en movimiento relativo uniforme obtenga que el reloj del otro atrasa, sin contradicción.",
+     "concept_id": "C-REL-17"
+    },
+    {
+     "term": "Muón",
+     "definition": "Partícula inestable producida por los rayos cósmicos en la alta atmósfera. Su detección a nivel del mar es la verificación experimental más accesible de la dilatación del tiempo.",
+     "concept_id": "C-REL-16"
+    }
+   ],
+   "summary": {
+    "big_idea": "Quien puede cronometrar un suceso con un solo reloj no necesita sincronizar nada, y su medida —el tiempo propio— es la menor de todas. Cualquier otro observador, que necesita dos relojes sincronizados, obtiene un intervalo mayor en un factor $\\gamma$.",
+    "key_points": [
+     "**Tiempo propio $\\Delta t_0$:** los dos sucesos ocurren en el mismo punto para quien lo mide; basta **un** reloj. **Tiempo impropio $\\Delta t$:** ocurren en puntos distintos; hacen falta **dos** relojes sincronizados.",
+     "**La definición es geométrica, no cinemática.** Se decide mirando dónde ocurren los sucesos, nunca quién se mueve. A menudo el tiempo propio lo mide el que se mueve.",
+     "**$\\Delta t = \\gamma\\,\\Delta t_0$**, con $\\gamma = 1/\\sqrt{1-v^2/c^2}$. Como $\\gamma \\ge 1$, el tiempo propio es **siempre el menor**.",
+     "**La deducción usa que el camino inclinado se recorre también a $c$ y que la altura transversal $L$ es la misma para los dos; lo demás es Pitágoras.**",
+     "**Toda frase sobre dilatación lleva un «medido desde…».** Nadie nota nunca que su propio tiempo vaya despacio.",
+     "**El efecto es recíproco:** cada uno obtiene que el reloj del otro atrasa, y los dos tienen razón porque miden parejas de sucesos distintas.",
+     "**Órdenes de magnitud:** el efecto es del 1 % hacia $0{,}14\\,c$. Un avión acumula 43 ns al día; la Tierra en su órbita tiene $\\gamma - 1 = 5\\cdot10^{-9}$.",
+     "**Verificación experimental accesible:** los muones atmosféricos, que recorren 10,4 km en vez de los 659 m que predice el cálculo clásico."
+    ],
+    "formulas": [
+     "\\gamma = \\frac{1}{\\sqrt{1-\\dfrac{v^{2}}{c^{2}}}}",
+     "\\Delta t = \\gamma\\,\\Delta t_0",
+     "\\Delta t_0 = \\Delta t\\sqrt{1-\\frac{v^{2}}{c^{2}}}",
+     "\\gamma - 1 \\approx \\tfrac12\\left(\\frac{v}{c}\\right)^{2}\\quad (v \\ll c)",
+     "\\left(\\frac{c\\,\\Delta t}{2}\\right)^{2} = L^{2} + \\left(\\frac{v\\,\\Delta t}{2}\\right)^{2}"
+    ],
+    "what_to_remember_if_nothing_else": "El tiempo propio lo mide quien puede hacerlo con un solo reloj, y es el menor. Para pasar de él al impropio se multiplica por $\\gamma$; para volver, se divide."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-03-0",
+     "type": "intuition",
+     "title": "Medir cuánto dura algo no es tan sencillo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-13",
+      "C-REL-11"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La lección anterior terminó con una deuda. Si sincronizar dos relojes separados depende del sistema de referencia, entonces **medir cuánto dura algo que ocurre en otro sitio** también va a depender del sistema.\n\nVamos a cobrar esa deuda.\n\nPero antes, una comprobación. Responde esto sin mirar atrás:\n\n> *Dos destellos ocurren, uno en Madrid y otro en Barcelona, y son simultáneos para alguien quieto en el suelo. ¿Pueden no ser simultáneos para alguien que pasa en avión? ¿Y eso es porque la luz tarda en llegarle, o por otra cosa?*\n\nSi la respuesta no es **«sí, y no es por el retardo»**, no sigas: lo que viene a continuación se apoya entero en eso.\n\nAhora, al grano. Hay **dos maneras distintas** de cronometrar algo, y la diferencia entre ellas es toda la lección:\n\n- **Con un solo reloj.** Si lo que quieres medir empieza y acaba **en el mismo sitio** —una bombilla que se enciende y se apaga delante de ti, tu propio desayuno—, te basta un reloj. Miras cuándo empieza, miras cuándo acaba, restas. No hay nada que sincronizar.\n\n- **Con dos relojes.** Si lo que quieres medir empieza en un sitio y acaba en otro —un tren que sale de Madrid y llega a Barcelona—, necesitas un reloj en cada extremo, **y tienen que estar sincronizados**. Y sincronizar es declarar simultáneos dos sucesos distantes, que es precisamente lo que depende del sistema de referencia.\n\n> **La medida hecha con un solo reloj no depende de ningún convenio. La hecha con dos, sí.** Esa asimetría no es un detalle técnico: es el origen de todo lo que sigue.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-1",
+     "type": "formalisation",
+     "title": "El reloj de luz",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-13",
+      "C-REL-14"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El montaje es el más simple que puede imaginarse.\n\nUn laboratorio se mueve a lo largo del eje $x$ con velocidad $v$ respecto de una observadora que está fuera.\n\nDentro del laboratorio hay un experimento elemental: **un pulso de luz parte de un emisor situado en el suelo, se refleja en un espejo situado en el techo y vuelve al suelo**, donde un detector lo recibe.\n\nEl suceso que vamos a cronometrar es *«el pulso sale y vuelve»*. Fíjate en dos cosas:\n\n- **Para quien está dentro del laboratorio**, la salida y la llegada ocurren **en el mismo punto**: el emisor y el detector están juntos en el suelo. Le basta **un reloj**.\n\n- **Para quien está fuera**, no. Mientras el pulso sube y baja, el laboratorio avanza, de modo que la salida ocurre en un punto y la llegada en otro, separados $v\\,\\Delta t$. Necesita **dos relojes sincronizados**, uno en cada sitio.\n\nY ahora viene lo único que hay que aceptar: **los dos miden la misma velocidad $c$ para ese pulso**. Es el segundo postulado, y no admite excepciones.\n\nPero el de fuera ve que el pulso recorre un camino **más largo**: en vez de subir y bajar en vertical, describe un zigzag inclinado, porque el espejo se ha desplazado mientras la luz subía.\n\nMás camino a la misma velocidad solo puede significar una cosa.\n\n> **Más tiempo.**\n\nY ahí está la dilatación del tiempo, entera, antes de escribir ninguna fórmula.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-2",
+     "type": "formalisation",
+     "title": "Tiempo propio y tiempo impropio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-13",
+      "C-REL-14"
+     ],
+     "objective_ids": [
+      "LO-03-1",
+      "LO-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "> ### Tiempo propio $\\Delta t_0$\n\n> **El inicio y el final del suceso ocurren en el mismo lugar.**\n\n> Para determinar el inicio y el final se usa **un mismo reloj**.\n\n> ### Tiempo impropio $\\Delta t$\n\n> **El inicio y el final del suceso ocurren en lugares distintos.**\n\n> Para determinarlos se usan **relojes distintos, que han de estar sincronizados**.\n\nLee otra vez las dos definiciones y fíjate en lo que **no** dicen: **no mencionan en ningún momento quién se mueve.** Hablan solo de **dónde ocurren los dos sucesos**.\n\nEso no es un descuido: es lo correcto, y es lo que hay que retener.\n\n> ### El criterio, y por qué tiene que ser este\n\n> | ¿Sirve para decidir cuál es el tiempo propio? | |\n> |---|---|\n> | «¿Quién está quieto?» | ✘ **No sirve.** Nadie está quieto en términos absolutos; depende de respecto de qué |\n> | «¿Quién está en tierra, en el laboratorio, en el andén?» | ✘ **No sirve.** Depende de cómo esté redactado el problema |\n> | **«¿Para quién ocurren el inicio y el final en el mismo punto?»** | ✔ **Sirve siempre** |\n> | **«¿Quién puede medirlo con un solo reloj?»** | ✔ **Sirve siempre, y es el mismo criterio dicho de otra manera** |\n\n> La razón profunda ya la conoces: **el que necesita dos relojes necesita sincronizarlos, y la sincronización depende del sistema de referencia.** El tiempo propio es el único que no depende de ningún convenio, y por eso es el que merece un nombre propio.\n\n**Procedimiento, y es obligatorio en todos los problemas de aquí en adelante.** Antes de escribir ninguna fórmula, contesta por escrito:\n\n> ### ¿Quién mide, y qué tiene en reposo?\n\n> 1. ¿Cuál es exactamente el suceso que se cronometra? ¿Dónde empieza y dónde acaba?\n\n> 2. ¿Para quién empieza y acaba **en el mismo punto**? Ese mide $\\Delta t_0$.\n\n> 3. ¿Para quién empieza y acaba en **puntos distintos**? Ese mide $\\Delta t$.\n\nSi no has contestado estas tres preguntas, el problema no está planteado, por mucha fórmula que escribas después.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-3",
+     "type": "caveat",
+     "title": "La regla falsa que hay que desactivar ahora mismo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-13"
+     ],
+     "objective_ids": [
+      "LO-03-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Es frecuente resumir lo anterior así: **«el tiempo propio es el del observador que está en reposo»**.\n\nY hay que desmontarlo antes de que arraigue, porque en la mayoría de los ejercicios de clase da la respuesta correcta por casualidad y luego falla justo cuando importa.\n\n**Qué tiene de cierto.** En muchísimos enunciados el suceso ocurre en un sitio fijo del laboratorio terrestre, y entonces sí: el tiempo propio lo mide el observador de tierra.\n\nLa regla acierta, y acierta tantas veces seguidas que parece una ley.\n\n**Qué la hace falsa.** Que «estar en reposo» no significa nada hasta que se dice respecto de qué, y el primer postulado prohíbe expresamente que haya un sistema en reposo absoluto.\n\nSi la regla fuera cierta, bastaría aplicarla para averiguar quién se mueve «de verdad», que es justo lo que no se puede hacer.\n\n**La prueba operativa.** El ejemplo canónico de esta lección —y lo vas a resolver en un momento— es un laboratorio que **se mueve a $0{,}90\\,c$** respecto de una observadora exterior.\n\nDentro de ese laboratorio, el pulso sale del suelo y vuelve al suelo: mismo punto. **El tiempo propio lo mide, por tanto, el observador que se está moviendo.**\n\n> Esto no es una excepción rebuscada: es el caso típico. El tiempo propio de un muón lo mide el muón, que viaja a $0{,}998\\,c$; el tiempo propio de un viaje espacial lo mide la tripulación, que es la que se mueve respecto de la Tierra. **Si tu regla es «el que está quieto», vas a fallar en casi todos los problemas interesantes.**\n\nSustitúyela por la buena, que además es más corta: **el tiempo propio lo mide quien puede medirlo con un solo reloj.**",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-4",
+     "type": "formalisation",
+     "title": "La relación, y el factor de Lorentz",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-15",
+      "C-REL-16"
+     ],
+     "objective_ids": [
+      "LO-03-3",
+      "LO-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El tiempo propio y el impropio no son iguales, y están relacionados así:\n\n$$\n\n\\Delta t = \\frac{1}{\\sqrt{1 - \\dfrac{v^{2}}{c^{2}}}}\\;\\Delta t_0 = \\gamma\\,\\Delta t_0\n\\qquad\\text{con}\\qquad\n\\gamma = \\frac{1}{\\sqrt{1 - \\dfrac{v^{2}}{c^{2}}}}\n\n$$\n\nEl número $\\gamma$ se llama **factor de Lorentz** y va a aparecer en casi todas las fórmulas que quedan de la unidad. Conviene conocerlo bien:\n\n- **$\\gamma \\ge 1$ siempre.** Como $0 \\le v < c$, el cociente $v^2/c^2$ está entre 0 y 1, luego $1 - v^2/c^2$ también, su raíz también, y dividir 1 entre un número menor o igual que 1 da un resultado mayor o igual que 1.\n\n- **$\\gamma = 1$ exactamente cuando $v = 0$.** Entonces los dos tiempos coinciden y no hay nada que discutir.\n\n- **$\\gamma$ crece sin límite cuando $v \\to c$**, porque el denominador tiende a cero.\n\n- **$\\gamma$ no depende del signo de $v$**: solo aparece $v^2$. Da igual que el otro sistema se acerque o se aleje.\n\n> **Para una misma pareja de sucesos, el intervalo impropio es siempre mayor o igual que el propio** (igual solo si $v=0$). Y eso es consecuencia directa de que $\\gamma \\ge 1$: no hay que recordarlo aparte.\n\n**Tabla de valores que conviene tener a mano:**\n\n| $v/c$ | $0{,}10$ | $0{,}14$ | $0{,}50$ | $0{,}60$ | $0{,}80$ | $0{,}866$ | $0{,}90$ | $0{,}99$ |\n|---|---|---|---|---|---|---|---|---|\n| $\\gamma$ | $1{,}005$ | $1{,}010$ | $1{,}155$ | $1{,}250$ | $1{,}667$ | $2{,}000$ | $2{,}294$ | $7{,}089$ |\n\nObserva la gráfica: durante casi todo el eje $\\gamma$ vale prácticamente 1, y solo despega al final.\n\n**Eso, y no otra cosa, es la razón de que nadie notara nada raro durante tres siglos.**\n\n> ### Cómo se lee la fórmula, y cómo NO se lee\n\n> | ✘ No escribas | ✔ Escribe |\n> |---|---|\n> | «el tiempo pasa más despacio para el que se mueve» | «**medido desde el andén**, el reloj del tren va más despacio» |\n> | «su reloj atrasa» | «**comparado con los relojes del andén**, su reloj atrasa» |\n> | «el tiempo se dilata» | «**el intervalo medido desde fuera** es mayor que el propio» |\n\n> La regla es mecánica y conviene aplicarla sin excepciones: **toda frase sobre dilatación lleva un «medido desde…»**. Si no lo lleva, está mal escrita aunque lo que diga sea verdad. Más adelante en esta lección se ve por qué no es una manía de redacción.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-6",
+     "type": "connection",
+     "title": "Qué se ha usado, exactamente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-15",
+      "C-REL-16"
+     ],
+     "objective_ids": [
+      "LO-03-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Merece la pena detenerse un momento en lo que acaba de pasar, porque es el método de toda la unidad en miniatura.\n\n> **Se ha usado que el camino inclinado se recorre también a $c$, y que la altura $L$ (perpendicular al movimiento) es la misma para los dos observadores: las longitudes transversales no cambian (si cambiaran, comparando dos varillas transversales se sabría quién se mueve, lo que prohíbe el primer postulado).** De ahí ha salido toda la fórmula.\n\nNo se ha supuesto nada sobre los relojes, ni sobre cómo funciona la luz, ni sobre qué le pasa a la materia a gran velocidad.\n\nSe ha exigido que $c$ valga lo mismo para los dos observadores, se ha preguntado qué tiene que ceder para que eso se cumpla, y la respuesta ha sido: **el tiempo**, que deja de ser el mismo para todos.\n\nEs la segunda vez que ocurre. La primera fue la simultaneidad.\n\n**$c$ no se negocia: cede todo lo demás.** Y lo que viene después —las longitudes, las velocidades alcanzables, la energía, el momento lineal— sale del mismo gesto aplicado a otra magnitud.\n\nSi en algún momento te parece que estás acumulando fórmulas sueltas, vuelve a esta frase.\n\nY una observación sobre el reloj de luz, por si parece un truco: **no importa que tu reloj no sea de luz.** Si un reloj de luz y un reloj de pulsera marcharan a ritmos distintos, bastaría compararlos para saber quién se mueve «de verdad», y eso es precisamente lo que el primer postulado prohíbe.\n\nLo que le ocurre al reloj de luz le ocurre a **todos** los relojes, incluido el biológico.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-7",
+     "type": "caveat",
+     "title": "El efecto es recíproco, y el viajero no nota nada",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-17",
+      "C-REL-16"
+     ],
+     "objective_ids": [
+      "LO-03-7"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Faltan dos cosas sin las cuales todo lo anterior se entiende al revés.\n\n**Primera: nadie nota nunca que su propio tiempo vaya despacio.** Para el ocupante del laboratorio, el pulso tarda lo que tiene que tardar, su reloj marcha como siempre, su pulso late como siempre y un segundo dura un segundo.\n\n**No hay ninguna sensación de lentitud, ni la puede haber**, porque para notarla haría falta compararse con algo que fuera más rápido, y todo lo que lleva consigo —relojes, procesos químicos, pensamientos— marcha al mismo ritmo.\n\nPor eso la frase «el tiempo pasa más despacio para el que se mueve» está mal escrita aunque lo que quiera decir sea verdad: el «para» se lee como «desde su punto de vista», y desde su punto de vista no pasa nada.\n\nLo correcto es: **medido desde fuera, el intervalo sale mayor que el propio.**\n\n**Segunda, y es la mitad que suele faltar: el efecto es recíproco.**\n\nDesde el laboratorio en movimiento, **es el reloj de fuera el que atrasa**. Exactamente igual, con el mismo $\\gamma$. Y los dos tienen razón.\n\n¿Cómo puede ser? Porque **no están midiendo la misma pareja de sucesos**.\n\nEl de dentro cronometra un suceso que para él ocurre en un solo punto —el pulso sale y vuelve al suelo— y lo compara con dos lecturas de dos relojes separados de fuera.\n\nEl de fuera hace lo propio con un suceso que ocurre en un solo punto de **su** sistema.\n\nSon dos comparaciones distintas, y nada obliga a que una sea la inversa de la otra: por eso ambas pueden dar «el otro atrasa» sin contradicción.\n\n> Si esto te resulta incómodo, ve a la raíz: **los relojes lejanos del otro sistema no están sincronizados entre sí desde tu punto de vista.** Lo viste en la lección anterior. La reciprocidad no es contradictoria precisamente por eso: cada uno usa dos relojes del propio sistema, sincronizados con su convenio, que para el otro van desfasados.\n\n**La paradoja de los gemelos, en tres líneas.** Si el efecto es recíproco, ¿cómo puede uno de dos gemelos volver más joven? Porque **la situación no es simétrica**: el que viaja y vuelve **cambia de sistema de referencia** al dar la vuelta, y el que se queda no.\n\nMientras los dos se mueven uniformemente, la situación es simétrica: cada uno mide que el reloj del otro atrasa, y ninguna de las dos medidas es «la verdadera».\n\nLa asimetría la introduce el giro. Ahí sí hay un resultado objetivo: al reencontrarse, los dos comparan relojes **en el mismo punto**, y ya no hace falta sincronizar nada.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-8",
+     "type": "worked_rule",
+     "title": "¿A qué velocidad empieza a notarse esto?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REL-15"
+     ],
+     "objective_ids": [
+      "LO-03-6"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Una pregunta que hay que contestar con números, porque sin ella toda la lección parece ciencia ficción.\n\nPara $v\\ll c$ la calculadora da $\\gamma=1$; usa $\\gamma \\approx 1 + \\tfrac12(v/c)^2$, es decir, $\\gamma - 1 \\approx \\tfrac12(v/c)^2$\n\n(de $(1-x)^{-1/2}\\approx 1+x/2$ para $x$ pequeño; compruébalo: con $v/c=0{,}10$, $\\tfrac12\\cdot0{,}01=0{,}005$ y $\\gamma=1{,}005$).\n\nEjemplo: avión, $v/c=10^{-6} \\to \\gamma-1 \\approx 5\\cdot10^{-13}$.\n\nPara velocidades pequeñas comparadas con $c$, el factor de Lorentz se separa de 1 muy despacio. Los valores concretos:\n\n| | $v$ | $v/c$ | $\\gamma - 1$ |\n|---|---|---|---|\n| Un avión comercial | 300 m/s | $1{,}0\\cdot10^{-6}$ | $5\\cdot10^{-13}$ |\n| Un satélite en órbita baja | $7{,}7\\cdot10^{3}$ m/s | $2{,}6\\cdot10^{-5}$ | $3{,}3\\cdot10^{-10}$ |\n| La Tierra en su órbita | $3{,}0\\cdot10^{4}$ m/s | $1{,}0\\cdot10^{-4}$ | $5\\cdot10^{-9}$ |\n| **El umbral del 1 %** | $4{,}2\\cdot10^{7}$ m/s | $0{,}14$ | $1\\cdot10^{-2}$ |\n| El caso «el tiempo se duplica» | $2{,}6\\cdot10^{8}$ m/s | $0{,}866$ | $1$ |\n\n> **Los efectos empiezan a ser del orden del 1 % a partir de $v \\approx 0{,}14\\,c \\approx 4{,}2\\cdot10^{7}$ m/s**, unos 42 000 km/s. Medido en $\\gamma-1$, un avión comercial ($5\\cdot10^{-13}$) está diez órdenes de magnitud por debajo del $10^{-2}$ del umbral; la Tierra en su órbita ($5\\cdot10^{-9}$), seis.\n\nPonlo en cifras concretas: un reloj que vuele un día entero en un avión a 300 m/s acumula, por este efecto, un desfase de unos **43 nanosegundos**.\n\nEs medible con relojes atómicos —se ha medido—, pero no afecta en nada perceptible a los pasajeros.\n\n**Moraleja operativa:** antes de aplicar $\\gamma$ a nada, calcula $v/c$.\n\nSi sale $10^{-4}$ o menos, el resultado relativista y el clásico coinciden en todas las cifras que vas a escribir, y lo honrado es decirlo.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_mejora_2026-10-27",
+     "body": "Tápate las respuestas y respóndelas de memoria: es la forma más rápida de saber si ya puedes con los ejercicios.\n\n**1. ¿Quién mide el tiempo propio y cómo se pasa del tiempo propio al impropio (y al revés)?**\n\n> El tiempo propio lo mide quien puede hacerlo con un solo reloj, y es el menor. Para pasar de él al impropio se multiplica por $\\gamma$; para volver, se divide.\n\n**2. ¿Reconoces la trampa que más puntos cuesta?**\n\n> Decidir quién mide el tiempo propio preguntándose quién está quieto. Y, en la misma línea: Multiplicar por $\\gamma$ cuando había que dividir, o al revés.\n\nSi las dos te salen solas, adelante con la práctica. Si alguna se resiste, relee la teoría de arriba antes de seguir.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-5",
+     "type": "derivation",
+     "title": "De dónde sale la fórmula: el reloj de luz y Pitágoras",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-REL-15",
+      "C-REL-16"
+     ],
+     "objective_ids": [
+      "LO-03-5"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nEsta deducción no es imprescindible para resolver problemas, pero es lo único que convierte $\\gamma$ en algo más que un símbolo. Y solo necesita el teorema de Pitágoras.\n\nSea $L$ la altura del laboratorio, del suelo al espejo.\n\n**Visto desde dentro.** El pulso sube y baja en vertical, recorriendo $2L$ a velocidad $c$:\n\n$$\n\n\\Delta t_0 = \\frac{2L}{c}\n\n$$\n\n**Visto desde fuera.** Mientras el pulso sube y baja, el laboratorio avanza una distancia $v\\,\\Delta t$.\n\nEl pulso describe entonces **dos lados iguales de un triángulo isósceles**, de base $v\\,\\Delta t$ y altura $L$.\n\nCada lado inclinado se recorre en la mitad del tiempo total, y **se recorre también a velocidad $c$** —aquí, y solo aquí, se usa el segundo postulado—, de modo que cada lado mide $c\\,\\Delta t / 2$.\n\nAplicando Pitágoras al semitriángulo rectángulo, de catetos $L$ y $v\\,\\Delta t/2$:\n\n$$\n\n\\left(\\frac{c\\,\\Delta t}{2}\\right)^{2} = L^{2} + \\left(\\frac{v\\,\\Delta t}{2}\\right)^{2}\n\n$$\n\nSustituimos $L = c\\,\\Delta t_0/2$ y despejamos:\n\n$$\n\n\\frac{c^{2}\\Delta t^{2}}{4} - \\frac{v^{2}\\Delta t^{2}}{4} = \\frac{c^{2}\\Delta t_0^{2}}{4}\n\\;\\Longrightarrow\\;\n\\Delta t^{2}\\left(1 - \\frac{v^{2}}{c^{2}}\\right) = \\Delta t_0^{2}\n\\;\\Longrightarrow\\;\n\\boxed{\\;\\Delta t = \\gamma\\,\\Delta t_0\\;}\n\n$$\n\n**Comprueba el dibujo con números.** Con $v = 0{,}6\\,c$ y una altura $L = 2$ unidades: $\\Delta t_0 = 4/c$, de modo que $\\Delta t = 1{,}25 \\cdot 4/c = 5/c$; la base vale $v\\,\\Delta t = 3$ unidades y cada lado inclinado $c\\,\\Delta t/2 = 2{,}5$.\n\nEl semitriángulo tiene catetos $1{,}5$ y $2$ e hipotenusa $2{,}5$: es el triángulo rectángulo 3-4-5 a escala. La figura cumple Pitágoras exactamente.",
+     "tiene_figura": true
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__fundamentos.json",
+   "lesson_key": "F04_Notación_científica_y_SI.json",
+   "title": "Notación científica y unidades del SI",
+   "course_label": "Selectividad Física",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-F04-0",
+     "det": "los primeros 220 caracteres van al 26% de notacion"
+    },
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-F04-1",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-F04-0",
+     "det": "cohesion 0.027 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-F04-2",
+     "det": "cohesion 0.011 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.8,
+   "objectives": [
+    {
+     "id": "LO-F04-1",
+     "statement": "Escribir cantidades en notación científica y operar con potencias de diez.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-FUND-SI"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-F04-2",
+     "statement": "Convertir cualquier dato a unidades del SI antes de sustituirlo en una fórmula.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-FUND-SI"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [],
+   "keywords": [
+    {
+     "term": "Notación científica",
+     "definition": "Forma $a\\cdot10^{n}$ con $1\\le a<10$ de escribir números muy grandes o muy pequeños contando potencias de diez."
+    },
+    {
+     "term": "Orden de magnitud",
+     "definition": "La potencia de diez más cercana a una cantidad; un cambio de un orden de magnitud es un factor 10."
+    },
+    {
+     "term": "Unidad del SI",
+     "definition": "La unidad oficial de cada magnitud (m, kg, s, A, K...), para la que están pensadas las fórmulas de Física."
+    }
+   ],
+   "summary": {
+    "big_idea": "La notación científica cuenta potencias de diez en vez de ceros, y hace manejables los tamaños extremos de la Física. Pasar todo a unidades del SI antes de sustituir en una fórmula es el hábito que elimina la mayoría de los errores de cálculo.",
+    "key_points": [
+     "$a\\cdot10^{n}$ con $1\\le a<10$; el exponente cuenta y lleva signo.",
+     "Multiplicar: sumar exponentes; dividir: restarlos (cuidado con los negativos).",
+     "Antes de usar una fórmula, cada dato en su unidad SI (m, kg, s).",
+     "Prefijos: k $10^{3}$, c $10^{-2}$, m $10^{-3}$, μ $10^{-6}$, n $10^{-9}$."
+    ],
+    "formulas": [
+     "10^{a}\\cdot10^{b}=10^{a+b}",
+     "\\dfrac{10^{a}}{10^{b}}=10^{a-b}"
+    ],
+    "what_to_remember_if_nothing_else": "Todo a SI antes de sustituir, y cuidado con los exponentes negativos al dividir."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ANTES",
+     "type": "foundation",
+     "title": "Antes de empezar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_mejora_2026-10-26",
+     "body": "Esta lección es un **repaso exprés**: te deja a punto para el resto del curso. Haz esta comprobación de quince segundos antes de empezar:\n\n- Si ya sabes operar con potencias de diez y manejar los prefijos del Sistema Internacional, úsala como repaso rápido y ve directo a los ejemplos.\n- Si eso se te ha quedado atrás, aquí lo reconstruyes paso a paso, sin dar nada por sabido.\n\nNo necesitas nada previo: esta unidad es el punto de partida de la asignatura.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-F04-0",
+     "type": "intuition",
+     "title": "Números que no caben en la hoja",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FUND-SI"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "La masa de un electrón es $0{,}000\\,000\\,000\\,000\\,000\\,000\\,000\\,000\\,000\\,000\\,91$ kg. La distancia a una estrella cercana, decenas de billones de kilómetros.\n\nEscribir y operar con tantos ceros es inviable y propenso a errores.\n\nLa **notación científica** resuelve esto: en vez de contar ceros, se cuenta cuántas veces hay que multiplicar o dividir por diez.\n\nY como en Física se manejan constantemente tamaños que van del núcleo atómico a las galaxias, dominarla no es opcional: es la forma normal de escribir casi cualquier dato.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-F04-1",
+     "type": "formalisation",
+     "title": "Qué es y cómo se opera",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FUND-SI"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Un número en notación científica se escribe como $a\\cdot10^{n}$, con la **mantisa** $a$ entre 1 y 10 (un solo dígito antes de la coma) y un **exponente** entero $n$ que dice cuántos lugares se desplaza la coma: positivo para números grandes, negativo para pequeños.\n\nAsí, $45\\,000=4{,}5\\cdot10^{4}$ y $0{,}00032=3{,}2\\cdot10^{-4}$. Al operar, los exponentes siguen reglas sencillas:\n\n$$\n\n10^{a}\\cdot10^{b}=10^{a+b} \\qquad \\dfrac{10^{a}}{10^{b}}=10^{a-b} \\qquad (10^{a})^{b}=10^{a\\cdot b}\n\n$$\n\nPara multiplicar, se multiplican las mantisas y se **suman** los exponentes; para dividir, se restan.\n\nSi la mantisa se sale del rango 1–10, se reajusta moviendo la coma y corrigiendo el exponente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-F04-2",
+     "type": "worked_rule",
+     "title": "Lo que de verdad evita errores: pasar todo a SI antes de sustituir",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-FUND-SI"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "El **Sistema Internacional (SI)** fija una unidad para cada magnitud: el **metro** (m) para longitud, el **kilogramo** (kg) para masa, el **segundo** (s) para tiempo, y a partir de ellas todas las demás (el newton, el julio, el voltio...).\n\nLas fórmulas de Física están pensadas para datos en SI: si sustituyes con unidades mezcladas, el resultado es incorrecto aunque la fórmula sea la correcta.\n\nLos prefijos indican múltiplos y submúltiplos:\n\n| Prefijo | k (kilo) | — | c (centi) | m (mili) | μ (micro) | n (nano) |\n|---|---|---|---|---|---|---|\n| Factor | $10^{3}$ | $1$ | $10^{-2}$ | $10^{-3}$ | $10^{-6}$ | $10^{-9}$ |\n\nLa regla de oro: **antes de escribir nada en una fórmula, convierte cada dato a su unidad SI** —minutos a segundos, cm a m, g a kg, km a m.\n\nCasi todos los errores «tontos» de los problemas nacen de saltarse este paso.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-F04-3",
+     "type": "connection",
+     "title": "Ampliación — más allá de lo esencial",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-FUND-SI"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "**— Con la notación científica y el paso a SI tienes lo esencial para no fallar en los cálculos. Lo que sigue afina el resultado. —**\n\nLas **cifras significativas** indican cuánta precisión tiene un dato: $2{,}0$ m (dos cifras) no es lo mismo que $2{,}000$ m (cuatro).\n\nEn un producto o cociente, el resultado no puede tener más cifras significativas que el dato menos preciso; en una suma, manda el que tenga menos decimales.\n\nEn Selectividad se suele trabajar con dos o tres cifras y se redondea al final, **nunca** en los pasos intermedios (redondear antes de tiempo arrastra error).\n\nDar un resultado con diez decimales que la calculadora escupe es, en realidad, un error de presentación: finge una precisión que los datos no tienen.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_fisica__mas.json",
+   "lesson_key": "05_La_dinámica_del_mas_la_fuerza_que_lo_produce.json",
+   "title": "La dinámica del m.a.s.: la fuerza que lo produce",
+   "course_label": "Física 2.º Bachillerato · Movimientos vibratorios y m.a.s.",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-05-6",
+     "det": "los primeros 220 caracteres van al 53% de notacion"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-05-0",
+     "det": "la leccion abre al 17% de notacion"
+    }
+   ],
+   "prioridad": 5.6,
+   "objectives": [
+    {
+     "id": "LO-05-1",
+     "statement": "Caracterizar la **fuerza recuperadora** de un oscilador: variable, proporcional al **desplazamiento** (no a la amplitud) y siempre dirigida hacia la posición de equilibrio.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MAS-23"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-2",
+     "statement": "Enunciar la ley de Hooke $F=-kx$ como **hecho experimental**, interpretar el signo menos y manejar $k$ en N·m⁻¹.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MAS-24"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-3",
+     "statement": "Deducir, **en el sentido correcto**, que una fuerza $F=-kx$ produce un m.a.s.: $F=ma \\Rightarrow a=-(k/m)x \\equiv -\\omega^2x \\Rightarrow \\omega=\\sqrt{k/m}$.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MAS-25",
+      "C-MAS-27"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-4",
+     "statement": "Obtener $T=2\\pi\\sqrt{m/k}$ y demostrar con ella la **isocronía**: el periodo de un oscilador elástico no depende de la amplitud.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MAS-26"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-5",
+     "statement": "Analizar fuerza, velocidad y aceleración en los puntos clave de una oscilación (extremos, equilibrio, puntos intermedios) y justificar por qué la inercia lleva la masa más allá del centro.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MAS-23",
+      "C-MAS-25"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-6",
+     "statement": "**Auditar** un razonamiento físico: identificar qué se ha supuesto en una deducción y detectar un análisis de fuerzas incorrecto en un cuerpo que describe una trayectoria curva.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-MAS-27"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MAS-05",
+     "statement": "Aplicar la segunda ley de Newton $\\vec F = m\\vec a$ y dibujar el diagrama de fuerzas de un cuerpo.",
+     "blocking": true,
+     "why_it_matters": "Toda esta lección es una sola idea aplicada: escribir la fuerza, dividir por la masa y mirar la aceleración que sale."
+    },
+    {
+     "id": "C-MAS-15",
+     "statement": "Reconocer que en un m.a.s. $a=-\\omega^2 x$, y que esa constante positiva **es** $\\omega^2$.",
+     "blocking": true,
+     "why_it_matters": "Es el puente de toda la lección: lo que convierte una ley de fuerzas en un movimiento que ya sabes describir."
+    },
+    {
+     "id": "P-MAS-10",
+     "statement": "Descomponer un vector en dos componentes perpendiculares elegidas por ti (como el peso sobre un plano inclinado).",
+     "blocking": true,
+     "why_it_matters": "La fuerza recuperadora de un péndulo no es el peso: es una de sus componentes, y hay que saber separarla."
+    },
+    {
+     "id": "P-MAS-06",
+     "statement": "Saber cualitativamente que un muelle tira más cuanto más se le estira.",
+     "blocking": false,
+     "why_it_matters": "Es el hecho experimental del que arranca todo. Si no lo tienes claro, puedes adquirirlo aquí mismo en unos minutos con la ley de Hooke."
+    },
+    {
+     "id": "P-MAS-11",
+     "statement": "Saber que en un cuerpo que describe una trayectoria curva la resultante en la dirección radial **no es nula**: vale $mv^2/R$.",
+     "blocking": false,
+     "why_it_matters": "Solo lo necesitas para el reto final; si no lo dominas todavía, puedes dejar el reto para más adelante sin que afecte al resto de la unidad."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Fuerza recuperadora",
+     "definition": "Fuerza responsable de un movimiento vibratorio: variable, proporcional al desplazamiento respecto del equilibrio y dirigida siempre hacia él.",
+     "concept_id": "C-MAS-23"
+    },
+    {
+     "term": "Ley de Hooke",
+     "definition": "Relación experimental $F=-kx$ entre la fuerza que ejerce un muelle y su elongación, válida mientras el muelle no se deforme permanentemente.",
+     "concept_id": "C-MAS-24"
+    },
+    {
+     "term": "Constante elástica, $k$",
+     "definition": "Propiedad de un muelle que mide cuánta fuerza ejerce por unidad de elongación. Se expresa en N·m⁻¹ y es la pendiente, en valor absoluto, de la gráfica de $F$ frente a $x$.",
+     "concept_id": "C-MAS-24"
+    },
+    {
+     "term": "Método estático",
+     "definition": "Determinación de $k$ midiendo la fuerza necesaria para mantener el muelle deformado una cantidad conocida, sin que nada se mueva.",
+     "concept_id": "C-MAS-24"
+    },
+    {
+     "term": "Pulsación de un oscilador elástico",
+     "definition": "$\\omega=\\sqrt{k/m}$. Queda fijada por el muelle y por la masa que vibra; no depende de cómo se ponga en marcha el oscilador.",
+     "concept_id": "C-MAS-25"
+    },
+    {
+     "term": "Isocronía",
+     "definition": "Propiedad de un oscilador armónico por la que su periodo no depende de la amplitud. Es consecuencia directa de que la fuerza sea proporcional al desplazamiento.",
+     "concept_id": "C-MAS-26"
+    },
+    {
+     "term": "Criterio de reconocimiento de un m.a.s.",
+     "definition": "Si la aceleración de un cuerpo se puede escribir como $a=-\\omega^2x$ con $\\omega^2>0$, el movimiento es armónico simple y esa constante es el cuadrado de la pulsación.",
+     "concept_id": "C-MAS-25"
+    },
+    {
+     "term": "Ley experimental",
+     "definition": "Relación entre magnitudes obtenida de la medida, no deducida de otras leyes. La ley de Hooke lo es; la segunda ley de Newton no permite deducirla.",
+     "concept_id": "C-MAS-27"
+    },
+    {
+     "term": "Componente tangencial del peso",
+     "definition": "Proyección del peso en la dirección del movimiento de un péndulo, $mg\\operatorname{sen}\\theta$. Es su fuerza recuperadora, y es nula en el punto más bajo.",
+     "concept_id": "C-MAS-23"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una fuerza proporcional al desplazamiento y dirigida siempre hacia el equilibrio produce un movimiento armónico simple. Y produce uno cuyo periodo depende de la masa y del muelle, pero no de la amplitud.",
+    "key_points": [
+     "La **fuerza recuperadora** es variable, proporcional al **desplazamiento** (no a la amplitud) y siempre dirigida hacia el equilibrio. Es nula en el centro y máxima en los extremos.",
+     "Para un muelle, la relación se **mide**: $F=-kx$, con $k$ en N·m⁻¹. Es una ley experimental, y la pendiente de la gráfica $F$–$x$ vale $-k$.",
+     "Juntando Hooke con $F=ma$ sale $a=-(k/m)x$, que tiene la forma $a=-\\omega^2x$. **Por tanto el movimiento es un m.a.s.**, con $\\omega=\\sqrt{k/m}$ y $k=m\\omega^2$.",
+     "**El sentido del razonamiento importa:** de la fuerza medida al movimiento, nunca al contrario. $F=ma$ no permite deducir ninguna ley de fuerzas.",
+     "$T=2\\pi\\sqrt{m/k}$. No contiene la amplitud: esa es la **demostración de la isocronía**. Lo que sí es proporcional a $A$ son $v_{\\max}=A\\omega$, $a_{\\max}=A\\omega^2$ y $F_{\\max}=kA$.",
+     "El **criterio de reconocimiento**: escribe la fuerza, divide por la masa y mira si sale $a=-(\\text{cte}>0)\\cdot x$. Si sale, ya lo sabes todo sin resolver nada; y no hace falta que haya ningún muelle.",
+     "En un **péndulo** la fuerza recuperadora es la componente tangencial del peso, $-mg\\operatorname{sen}\\theta$, y solo es proporcional al desplazamiento si el ángulo es pequeño."
+    ],
+    "formulas": [
+     "F = -k\\,x",
+     "k = m\\,\\omega^{2} \\qquad \\omega=\\sqrt{\\frac{k}{m}}",
+     "T = 2\\pi\\sqrt{\\frac{m}{k}}",
+     "a = -\\omega^{2}x \\quad\\Longleftrightarrow\\quad \\text{es un m.a.s.}",
+     "F_{\\max}=kA \\qquad v_{\\max}=A\\omega \\qquad a_{\\max}=A\\omega^{2}"
+    ],
+    "what_to_remember_if_nothing_else": "Si consigues escribir $a = -(\\text{constante positiva})\\cdot x$, es un m.a.s. y esa constante es $\\omega^2$. Y el periodo no depende de la amplitud."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-05-0",
+     "type": "intuition",
+     "title": "Cambia la pregunta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-23"
+     ],
+     "objective_ids": [
+      "LO-05-1",
+      "LO-05-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hasta ahora la pregunta era **cómo** se mueve una partícula que vibra, y la respuesta fue una función: $x = A\\operatorname{sen}(\\omega t+\\varphi_0)$, con su velocidad y su aceleración, cada una adelantada un cuarto de periodo ($\\pi/2$ rad) respecto de la anterior.\n\nA partir de aquí la pregunta es otra: **por qué** se mueve así. Y con ella entra en escena algo que en toda la cinemática no ha aparecido ni una vez: la **masa**.\n\nMira una masa unida a un muelle sobre una mesa sin rozamiento y sigue qué le pasa en seis instantes seguidos:\n\n| Instante | Dónde está | Fuerza | Velocidad |\n|---|---|---|---|\n| 1 | en el extremo, se suelta aquí | máxima, hacia el centro | $v=0$ |\n| 2 | va hacia el centro | menor, hacia el centro | aumenta: **acelera** |\n| 3 | pasa por el equilibrio | **cero** | **máxima** |\n| 4 | pasado el centro | crece, hacia el centro | disminuye: **decelera** |\n| 5 | extremo opuesto | máxima, hacia el centro | $v=0$ |\n| 6 | vuelve | decrece, hacia el centro | aumenta otra vez |\n\nDos cosas de esta tabla merecen leerse despacio.\n\n- **En el instante 3 la fuerza es cero y la velocidad es máxima.** No hay ninguna contradicción: la fuerza no mueve, **acelera**. Donde no hay fuerza, la velocidad no cambia; y justo ahí es donde ha terminado de crecer.\n\n- **En el instante 4 la fuerza apunta hacia el centro y la masa se aleja de él.** Es la **inercia** la que lleva la masa hasta 5. Fuerza y velocidad no tienen por qué apuntar en el mismo sentido: eso es lo primero que un m.a.s. enseña.\n\nY una pregunta que esta lección va a contestar con un número: ¿cuánto tarda la masa en ir de 1 a 5? Medio periodo. ¿Y de qué depende ese periodo?",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-1",
+     "type": "formalisation",
+     "title": "La fuerza recuperadora",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-23"
+     ],
+     "objective_ids": [
+      "LO-05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Llamamos **fuerza recuperadora** a la fuerza responsable de un movimiento vibratorio.\n\nTiene exactamente tres características, y conviene saberlas de memoria porque juntas **definen** el tipo de fuerza:\n\n1. **Es variable.** No vale lo mismo en todos los puntos: es máxima en los extremos y nula en el equilibrio.\n\n2. **Es proporcional al desplazamiento** respecto de la posición de equilibrio. Si la partícula está dos veces más lejos del centro, la fuerza es dos veces mayor.\n\n3. **Siempre va dirigida hacia la posición de equilibrio.** Por eso se llama recuperadora: tiende a devolver la partícula al centro.\n\nComo la fuerza se repite igual en módulo, dirección y sentido cada periodo, también es una fuerza **periódica**.\n\n> **Cuidado con una palabra.** Es frecuente leer que la fuerza recuperadora es «proporcional a la **amplitud** del movimiento». No lo es, y la diferencia importa: la amplitud es una **constante** del movimiento —vale lo mismo en todo instante— mientras que la fuerza **cambia** continuamente. Lo que es proporcional a la amplitud es el **valor máximo** de la fuerza, el que se alcanza en los extremos. En cualquier otro punto la fuerza es proporcional al **desplazamiento** $x$, que es lo que varía.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-2",
+     "type": "formalisation",
+     "title": "La ley de Hooke: un dato de laboratorio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-24"
+     ],
+     "objective_ids": [
+      "LO-05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para un muelle, la relación entre la fuerza que ejerce y su elongación se **mide**, y lo que se obtiene es\n\n$$\n\nF = -k\\,x\n\n$$\n\ndonde:\n\n- $x$ es la **elongación**: lo que el muelle se ha estirado o comprimido respecto de su longitud de equilibrio.\n\n- $k$ es la **constante elástica** del muelle, en **N·m⁻¹**. Es una propiedad del muelle: depende del material, del grosor del alambre, del diámetro de las espiras y de su número. Un muelle rígido tiene una $k$ grande.\n\n- El signo **menos** no es decorativo y no es una convención: dice que si $x>0$ entonces $F<0$, y si $x<0$ entonces $F>0$. Es decir, que la fuerza apunta **siempre** hacia el equilibrio, tanto si el muelle está estirado como si está comprimido.\n\n**Esto es una ley experimental.** No se deduce de nada: se obtiene colgando pesos de un muelle y midiendo cuánto se estira.\n\nY, como toda ley experimental, tiene un **dominio de validez**: deja de valer cuando el muelle se estira tanto que se deforma permanentemente.\n\nMientras no se pase de ahí, la relación es de una linealidad notable.\n\n> **Qué permite medir la gráfica.** Si se representa $F$ frente a $x$, el resultado es una **recta que pasa por el origen** y cuya **pendiente es $-k$**. Esa es la forma habitual de determinar $k$ en el laboratorio: muchas medidas, una recta de ajuste, y la constante sale de la pendiente.\n\nUna nota de notación, para que no haya sorpresas: en algunos textos esta constante aparece con mayúscula, $K$.\n\nAquí se escribe **siempre $k$ minúscula**, que es lo habitual en Física y deja la mayúscula libre para otras constantes.\\n\\n**Muelle vertical.** Si el muelle cuelga con una masa $m$,\n\nen el equilibrio se estira una cantidad $\\Delta l$ tal que $mg=k\\,\\Delta l$.\n\nSi ahora se desplaza una elongación $x$ adicional **desde esa nueva posición de equilibrio** (positiva hacia abajo), la fuerza neta es $F=mg-k(\\Delta l+x)=mg-k\\Delta l-kx=-kx$, porque $mg=k\\Delta l$ se cancela.\n\nEs decir: el muelle vertical oscila con la misma ley $F=-kx$ que el horizontal, solo que centrada en la nueva posición de equilibrio, no en la longitud natural.\n\nY como $\\omega=\\sqrt{k/m}$ no ha cambiado, $T=2\\pi\\sqrt{m/k}=2\\pi\\sqrt{\\Delta l/g}$: basta medir cuánto se estira el muelle al colgar la masa para obtener el periodo sin conocer $k$ ni $m$ por separado.\n\nEjemplo: si una masa estira el muelle $\\Delta l=5{,}0$ cm, $T=2\\pi\\sqrt{0{,}050/9{,}8}=0{,}45$ s.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-3",
+     "type": "derivation",
+     "title": "De la fuerza al movimiento, en este orden",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-25",
+      "C-MAS-27"
+     ],
+     "objective_ids": [
+      "LO-05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ya tenemos las dos piezas. Una es **experimental** y habla del muelle; la otra es la **segunda ley de Newton** y habla de cualquier cuerpo.\n\nJuntémoslas, y fijémonos en qué entra y qué sale.\n\n**Entra** un dato medido:\n\n$$\n\nF = -k\\,x \\qquad (\\text{dato experimental sobre el muelle})\n\n$$\n\n**Entra** una ley general:\n\n$$\n\nF = m\\,a \\qquad (\\text{segunda ley de Newton})\n\n$$\n\nIgualando las dos expresiones de la misma fuerza y despejando la aceleración:\n\n$$\n\nm\\,a = -k\\,x \\qquad\\Longrightarrow\\qquad a = -\\dfrac{k}{m}\\,x\n\n$$\n\nY aquí es donde esta lección se cierra sobre lo anterior. La aceleración ha salido **igual a una constante negativa por la elongación**.\n\nEsa es exactamente la forma $a=-\\omega^2x$ que caracteriza a un m.a.s. Comparando término a término:\n\n$$\n\n-\\omega^2 = -\\dfrac{k}{m} \\qquad\\Longrightarrow\\qquad \\omega^2 = \\dfrac{k}{m} \\qquad\\Longrightarrow\\qquad \\boxed{\\ \\omega = \\sqrt{\\dfrac{k}{m}}\\ }\n\n$$\n\nque también se escribe, despejando al revés,\n\n$$\n\nk = m\\,\\omega^2\n\n$$\n\n**Lo que se ha demostrado, dicho con precisión:** un cuerpo de masa $m$ sometido a una fuerza $F=-kx$ **describe un movimiento armónico simple**, cuya pulsación vale $\\sqrt{k/m}$.\n\nNo se ha supuesto en ningún momento que el movimiento fuese armónico: eso es la **conclusión**.\n\n**Y fíjate en de qué depende $\\omega$.** De la constante del muelle y de la masa que vibra.\n\nDe nada más. Ni de la amplitud, ni de dónde se suelte, ni de con qué velocidad.\n\nEsas dos cosas —$k$ y $m$— son el oscilador; la amplitud y la fase inicial las pone quien lo pone en marcha.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-4",
+     "type": "caveat",
+     "title": "El sentido del razonamiento, que es lo que importa aquí",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-27"
+     ],
+     "objective_ids": [
+      "LO-05-3",
+      "LO-05-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Es frecuente encontrar la deducción anterior hecha al revés, y vale la pena verla escrita porque llega a un resultado correcto por un camino que no lo es:\n\n> «Como $F=ma$ y en un m.a.s. $a=-\\omega^2x$, se tiene $F=-m\\omega^2x$; llamando $k=m\\omega^2$ queda $F=-kx$. Vemos pues que la ley de Hooke, una ley experimental, **se puede deducir** del principio fundamental de la Dinámica.»\n\n¿Qué falla? El resultado, nada: $F=-kx$ es cierto y $k=m\\omega^2$ también. Lo que falla es **qué se cree haber demostrado**.\n\nEn ese razonamiento se ha **supuesto** $a=-\\omega^2x$, es decir, se ha supuesto **que el movimiento ya era un m.a.s.** Partiendo de ahí no se deduce la ley de Hooke: se deduce **qué fuerza hace falta** para que un movimiento sea armónico.\n\nSon dos afirmaciones muy distintas.\n\n| | De qué se parte | A qué se llega |\n|---|---|---|\n| **Correcto** | Hooke, **medido** en el laboratorio | el movimiento **es** un m.a.s., con $\\omega=\\sqrt{k/m}$ |\n| **Circular** | el movimiento **es** un m.a.s. (supuesto) | la fuerza debe ser $-kx$ |\n\nLa ley de Hooke no se puede deducir de $F=ma$: se mide. De $F=ma$ sola no sale ninguna ley de fuerzas, porque $F=ma$ no dice **qué fuerzas hay**, solo qué aceleración produce una fuerza dada.\n\n**Por qué esto no es una sutileza.** Lo que de verdad se va a pedir es mirar un sistema nuevo —un péndulo, una boya, un átomo en un cristal—, escribir su fuerza y decidir si oscila armónicamente.\n\nEso solo se puede hacer en el sentido correcto: de la fuerza al movimiento. Quien lo tenga memorizado al revés, ante un sistema nuevo no sabrá por dónde empezar.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-5",
+     "type": "worked_rule",
+     "title": "El criterio de reconocimiento: cómo saber si algo es un m.a.s. sin resolver nada",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-25",
+      "C-MAS-27"
+     ],
+     "objective_ids": [
+      "LO-05-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "De la deducción anterior sale una herramienta que vale para el resto de la unidad y para la siguiente. No es una fórmula más: es un **criterio**.\n\n> **Si en un sistema cualquiera consigues escribir la aceleración en la forma**\n\n>\n\n$$\n\na = -(\\text{constante positiva})\\cdot x\n\n$$\n\n> **entonces ya lo sabes todo: el movimiento es un m.a.s., esa constante es $\\omega^2$, y de ahí salen $T$, $f$, $v_{\\max}$ y $a_{\\max}$ sin resolver ninguna ecuación.**\n\nEl procedimiento tiene tres pasos y no tiene ninguno más:\n\n1. **Escribe la fuerza neta** sobre el cuerpo, en función de su desplazamiento $x$ respecto de la posición de equilibrio.\n\n2. **Divide por la masa** para obtener la aceleración.\n\n3. **Compáralo con $a=-\\omega^2x$.** Si encaja, identifica $\\omega^2$ y sigue. Si no encaja, no es un m.a.s.\n\n**Las tres maneras de que no encaje**, que conviene reconocer de un vistazo:\n\n- **La dependencia no es lineal** —por ejemplo $a=-4x^3$—: aunque sigue siendo recuperadora y sigue oscilando de ida y vuelta, la fuerza no es proporcional al desplazamiento, así que el movimiento no es armónico y su periodo pasa a depender de la amplitud.\n\n- **El signo es positivo** —por ejemplo $a=+9x$—: la fuerza aleja la partícula del centro en vez de devolverla. No oscila: se escapa.\n\n- **No depende de la posición** sino del tiempo o de la velocidad: no hay fuerza recuperadora de la que hablar.\n\nY al revés: el criterio no exige que haya un muelle. **No exige que haya nada.** Si la cuenta sale, es un m.a.s., venga la fuerza de un resorte, de la gravedad o del empuje de un líquido.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-6",
+     "type": "formalisation",
+     "title": "El periodo, y por fin la demostración de la isocronía",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-26"
+     ],
+     "objective_ids": [
+      "LO-05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ya tenemos $\\omega$. Y como $\\omega = 2\\pi/T$, el periodo sale de inmediato:\n\n$$\n\n\\dfrac{2\\pi}{T} = \\sqrt{\\dfrac{k}{m}} \\qquad\\Longrightarrow\\qquad \\boxed{\\ T = 2\\pi\\sqrt{\\dfrac{m}{k}}\\ } \\qquad\\text{y}\\qquad f = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{k}{m}}\n\n$$\n\nLee la fórmula antes de usarla:\n\n- **$T$ crece con la masa.** Más inercia, más lento. Cuadruplicar la masa duplica el periodo, porque la masa va bajo una raíz cuadrada.\n\n- **$T$ decrece con $k$.** Un muelle más rígido tira más fuerte y el movimiento es más rápido.\n\n- **$T$ no contiene la amplitud.** En ninguna parte.\n\nEsa última línea es la **demostración de la isocronía**, la propiedad que se anunció al empezar la unidad sin poder justificarla: *un mismo resorte tarda el mismo tiempo en hacer oscilaciones con amplitudes diferentes*.\n\nAhora se ve de dónde sale, y no es un accidente: al separar más la masa aumenta el camino que tiene que recorrer, pero **aumenta en la misma proporción la fuerza** que la empuja desde el primer instante.\n\nLas dos cosas se compensan exactamente, y lo hacen porque la fuerza es proporcional al desplazamiento.\n\nEn un oscilador cuya fuerza no fuese proporcional a $x$, el periodo **sí** dependería de la amplitud.\n\nLo que sí depende de la amplitud es todo lo demás: $v_{\\max}=A\\omega$, $a_{\\max}=A\\omega^2$ y $F_{\\max}=kA$ son los tres proporcionales a $A$.\n\n> La isocronía es la razón de que se pueda construir un reloj con un oscilador. Un reloj cuyo periodo dependiera de la amplitud cambiaría de ritmo (se adelantaría o se atrasaría) a medida que la oscilación se amortigua.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-7",
+     "type": "connection",
+     "title": "Un adelanto: dónde está la fuerza recuperadora de un péndulo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MAS-23"
+     ],
+     "objective_ids": [
+      "LO-05-1",
+      "LO-05-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un péndulo no tiene muelles por ninguna parte. Sobre su masa actúan solo dos fuerzas: el **peso** $m\\vec g$, vertical, y la **tensión** $\\vec T$ del hilo, a lo largo del hilo.\n\n¿De dónde sale entonces la fuerza recuperadora?\n\nDe descomponer el peso en dos direcciones elegidas con criterio: una **a lo largo del hilo** (radial) y otra **perpendicular al hilo** (tangencial, es decir, en la dirección en que la masa se mueve).\n\n$$\n\n\\text{componente radial} = mg\\cos\\theta \\qquad\\qquad \\text{componente tangencial} = mg\\operatorname{sen}\\theta\n\n$$\n\nLa componente **radial** está en la misma dirección que la tensión: entre las dos se reparten el papel de mantener la masa en su arco.\n\nLa componente **tangencial** no tiene nada que la equilibre, y es la que mueve la masa.\n\nApunta siempre hacia el punto más bajo —hacia el equilibrio— y vale cero justo ahí, donde $\\theta=0$. Escrita con signo, midiendo el desplazamiento desde el punto más bajo:\n\n$$\n\nF_t = -mg\\operatorname{sen}\\theta\n\n$$\n\n**Es una fuerza recuperadora**: variable, nula en el equilibrio y dirigida siempre hacia él. Dos de las tres características, cumplidas.\n\n> **Falta la tercera, y es la que no se puede dar por hecha.** ¿Es $F_t$ proporcional al **desplazamiento**? El desplazamiento a lo largo del arco es $x = \\theta\\, l$, proporcional a $\\theta$; pero la fuerza es proporcional a $\\operatorname{sen}\\theta$, **que no es proporcional a $\\theta$**. De modo que, en rigor, **un péndulo no describe un m.a.s.** exacto.\n\n> Lo describe **aproximadamente**, y solo si el ángulo es pequeño, porque entonces $\\operatorname{sen}\\theta \\approx \\theta$. Compruébalo en la calculadora, en radianes: a 5° el desvío entre $\\theta$ y $\\operatorname{sen}\\theta$ es del 0,13 %, a 15° del 1,2 % y a 30° ya del 4,7 %. El límite práctico se sitúa en torno a **15°**, que es bastante menos de lo que la intuición sugiere.\n\n> La condición se cuantifica en la última lección de la unidad, junto con el periodo del péndulo. Lo que hay que retener desde ahora es que **la condición existe**: cada vez que escribas el periodo de un péndulo tienes que poder decir por qué el ángulo es pequeño.",
+     "tiene_figura": true
+    }
+   ]
+  }
+ ]
+}

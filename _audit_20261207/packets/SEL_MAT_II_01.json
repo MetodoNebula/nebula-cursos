@@ -1,0 +1,1761 @@
+{
+ "paquete": "SEL_MAT_II_01",
+ "area": "SEL_MAT_II",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas__mat_sistemas.json",
+   "lesson_key": "04_Resolver_un_sistema_con_la_matriz_inversa.json",
+   "title": "Resolver un sistema con la matriz inversa",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Sistemas de ecuaciones",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "sev": "alta",
+     "det": "primer bloque 'intuition' densidad 0.35"
+    },
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 3→4 (worked_rule→procedure) densidad 0.23→0.59"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 4 'procedure' 944 car, densidad 0.59"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "2 salto(s) sin enlace ni vocabulario comun: bloque 1→2 (coh 0.046), bloque 5→6 (coh 0.036)"
+    }
+   ],
+   "prioridad": 25.2,
+   "objectives": [
+    {
+     "id": "LO-MS04-1",
+     "statement": "Escribir un sistema cuadrado de ecuaciones lineales en forma matricial $AX=B$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS04-2",
+     "statement": "Resolver un sistema cuadrado con matriz de coeficientes invertible mediante $X=A^{-1}B$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS04-3",
+     "statement": "Reconocer que, si $A$ no es invertible, el método $X=A^{-1}B$ no se puede aplicar y hay que recurrir a otro método (Gauss).",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS04-4",
+     "statement": "Valorar la ventaja de este método frente a Gauss cuando se debe resolver el mismo sistema para varios términos independientes distintos.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "scope": "EXTENSION"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MS-10",
+     "statement": "Calcular la matriz inversa de una matriz cuadrada (por el método de Gauss-Jordan u otro ya estudiado en la unidad de matrices).",
+     "blocking": true,
+     "why_it_matters": "Esta lección da por sabido el cálculo de $A^{-1}$; aquí solo se usa como herramienta para resolver un sistema."
+    },
+    {
+     "id": "P-MS-11",
+     "statement": "Multiplicar matrices, incluyendo el producto de una matriz cuadrada por una matriz columna.",
+     "blocking": true,
+     "why_it_matters": "El paso final, $X=A^{-1}B$, es un producto de matrices; un error de multiplicación se traduce directamente en una solución incorrecta."
+    },
+    {
+     "id": "P-MS-12",
+     "statement": "Escribir un sistema de ecuaciones lineales en forma matricial $AX=B$, identificando matriz de coeficientes, de incógnitas y de términos independientes.",
+     "blocking": true,
+     "why_it_matters": "Es el punto de partida de todo el método: sin esta forma matricial no hay nada que invertir."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Forma matricial de un sistema",
+     "definition": "Escritura $AX=B$ de un sistema de ecuaciones lineales mediante matrices.",
+     "concept_id": "C-MS12"
+    },
+    {
+     "term": "Matriz de coeficientes ($A$)",
+     "definition": "Matriz cuadrada formada por los coeficientes de las incógnitas en un sistema.",
+     "concept_id": "C-MS12"
+    },
+    {
+     "term": "Matriz de incógnitas ($X$)",
+     "definition": "Matriz columna cuyas entradas son las incógnitas del sistema.",
+     "concept_id": "C-MS12"
+    },
+    {
+     "term": "Matriz de términos independientes ($B$)",
+     "definition": "Matriz columna formada por los términos independientes de cada ecuación.",
+     "concept_id": "C-MS12"
+    },
+    {
+     "term": "Matriz regular (invertible)",
+     "definition": "Matriz cuadrada cuyo rango coincide con su orden, y que por tanto tiene inversa.",
+     "concept_id": "C-MS12"
+    },
+    {
+     "term": "Método de la matriz inversa",
+     "definition": "Procedimiento que resuelve $AX=B$ calculando $X=A^{-1}B$, aplicable solo si $A$ es invertible.",
+     "concept_id": "C-MS12"
+    }
+   ],
+   "summary": {
+    "big_idea": "Si $A$ es invertible, un sistema $AX=B$ se resuelve directamente como $X=A^{-1}B$, el equivalente matricial de despejar $x=a^{-1}b$.",
+    "key_points": [
+     "Forma matricial: $AX=B$, con $A$ cuadrada, $X$ columna de incógnitas, $B$ columna de términos independientes.",
+     "Si $A$ es invertible: $X=A^{-1}B$, un producto de matrices, nunca una división entrada a entrada.",
+     "Si $A$ **no** es invertible, el método no se puede aplicar; eso no dice nada, por sí solo, sobre si el sistema tiene o no solución.",
+     "El método compensa especialmente cuando hay que resolver el mismo $A$ para varios $B$ distintos: se invierte una sola vez.",
+     "Comprobar siempre la solución en el sistema original detecta errores de signo en el producto final."
+    ],
+    "formulas": [
+     "AX=B \\;\\Longrightarrow\\; X=A^{-1}B\\quad(\\text{si }A\\text{ es invertible})"
+    ],
+    "what_to_remember_if_nothing_else": "$X=A^{-1}B$ es un producto de matrices, aplicable solo si $A$ es invertible; si no lo es, no hay que concluir que el sistema carece de solución, sino cambiar de método."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MS04-0",
+     "type": "intuition",
+     "title": "Despejar una matriz",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En una ecuación con números, $ax=b$ con $a\\neq0$, se despeja $x$ multiplicando ambos lados por $a^{-1}=1/a$: $x=a^{-1}b$.\n\nLa idea de esta lección es trasladar exactamente ese mismo gesto al mundo de las matrices: si un sistema se escribe como $AX=B$, y $A$ tiene inversa,\n\nse puede \"despejar\" $X$ multiplicando ambos lados por $A^{-1}$, igual que se multiplicaba por $a^{-1}$ en el caso numérico.\n\nLa diferencia importante es que, entre matrices, hay que respetar el orden del producto: no se puede \"dividir\", solo multiplicar por la inversa, y siempre por el lado correcto.\n\nEste mismo despeje aparece en otras formas. Si la incógnita multiplica por la derecha, $XA=B$ con $A$ invertible, se despeja multiplicando **por la derecha** por $A^{-1}$: $XAA^{-1}=BA^{-1}\\Rightarrow X=BA^{-1}$ (aquí no vale $X=A^{-1}B$: el orden importa).\n\nY si hay una suma, $AX+C=D$, primero se aísla el término con $X$: $AX=D-C$, y después se aplica el método habitual, $X=A^{-1}(D-C)$.\n\nPor ejemplo, con $A=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$ ($\\det A=1$, $A^{-1}=\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}$), $C=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$ y $D=\\begin{pmatrix}5&2\\\\3&2\\end{pmatrix}$: $AX=D-C=\\begin{pmatrix}4&2\\\\3&1\\end{pmatrix}$,\n\ny $X=A^{-1}(D-C)=\\begin{pmatrix}1&1\\\\2&0\\end{pmatrix}$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MS04-1",
+     "type": "formalisation",
+     "title": "Forma matricial de un sistema",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un sistema de $n$ ecuaciones lineales con $n$ incógnitas $x_1,\\dots,x_n$ se escribe en **forma matricial** como\n\n$$AX=B,$$\n\ndonde $A$ es la matriz (cuadrada, $n\\times n$) de los coeficientes, $X=\\begin{pmatrix}x_1\\\\\\vdots\\\\x_n\\end{pmatrix}$ es la matriz columna de las incógnitas, y $B$ es la matriz columna de los términos independientes.\n\nPor ejemplo, $\\begin{cases}2x+y=7\\\\ 5x+3y=18\\end{cases}$ se escribe $\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}7\\\\18\\end{pmatrix}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS04-2",
+     "type": "worked_rule",
+     "title": "El método: $X=A^{-1}B$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si la matriz $A$ de un sistema $AX=B$ es **regular** (tiene inversa), multiplicando ambos lados de la ecuación por $A^{-1}$ **por la izquierda**:\n\n$$A^{-1}(AX)=A^{-1}B \\;\\Longrightarrow\\; (A^{-1}A)X=A^{-1}B \\;\\Longrightarrow\\; IX=A^{-1}B \\;\\Longrightarrow\\; X=A^{-1}B.$$\n\nEl procedimiento completo es: **(1)** escribir el sistema en forma matricial $AX=B$; **(2)** comprobar que $A$ es invertible y calcular $A^{-1}$;\n\n**(3)** multiplicar $A^{-1}\\cdot B$ (producto de matrices, nunca división entrada a entrada); **(4)** leer la solución en la matriz columna resultante.\n\nEl orden del producto importa: se multiplica por $A^{-1}$ **por la izquierda** en ambos lados, porque el producto de matrices no es conmutativo en general;\n\nmultiplicar por el lado equivocado no simplificaría $A^{-1}A$ a la identidad en el lugar correcto.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS04-2b",
+     "type": "procedure",
+     "title": "Cálculo de $A^{-1}$ (recordatorio)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para aplicar $X=A^{-1}B$ hace falta saber calcular $A^{-1}$, lo que exige siempre $\\det A\\neq0$.\n\n**Caso $2\\times2$:** si $A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$, $$A^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}.$$\n\n**Caso general, por adjuntos:** $A^{-1}=\\dfrac{1}{\\det A}(\\operatorname{Adj}A)^t$, donde $\\operatorname{Adj}A$ es la matriz de los adjuntos (cofactores) $A_{ij}=(-1)^{i+j}M_{ij}$, siendo $M_{ij}$ el menor que resulta de suprimir la fila $i$ y la columna $j$ de $A$.\n\n**Ejemplo ($3\\times3$):** para $A=\\begin{pmatrix}1&1&1\\\\1&2&1\\\\1&1&2\\end{pmatrix}$, $\\det A=1$. Los adjuntos son $A_{11}=3$, $A_{12}=-1$, $A_{13}=-1$, $A_{21}=-1$, $A_{22}=1$, $A_{23}=0$, $A_{31}=-1$, $A_{32}=0$, $A_{33}=1$, así que $$A^{-1}=\\frac{1}{1}\\begin{pmatrix}3&-1&-1\\\\-1&1&0\\\\-1&0&1\\end{pmatrix}^{t}=\\begin{pmatrix}3&-1&-1\\\\-1&1&0\\\\-1&0&1\\end{pmatrix}$$ (aquí la matriz de adjuntos resulta simétrica, así que coincide con su traspuesta).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS04-3",
+     "type": "caveat",
+     "title": "Cuándo este método no es aplicable",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El método $X=A^{-1}B$ solo puede usarse cuando la matriz de coeficientes $A$ es cuadrada e invertible, es decir, cuando $\\det A\\neq0$.\n\nSi $A$ no es cuadrada, no tiene determinante y, por tanto, tampoco inversa: no tiene sentido ni plantear $A^{-1}$.\n\nSi $A$ es cuadrada pero $\\det A=0$, tampoco existe $A^{-1}$ (la fórmula $A^{-1}=\\frac{1}{\\det A}(\\operatorname{Adj}A)^t$ exigiría dividir entre cero).\n\nEn ninguno de los dos casos el método de esta lección decide, por sí solo, si el sistema tiene solución: que $A$ no sea invertible solo significa que $X=A^{-1}B$ no se puede aplicar, pero el sistema puede ser compatible indeterminado o incompatible según los rangos de $A$ y $(A\\mid B)$ (se decide con Gauss o con el teorema de Rouché-Frobenius).\n\nPor ejemplo, $\\begin{cases}x+y=1\\\\ 2x+2y=2\\end{cases}$ tiene $\\det A=0$ y es compatible indeterminado, mientras que $\\begin{cases}x+y=1\\\\ 2x+2y=5\\end{cases}$ también tiene $\\det A=0$ pero es incompatible: la no invertibilidad,\n\npor sí sola, no distingue entre los dos casos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS04-5",
+     "type": "caveat",
+     "title": "Un aviso práctico",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Es buena costumbre, al terminar, **comprobar** la solución sustituyéndola en el sistema original ($AX\\stackrel{?}{=}B$ con los valores hallados): un solo error de multiplicación al hacer $A^{-1}B$ se detecta así antes de dar la solución por buena.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS04-4",
+     "type": "connection",
+     "title": "Cuándo compensa este método",
+     "scope": "EXTENSION",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nCalcular $A^{-1}$ exige, en general, más cálculo que escalonar una vez por Gauss. Así que, para resolver **un único** sistema **una sola vez**, Gauss suele ser más eficiente.\n\nLa ventaja real del método de la inversa aparece cuando hay que resolver el **mismo sistema de coeficientes** $A$ para **varios términos independientes distintos**, $B_1, B_2, B_3,\\dots$ (por ejemplo, en problemas que piden la solución para distintos escenarios con la misma estructura).\n\nCalculada $A^{-1}$ **una sola vez**, cada solución adicional es solo un producto $A^{-1}B_i$, mucho más barato que reescalonar el sistema entero cada vez desde cero.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: no existe dividir matrices",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es $X=A^{-1}B$ lo mismo que «$B$ entre $A$»?**\n\n> No: la división de matrices **no existe**. $A^{-1}B$ es un producto fila por columna con la inversa, no un reparto entrada a entrada. Y el orden importa: $A^{-1}B$ no es $BA^{-1}$.\n\n**2. $A$ no tiene inversa. ¿El sistema no tiene solución?**\n\n> No se sigue. Si $|A|=0$ el sistema **no se puede resolver por este método**, pero puede ser perfectamente compatible indeterminado, con infinitas soluciones. Para saberlo hay que ir a Rouché o a Gauss. Confundir «este método no sirve» con «no hay solución» es el error del bloque.\n\n> Por eso este método solo se usa cuando $A$ es cuadrada **y** $|A|\\neq0$: en los demás casos hay que cambiar de herramienta.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "07_Primeros_intervalos_de_confianza.json",
+   "title": "Primeros intervalos de confianza",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Distribuciones de probabilidad",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.05→0.54"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 2 'formalisation' 878 car, densidad 0.54"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "4 salto(s) sin enlace ni vocabulario comun: bloque 1→2 (coh 0.028), bloque 3→4 (coh 0.042), bloque 4→5 (coh 0.03), bloque 5→6 (coh 0.026)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 878 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 24.6,
+   "objectives": [
+    {
+     "id": "LO-MN07-1",
+     "statement": "Distinguir la proporción muestral $\\hat{p}=k/n$ (calculada a partir de una muestra) de la proporción poblacional $p$ (desconocida, que se quiere estimar).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MN12"
+     ],
+     "scope": "EXTENSION"
+    },
+    {
+     "id": "LO-MN07-2",
+     "statement": "Construir un intervalo de confianza para una proporción, $\\hat{p}\\pm z_{\\alpha/2}\\sqrt{\\hat{p}(1-\\hat{p})/n}$, para los niveles de confianza del 95 % y del 99 %.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN13"
+     ],
+     "scope": "EXTENSION"
+    },
+    {
+     "id": "LO-MN07-3",
+     "statement": "Interpretar correctamente qué significa el nivel de confianza y calcular el tamaño de muestra necesario para un margen de error dado.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MN13"
+     ],
+     "scope": "EXTENSION"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MN10",
+     "statement": "Tipificación y valores críticos de la normal (lección 5): $\\Phi(1{,}96)\\approx0{,}975$ y $\\Phi(2{,}575)\\approx0{,}995$.",
+     "blocking": true,
+     "why_it_matters": "Los valores $z=1{,}96$ y $z=2{,}575$ que aparecen en todo intervalo de confianza del 95 % y del 99 % no son arbitrarios: son, exactamente, los valores de z que dejan un 2,5 % y un 0,5 % en cada cola de la N(0,1)."
+    },
+    {
+     "id": "P-MN11",
+     "statement": "Aproximación de una proporción muestral por una normal (lección 6, aplicada a $\\hat{p}=X/n$ con $X\\sim B(n,p)$).",
+     "blocking": true,
+     "why_it_matters": "El intervalo de confianza para una proporción es, literalmente, la aproximación normal de la lección 6 'leída al revés': en vez de calcular una probabilidad, se despeja un intervalo para el parámetro p desconocido."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Proporción muestral",
+     "definition": "$\\hat{p}=k/n$: estimación puntual de la proporción poblacional a partir de una muestra.",
+     "concept_id": "C-MN12"
+    },
+    {
+     "term": "Intervalo de confianza",
+     "definition": "Rango de valores, construido a partir de la muestra, que con un nivel de confianza dado contiene al parámetro poblacional desconocido.",
+     "concept_id": "C-MN13"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un intervalo de confianza acompaña la estimación puntual $\\hat{p}$ con un margen de error que depende del nivel de confianza exigido y del tamaño de la muestra.",
+    "key_points": [
+     "**Proporción muestral:** $\\hat{p}=k/n$, estimación puntual de la p poblacional desconocida.",
+     "**Intervalo de confianza:** $\\hat{p}\\pm z_{\\alpha/2}\\sqrt{\\hat{p}(1-\\hat{p})/n}$.",
+     "**Valores críticos:** 95% -> z=1,96; 99% -> z=2,575.",
+     "**Interpretación:** el nivel de confianza describe el método repetido, no una probabilidad sobre el intervalo ya calculado.",
+     "**Tamaño de muestra:** $n=z^2\\hat{p}(1-\\hat{p})/E^2$, redondeando hacia arriba."
+    ],
+    "formulas": [
+     "\\hat{p}=k/n",
+     "IC=\\hat{p}\\pm z_{\\alpha/2}\\sqrt{\\hat{p}(1-\\hat{p})/n}",
+     "n=\\dfrac{z^2\\hat{p}(1-\\hat{p})}{E^2}"
+    ],
+    "what_to_remember_if_nothing_else": "El intervalo es $\\hat{p}\\pm z\\sqrt{\\hat{p}(1-\\hat{p})/n}$, con z=1,96 (95%) o z=2,575 (99%); más confianza ensancha el intervalo, más muestra lo estrecha."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MN07-0",
+     "type": "intuition",
+     "title": "De una muestra a toda la población",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN12"
+     ],
+     "objective_ids": [
+      "LO-MN07-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuando no se conoce la proporción exacta $p$ de una población (por ejemplo, el porcentaje real de votantes de una opción), se toma una muestra de tamaño $n$ y se cuenta cuántos individuos, $k$, cumplen la característica estudiada.\n\nLa **proporción muestral** $\\hat{p}=k/n$ es la mejor estimación puntual disponible de $p$, pero depende de la muestra concreta elegida: con otra muestra del mismo tamaño saldría un $\\hat{p}$ ligeramente distinto.\n\nUn **intervalo de confianza** acompaña esa estimación puntual con un margen de error, dando un RANGO de valores razonables para $p$ en vez de un único número.\n\n(Contenido de ampliación: en Matemáticas II no suele aparecer en la PAU, aunque sí en Matemáticas Aplicadas a las CCSS II.)",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MN07-1",
+     "type": "formalisation",
+     "title": "El intervalo de confianza para una proporción",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN13"
+     ],
+     "objective_ids": [
+      "LO-MN07-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Por la lección 6, si $X\\sim B(n,p)$ se aproxima por $N\\big(np,\\sqrt{np(1-p)}\\big)$, al dividir entre $n$ se obtiene que $\\hat{p}=X/n$ se distribuye aproximadamente como una normal de media $p$ y desviación típica $\\sqrt{p(1-p)/n}$ (sustituyendo $p$ por $\\hat{p}$ en la práctica, al ser desconocido). Tipificando, $P\\Big(-z_{\\alpha/2}<\\dfrac{\\hat{p}-p}{\\sqrt{p(1-p)/n}}<z_{\\alpha/2}\\Big)=1-\\alpha$; despejando $p$ en esa desigualdad se obtiene el intervalo de confianza al nivel $1-\\alpha$: $$IC=\\left(\\hat{p}-z_{\\alpha/2}\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}},\\ \\ \\hat{p}+z_{\\alpha/2}\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}}\\right)$$ donde $z_{\\alpha/2}$ es el valor que deja un área de $\\alpha/2$ en cada cola de la N(0,1). Los dos niveles más habituales son: $$95\\%\\ (\\alpha=0{,}05)\\Rightarrow z_{\\alpha/2}=1{,}96 \\qquad\\qquad 99\\%\\ (\\alpha=0{,}01)\\Rightarrow z_{\\alpha/2}=2{,}575$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN07-2",
+     "type": "worked_rule",
+     "title": "Qué significa (y qué NO significa) el nivel de confianza",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN13"
+     ],
+     "objective_ids": [
+      "LO-MN07-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "'Confianza del 95 %' NO es la probabilidad de que $p$ esté en el intervalo ya calculado (p es un número fijo, no una variable aleatoria).\n\nSignifica que, si se repitiera el proceso de muestreo muchas veces y se construyera un intervalo cada vez, aproximadamente el 95 % de esos intervalos contendría el verdadero $p$.\n\nAdemás: a MAYOR nivel de confianza exigido, MAYOR es $z_{\\alpha/2}$ y, por tanto, MÁS ANCHO el intervalo (más seguridad, a costa de menos precisión);\n\ny a MAYOR tamaño de muestra $n$, MENOR el margen de error $E=z_{\\alpha/2}\\sqrt{\\hat{p}(1-\\hat{p})/n}$ (más datos, más precisión).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN07-3",
+     "type": "worked_rule",
+     "title": "Cómo obtener z_{alpha/2} para otros niveles",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN13"
+     ],
+     "objective_ids": [
+      "LO-MN07-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El valor $z_{\\alpha/2}$ es siempre el que cumple $\\Phi(z_{\\alpha/2})=1-\\alpha/2$ (deja un área $\\alpha/2$ en cada cola).\n\nPara obtenerlo con cualquier nivel de confianza, se busca en la tabla de la N(0,1) el valor de z cuya $\\Phi(z)$\n\nsea $1-\\alpha/2$: $90\\,\\%\\Rightarrow\\alpha=0{,}10\\Rightarrow\\Phi(z)=0{,}95\\Rightarrow z\\approx1{,}645$; $98\\,\\%\\Rightarrow\\alpha=0{,}02\\Rightarrow\\Phi(z)=0{,}99\\Rightarrow z\\approx2{,}33$; $95\\,\\%\\Rightarrow z=1{,}96$; $99\\,\\%\\Rightarrow z=2{,}575$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN07-4",
+     "type": "worked_rule",
+     "title": "Determinar el tamaño muestral necesario",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN13"
+     ],
+     "objective_ids": [
+      "LO-MN07-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para la media: el margen de error es $E=z_{\\alpha/2}\\cdot\\frac{\\sigma}{\\sqrt{n}}$. Despejando:\n\n$$n\\geq\\left(\\frac{z_{\\alpha/2}\\cdot\\sigma}{E}\\right)^2$$\n\nPara la proporción: $E=z_{\\alpha/2}\\cdot\\sqrt{\\frac{\\hat{p}(1-\\hat{p})}{n}}$. Despejando:\n\n$$n\\geq\\frac{z_{\\alpha/2}^2\\cdot\\hat{p}(1-\\hat{p})}{E^2}$$\n\nSi no se conoce $\\hat{p}$, se usa $\\hat{p}=0{,}5$ (caso más desfavorable, que da el $n$ máximo necesario). Esto sale de que $\\hat{p}(1-\\hat{p})$ alcanza su máximo en $\\hat{p}=0{,}5$.\n\n**Importante:** como $n$ debe ser entero, se **redondea siempre hacia arriba** (si sale $n\\geq 384{,}16$, se toman $n=385$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: qué significa exactamente «95 % de confianza»",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "La primera pregunta es de interpretación y es la que más se pregunta en los exámenes con enunciado escrito.\n\n**1. Has calculado el intervalo $(0{,}42;\\ 0{,}48)$ al 95 %. ¿Hay un 95 % de probabilidad de que $p$ esté ahí dentro?**\n\n> No, aunque suene natural. El parámetro $p$ es un número fijo: o está o no está en ese intervalo concreto. El 95 % se refiere al **método**: si repitieras el muestreo muchas veces, el 95 % de los intervalos construidos así contendrían a $p$. La confianza está en el procedimiento, no en el intervalo ya calculado.\n\n**2. Para el 95 %, ¿qué valor crítico usas? ¿Y para el 99 %?**\n\n> $z_{\\alpha/2}=1{,}96$ para el 95 % y $2{,}575$ para el 99 %. Intercambiarlos es un error de dos segundos que invalida el resultado. Comprobación de sentido: **más confianza exige intervalo más ancho**, así que el $z$ del 99 % tiene que ser el mayor.\n\n**3. Escribe el margen de error.**\n\n> $E=z_{\\alpha/2}\\sqrt{\\dfrac{\\hat p\\,(1-\\hat p)}{n}}$. Los fallos: omitir el factor $(1-\\hat p)$ y olvidar la raíz cuadrada. Fíjate en que $E$ depende de $\\sqrt n$: para dividir el margen por dos hay que **cuadruplicar** la muestra.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_limites.json",
+   "lesson_key": "03_Operaciones_con_límites.json",
+   "title": "Operaciones con límites",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Límites y continuidad",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.11→0.59"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 2 'formalisation' 1096 car, densidad 0.59"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.043)"
+    }
+   ],
+   "prioridad": 19.6,
+   "objectives": [
+    {
+     "id": "LO-ML03-1",
+     "statement": "Enunciar las propiedades algebraicas del límite (suma, diferencia, producto, cociente y potencia) para calcular el límite de una combinación de funciones a partir de los límites de cada una por separado.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML03-2",
+     "statement": "Calcular el límite de un cociente de funciones, identificando la condición adicional de que el límite del denominador no se anule.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML03-3",
+     "statement": "Calcular el límite de una raíz o de una composición sencilla aplicando la función exterior (raíz, exponencial...) al límite ya calculado de la función interior.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML03-4",
+     "statement": "Combinar estas propiedades para calcular, de forma ordenada y justificada, el límite de expresiones construidas a partir de varias funciones elementales.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ML03-1",
+     "statement": "Conocer el cálculo de límites por sustitución directa de funciones polinómicas y racionales (lección 1).",
+     "blocking": true,
+     "why_it_matters": "Las propiedades de esta lección se aplican sobre límites que ya se saben calcular por separado."
+    },
+    {
+     "id": "P-ML03-2",
+     "statement": "Operar con raíces, potencias y exponenciales de números reales.",
+     "blocking": false,
+     "why_it_matters": "Varias propiedades (raíz de un límite, potencia de un límite) exigen estas operaciones."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Álgebra de límites",
+     "definition": "Conjunto de propiedades que permiten calcular el límite de una combinación de funciones a partir de los límites de cada una.",
+     "concept_id": "C-ML04"
+    },
+    {
+     "term": "Composición de funciones",
+     "definition": "Aplicar una función al resultado de otra, $f(g(x))$.",
+     "concept_id": "C-ML04"
+    },
+    {
+     "term": "Condición de no anulación",
+     "definition": "Requisito de que el límite del denominador sea distinto de cero para poder aplicar la propiedad del cociente.",
+     "concept_id": "C-ML04"
+    }
+   ],
+   "summary": {
+    "big_idea": "Conocidos los límites de dos funciones, el límite de su suma, producto, cociente o composición se obtiene combinando esos dos números, sin volver a la definición.",
+    "key_points": [
+     "$\\lim(f\\pm g)=\\lim f\\pm\\lim g$ y $\\lim(f\\cdot g)=\\lim f\\cdot\\lim g$, sin condiciones adicionales.",
+     "$\\lim(f/g)=\\lim f/\\lim g$ **solo si** $\\lim g \\neq 0$.",
+     "$\\lim\\sqrt[n]{f}=\\sqrt[n]{\\lim f}$ (si $\\lim f\\geq0$ cuando $n$ es par) y $\\lim f^n = (\\lim f)^n$.",
+     "Para una composición con una función habitual, se calcula primero el límite de la función interior y se aplica después la exterior.",
+     "Estas propiedades combinan límites ya conocidos: no sirven para deducir que un límite existe sin haberlo comprobado antes."
+    ],
+    "formulas": [
+     "\\lim_{x\\to a}\\frac{f(x)}{g(x)} = \\frac{\\lim_{x\\to a} f(x)}{\\lim_{x\\to a} g(x)}\\ \\ (\\text{si } \\lim g\\neq0)"
+    ],
+    "what_to_remember_if_nothing_else": "Con límites finitos, todas las propiedades se aplican directamente; el cociente exige $\\lim g\\neq0$ y la raíz de índice par exige $L\\geq0$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ML03-0",
+     "type": "intuition",
+     "title": "No hace falta repetir la definición cada vez",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "objective_ids": [
+      "LO-ML03-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Para calcular $\\lim_{x\\to2}(x^{2}+3x)$ nadie construye entornos: sustituyes y obtienes $10$. Esta lección es el permiso formal para hacer eso.\n\nCalcular cada límite directamente con entornos (como en la lección 1) sería muy incómodo para funciones complicadas.\n\nPor suerte, si ya se conocen los límites de dos funciones $f$ y $g$ en un punto $a$, el límite de cualquier combinación razonable de ellas (su suma, su producto, su cociente...) se obtiene combinando esos dos números, sin volver a la definición.\n\nA este conjunto de reglas se le llama **álgebra de límites**.\n\nPero mira bien la palabra *razonable*, porque ahí está la trampa del tema: las reglas valen mientras la combinación de los dos resultados tenga sentido. En cuanto aparece $\\tfrac00$, $\\tfrac{\\infty}{\\infty}$, $0\\cdot\\infty$, $\\infty-\\infty$ o $1^{\\infty}$, el álgebra de límites **no da respuesta** y hay que trabajar la expresión antes de volver a sustituir. Esas cinco formas son indeterminadas, no imposibles: significan «con esta información no se puede decidir».",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ML03-1",
+     "type": "formalisation",
+     "title": "Propiedades del álgebra de límites",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "objective_ids": [
+      "LO-ML03-1",
+      "LO-ML03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $\\lim_{x\\to a} f(x) = L$ y $\\lim_{x\\to a} g(x) = M$ (los dos finitos), entonces:\n\n$$\\lim_{x\\to a} \\big(f(x)\\pm g(x)\\big) = L \\pm M \\qquad \\lim_{x\\to a} \\big(f(x)\\cdot g(x)\\big) = L\\cdot M$$\n\n$$\\lim_{x\\to a} \\big(k\\cdot f(x)\\big) = k\\cdot L \\ \\ (k \\text{ constante}) \\qquad \\lim_{x\\to a} \\dfrac{f(x)}{g(x)} = \\dfrac{L}{M} \\ \\ \\text{si } M\\neq0$$\n\n$$\\lim_{x\\to a} f(x)^{n} = L^{n} \\qquad \\lim_{x\\to a} \\sqrt[n]{f(x)} = \\sqrt[n]{L} \\ \\ \\text{(si } L\\geq0 \\text{ cuando } n \\text{ es par)}$$\n\nTambién vale para exponente variable y para logaritmos, siempre que el resultado tenga sentido:\n\n$$\\lim_{x\\to a} f(x)^{g(x)} = L^{M} \\ \\ (\\text{si } L>0) \\qquad \\lim_{x\\to a} \\log_b f(x) = \\log_b L \\ \\ (\\text{si } L>0)$$\n\nPor ejemplo, $\\lim_{x\\to1} (x+1)^{x+2} = 2^{3} = 8$. Ojo: cuando el resultado de aplicar la fórmula sería $1^{\\infty}$, $0^{0}$ o $\\infty^{0}$, la regla falla y aparece una indeterminación (se estudian en la lección 5).\n\nTodas parten de lo mismo: **ya se conocen** $L$ y $M$ (porque se han calculado antes, por ejemplo por sustitución directa), y la propiedad dice cómo combinarlos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML03-2",
+     "type": "worked_rule",
+     "title": "Un ejemplo con números abstractos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "objective_ids": [
+      "LO-ML03-1"
+     ],
+     "provenance": "GENERATED_EXAMPLE",
+     "body": "Supón que $\\lim_{x\\to a} f(x) = 5$ y $\\lim_{x\\to a} g(x) = -2$. Entonces, directamente:\n\n$$\\lim_{x\\to a} \\big(3f(x)-2g(x)\\big) = 3(5)-2(-2) = 19 \\qquad \\lim_{x\\to a} \\big(f(x)\\cdot g(x)\\big) = 5\\cdot(-2) = -10$$\n\n$$\\lim_{x\\to a} \\dfrac{f(x)}{g(x)} = \\dfrac{5}{-2} = -\\dfrac{5}{2} \\qquad \\lim_{x\\to a} \\sqrt{f(x)} = \\sqrt{5} \\qquad \\lim_{x\\to a} g(x)^{3} = (-2)^{3}=-8$$\n\nNo ha hecho falta saber qué funciones son $f$ y $g$, ni cuál es el punto $a$: con los dos números $L$ y $M$ basta.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML03-3",
+     "type": "formalisation",
+     "title": "Composición con una función continua",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "objective_ids": [
+      "LO-ML03-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si $\\lim_{x\\to a} g(x) = M$ y $f$ es continua en $M$ (todas las funciones elementales —polinómicas, racionales, raíces, exponenciales, logaritmos, seno, coseno— lo son en los puntos de su dominio), entonces:\n\n$$\\lim_{x\\to a} f\\big(g(x)\\big) = f(M).$$\n\nOjo: $M$ debe estar en el dominio de $f$ (el logaritmo exige $M>0$, la raíz de índice par exige $M\\geq0$).\n\nEs la misma idea que las propiedades anteriores, aplicada a una función exterior cualquiera, no solo a sumas o productos: primero se calcula el límite de \"lo de dentro\", y después se aplica la función de fuera a ese número.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML03-4",
+     "type": "caveat",
+     "title": "La condición del cociente no es un detalle menor",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML04"
+     ],
+     "objective_ids": [
+      "LO-ML03-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La propiedad del cociente exige explícitamente $M=\\lim_{x\\to a} g(x) \\neq 0$. Cuando esa condición falla —el límite del denominador es cero—, la propiedad **no se aplica**: no es que dé un resultado raro, es que deja de ser válida como herramienta.\n\nEse caso no es un vacío en la teoría: se estudiará con detalle en las próximas lecciones. Cuando el denominador tiende a cero y el numerador no, el cociente crece sin cota;\n\ncuando ambos tienden a cero aparece la indeterminación $0/0$, que ya se resolvió por factorización en la lección 1 y se sistematizará más adelante.\n\nEn general, si $f$ no es continua en $a$, $f$ no es derivable en $a$; el cociente incremental no posee entonces un límite finito común y su comportamiento puede ser divergente u oscilatorio.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: las propiedades tienen letra pequeña",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es el límite de un cociente el cociente de los límites?**\n\n> Solo si el límite del **denominador no es cero**. Esa condición es justamente la que falla en casi todos los límites interesantes: cuando el denominador tiende a cero, la propiedad no se aplica y hay que operar (factorizar, racionalizar).\n\n**2. ¿Y para la suma?**\n\n> $\\lim(f+g)=\\lim f+\\lim g$ requiere que **los dos límites existan** y sean finitos. Si uno es infinito y el otro también, puedes caer en $\\infty-\\infty$, que no es cero sino una indeterminación.\n\n**3. $\\lim 3f(x)+2g(x)$, con $\\lim f=4$ y $\\lim g=-1$.**\n\n> $3\\cdot4+2\\cdot(-1)=10$. Los coeficientes acompañan a su función; repartirlos mal es un descuido frecuente cuando la expresión es larga.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_integrales.json",
+   "lesson_key": "05_Integración_de_funciones_racionales.json",
+   "title": "Integración de funciones racionales",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.10→0.47"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 4 'formalisation' 1962 car, densidad 0.51"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.031)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 800 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 17.8,
+   "objectives": [
+    {
+     "id": "LO-05-1",
+     "statement": "Dividir previamente un cociente de polinomios cuando el grado del numerador es mayor o igual que el del denominador.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-2",
+     "statement": "Descomponer en fracciones simples un cociente cuyo denominador tiene raíces reales simples, y calcular sus coeficientes.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-05-3",
+     "statement": "Adaptar la descomposición en fracciones simples a los casos de raíz real múltiple y de factor cuadrático irreducible.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT05"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT05",
+     "statement": "División de polinomios, factorización de polinomios (Ruffini, raíces racionales) y la tabla de integrales inmediatas (L02), en particular $\\int\\frac1x dx=\\ln|x|+C$ y $\\int\\frac{dx}{1+x^2}=\\operatorname{arctg}(x)+C$.",
+     "blocking": true,
+     "why_it_matters": "Toda integral racional de este bloque se reduce, tras factorizar el denominador, a una suma de fracciones simples que son exactamente esas dos filas de la tabla (más la regla de la potencia para la raíz múltiple); sin dominar la factorización y la división de polinomios, no se puede llegar a esa descomposición."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Fracción simple",
+     "definition": "Cada uno de los sumandos en que se descompone un cociente de polinomios propio, según el tipo de factor de su denominador.",
+     "concept_id": "C-INT05"
+    },
+    {
+     "term": "Factor irreducible",
+     "definition": "Factor de segundo grado del denominador que no tiene raíces reales (discriminante negativo) y no se puede descomponer en factores lineales reales.",
+     "concept_id": "C-INT05"
+    }
+   ],
+   "summary": {
+    "big_idea": "Toda integral racional se resuelve en tres fases: dividir si el numerador no tiene ya grado menor que el denominador, factorizar el denominador, y descomponer en fracciones simples según el tipo de raíces (simples, múltiples, o un factor cuadrático sin raíces reales), cada una de las cuales se integra con una fila ya conocida de la tabla de inmediatas.",
+    "key_points": [
+     "Si $\\operatorname{grado}(P)\\ge\\operatorname{grado}(Q)$, dividir primero: el cociente se integra directo, y solo el resto necesita descomposición.",
+     "Raíces reales simples: $\\frac{A}{x-a}+\\cdots$, con coeficientes hallados sustituyendo por cada raíz.",
+     "Raíz múltiple: un término por cada potencia; factor cuadrático irreducible: numerador de grado uno y la fila de la arcotangente."
+    ],
+    "formulas": [
+     "\\frac{P(x)}{Q(x)} = C(x) + \\frac{R(x)}{Q(x)},\\ \\operatorname{grado}(R)<\\operatorname{grado}(Q)"
+    ],
+    "what_to_remember_if_nothing_else": "Antes de descomponer en fracciones simples, comprueba siempre si hay que dividir primero; después, factoriza el denominador y trata cada tipo de factor (simple, múltiple, cuadrático irreducible) con su forma correspondiente."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-05-0",
+     "type": "intuition",
+     "title": "Tres pasos, y tres casos dentro del último",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT05"
+     ],
+     "objective_ids": [
+      "LO-05-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Ninguna tabla de integrales contiene $\\displaystyle\\int\\dfrac{5x-3}{x^{2}-x-2}\\,dx$. Pero ese cociente se puede partir en $\\dfrac{A}{x-2}+\\dfrac{B}{x+1}$, y esas dos sí son logaritmos inmediatos. Todo el tema consiste en fabricar ese desmontaje.\n\nIntegrar un cociente de polinomios $P(x)/Q(x)$ se reduce siempre a tres pasos: (1) comprobar si hace falta dividir primero; (2) factorizar el denominador $Q(x)$; (3) descomponer en fracciones simples. Dentro de este último paso hay tres **casos**, según el tipo de raíces de $Q$ (simples, múltiples, o un factor de segundo grado sin raíces reales), y a cada fracción simple resultante se le aplica ya una integral inmediata conocida.\n\nEl paso (1) es el que más se salta, y conviene fijar el criterio: si el grado del numerador es **mayor o igual** que el del denominador, hay que **dividir** antes de hacer cualquier otra cosa. Sin esa división, la descomposición en fracciones simples no existe y te quedas atascado sin saber por qué.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-05-1",
+     "type": "formalisation",
+     "title": "Paso 1: dividir si hace falta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT05"
+     ],
+     "objective_ids": [
+      "LO-05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $\\operatorname{grado}(P)\\ge\\operatorname{grado}(Q)$, se divide primero: $\\dfrac{P(x)}{Q(x)} = C(x) + \\dfrac{R(x)}{Q(x)}$, con $\\operatorname{grado}(R)<\\operatorname{grado}(Q)$.\n\nEl cociente $C(x)$ es un polinomio y se integra directamente por la tabla de inmediatas; solo el resto $R(x)/Q(x)$ sigue necesitando descomposición en fracciones simples.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-2",
+     "type": "formalisation",
+     "title": "Caso 1: raíces reales simples",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT05"
+     ],
+     "objective_ids": [
+      "LO-05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $Q(x)=(x-a)(x-b)\\cdots$ con raíces reales distintas, se escribe\n$$\\frac{R(x)}{Q(x)} = \\frac{A}{x-a}+\\frac{B}{x-b}+\\cdots$$\ny se calculan $A,B,\\ldots$ igualando numeradores tras multiplicar por $Q(x)$ (el método más rápido: sustituir $x$ por cada raíz, que anula todos los términos salvo uno). Cada fracción simple se integra con $\\int\\frac{A}{x-a}dx=A\\ln|x-a|+C$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-05-3",
+     "type": "formalisation",
+     "title": "Caso 2 y caso 3: raíz múltiple y factor cuadrático irreducible",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-INT05"
+     ],
+     "objective_ids": [
+      "LO-05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Raíz real múltiple** (por ejemplo, $(x-a)^2$ en el denominador): aparece un término por cada potencia, $\\dfrac{A}{x-a}+\\dfrac{B}{(x-a)^2}$ (y así sucesivamente si la multiplicidad es mayor). Para hallar los coeficientes, sustituir $x$ por la raíz $a$ solo determina el coeficiente de la potencia más alta ($B$); el resto se obtiene dando otro valor cualquiera a $x$, o igualando los coeficientes de la misma potencia de $x$ en ambos lados. El término $\\dfrac{B}{(x-a)^2}$ se integra con la regla de la potencia, $\\displaystyle\\int\\frac{B}{(x-a)^2}dx = -\\frac{B}{x-a}+C$; el término $\\dfrac{A}{x-a}$ da un logaritmo, $A\\ln|x-a|$.\n\n**Ejemplo resuelto.** $\\displaystyle\\int\\frac{x+3}{(x-1)^2(x+1)}dx$. Se propone $\\dfrac{x+3}{(x-1)^2(x+1)}=\\dfrac{A}{x-1}+\\dfrac{B}{(x-1)^2}+\\dfrac{D}{x+1}$. Multiplicando por el denominador común: $x+3=A(x-1)(x+1)+B(x+1)+D(x-1)^2$. Con $x=1$: $4=2B\\Rightarrow B=2$. Con $x=-1$: $2=4D\\Rightarrow D=\\frac12$. Igualando el coeficiente de $x^2$: $0=A+D\\Rightarrow A=-\\frac12$. Así, $\\dfrac{x+3}{(x-1)^2(x+1)}=\\dfrac{-1/2}{x-1}+\\dfrac{2}{(x-1)^2}+\\dfrac{1/2}{x+1}$, e integrando: $-\\frac12\\ln|x-1|-\\dfrac{2}{x-1}+\\frac12\\ln|x+1|+C$.\n\n**Factor cuadrático irreducible** $x^2+bx+c$ (discriminante negativo, sin raíces reales): su fracción parcial tiene numerador lineal, $\\dfrac{Mx+N}{x^2+bx+c}$. Si $b=0$ (forma $x^2+k$), se descompone como $\\dfrac{Mx+N}{x^2+k}=\\dfrac M2\\cdot\\dfrac{2x}{x^2+k}+\\dfrac{N}{x^2+k}$, que integra $\\dfrac M2\\ln(x^2+k)+\\dfrac{N}{\\sqrt k}\\operatorname{arctg}\\dfrac{x}{\\sqrt k}+C$ (si $M=0$ queda solo la arcotangente). Si $b\\ne0$, se completa primero el cuadrado: $x^2+bx+c=\\left(x+\\frac b2\\right)^2+k$ con $k=c-\\frac{b^2}4>0$, y se hace el cambio $t=x+\\frac b2$ para reducirlo al caso anterior. Ejemplo: $\\displaystyle\\int\\frac{dx}{x^2+2x+5}$: como $x^2+2x+5=(x+1)^2+4$, con $t=x+1$ queda $\\displaystyle\\int\\frac{dt}{t^2+4}=\\frac12\\operatorname{arctg}\\frac{t}{2}+C=\\frac12\\operatorname{arctg}\\frac{x+1}{2}+C$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de descomponer: mira los grados",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Se puede descomponer siempre $P(x)/Q(x)$ en fracciones simples?**\n\n> Solo si el grado del numerador es **menor** que el del denominador. Si no, primero hay que **dividir** los polinomios y descomponer únicamente el resto. Saltarse ese paso es el error de arranque del tema.\n\n**2. El denominador tiene un factor $x^{2}+1$. ¿Qué buscas, sus raíces?**\n\n> No tiene raíces reales (discriminante negativo): es **irreducible** y se queda tal cual. Buscarle raíces reales es perder el tiempo.\n\n**3. ¿Qué numerador le corresponde a ese factor irreducible?**\n\n> Uno de **grado uno**: $\\dfrac{Mx+N}{x^{2}+1}$, no una simple constante. A cada factor lineal le toca una constante; a cada factor cuadrático irreducible, un binomio.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_limites.json",
+   "lesson_key": "05_Las_siete_indeterminaciones_y_cómo_se_rompen.json",
+   "title": "Las siete indeterminaciones y cómo se rompen",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Límites y continuidad",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "sev": "media",
+     "det": "primer bloque 'intuition' densidad 0.23"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 6 'worked_rule' 937 car, densidad 0.51"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "2 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.027), bloque 4→5 (coh 0.0)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 828 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 17.8,
+   "objectives": [
+    {
+     "id": "LO-ML05-1",
+     "statement": "Identificar, al sustituir en un límite, cuál de las siete formas indeterminadas aparece: $\\frac{0}{0}$, $\\frac{\\infty}{\\infty}$, $\\infty-\\infty$, $0\\cdot\\infty$, $1^{\\infty}$, $0^0$ o $\\infty^0$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML05-2",
+     "statement": "Resolver indeterminaciones de tipo $\\frac{0}{0}$ y $\\frac{\\infty}{\\infty}$ mediante factorización, simplificación o comparación de los grados de numerador y denominador.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML05-3",
+     "statement": "Transformar algebraicamente indeterminaciones de tipo $\\infty-\\infty$ y $0\\cdot\\infty$ (racionalizando o reescribiendo como un cociente) hasta reducirlas a $\\frac{0}{0}$ o $\\frac{\\infty}{\\infty}$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML05-4",
+     "statement": "Resolver la indeterminación $1^{\\infty}$ con la fórmula del número $e$, y las indeterminaciones $0^0$ e $\\infty^0$ mediante logaritmos y comparación de infinitos, sin usar la derivada.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ML05-1",
+     "statement": "Conocer el álgebra de límites (lección 3) y la clasificación de límites infinitos en el infinito por comparación de grados (lección 4).",
+     "blocking": true,
+     "why_it_matters": "Dos de las siete indeterminaciones ($\\frac{0}{0}$ y $\\frac{\\infty}{\\infty}$) se resuelven reutilizando directamente esas dos técnicas."
+    },
+    {
+     "id": "P-ML05-2",
+     "statement": "Racionalizar una expresión con raíces multiplicando por su conjugado (por ejemplo, $\\sqrt{a}-\\sqrt{b}$ por $\\sqrt{a}+\\sqrt{b}$).",
+     "blocking": true,
+     "why_it_matters": "Es la técnica estándar para romper indeterminaciones de tipo $\\infty-\\infty$ y $0\\cdot\\infty$ que involucran raíces."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Indeterminación",
+     "definition": "Forma que resulta de sustituir en un límite y que no basta, por sí sola, para decidir su valor.",
+     "concept_id": "C-ML06"
+    },
+    {
+     "term": "Racionalización",
+     "definition": "Técnica de multiplicar y dividir por el conjugado para eliminar raíces de una expresión.",
+     "concept_id": "C-ML06"
+    },
+    {
+     "term": "Número $e$",
+     "definition": "Constante matemática definida como $\\lim_{x\\to\\infty}(1+1/x)^x \\approx 2{,}71828$.",
+     "concept_id": "C-ML06"
+    },
+    {
+     "term": "Comparación de infinitos",
+     "definition": "Técnica para decidir un límite analizando qué término crece más deprisa que otro, sin calcular valores exactos.",
+     "concept_id": "C-ML06"
+    }
+   ],
+   "summary": {
+    "big_idea": "Las siete indeterminaciones no son casos sin solución: son formas que exigen transformar la expresión antes de sustituir, y cada una tiene su técnica.",
+    "key_points": [
+     "$0/0$ y $\\infty/\\infty$: factorizar/simplificar o comparar grados (lecciones 1 y 4).",
+     "$\\infty-\\infty$: racionalizar (multiplicar y dividir por el conjugado) o reducir a común denominador.",
+     "$0\\cdot\\infty$: reescribir como un cociente para reducirlo a $0/0$ o $\\infty/\\infty$.",
+     "$1^{\\infty}$: fórmula del número $e$, $\\lim f^g = e^{\\lim(f-1)g}$.",
+     "$0^0$ e $\\infty^0$: tomar logaritmos y usar que cualquier potencia de $x$ crece más deprisa que $\\ln x$."
+    ],
+    "formulas": [
+     "\\lim_{x\\to a} f(x)^{g(x)} = e^{\\lim_{x\\to a} (f(x)-1)g(x)} \\ \\ (f\\to1,\\ g\\to\\pm\\infty)",
+     "\\lim_{x\\to\\infty} \\frac{\\ln x}{x} = 0"
+    ],
+    "what_to_remember_if_nothing_else": "Indeterminado significa «transforma antes de sustituir», no «no existe»: cada una de las siete formas tiene su técnica algebraica propia."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ML05-0",
+     "type": "intuition",
+     "title": "Por qué estas siete formas son un problema",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando se sustituye directamente en un límite y aparece algo como $\\dfrac{0}{0}$ o $\\infty-\\infty$, la aritmética ordinaria no da ninguna respuesta: $0/0$ no es un número, y «infinito menos infinito» depende de **qué infinitos** sean.\n\nSon siete formas así, llamadas **indeterminaciones**, y aparecen una y otra vez en el cálculo de límites:\n\n$$\\dfrac{0}{0}, \\quad \\dfrac{\\infty}{\\infty}, \\quad \\infty-\\infty, \\quad 0\\cdot\\infty, \\quad 1^{\\infty}, \\quad 0^0, \\quad \\infty^0.$$\n\nQue una forma sea «indeterminada» no significa que el límite no exista: significa que hay que **transformar la expresión** antes de poder sustituir. Cada una de las siete tiene una o dos técnicas típicas, que son el contenido de esta lección.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ML05-1",
+     "type": "worked_rule",
+     "title": "$\\dfrac{0}{0}$ y $\\dfrac{\\infty}{\\infty}$: ya conocidas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Estas dos ya se han resuelto en lecciones anteriores, y aquí se recuerdan como parte de la lista completa:\n\n- **$\\dfrac{0}{0}$** (lección 1): se factorizan numerador y denominador y se cancela el factor común que se anula. $\\lim_{x\\to3} \\dfrac{x^2-9}{x^2-5x+6} = \\lim_{x\\to3} \\dfrac{(x-3)(x+3)}{(x-3)(x-2)} = \\dfrac{6}{1} = 6$.\n- **$\\dfrac{\\infty}{\\infty}$** (lección 4): se comparan los grados de numerador y denominador. $\\lim_{x\\to\\infty} \\dfrac{3x^3-2x}{5x^3+x^2-1} = \\dfrac{3}{5}$ (mismo grado, cociente de coeficientes líderes).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-2",
+     "type": "worked_rule",
+     "title": "$\\infty-\\infty$: racionalizar o reducir a común denominador",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuando la indeterminación aparece como resta de dos raíces o de dos fracciones, se multiplica y divide por la expresión que la convierte en una diferencia de cuadrados (el **conjugado**),\n\no se reduce a común denominador para dejar una única fracción, que después se resuelve como $\\dfrac{\\infty}{\\infty}$ o $\\dfrac{0}{0}$.\n\n$$\\lim_{x\\to\\infty} \\big(\\sqrt{x^2+3x}-x\\big) = \\lim_{x\\to\\infty} \\dfrac{\\big(\\sqrt{x^2+3x}-x\\big)\\big(\\sqrt{x^2+3x}+x\\big)}{\\sqrt{x^2+3x}+x} = \\lim_{x\\to\\infty} \\dfrac{3x}{\\sqrt{x^2+3x}+x} = \\dfrac{3}{2}.$$\n\n(En el último paso, numerador y denominador son de \"grado 1 efectivo\": se divide todo entre $x$, y $\\sqrt{x^2+3x}/x \\to 1$.)",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-3",
+     "type": "worked_rule",
+     "title": "$0\\cdot\\infty$: reescribir como un cociente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Un producto donde un factor tiende a $0$ y el otro a $\\infty$ se reescribe como un cociente (llevando uno de los factores al denominador como su inverso), convirtiéndolo en $\\dfrac{0}{0}$ o $\\dfrac{\\infty}{\\infty}$:\n\n$$\\lim_{x\\to\\infty} x\\Big(\\sqrt{1+\\tfrac{1}{x}}-1\\Big) = \\lim_{x\\to\\infty} \\dfrac{\\sqrt{1+\\tfrac{1}{x}}-1}{\\tfrac{1}{x}}.$$\n\nCon el cambio $u=1/x\\to0^+$, queda $\\lim_{u\\to0} \\dfrac{\\sqrt{1+u}-1}{u}$, que es $\\dfrac{0}{0}$; racionalizando: $\\dfrac{(1+u)-1}{u(\\sqrt{1+u}+1)}=\\dfrac{1}{\\sqrt{1+u}+1} \\to \\dfrac{1}{2}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-4",
+     "type": "formalisation",
+     "title": "$1^{\\infty}$: la fórmula del número $e$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $\\lim_{x\\to a} f(x) = 1$ y $\\lim_{x\\to a} g(x) = \\pm\\infty$, se cumple:\n\n$$\\lim_{x\\to a} f(x)^{g(x)} = e^{\\,\\lim_{x\\to a}\\, (f(x)-1)\\,g(x)}.$$\n\nEs la generalización del límite que define el número $e$: $\\lim_{n\\to\\infty} (1+\\tfrac1n)^n = e$.\n\nUn caso muy frecuente es $\\lim_{x\\to\\infty} (1+\\tfrac{k}{x})^{x} = e^{k}$, que se obtiene de la fórmula general con $f(x)-1=k/x$ y $g(x)=x$, ya que $(k/x)\\cdot x = k$ para todo $x$.\n\nDe dónde sale esta fórmula: si $f(x)-1\\neq0$, se puede escribir $f(x) = 1+(f(x)-1)$ y reescribir la potencia como\n\n$$f(x)^{g(x)} = \\Big[\\big(1+(f(x)-1)\\big)^{\\frac{1}{f(x)-1}}\\Big]^{(f(x)-1)\\,g(x)}.$$\n\nEl corchete es, con $n=1/(f(x)-1)\\to\\pm\\infty$, exactamente $(1+\\tfrac1n)^n\\to e$; por eso el límite completo es $e$ elevado al límite del exponente, $e^{\\lim (f(x)-1)g(x)}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-5",
+     "type": "worked_rule",
+     "title": "$0^0$ e $\\infty^0$: logaritmos y comparación de infinitos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para una potencia $f(x)^{g(x)}$ con base y exponente tendiendo a formas que dan $0^0$ o $\\infty^0$, se toma logaritmo neperiano: $\\ln\\big(f(x)^{g(x)}\\big) = g(x)\\ln f(x)$,\n\nlo que convierte el problema en un $0\\cdot\\infty$ (ya conocido), y al final se deshace el logaritmo con la exponencial.\n\nLa pieza clave es la **jerarquía de infinitos**: cuando $x\\to+\\infty$, cualquier potencia positiva $x^a$ ($a>0$) crece más deprisa que $\\ln x$, y cualquier exponencial $b^x$ ($b>1$) crece más deprisa que cualquier potencia $x^a$;\n\nen símbolos, $\\ln x \\ll x^a \\ll b^x$. De ahí se deduce\n\n$$\\lim_{x\\to\\infty} \\dfrac{\\ln x}{x} = 0 \\qquad \\text{y, con el cambio } x=\\tfrac1t\\ (t\\to+\\infty), \\qquad \\lim_{x\\to0^+} x\\ln x = \\lim_{t\\to\\infty} \\dfrac{-\\ln t}{t} = 0.$$\n\nCon esto: $\\lim_{x\\to0^+} x^x = e^{\\lim_{x\\to0^+} x\\ln x} = e^0 = 1$ (tipo $0^0$), y $\\lim_{x\\to\\infty} x^{1/x} = e^{\\lim_{x\\to\\infty} \\frac{\\ln x}{x}} = e^0 = 1$ (tipo $\\infty^0$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-6",
+     "type": "caveat",
+     "title": "Indeterminado no es sinónimo de «no existe»",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Conviene fijar, para el resto del curso, qué significa exactamente «indeterminación»: es una **forma aparente** que no basta, por sí sola, para decidir el valor del límite.\n\nNo es una propiedad del límite en sí, sino de cómo se ve al sustituir sin pensar. Una vez transformada la expresión con la técnica adecuada, casi siempre aparece un resultado perfectamente determinado: un número, o un infinito con signo.\n\nLas siete indeterminaciones de esta lección son, precisamente, las siete formas en las que la sustitución directa se queda corta.\n\nNo hay que confundir esto con formas que **sí** están determinadas, aunque parezcan raras a primera vista:\n\n- $k/0$ ($k\\neq0$): no es una indeterminación; hay que estudiar los límites laterales (da $+\\infty$, $-\\infty$, o el límite no existe).\n- $0/\\infty = 0$.\n- $\\infty/0 = \\pm\\infty$ (según los signos).\n- $0^{+\\infty} = 0$.\n- $(+\\infty)^{+\\infty} = +\\infty$.\n- $k^{+\\infty} = +\\infty$ si $k>1$, y $=0$ si $0\\leq k<1$.\n- $\\infty+\\infty = \\infty$ (con el signo que corresponda).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML05-SEL",
+     "type": "connection",
+     "title": "Ante un límite: ¿qué indeterminación es y qué método le toca?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML06"
+     ],
+     "objective_ids": [
+      "LO-ML05-1",
+      "LO-ML05-2",
+      "LO-ML05-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ante un límite, lo primero es **sustituir** el valor. Si sale un número, ese es el límite. Si sale una de las **formas indeterminadas**, cada una pide su técnica:\n\n- $\\dfrac{0}{0}$ **con polinomios**: **factoriza** numerador y denominador y simplifica el factor común (será $(x-a)$).\n- $\\dfrac{0}{0}$ **con raíces**: **multiplica por el conjugado** para quitar la raíz.\n- $\\dfrac{\\infty}{\\infty}$ **con polinomios o potencias**: compara los **grados** — si son iguales, el límite es el cociente de los coeficientes de mayor grado; si gana el denominador, $0$; si gana el numerador, $\\pm\\infty$.\n- $\\infty-\\infty$: **opera** (común denominador) o **racionaliza** si hay raíces, hasta convertirlo en $\\tfrac{0}{0}$ o $\\tfrac{\\infty}{\\infty}$.\n- $0\\cdot\\infty$: **reescribe** el producto como un cociente ($\\tfrac{0}{0}$ o $\\tfrac{\\infty}{\\infty}$).\n- $1^{\\infty}$: usa el **número $e$**, con $\\lim f^{g}=e^{\\lim g\\,(f-1)}$.\n- $0^{0}$ e $\\infty^{0}$: toma **logaritmos** para bajar el exponente.\n\nEn 2.º de Bachillerato, además, $\\dfrac{0}{0}$ y $\\dfrac{\\infty}{\\infty}$ admiten la **regla de L'Hôpital** (derivar numerador y denominador), una vez estudiadas las derivadas.\n\n[[blue:Regla de oro]]: **sustituye siempre primero**. Solo si aparece una indeterminación aplicas una técnica, y el objetivo de toda técnica es **transformar** la indeterminación en algo que sí se pueda sustituir.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: indeterminado no es inexistente",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Al sustituir sale $\\frac00$. ¿El límite no existe?**\n\n> Falso, y es el error conceptual más extendido del tema. $\\frac00$ significa que **ese cálculo no decide**: hay que transformar la expresión (factorizar, racionalizar, dividir por la mayor potencia) y volver a intentarlo. La mayoría de los límites de examen empiezan con una indeterminación y tienen un resultado perfectamente finito.\n\n**2. ¿Vale $1^{\\infty}=1$?**\n\n> No. Parece evidente —uno elevado a lo que sea es uno— pero la base no es exactamente $1$: **tiende** a $1$ mientras el exponente crece sin límite, y esa carrera puede acabar en cualquier número. El caso estrella es $\\left(1+\\frac1n\\right)^{n}\\to e$. Se resuelve con la fórmula del número $e$ o tomando logaritmos.\n\n> Las siete indeterminaciones son: $\\frac00$, $\\frac{\\infty}{\\infty}$, $0\\cdot\\infty$, $\\infty-\\infty$, $1^{\\infty}$, $0^{0}$ e $\\infty^{0}$. Reconocer cuál tienes delante es lo que determina el método.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_vectores.json",
+   "lesson_key": "07_Elegir_la_herramienta_cuándo_escalar_vectorial_o_mixto.json",
+   "title": "Elegir la herramienta: cuándo escalar, vectorial o mixto",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Geometría del espacio",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.00→0.31"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 5 'formalisation' 882 car, densidad 0.56"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "2 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.043), bloque 4→5 (coh 0.019)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 1030 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 17.8,
+   "objectives": [
+    {
+     "id": "LO-MV07-1",
+     "statement": "Reconocer, a partir del enunciado de un problema, qué operación (producto escalar, vectorial o mixto) responde a la pregunta planteada.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MV14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV07-2",
+     "statement": "Resolver problemas combinados que encadenan varias operaciones vectoriales sobre un mismo conjunto de vectores, reutilizando resultados ya calculados.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV07-3",
+     "statement": "Justificar por escrito, en el contexto de un examen, qué operación se ha elegido y por qué responde a la pregunta formulada.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-MV14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV07-4",
+     "statement": "Sintetizar las propiedades clave de los productos escalar, vectorial y mixto estudiados en la unidad, y las relaciones entre ellos.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MV14"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MV-19",
+     "statement": "Calcular el producto escalar de dos vectores y su uso para ángulos y perpendicularidad (lección 3).",
+     "blocking": true,
+     "why_it_matters": "Esta lección no introduce ninguna operación nueva: exige tener ya disponibles, con soltura, las tres operaciones de las lecciones 3 a 5."
+    },
+    {
+     "id": "P-MV-20",
+     "statement": "Calcular el producto vectorial de dos vectores y su uso para áreas (lección 4).",
+     "blocking": true,
+     "why_it_matters": "Igual que con el producto escalar, es imprescindible poder calcular el producto vectorial sin dudar para poder centrarse aquí en decidir **cuándo** usarlo."
+    },
+    {
+     "id": "P-MV-21",
+     "statement": "Calcular el producto mixto de tres vectores y su uso para volúmenes y coplanariedad (lección 5).",
+     "blocking": true,
+     "why_it_matters": "El producto mixto es la tercera y última herramienta que esta lección enseña a reconocer y combinar con las otras dos."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Tabla de decisión",
+     "definition": "Correspondencia entre el tipo de pregunta de un problema de vectores y la operación (escalar, vectorial o mixta) que lo resuelve.",
+     "concept_id": "C-MV14"
+    },
+    {
+     "term": "Problema combinado",
+     "definition": "Problema con varias subpreguntas sobre los mismos vectores o puntos, que conviene resolver reutilizando los cálculos ya hechos.",
+     "concept_id": "C-MV14"
+    },
+    {
+     "term": "Vectores mutuamente perpendiculares",
+     "definition": "Vectores perpendiculares dos a dos entre sí; simplifican el cálculo del producto mixto a $|u||v||w|$.",
+     "concept_id": "C-MV14"
+    }
+   ],
+   "summary": {
+    "big_idea": "Ante un problema de vectores, el primer paso no es calcular, sino identificar qué pregunta se plantea: ángulo o perpendicularidad (producto escalar), área o un vector perpendicular a otros dos (producto vectorial), o volumen y coplanariedad (producto mixto).",
+    "key_points": [
+     "Producto escalar: ángulo, perpendicularidad entre dos vectores dados, proyección. Resultado: un número.",
+     "Producto vectorial: área, vector perpendicular a otros dos. Resultado: un vector.",
+     "Producto mixto: volumen, coplanariedad de cuatro puntos. Resultado: un número.",
+     "En problemas combinados, calcular los vectores de partida una sola vez y reutilizarlos en cada subpregunta.",
+     "Si los vectores son mutuamente perpendiculares, $|[u,v,w]|=|u||v||w|$, sin necesidad de determinante."
+    ],
+    "formulas": [
+     "u\\cdot v=|u||v|\\cos\\alpha",
+     "|u\\times v|=|u||v|\\operatorname{sen}\\alpha",
+     "[u,v,w]=u\\cdot(v\\times w)",
+     "|[u,v,w]|=|u||v||w|\\ \\text{(si mutuamente perpendiculares)}"
+    ],
+    "what_to_remember_if_nothing_else": "Antes de calcular, identifica la pregunta: ángulo/perpendicularidad → escalar; área/vector perpendicular → vectorial; volumen/coplanariedad → mixto."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MV07-0",
+     "type": "intuition",
+     "title": "El reto de esta lección: decidir, no calcular",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV14"
+     ],
+     "objective_ids": [
+      "LO-MV07-4"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Ya sabes calcular los tres productos. Lo que decide la nota es otra cosa: leer un enunciado y saber, antes de escribir nada, cuál de los tres responde a la pregunta.\n\nLas lecciones 3 a 5 enseñaron **cómo** calcular el producto escalar, el vectorial y el mixto. Esta lección, que cierra la unidad, enseña algo distinto: **cuándo** usar cada uno.\n\nEn un examen, la dificultad rara vez está en el cálculo en sí (ya dominado), sino en reconocer, a partir del enunciado, qué operación responde a la pregunta planteada.\n\nEl criterio más rápido es mirar **qué tipo de objeto te piden**. Un número que mide un ángulo o comprueba una perpendicularidad: **escalar**. Una dirección perpendicular a dos vectores, o el área de un paralelogramo o un triángulo: **vectorial**. Un volumen, o decidir si tres vectores son coplanarios: **mixto**. Ese reflejo —del tipo de respuesta a la herramienta— es lo que de verdad se entrena aquí.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MV07-1",
+     "type": "formalisation",
+     "title": "Tabla de decisión: pregunta → operación",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV14"
+     ],
+     "objective_ids": [
+      "LO-MV07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "| Pregunta | Operación | Fórmula |\n|---|---|---|\n| ¿Son perpendiculares dos vectores? / ángulo entre ellos | Producto escalar | $u\\cdot v$; $\\cos\\theta=\\dfrac{u\\cdot v}{\\lVert u\\rVert \\lVert v\\rVert }$ |\n| Proyección de un vector sobre otro | Producto escalar | $\\operatorname{proy}_u(v)=\\dfrac{u\\cdot v}{\\lVert u\\rVert }$ |\n| ¿Son paralelos dos vectores? | Producto vectorial | $u\\times v=\\vec0$ |\n| Área de un paralelogramo / de un triángulo | Producto vectorial | $\\lVert u\\times v\\rVert $ / $\\tfrac12\\lVert u\\times v\\rVert $ |\n| Vector perpendicular a otros dos | Producto vectorial | $u\\times v$ |\n| ¿Forman base / son independientes tres vectores? | Producto mixto | $[u,v,w]\\neq0$ |\n| Volumen de un paralelepípedo / de un tetraedro | Producto mixto | $\\lVert [u,v,w]\\rVert $ / $\\tfrac16\\lVert [u,v,w]\\rVert $ |\n| ¿Son coplanarios cuatro puntos? | Producto mixto | $[\\vec{AB},\\vec{AC},\\vec{AD}]=0$ |\n| ¿Están alineados tres puntos? | (rango de $\\vec{AB},\\vec{AC}$; equivalente a vectorial) | $\\vec{AB}\\times\\vec{AC}=\\vec0$ |\n\nEsta tabla resume, de un vistazo, el resultado de las cuatro lecciones anteriores (incluida la de alineación/coplanariedad de puntos).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV07-2",
+     "type": "worked_rule",
+     "title": "Palabras clave del enunciado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV14"
+     ],
+     "objective_ids": [
+      "LO-MV07-1",
+      "LO-MV07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Ciertas palabras del enunciado señalan de forma casi directa qué operación usar: «ángulo», «perpendiculares» (entre dos vectores dados), «proyección» → **escalar**;\n\n«área», «paralelogramo», «triángulo» (de área), «perpendicular a dos vectores a la vez», «paralelos» → **vectorial**; «volumen», «coplanarios», «paralelepípedo», «tetraedro», «independientes/base» → **mixto**.\n\n**Atención:** la palabra «perpendicular» puede referirse a dos preguntas distintas según el contexto: comprobar una perpendicularidad existente (escalar) o construir un vector perpendicular nuevo (vectorial).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV07-3",
+     "type": "worked_rule",
+     "title": "Problemas combinados: reutilizar los mismos vectores",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV14"
+     ],
+     "objective_ids": [
+      "LO-MV07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un problema de examen frecuentemente formula **varias preguntas sobre los mismos vectores** $u,v,w$ (por ejemplo, obtenidos a partir de las coordenadas de varios puntos). La estrategia eficiente (frente a recalcular los vectores en cada apartado) es:\n\n1. Obtener los vectores de partida una sola vez.\n2. Aplicar a esos mismos vectores la operación que corresponda a cada subpregunta, sin recalcular nada desde cero.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV07-5",
+     "type": "formalisation",
+     "title": "Síntesis: las tres fórmulas de la unidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV14"
+     ],
+     "objective_ids": [
+      "LO-MV07-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "$$u\\cdot v=u_1v_1+u_2v_2+u_3v_3=|u||v|\\cos\\alpha \\qquad\\qquad u\\times v=\\begin{vmatrix}i&j&k\\\\u_1&u_2&u_3\\\\v_1&v_2&v_3\\end{vmatrix},\\ |u\\times v|=|u||v|\\operatorname{sen}\\alpha$$\n$$[u,v,w]=u\\cdot(v\\times w)=\\det\\begin{pmatrix}u_1&u_2&u_3\\\\v_1&v_2&v_3\\\\w_1&w_2&w_3\\end{pmatrix}$$\n\nTres fórmulas, tres tipos de resultado (un número; un vector; un número), tres tipos de pregunta. Las fórmulas de aplicación más frecuentes en los problemas combinados son:\n\n$$\\cos\\alpha=\\dfrac{u\\cdot v}{|u||v|},\\qquad \\operatorname{proy}_u(v)=\\dfrac{u\\cdot v}{|u|},\\qquad A_{\\triangle}=\\dfrac{|\\vec{AB}\\times\\vec{AC}|}{2},\\qquad V_{\\text{tetraedro}}=\\dfrac{|[u,v,w]|}{6}.$$\n\nY, geométricamente, el producto mixto $[u,v,w]$ es el volumen (con signo) del paralelepípedo de aristas $u,v,w$: su valor absoluto es ese volumen, y se anula exactamente cuando los tres vectores son coplanarios (dependientes).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV07-4",
+     "type": "worked_rule",
+     "title": "Caso particular: vectores mutuamente perpendiculares",
+     "scope": "EXTENDED",
+     "concept_ids": [
+      "C-MV14"
+     ],
+     "objective_ids": [
+      "LO-MV07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nCuando los tres vectores $u,v,w$ de un problema son **mutuamente perpendiculares** (perpendiculares entre sí dos a dos), el cálculo se simplifica notablemente: el producto vectorial de dos cualesquiera de ellos resulta paralelo al tercero, y el producto mixto se reduce al producto simple de los tres módulos, $|[u,v,w]|=|u|\\,|v|\\,|w|$ (sin necesidad de ningún determinante).\n\nReconocer esta situación particular (frecuente en problemas con los ejes de coordenadas) ahorra mucho cálculo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de calcular: ¿qué pregunta responde cada producto?",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Conviene probar las tres operaciones y ver cuál encaja?**\n\n> No: cada una responde a una pregunta distinta, y elegir bien es la mitad del ejercicio.\n> - **Escalar** → ángulos y perpendicularidad. Devuelve un número.\n> - **Vectorial** → un vector perpendicular a dos dados, y áreas. Devuelve un vector.\n> - **Mixto** → coplanariedad y volúmenes. Devuelve un número.\n\n**2. «¿Son perpendiculares $\\vec u$ y $\\vec v$?» y «dame un vector perpendicular a $\\vec u$ y a $\\vec v$». ¿Misma herramienta?**\n\n> No, y son el par que más se confunde. La primera es una **comprobación**: producto **escalar**, y se mira si es cero. La segunda es una **construcción**: producto **vectorial**, y el resultado es el vector que buscas.\n\n> Antes de calcular, pregúntate qué tipo de objeto debe ser la respuesta: si es un número, escalar o mixto; si es un vector, vectorial. Eso descarta la mitad de las opciones de entrada.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_derivadas.json",
+   "lesson_key": "08_La_regla_de_LHpital.json",
+   "title": "La regla de L'Hôpital",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Derivadas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.08→0.41"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 2 'formalisation' 1129 car, densidad 0.41"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 4 'formalisation' 1531 car, densidad 0.43"
+    }
+   ],
+   "prioridad": 16.8,
+   "objectives": [
+    {
+     "id": "LO-MD08-1",
+     "statement": "Enunciar la regla de L'Hôpital para resolver indeterminaciones $0/0$ y $\\infty/\\infty$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD08-2",
+     "statement": "Aplicar L'Hôpital una vez para resolver límites indeterminados, incluidos algunos ya resueltos en la unidad de límites por otros métodos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD08-3",
+     "statement": "Aplicar L'Hôpital repetidamente cuando, tras una primera aplicación, se mantiene la indeterminación.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD08-4",
+     "statement": "Transformar las indeterminaciones $\\infty-\\infty$, $0\\cdot\\infty$, $1^\\infty$, $0^0$ y $\\infty^0$ a la forma $0/0$ o $\\infty/\\infty$ para poder aplicar L'Hôpital.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD08-1",
+     "statement": "Aplicar las reglas de derivación y la regla de la cadena (lecciones 4 y 5).",
+     "blocking": true,
+     "why_it_matters": "Cada paso de L'Hôpital exige derivar por separado el numerador y el denominador del límite."
+    },
+    {
+     "id": "P-MD08-2",
+     "statement": "Reconocer las siete indeterminaciones y cómo se manifiestan (lección 5 de la unidad de Límites, Las siete indeterminaciones).",
+     "blocking": true,
+     "why_it_matters": "L'Hôpital solo se aplica directamente a $0/0$ y $\\infty/\\infty$; las demás indeterminaciones hay que transformarlas antes a una de esas dos formas."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Regla de L'Hôpital",
+     "definition": "Si $f/g$ da $0/0$ o $\\infty/\\infty$, $\\lim f/g=\\lim f'/g'$.",
+     "concept_id": "C-MD08"
+    },
+    {
+     "term": "Indeterminación 0/0",
+     "definition": "Forma que exige operar antes de poder calcular el límite; aplicable directamente con L'Hôpital.",
+     "concept_id": "C-MD08"
+    },
+    {
+     "term": "Indeterminación ∞/∞",
+     "definition": "Forma análoga a $0/0$, también aplicable directamente con L'Hôpital.",
+     "concept_id": "C-MD08"
+    }
+   ],
+   "summary": {
+    "big_idea": "La regla de L'Hôpital resuelve indeterminaciones $0/0$ y $\\infty/\\infty$ sustituyendo el cociente original por el cociente de las derivadas del numerador y el denominador (nunca por la regla del cociente); las demás indeterminaciones se transforman primero a una de esas dos formas.",
+    "key_points": [
+     "$\\lim f/g=\\lim f'/g'$ si $f/g$ da $0/0$ o $\\infty/\\infty$ (hipótesis imprescindible).",
+     "Se puede aplicar repetidamente mientras persista la indeterminación tras cada derivación.",
+     "$\\infty-\\infty$: combinar en una fracción. $0\\cdot\\infty$: reescribir como cociente. $1^\\infty$, $0^0$, $\\infty^0$: tomar logaritmos.",
+     "En las indeterminaciones de tipo potencia, el último paso es siempre deshacer el logaritmo: $\\ln y\\to L\\Rightarrow y\\to e^L$."
+    ],
+    "formulas": [
+     "\\lim_{x\\to a}\\dfrac{f(x)}{g(x)}=\\lim_{x\\to a}\\dfrac{f'(x)}{g'(x)}"
+    ],
+    "what_to_remember_if_nothing_else": "L'Hôpital exige comprobar primero la indeterminación $0/0$ o $\\infty/\\infty$, y después deriva numerador y denominador POR SEPARADO, nunca con la regla del cociente."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD08-0",
+     "type": "intuition",
+     "title": "Comparar velocidades de crecimiento",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "objective_ids": [
+      "LO-MD08-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando un cociente $f(x)/g(x)$ da $0/0$ o $\\infty/\\infty$, la pregunta real es: ¿quién \"gana\", numerador o denominador, en la carrera hacia $0$ o hacia el infinito?\n\nLa regla de L'Hôpital responde a esa pregunta comparando, en su lugar, las **velocidades de cambio** (las derivadas) de numerador y denominador: si esa nueva comparación tiene un límite claro, ese es también el límite del cociente original.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD08-1",
+     "type": "formalisation",
+     "title": "Enunciado de la regla de L'Hôpital",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "objective_ids": [
+      "LO-MD08-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La regla de L'Hôpital se aplica cuando se cumplen a la vez estas condiciones: (1) el límite tiene la forma indeterminada $0/0$ o $\\infty/\\infty$ (es decir, $\\lim_{x\\to a}f(x)=\\lim_{x\\to a}g(x)=0$, o ambos límites son $\\pm\\infty$);\n\n(2) $f$ y $g$ son derivables en un entorno de $a$ (salvo quizás en el propio $a$) y $g'(x)\\neq0$ en ese entorno; (3) existe (finito o infinito) $\\lim_{x\\to a}\\dfrac{f'(x)}{g'(x)}$.\n\nCuando se cumplen las tres, $$\\lim_{x\\to a}\\dfrac{f(x)}{g(x)}=\\lim_{x\\to a}\\dfrac{f'(x)}{g'(x)}.$$ El mismo resultado vale cuando $a=+\\infty$ o $a=-\\infty$.\n\nEjemplo: $\\lim_{x\\to0}\\dfrac{\\operatorname{sen}x}{x}$ da $0/0$. Derivando numerador y denominador por separado: $\\lim_{x\\to0}\\dfrac{\\cos x}{1}=\\cos0=1$.\n\n**Atención:** si $\\lim_{x\\to a}\\dfrac{f'(x)}{g'(x)}$ NO existe, la regla no permite concluir nada sobre el límite original (que puede, de hecho, existir). Ejemplo: $\\lim_{x\\to\\infty}\\dfrac{x+\\operatorname{sen}x}{x}=1$ (dividiendo entre $x$), pero $\\dfrac{(x+\\operatorname{sen}x)'}{(x)'}=1+\\cos x$ no tiene límite cuando $x\\to\\infty$: en este caso no se puede aplicar L'Hôpital, hay que usar otro método.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD08-2",
+     "type": "worked_rule",
+     "title": "Aplicación repetida",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "objective_ids": [
+      "LO-MD08-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si, tras derivar numerador y denominador, el nuevo cociente **sigue** dando $0/0$ o $\\infty/\\infty$, se puede volver a aplicar L'Hôpital (derivando otra vez), tantas veces como haga falta hasta que la indeterminación desaparezca.\n\nEjemplo: $\\lim_{x\\to0}\\dfrac{e^x-1-x}{x^2}$ da $0/0$. Derivando una vez: $\\lim_{x\\to0}\\dfrac{e^x-1}{2x}$, que **sigue** dando $0/0$. Derivando otra vez: $\\lim_{x\\to0}\\dfrac{e^x}{2}=\\dfrac{1}{2}$.\n\n**Límites con parámetro.** A veces se pide hallar $a$ para que un límite sea finito. Ejemplo: $\\lim_{x\\to0}\\dfrac{ax-\\operatorname{sen}x}{x^3}$. Derivando: $\\dfrac{a-\\cos x}{3x^2}$; en $x=0$ esto es $\\dfrac{a-1}{0}$, que solo puede dar lugar a un límite finito si $a=1$ (si no, el límite sería infinito o no existiría). Con $a=1$: $\\dfrac{1-\\cos x}{3x^2}$ sigue dando $0/0$; derivando otra vez, $\\dfrac{\\operatorname{sen}x}{6x}$ sigue dando $0/0$; una tercera vez, $\\dfrac{\\cos x}{6}\\to\\dfrac16$. Así, $a=1$ y el límite vale $\\dfrac16$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD08-3",
+     "type": "formalisation",
+     "title": "Transformar otras indeterminaciones",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "objective_ids": [
+      "LO-MD08-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Las demás indeterminaciones de la lección 5 de la unidad de Límites (Las siete indeterminaciones) se transforman antes de aplicar L'Hôpital:\n\n- $\\infty-\\infty$: se combina en una sola fracción (denominador común), lo que suele dar $0/0$ o $\\infty/\\infty$.\n- $0\\cdot\\infty$: se reescribe el producto $f\\cdot g$ como el cociente $f/(1/g)$, obteniendo $0/0$, o como $g/(1/f)$, obteniendo $\\infty/\\infty$.\n- $1^\\infty$, $0^0$, $\\infty^0$: se toma logaritmo neperiano de la expresión (convirtiendo la potencia en un producto exponente $\\times$ logaritmo de la base), lo que reduce el problema a una indeterminación $0\\cdot\\infty$, que a su vez se transforma como en el punto anterior.\n\nEjemplo ($0\\cdot\\infty$): $\\lim_{x\\to0^+} x\\ln x$. Reescribiendo como $\\dfrac{\\ln x}{1/x}$ (forma $\\infty/\\infty$) y aplicando L'Hôpital: $\\lim_{x\\to0^+}\\dfrac{1/x}{-1/x^2}=\\lim_{x\\to0^+}(-x)=0$.\n\n**Ejemplo ($\\infty-\\infty$ con fracciones).** $\\lim_{x\\to1}\\left(\\dfrac{1}{\\ln x}-\\dfrac{1}{x-1}\\right)$. Combinando en una sola fracción: $\\dfrac{(x-1)-\\ln x}{(x-1)\\ln x}$, forma $0/0$. Derivando numerador y denominador: $f'(x)=1-\\dfrac1x$, $g'(x)=\\ln x+1-\\dfrac1x$; en $x=1$ ambos valen $0$, sigue siendo $0/0$. Derivando otra vez: $f''(x)=\\dfrac{1}{x^2}$, $g''(x)=\\dfrac1x+\\dfrac{1}{x^2}$; en $x=1$: $\\dfrac{1}{1+1}=\\dfrac12$. El límite es $\\dfrac12$.\n\n**Ejemplo ($\\infty^0$).** $\\lim_{x\\to\\infty}x^{1/x}$. Tomando logaritmos: $\\ln y=\\dfrac{\\ln x}{x}$ (forma $\\infty/\\infty$); por L'Hôpital, $\\lim_{x\\to\\infty}\\dfrac{1/x}{1}=0$, así que $y\\to e^0=1$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD08-4",
+     "type": "caveat",
+     "title": "Lo que L'Hôpital NO es",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "objective_ids": [
+      "LO-MD08-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "L'Hôpital **no** es la regla del cociente de la lección 4: no deriva la función $f/g$ como un todo (eso daría $\\dfrac{f'g-fg'}{g^2}$), sino que sustituye, dentro del límite,\n\nel cociente $f/g$ por el cociente de las derivadas $f'/g'$, calculadas **por separado**.\n\nAdemás, L'Hôpital **exige** comprobar primero que hay, efectivamente, una indeterminación $0/0$ o $\\infty/\\infty$: si el límite se puede calcular por sustitución directa,\n\nno hay ninguna garantía de que aplicar la \"receta\" de derivar numerador y denominador dé el resultado correcto.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD08-5",
+     "type": "worked_rule",
+     "title": "Un mismo límite, dos caminos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD08"
+     ],
+     "objective_ids": [
+      "LO-MD08-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Varios límites de la lección 5 de la unidad de Límites (Las siete indeterminaciones), resueltos allí por comparación de infinitos o por la fórmula del número $e$, también se pueden resolver con L'Hôpital, como comprobación cruzada: $\\lim_{x\\to0^+}x\\ln x=0$ (visto en la lección 5 por comparación de infinitos, y aquí por L'Hôpital, con el mismo resultado), o $\\lim_{x\\to\\infty}\\left(1+\\dfrac1x\\right)^x=e$ (visto allí con la fórmula $e^{\\lim(f-1)g}$, y aquí tomando logaritmos y aplicando L'Hôpital, con el mismo resultado $e$).\n\nQue dos métodos tan distintos coincidan es una buena forma de comprobar que ninguno de los dos se ha aplicado mal.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Autotest: cuándo NO puedes usar L'Hôpital",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "La regla es fácil; saber cuándo se aplica es lo que se evalúa. Responde antes de seguir.\n\n- **¿L'Hôpital deriva el numerador y el denominador por separado o aplica la regla del cociente?**\n Por separado: $\\lim\\dfrac{f}{g}=\\lim\\dfrac{f'}{g'}$. No tiene nada que ver con $\\dfrac{f'g-fg'}{g^{2}}$. Mezclar las dos cosas es un error que se ve en cada convocatoria.\n\n- **¿Puedes aplicarla a $\\lim_{x\\to 2}\\dfrac{x+1}{x-5}$?**\n No. Al sustituir sale $3/(-3)=-1$: hay un valor, no hay indeterminación. Aplicar L'Hôpital aquí da un resultado **falso**. Comprobar la indeterminación es el paso cero, siempre.\n\n- **Te sale $1^{\\infty}$. ¿Aplicas L'Hôpital directamente?**\n No: solo come $\\frac{0}{0}$ y $\\frac{\\infty}{\\infty}$. Hay que transformar antes, tomando logaritmos ($y=f^{g}\\Rightarrow \\ln y=g\\ln f$) y llevándolo a un cociente. Y al final, **deshacer el logaritmo**: si el límite de $\\ln y$ es $L$, el que te piden es $e^{L}$.\n\n- **Aplicas la regla, vuelve a salir $\\frac{0}{0}$. ¿Qué haces?**\n Repetirla, tantas veces como haga falta, comprobando la indeterminación en cada vuelta. Si la expresión se complica en vez de simplificarse, suele haber un camino mejor (factorizar, un infinitésimo equivalente).\n\n> Las dos preguntas centrales del tema son la segunda y la tercera. Si has dudado en alguna, relee «Lo que L'Hôpital NO es» antes de pasar a la práctica.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_determinantes.json",
+   "lesson_key": "04_La_matriz_adjunta_y_la_inversa_por_determinantes.json",
+   "title": "La matriz adjunta y la inversa por determinantes",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Determinantes",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 3 'derivation' 1529 car, densidad 0.43"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 5 'worked_rule' 1302 car, densidad 0.41"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 6 'caveat' 1163 car, densidad 0.40"
+    }
+   ],
+   "prioridad": 16.8,
+   "objectives": [
+    {
+     "id": "LO-MD04-1",
+     "statement": "Construir la matriz adjunta $\\mathrm{Adj}(A)$ de una matriz cuadrada de orden 2 y 3, y su traspuesta.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD04-2",
+     "statement": "Calcular la inversa de una matriz regular mediante $A^{-1} = \\dfrac{1}{|A|}[\\mathrm{Adj}(A)]^{t}$ y comprobar el resultado con $A\\cdot A^{-1} = I$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD04-3",
+     "statement": "Justificar y usar el criterio de inversibilidad: una matriz cuadrada tiene inversa si y solo si su determinante es distinto de cero.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MD15"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD04-4",
+     "statement": "Discutir, en una matriz que depende de un parámetro, para qué valores existe la inversa, y calcularla en un valor concreto.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-MD15"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD-10",
+     "statement": "Calcular el adjunto $A_{ij} = (-1)^{i+j}\\alpha_{ij}$ de cualquier elemento de una matriz cuadrada.",
+     "blocking": true,
+     "why_it_matters": "La matriz adjunta de una matriz de orden 3 son nueve adjuntos. Un solo signo mal colocado invalida toda la inversa, y el error no se ve hasta comprobar el producto."
+    },
+    {
+     "id": "P-MD-11",
+     "statement": "Multiplicar matrices cuadradas y reconocer la matriz identidad $I$.",
+     "blocking": true,
+     "why_it_matters": "La definición de inversa es $A\\cdot A^{-1} = I$, y la comprobación del resultado consiste precisamente en hacer ese producto."
+    },
+    {
+     "id": "P-MD-12",
+     "statement": "Trasponer una matriz cuadrada.",
+     "blocking": true,
+     "why_it_matters": "La fórmula lleva la **traspuesta** de la matriz adjunta. Olvidar la traspuesta produce una matriz que no es la inversa, salvo que la adjunta resulte simétrica por casualidad."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Matriz adjunta",
+     "definition": "Matriz formada por los adjuntos de los elementos de una matriz cuadrada, cada uno en su posición.",
+     "concept_id": "C-MD13"
+    },
+    {
+     "term": "Matriz regular",
+     "definition": "Matriz cuadrada con determinante no nulo; equivalentemente, matriz que tiene inversa.",
+     "concept_id": "C-MD15"
+    },
+    {
+     "term": "Matriz singular",
+     "definition": "Matriz cuadrada con determinante nulo; no existe ninguna matriz que multiplicada por ella dé la identidad.",
+     "concept_id": "C-MD15"
+    },
+    {
+     "term": "Matriz inversa",
+     "definition": "Matriz $A^{-1}$ que cumple $A\\cdot A^{-1} = A^{-1}\\cdot A = I$; es única cuando existe.",
+     "concept_id": "C-MD14"
+    },
+    {
+     "term": "Matriz identidad",
+     "definition": "Matriz cuadrada con unos en la diagonal principal y ceros en el resto; actúa como el 1 en el producto de matrices.",
+     "concept_id": "C-MD14"
+    },
+    {
+     "term": "Ecuación matricial",
+     "definition": "Igualdad entre expresiones matriciales en la que la incógnita es una matriz; se despeja multiplicando por inversas por el lado adecuado.",
+     "concept_id": "C-MD14"
+    },
+    {
+     "term": "Criterio de inversibilidad",
+     "definition": "Una matriz cuadrada tiene inversa si y solo si su determinante es distinto de cero.",
+     "concept_id": "C-MD15"
+    },
+    {
+     "term": "Matriz involutiva",
+     "definition": "Matriz que coincide con su propia inversa, es decir, que cumple $A^{2} = I$.",
+     "concept_id": "C-MD14"
+    },
+    {
+     "term": "Discusión con parámetro",
+     "definition": "Estudio de los valores de un parámetro que anulan el determinante y, por tanto, hacen que la matriz pierda la inversa.",
+     "concept_id": "C-MD15"
+    }
+   ],
+   "summary": {
+    "big_idea": "La traspuesta de la matriz de adjuntos cumple $A\\cdot[\\mathrm{Adj}(A)]^{t} = |A|\\,I$. Dividiendo entre $|A|$ se obtiene una fórmula cerrada para la inversa, y de paso el criterio exacto de cuándo existe: $|A| \\ne 0$.",
+    "key_points": [
+     "**$\\mathrm{Adj}(A)$** es la matriz de los adjuntos, cada uno en la posición de su elemento.",
+     "**$A\\cdot[\\mathrm{Adj}(A)]^{t} = |A|\\,I$**: en la diagonal aparecen desarrollos del determinante y fuera de ella, sumas cruzadas nulas.",
+     "**$A^{-1} = \\dfrac{1}{|A|}[\\mathrm{Adj}(A)]^{t}$**, con traspuesta. Omitirla da una matriz que no es la inversa.",
+     "**Criterio:** una matriz cuadrada tiene inversa si y solo si $|A| \\ne 0$. Sin grados: un determinante pequeño da una inversa perfectamente definida.",
+     "**Orden 2:** se intercambia la diagonal, se cambia el signo de los otros dos y se divide entre el determinante.",
+     "**Ecuaciones matriciales:** $A X = B$ da $X = A^{-1}B$ y $X A = B$ da $X = B A^{-1}$. Los dos resultados son distintos."
+    ],
+    "formulas": [
+     "A\\cdot[\\mathrm{Adj}(A)]^{t} = |A|\\cdot I",
+     "A^{-1} = \\frac{1}{|A|}\\,[\\mathrm{Adj}(A)]^{t}",
+     "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}",
+     "|A^{-1}| = \\frac{1}{|A|}, \\qquad |\\mathrm{Adj}(A)| = |A|^{\\,n-1}"
+    ],
+    "what_to_remember_if_nothing_else": "Determinante primero: si es cero, no hay inversa. Si no, adjuntos, traspuesta, dividir y comprobar."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD04-0",
+     "type": "intuition",
+     "title": "Una fórmula cerrada para la inversa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD14",
+      "C-MD15"
+     ],
+     "objective_ids": [
+      "LO-MD04-2",
+      "LO-MD04-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La inversa de una matriz cuadrada se puede calcular escalonando: se parte de $(A \\mid I)$ y se trabaja hasta llegar a $(I \\mid A^{-1})$. Es un procedimiento eficaz, y para matrices grandes es el único razonable.\n\nTiene, sin embargo, dos limitaciones prácticas. La primera es que hay que **recorrerlo entero para saber si la inversa existe**: el método avisa de que no hay inversa cuando aparece una fila de ceros, y eso puede ocurrir en el último paso.\n\nLa segunda es que con un **parámetro** dentro de la matriz el escalonado se complica mucho, porque cada división obliga a abrir casos.\n\nLos determinantes resuelven las dos cosas de golpe:\n\n- Dan un **criterio previo**: la inversa existe si y solo si $|A| \\ne 0$. Un solo cálculo decide la cuestión antes de empezar.\n- Dan una **fórmula cerrada** para $A^{-1}$, en la que el parámetro se arrastra sin abrir casos.\n\nEl precio es el trabajo: para una matriz de orden 3 hay que calcular nueve adjuntos. Por eso la fórmula es la buena opción en orden 2 y 3, y en orden 4 o más conviene volver al escalonado.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD04-1",
+     "type": "formalisation",
+     "title": "La matriz adjunta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD13"
+     ],
+     "objective_ids": [
+      "LO-MD04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Definición.** Se llama **matriz adjunta** de $A$, y se escribe $\\mathrm{Adj}(A)$, a la matriz formada por los adjuntos de $A$, cada uno en la posición del elemento al que corresponde:\n$$\\mathrm{Adj}(A) = \\begin{pmatrix} A_{11} & A_{12} & A_{13} \\\\ A_{21} & A_{22} & A_{23} \\\\ A_{31} & A_{32} & A_{33} \\end{pmatrix}.$$\n\nConstruirla es repetir nueve veces el cálculo de un adjunto, con el tablero de signos a la vista. Dos avisos:\n\n- La posición se conserva: el adjunto de $a_{23}$ va en la casilla $(2,3)$, aunque se haya calculado tachando la fila 2 y la columna 3.\n- Los **adjuntos**, no los menores. Es el mismo aviso de la lección anterior, y aquí se paga nueve veces.\n\n**Ejemplo.** Para $A = \\begin{pmatrix} 2 & 5 \\\\ 1 & 4 \\end{pmatrix}$, los cuatro adjuntos son $A_{11} = +4$, $A_{12} = -1$, $A_{21} = -5$, $A_{22} = +2$, de modo que $\\mathrm{Adj}(A) = \\begin{pmatrix} 4 & -1 \\\\ -5 & 2 \\end{pmatrix}$.\n\nObserva que en orden 2 el adjunto de un elemento es, salvo signo, el elemento **opuesto en la diagonal**: el menor de $a_{11}$ es $a_{22}$, y el de $a_{12}$ es $a_{21}$. De ahí sale el atajo que se verá después.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD04-2",
+     "type": "derivation",
+     "title": "De dónde sale la fórmula de la inversa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD14"
+     ],
+     "objective_ids": [
+      "LO-MD04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La fórmula de la inversa no es un capricho: se deduce de que $A\\cdot[\\mathrm{Adj}(A)]^{t} = |A|\\,I$.\n\nLa casilla $(i,j)$ del producto $A\\cdot[\\mathrm{Adj}(A)]^{t}$ es $a_{i1}A_{j1}+a_{i2}A_{j2}+a_{i3}A_{j3}$ (elementos de la fila $i$ de $A$ por adjuntos de la fila $j$).\n\n- **Si $i=j$**, esa suma es exactamente el desarrollo de $|A|$ por la fila $i$: la casilla vale $|A|$.\n- **Si $i\\ne j$**, es una suma cruzada: coincide con el desarrollo, por la fila $j$, del determinante que se obtiene sustituyendo en $A$ la fila $j$ por la fila $i$; esa matriz tiene dos filas iguales, así que vale 0.\n\nPor tanto $A\\cdot[\\mathrm{Adj}(A)]^{t} = |A|\\,I$ (y, análogamente por columnas, $[\\mathrm{Adj}(A)]^{t}\\cdot A = |A|\\,I$). Si $|A|\\ne 0$ se puede dividir entre $|A|$, y queda\n$$A^{-1}=\\frac{1}{|A|}[\\mathrm{Adj}(A)]^{t}.$$\n\nUn ejemplo en orden 2: con $A=\\begin{pmatrix}1&1\\\\2&1\\end{pmatrix}$, $\\mathrm{Adj}(A)=\\begin{pmatrix}1&-2\\\\-1&1\\end{pmatrix}$ y $[\\mathrm{Adj}(A)]^{t}=\\begin{pmatrix}1&-1\\\\-2&1\\end{pmatrix}$;\n\nel producto $A\\cdot[\\mathrm{Adj}(A)]^{t}=\\begin{pmatrix}-1&0\\\\0&-1\\end{pmatrix}=|A|\\,I$, porque $|A|=-1$.\n\nComo consecuencia, tomando determinantes en $A\\cdot[\\mathrm{Adj}(A)]^{t}=|A|\\,I$ se obtiene $|\\mathrm{Adj}(A)|=|A|^{\\,n-1}$.\n\n(Algunos libros llaman «adjunta» directamente a la traspuesta de los cofactores; con ese convenio la fórmula se escribe sin la t, $A^{-1}=\\mathrm{Adj}(A)/|A|$. En esta lección, $\\mathrm{Adj}(A)$ es la matriz de adjuntos sin trasponer, y la traspuesta aparece siempre de forma explícita.)",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD04-3",
+     "type": "formalisation",
+     "title": "El criterio de inversibilidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD15"
+     ],
+     "objective_ids": [
+      "LO-MD04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La fórmula anterior demuestra la mitad de un resultado que se usará en toda la asignatura.\n\n> **Una matriz cuadrada tiene inversa si y solo si su determinante es distinto de cero.**\n\n**Si $|A| \\ne 0$, hay inversa:** la fórmula la construye explícitamente. Toda matriz cuadrada tiene su adjunta y su traspuesta, así que lo único que puede fallar es la división, y no falla.\n\n**Si $|A| = 0$, no hay inversa:** supongamos que existiera $A^{-1}$. Tomando determinantes en $A\\cdot A^{-1} = I$ y usando que el determinante respeta el producto, $|A|\\cdot|A^{-1}| = |I| = 1$. Pero con $|A| = 0$ el primer miembro es 0, y $0 \\ne 1$. La hipótesis es imposible.\n\nTres consecuencias que conviene memorizar juntas:\n\n- **$|A^{-1}| = \\dfrac{1}{|A|}$**, de la misma igualdad $|A|\\cdot|A^{-1}| = 1$.\n- Las matrices con inversa se llaman **regulares** o **inversibles**; las que no la tienen, **singulares**.\n- La inversa, cuando existe, es **única**, y cumple $A\\cdot A^{-1} = A^{-1}\\cdot A = I$ por los dos lados, aunque el producto de matrices no sea conmutativo en general.\n\nY una advertencia sobre lo que el criterio **no** dice: no hay grados. Un determinante de $0{,}001$ da una inversa perfectamente definida, con entradas grandes. La inversa existe o no existe, y la frontera es exactamente $|A| = 0$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD04-4",
+     "type": "worked_rule",
+     "title": "El atajo de orden 2",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD14"
+     ],
+     "objective_ids": [
+      "LO-MD04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En orden 2 la fórmula se reduce a una receta que conviene saber de memoria, porque aparece constantemente:\n$$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\quad\\Longrightarrow\\quad A^{-1} = \\frac{1}{ad-bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}.$$\n\nEn palabras: **se intercambian los elementos de la diagonal principal, se cambia el signo de los otros dos, y se divide todo entre el determinante.**\n\nSale de aplicar la fórmula general: $\\mathrm{Adj}(A) = \\begin{pmatrix} d & -c \\\\ -b & a \\end{pmatrix}$ y su traspuesta es $\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$.\n\nFíjate en que la traspuesta **sí** cambia algo: intercambia $-b$ y $-c$. Si esos dos números son distintos, omitir la traspuesta da una matriz equivocada.\n\nComprobación con un caso concreto: para $A = \\begin{pmatrix} 2 & 1 \\\\ 3 & 2 \\end{pmatrix}$ se tiene $|A| = 1$, luego $A^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -3 & 2 \\end{pmatrix}$.\n\nY en efecto $\\begin{pmatrix} 2 & 1 \\\\ 3 & 2 \\end{pmatrix}\\begin{pmatrix} 2 & -1 \\\\ -3 & 2 \\end{pmatrix} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$.\n\nUn truco útil para fabricarse ejemplos y para reconocerlos en examen: **si $A$ tiene entradas enteras y $|A|=\\pm1$, la inversa tiene todas sus entradas enteras.** Los enunciados que dan inversas limpias suelen estar construidos así.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD04-5",
+     "type": "caveat",
+     "title": "Resolver ecuaciones matriciales: el lado importa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD14",
+      "C-MD15"
+     ],
+     "objective_ids": [
+      "LO-MD04-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La aplicación inmediata de la inversa es despejar una matriz incógnita. Y aquí hay un detalle que no tiene análogo numérico.\n\nPara **$A\\cdot X = B$**, se multiplica por $A^{-1}$ **por la izquierda** en los dos miembros:\n$$A^{-1}(A\\cdot X) = A^{-1}B \\;\\Longrightarrow\\; (A^{-1}A)X = A^{-1}B \\;\\Longrightarrow\\; X = A^{-1}B.$$\n\nPara **$X\\cdot A = B$**, se multiplica **por la derecha**:\n$$ (X\\cdot A)A^{-1} = B\\,A^{-1} \\;\\Longrightarrow\\; X = B\\,A^{-1}.$$\n\nLos dos resultados son **distintos**, porque el producto de matrices no conmuta. Con $A = \\begin{pmatrix} 1 & 1 \\\\ 2 & 1 \\end{pmatrix}$ y $B = \\begin{pmatrix} 2 & 0 \\\\ 1 & 3 \\end{pmatrix}$\n\nse obtiene $A^{-1}B = \\begin{pmatrix} -1 & 3 \\\\ 3 & -3 \\end{pmatrix}$ y $B\\,A^{-1} = \\begin{pmatrix} -2 & 2 \\\\ 5 & -2 \\end{pmatrix}$: ni una entrada en común.\n\nLa regla que no falla: **se multiplica por el lado por el que está pegada la matriz que se quiere eliminar.** Si $A$ está a la izquierda de $X$, se ataca por la izquierda.\n\nY una cautela más: antes de despejar hay que asegurarse de que $A^{-1}$ existe. Si $|A| = 0$, la ecuación $A\\cdot X = B$ puede no tener solución o tener infinitas, y no se resuelve así.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba el paso que todos se saltan",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Responde de memoria.\n\n**1. Escribe la fórmula de la inversa por determinantes.**\n\n> $A^{-1}=\\dfrac{1}{|A|}\\,\\big(\\mathrm{Adj}(A)\\big)^{t}$. El paso que se olvida es **trasponer**. Si la dejas sin trasponer, el resultado no cumple $A\\cdot A^{-1}=I$, y esa comprobación es la forma más rápida de pillar el error.\n\n**2. ¿Cuál es el primer cálculo que hay que hacer, antes de cualquier adjunto?**\n\n> El **determinante**. Si $|A|=0$ la matriz no tiene inversa y todo el trabajo de calcular nueve adjuntos sobra. Calcular la adjunta primero y descubrir después que no había inversa es tiempo perdido en un examen.\n\n**3. Si $|A|=0$, ¿es $A^{-1}$ la matriz nula?**\n\n> No: **no existe**. Son cosas distintas. Y un determinante muy pequeño no significa que la inversa «casi no exista»: existe perfectamente, solo tiene entradas grandes.\n\n**4. En $A\\cdot X=B$, ¿por qué lado multiplicas por $A^{-1}$?**\n\n> Por la **izquierda**, en los dos miembros: $A^{-1}AX=A^{-1}B$, luego $X=A^{-1}B$. Como el producto de matrices no es conmutativo, multiplicar por la derecha daría $XA^{-1}$, que no simplifica nada. En $X\\cdot A=B$ sería al contrario.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

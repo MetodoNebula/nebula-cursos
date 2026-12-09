@@ -1,0 +1,1446 @@
+{
+ "paquete": "SEL_MAT_CCSS_02",
+ "area": "SEL_MAT_CCSS",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_integrales.json",
+   "lesson_key": "02_Integrales_inmediatas_y_propiedades.json",
+   "title": "Integrales inmediatas y propiedades",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.08→0.56"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 1→2 (coh 0.029)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-02-1",
+     "statement": "Memorizar y aplicar la tabla de integrales inmediatas (constantes, potencias, $1/x$, exponenciales $e^x$ y $a^x$).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-2",
+     "statement": "Aplicar la linealidad de la integral para descomponer una suma o un múltiplo constante en integrales más simples.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-3",
+     "statement": "Distinguir el caso especial $\\int x^{-1}dx$ del resto de potencias, por no poder aplicarles la regla general.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT02",
+     "statement": "Definición de primitiva e integral indefinida (lección 01), y la tabla de derivadas de las funciones elementales (potencias, exponencial, logaritmo).",
+     "blocking": true,
+     "why_it_matters": "Cada integral inmediata es, literalmente, la tabla de derivadas leída al revés; sin recordar qué función deriva a qué, no se puede reconstruir la tabla de integrales inmediatas."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Integral inmediata",
+     "definition": "Integral que se resuelve reconociendo directamente una fila de la tabla de derivadas elementales, sin ninguna técnica adicional.",
+     "concept_id": "C-INT02"
+    },
+    {
+     "term": "Linealidad",
+     "definition": "Propiedad que permite integrar una suma término a término y sacar constantes multiplicativas fuera de la integral.",
+     "concept_id": "C-INT02"
+    }
+   ],
+   "summary": {
+    "big_idea": "La tabla de integrales inmediatas es la tabla de derivadas leída al revés, y la linealidad permite descomponer cualquier suma o múltiplo constante en esas filas básicas; el único cuidado especial es el caso $n=-1$ de la regla de la potencia, que se resuelve con el logaritmo.",
+    "key_points": [
+     "$\\int x^ndx=\\frac{x^{n+1}}{n+1}+C$ solo si $n\\ne-1$; si $n=-1$, se usa $\\int\\frac1xdx=\\ln|x|+C$.",
+     "La integral de una suma es la suma de integrales, y las constantes salen fuera de la integral (linealidad).",
+     "Solo se añade una constante $C$ al final de todo el cálculo, nunca una por cada término."
+    ],
+    "formulas": [
+     "\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C\\ (n\\ne-1)",
+     "\\int \\frac1x\\,dx=\\ln|x|+C"
+    ],
+    "what_to_remember_if_nothing_else": "Cada integral inmediata es una derivada conocida leída al revés; descompón siempre por linealidad, vigila el caso especial $n=-1$, y añade una sola constante $C$ al final."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-02-0",
+     "type": "intuition",
+     "title": "La tabla de integrales inmediatas es la tabla de derivadas, al revés",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cada fila de la tabla siguiente se obtiene leyendo una derivada conocida en sentido inverso: si se sabe que $F'=f$, entonces $\\int f\\,dx=F+C$.\n\nNo hace falta memorizar la tabla como algo nuevo, sino reconocerla como un reflejo de la tabla de derivadas ya aprendida.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-02-1",
+     "type": "formalisation",
+     "title": "Tabla de integrales inmediatas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "objective_ids": [
+      "LO-02-1",
+      "LO-02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "| Función | Primitiva |\n|---|---|\n| $k$ (constante) | $kx+C$ |\n| $x^n$ ($n\\ne-1$) | $\\dfrac{x^{n+1}}{n+1}+C$ |\n| $\\dfrac1x$ | $\\ln\\lvert x\\rvert +C$ |\n| $e^x$ | $e^x+C$ |\n| $a^x$ | $\\dfrac{a^x}{\\ln a}+C$ |\n\n**Reescribir como potencia.** Muchas integrales con raíces o fracciones se resuelven reescribiendo la expresión como potencia de $x$ y usando la fila de $x^n$: $\\sqrt x=x^{1/2}$, $\\dfrac1{x^2}=x^{-2}$, $\\dfrac1{\\sqrt x}=x^{-1/2}$. Ejemplos: $\\displaystyle\\int\\sqrt x\\,dx=\\frac23x^{3/2}+C$; $\\displaystyle\\int\\frac{dx}{x^2}=-\\frac1x+C$; $\\displaystyle\\int\\frac{dx}{\\sqrt x}=2\\sqrt x+C$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-2",
+     "type": "formalisation",
+     "title": "Linealidad de la integral",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT02"
+     ],
+     "objective_ids": [
+      "LO-02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para cualquier constante $k$ y funciones $f,g$:\n$$\\int k\\,f(x)\\,dx = k\\int f(x)\\,dx \\qquad \\int\\big[f(x)+g(x)\\big]\\,dx = \\int f(x)\\,dx + \\int g(x)\\,dx$$\nEsto permite descomponer cualquier suma de términos en integrales inmediatas por separado, sumando los resultados (y añadiendo una única constante $C$ final, no una por cada término).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: la excepción de la potencia",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Vale $\\int x^{n}dx=\\dfrac{x^{n+1}}{n+1}+C$ para todo $n$?**\n\n> Para todo **salvo $n=-1$**: ahí el denominador se anula. Ese caso tiene su propia fórmula, $\\int\\frac{1}{x}dx=\\ln|x|+C$, con valor absoluto.\n\n**2. En una suma, ¿cuántas constantes escribes?**\n\n> **Una**, al final: la suma de constantes es otra constante.\n\n**3. ¿Y $\\int a^{x}dx$?**\n\n> $\\dfrac{a^{x}}{\\ln a}+C$. El denominador solo desaparece si $a=e$. Es el mismo $\\ln a$ que aparecía al derivar exponenciales, ahora dividiendo.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_integrales.json",
+   "lesson_key": "07_El_teorema_fundamental_del_cálculo_y_la_regla_de_Barrow.json",
+   "title": "El teorema fundamental del cálculo y la regla de Barrow",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.01→0.43"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.042)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-09-1",
+     "statement": "Enunciar el teorema fundamental del cálculo y derivar una función definida como integral con límite superior variable.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-09-2",
+     "statement": "Aplicar la regla de Barrow para calcular integrales definidas usando una primitiva cualquiera.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-09-3",
+     "statement": "Explicar por qué integración y derivación son operaciones inversas, apoyándose en el teorema fundamental.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT09",
+     "statement": "Integral definida, integral indefinida, primitivas y regla de la cadena.",
+     "blocking": true,
+     "why_it_matters": "El teorema fundamental conecta directamente la derivada con la integral definida de límite variable, y la regla de Barrow exige evaluar una primitiva ya conocida en los dos extremos de un intervalo; sin estos dos conceptos ya asentados, ninguno de los dos resultados de esta lección tiene apoyo."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Teorema fundamental del cálculo",
+     "definition": "Resultado que establece que la derivada de $F(x)=\\int_a^xf(t)dt$ es $f(x)$, conectando derivación e integración como operaciones inversas.",
+     "concept_id": "C-INT09"
+    },
+    {
+     "term": "Regla de Barrow",
+     "definition": "Fórmula $\\int_a^bf(x)dx=F(b)-F(a)$ que calcula una integral definida a partir de cualquier primitiva de $f$.",
+     "concept_id": "C-INT09"
+    }
+   ],
+   "summary": {
+    "big_idea": "El teorema fundamental del cálculo demuestra que integrar y derivar son operaciones inversas: la función $F(x)=\\int_a^xf(t)dt$ tiene a $f$ como su derivada; la regla de Barrow, consecuencia directa, permite calcular cualquier integral definida como $F(b)-F(a)$ usando cualquier primitiva, sin que la elección de la constante $C$ afecte al resultado.",
+    "key_points": [
+     "$F(x)=\\int_a^xf(t)dt \\Rightarrow F'(x)=f(x)$ (teorema fundamental, con regla de la cadena si el límite superior no es $x$ puro).",
+     "Regla de Barrow: $\\int_a^bf(x)dx=F(b)-F(a)$, con cualquier primitiva $F$ de $f$.",
+     "La constante $C$ de la primitiva se cancela siempre al aplicar Barrow: no hay que preocuparse por su valor."
+    ],
+    "formulas": [
+     "\\int_a^b f(x)\\,dx = F(b)-F(a)",
+     "\\frac{d}{dx}\\int_a^{g(x)}f(t)\\,dt = f(g(x))\\,g'(x)"
+    ],
+    "what_to_remember_if_nothing_else": "Derivar e integrar son operaciones inversas (teorema fundamental), y la regla de Barrow convierte cualquier integral definida en $F(b)-F(a)$ con cualquier primitiva, sin que la constante $C$ importe."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-09-0",
+     "type": "intuition",
+     "title": "El puente entre derivar e integrar",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "objective_ids": [
+      "LO-09-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Hasta ahora, derivación e integración parecían dos mundos separados: una operación que mide razones de cambio, y otra que acumula área.\n\nEl **teorema fundamental del cálculo** demuestra que son, en realidad, **operaciones inversas**: si se define una función como la integral acumulada hasta $x$, derivar esa función devuelve exactamente la función original.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-09-1",
+     "type": "formalisation",
+     "title": "Teorema fundamental del cálculo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "objective_ids": [
+      "LO-09-1",
+      "LO-09-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $f$ es continua en $[a,b]$ y se define $\\displaystyle F(x)=\\int_a^x f(t)\\,dt$ para $x\\in[a,b]$, entonces $F$ es derivable y\n$$F'(x) = f(x)$$\nEs decir, $F$ es una primitiva de $f$. Intuitivamente: al pasar de $x$ a $x+h$, el área crece una franja de anchura $h$ y altura aproximada $f(x)$, es decir $F(x+h)-F(x)\\approx f(x)\\,h$, luego $\\dfrac{F(x+h)-F(x)}{h}\\to f(x)$ cuando $h\\to0$.\n\nSi el límite superior es, en vez de $x$, una función $g(x)$, se aplica además la regla de la cadena:\n$$\\frac{d}{dx}\\int_a^{g(x)}f(t)\\,dt = f(g(x))\\cdot g'(x)$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-09-2",
+     "type": "formalisation",
+     "title": "Regla de Barrow",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT09"
+     ],
+     "objective_ids": [
+      "LO-09-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Como consecuencia directa del teorema fundamental, si $F$ es **cualquier** primitiva de $f$ (continua en $[a,b]$), entonces\n$$\\int_a^b f(x)\\,dx = F(b)-F(a) = \\Big[F(x)\\Big]_a^b$$\nEsta es, en la práctica, la forma habitual de calcular una integral definida: se busca una primitiva (con la técnica que haga falta: inmediata, cambio de variable, partes...) y se evalúa en los dos extremos, sin necesidad de usar sumas de Riemann.\n\nPor ejemplo: $\\displaystyle\\int_1^2\\left(x+\\frac1x\\right)dx=\\left[\\frac{x^2}2+\\ln x\\right]_1^2=(2+\\ln2)-\\left(\\frac12+0\\right)=\\frac32+\\ln2$.\n\nCuando hay varios términos, conviene **encerrar cada evaluación entre paréntesis** antes de restar, para no perder ni confundir signos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: Barrow y la cadena",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Qué constante eliges al aplicar Barrow?**\n\n> **Cualquiera**, y lo cómodo es $C=0$: en $F(b)-F(a)$ la constante se resta consigo misma. Preocuparse por elegir «la correcta» es preocuparse por nada.\n\n**2. $G(x)=\\int_0^{x^{2}}f(t)\\,dt$. ¿Cuánto vale $G'(x)$?**\n\n> $f(x^{2})\\cdot 2x$. El teorema fundamental da $f$ del límite superior, pero como ese límite es **función de $x$**, hay que multiplicar por su derivada. Responder $f(x^{2})$ a secas es el error más preguntado.\n\n**3. Orden de evaluación.**\n\n> $F(b)-F(a)$: **arriba menos abajo**. Invertirlo cambia el signo.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_limites.json",
+   "lesson_key": "04_Límites_infinitos_y_límites_en_el_infinito.json",
+   "title": "Límites infinitos y límites en el infinito",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Límites y continuidad",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "sev": "alta",
+     "det": "primer bloque 'intuition' densidad 0.34"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 1→2 (coh 0.018)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-ML04-1",
+     "statement": "Interpretar que $\\lim_{x\\to a} f(x)=\\pm\\infty$ significa que los valores de $f(x)$ crecen o decrecen sin ninguna cota cuando $x$ se acerca a $a$, y asociarlo a una asíntota vertical en $x=a$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML04-2",
+     "statement": "Calcular límites infinitos en un punto finito de una función racional, determinando el signo de cada límite lateral a partir del signo del denominador cerca de ese punto.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML04-3",
+     "statement": "Interpretar $\\lim_{x\\to\\pm\\infty} f(x)=L$ (finito) como la existencia de una asíntota horizontal, y calcular ese límite en funciones racionales comparando los grados del numerador y del denominador.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML04-4",
+     "statement": "Clasificar el comportamiento en el infinito de una función racional (límite $0$, finito no nulo, o infinito) según la comparación de los grados de numerador y denominador.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ML04-1",
+     "statement": "Conocer la idea de límite y de límite lateral de las lecciones 1 y 2.",
+     "blocking": true,
+     "why_it_matters": "Un límite infinito es una variante de la misma idea: lo que cambia es que ahora el valor al que se acerca la función no es finito, sino que crece sin cota."
+    },
+    {
+     "id": "P-ML04-2",
+     "statement": "Identificar el grado y el coeficiente líder (el del término de mayor grado) de un polinomio.",
+     "blocking": true,
+     "why_it_matters": "Toda la clasificación del comportamiento en el infinito de una función racional se basa en comparar estos dos datos del numerador y del denominador."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Asíntota vertical",
+     "definition": "Recta $x=a$ tal que al menos uno de los límites laterales de $f$ en $a$ es $+\\infty$ o $-\\infty$.",
+     "concept_id": "C-ML05"
+    },
+    {
+     "term": "Asíntota horizontal",
+     "definition": "Recta $y=L$ a la que se pega la gráfica cuando $x\\to\\pm\\infty$ y el límite es el número finito $L$.",
+     "concept_id": "C-ML05"
+    },
+    {
+     "term": "Grado de un polinomio",
+     "definition": "Exponente más alto que aparece en el polinomio.",
+     "concept_id": "C-ML05"
+    },
+    {
+     "term": "Coeficiente líder",
+     "definition": "Coeficiente que acompaña al término de mayor grado de un polinomio.",
+     "concept_id": "C-ML05"
+    },
+    {
+     "term": "Comparación de infinitos",
+     "definition": "Técnica para decidir el límite de un cociente analizando cuál de sus dos partes crece más deprisa.",
+     "concept_id": "C-ML05"
+    }
+   ],
+   "summary": {
+    "big_idea": "La idea de límite se amplía en dos direcciones: la función puede crecer o decrecer sin cota cerca de un punto (límite infinito, asíntota vertical) o acercarse a un valor fijo cuando $x$ se hace muy grande (límite en el infinito, asíntota horizontal).",
+    "key_points": [
+     "$\\lim_{x\\to a} f(x)=\\pm\\infty$ describe una asíntota vertical en $x=a$; el signo se determina analizando el denominador a cada lado.",
+     "Una asíntota vertical genuina exige que el denominador se anule y el numerador no (si también se anula, hay que simplificar).",
+     "$\\lim_{x\\to\\pm\\infty} f(x)=L$ (finito) describe una asíntota horizontal $y=L$.",
+     "Para funciones racionales, el comportamiento en el infinito se clasifica comparando los grados de numerador y denominador.",
+     "$\\infty$ no es un número: operaciones como $\\infty-\\infty$ no tienen un valor fijo sin analizar las funciones concretas."
+    ],
+    "formulas": [
+     "\\lim_{x\\to\\pm\\infty} \\frac{p(x)}{q(x)} = 0 \\text{ si grado}(p)<\\text{grado}(q)",
+     "\\lim_{x\\to\\pm\\infty} \\frac{p(x)}{q(x)} = \\frac{\\text{coef. líder } p}{\\text{coef. líder } q} \\text{ si grado}(p)=\\text{grado}(q)",
+     "\\lim_{x\\to\\pm\\infty}\\frac{p(x)}{q(x)}=\\pm\\infty \\text{ si grado}(p)>\\text{grado}(q) \\text{ (signo según coeficientes líderes y el sentido de } x)"
+    ],
+    "what_to_remember_if_nothing_else": "Asíntota vertical = límite infinito en un punto; asíntota horizontal = límite finito en el infinito; para funciones racionales, todo se decide comparando grados."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ML04-0",
+     "type": "intuition",
+     "title": "Cuando los valores no se acercan a ningún número",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Estudia $f(x)=\\dfrac{1}{(x-2)^2}$ cerca de $x=2$. Con $x=2{,}1$: $f(x)=100$. Con $x=2{,}01$: $f(x)=10\\,000$. Con $x=2{,}001$: $f(x)=1\\,000\\,000$.\n\nLos valores no se acercan a ningún número: **crecen sin ninguna cota**. A esta situación se la describe con la notación\n\n$$\\lim_{x\\to2} \\dfrac{1}{(x-2)^2} = +\\infty.$$\n\nGráficamente, esto se traduce en que la curva se pega cada vez más a la recta vertical $x=2$, que recibe el nombre de **asíntota vertical**.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML04-2",
+     "type": "worked_rule",
+     "title": "El signo del límite infinito, por laterales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para una función racional con denominador que se anula en $a$ (y numerador que no), el signo del límite infinito se decide con la **regla de los signos**: signo del numerador en $a$\n\n(que es un número $\\neq0$) por signo del denominador a cada lado de $a$.\n\nCon $f(x)=\\dfrac{1}{x-2}$ (numerador positivo): para $x$ ligeramente menor que $2$ (por ejemplo $1{,}9$), $x-2<0$ y pequeño, así que $f(x)$ es un número negativo muy grande en valor absoluto: $\\lim_{x\\to2^-} f(x) = -\\infty$.\n\nPara $x$ ligeramente mayor que $2$, $x-2>0$ y pequeño, así que $f(x)$ es positivo y enorme: $\\lim_{x\\to2^+} f(x) = +\\infty$.\n\nComo los dos laterales son infinitos de **signo distinto**, $\\lim_{x\\to2} f(x)$ no existe (ni siquiera como infinito), por la misma condición de coincidencia de la lección 2.\n\nCon numerador negativo el resultado se invierte: para $f(x)=\\dfrac{-3}{x-4}$, cuando $x\\to4^-$ el denominador es negativo y pequeño, así que $\\dfrac{-3}{(\\text{negativo pequeño})}=+\\infty$;\n\ncuando $x\\to4^+$ el denominador es positivo y pequeño, así que $\\dfrac{-3}{(\\text{positivo pequeño})}=-\\infty$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ML04-3",
+     "type": "formalisation",
+     "title": "Límite finito en el infinito: asíntota horizontal",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando $x$ crece sin cota, los valores de muchas funciones se acercan a un número fijo $L$. Se escribe $\\lim_{x\\to+\\infty} f(x) = L$, y gráficamente la curva se pega cada vez más a la recta horizontal $y=L$, la **asíntota horizontal**.\n\nLo mismo puede ocurrir cuando $x\\to-\\infty$, con el mismo valor de $L$ o con otro distinto.\n\nPara una función racional $f(x)=\\dfrac{p(x)}{q(x)}$, ese límite se calcula comparando el grado de $p$ con el de $q$: si tienen el **mismo grado**, el límite es el cociente de sus coeficientes líderes (como en la figura: $3/1=3$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML04-4",
+     "type": "worked_rule",
+     "title": "Clasificación completa por comparación de grados",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para $f(x)=\\dfrac{p(x)}{q(x)}$ con $x\\to\\pm\\infty$:\n\n- **grado$(p)$ < grado$(q)$**: el límite es $0$ (el denominador crece más deprisa).\n- **grado$(p)$ = grado$(q)$**: el límite es el cociente de los coeficientes líderes (finito, no nulo).\n- **grado$(p)$ > grado$(q)$**: el límite es $\\pm\\infty$ (el numerador crece más deprisa; el signo depende de los coeficientes líderes y de si $x\\to+\\infty$ o $x\\to-\\infty$).\n\nEsta comparación es una forma de **comparación de infinitos**: no hace falta calcular nada más preciso que quién gana en velocidad de crecimiento.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML04-4B",
+     "type": "worked_rule",
+     "title": "Límites en el infinito de exponenciales y en contexto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "No todos los límites en el infinito son de funciones racionales. Conviene recordar también el comportamiento de la exponencial:\n\n$$\\lim_{x\\to+\\infty} e^{x} = +\\infty \\qquad \\lim_{x\\to+\\infty} e^{-x} = 0 \\qquad \\lim_{x\\to-\\infty} e^{x} = 0.$$\n\nEstos límites aparecen a menudo en contextos aplicados, donde $x\\to+\\infty$ se interpreta como «a largo plazo». Ejemplo: el coste medio por unidad de una empresa es $C(x)=\\dfrac{2000+5x}{x}$ (en euros), donde $x$ son las unidades producidas.\n\nA largo plazo, $\\lim_{x\\to+\\infty} C(x) = \\lim_{x\\to+\\infty}\\dfrac{2000+5x}{x} = 5$ (mismo grado en numerador y denominador): el coste medio se acerca a $5$ €/unidad, aunque nunca llegue a valer exactamente eso.\n\nTambién hay que saber trabajar con $x\\to-\\infty$ en funciones racionales. Ejemplo con grado$(p)>$grado$(q)$: $\\lim_{x\\to-\\infty} \\dfrac{2x^3+1}{x^2+5}$.\n\nComo el numerador crece más deprisa, el límite es infinito; el signo se decide con los coeficientes líderes ($2$ y $1$, ambos positivos) y el signo de $x^3$ cuando $x\\to-\\infty$ (negativo), así que el límite es $-\\infty$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML04-5",
+     "type": "caveat",
+     "title": "$\\infty$ no es un número, y una asíntota se puede cruzar",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-1",
+      "LO-ML04-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Dos precauciones que conviene fijar ya:\n\n- $\\infty$ es un símbolo para un comportamiento (crecer sin cota), no un número con el que se pueda operar libremente. Expresiones como $\\infty-\\infty$ o $\\infty/\\infty$ no tienen, por sí solas, un valor determinado: dependen de las funciones concretas, y esa es la cuestión central de la próxima lección.\n- Una asíntota horizontal describe solo el comportamiento **lejos del origen**. Nada impide que la gráfica cruce esa recta para valores de $x$ moderados; lo único garantizado es que, cuanto más lejos, más cerca estará de ella.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML04-1",
+     "type": "formalisation",
+     "title": "Definición de límite infinito en un punto",
+     "scope": "EXTENSION",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\n**Ampliación** (no exigida en la PAU de CCSS): la idea principal es la intuitiva del bloque anterior (los valores superan cualquier número fijado). Con precisión métrica:\n\n$$\\lim_{x\\to a} f(x) = +\\infty \\iff \\text{para todo } K>0 \\text{ existe } \\delta>0 \\text{ tal que, si } 0<|x-a|<\\delta, \\text{ entonces } f(x)>K.$$\n\nEs la misma estructura que la definición de límite finito, pero ahora el reto no es un margen de error $\\varepsilon$ alrededor de un número $L$, sino una cota $K$ tan grande como se quiera: por grande que sea $K$, la función debe superarla cerca de $a$.\n\nLa definición de $\\lim_{x\\to a} f(x)=-\\infty$ es análoga, con $f(x)<-K$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: el infinito no es un número",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Cuánto vale $\\infty-\\infty$?**\n\n> **Nada**: es una indeterminación. $\\infty$ no es un número y no se cancela ni se resta. Igual con $\\frac{\\infty}{\\infty}$, que no es 1.\n\n**2. El denominador se anula en $x=4$. ¿Hay asíntota vertical?**\n\n> No necesariamente: hay que mirar el **numerador**. Si también se anula, puede simplificarse y dar un hueco en lugar de una asíntota. Solo hay asíntota si el límite se va a $\\pm\\infty$.\n\n**3. ¿Qué límite da la asíntota horizontal?**\n\n> $\\lim_{x\\to\\pm\\infty}f(x)$. Si da un número finito $L$, la asíntota es $y=L$, y en un modelo económico se lee como el **valor de saturación** a largo plazo.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_matrices.json",
+   "lesson_key": "03_El_producto_de_matrices_y_por_qué_no_conmuta.json",
+   "title": "El producto de matrices y por qué no conmuta",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 5 'caveat' 1068 car, densidad 0.40"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "3 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.043), bloque 6→7 (coh 0.052), bloque 7→8 (coh 0.037)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-MM03-1",
+     "statement": "Decidir si el producto $A \\cdot B$ está definido comparando las dimensiones, y predecir la dimensión del resultado antes de calcularlo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM03-2",
+     "statement": "Calcular el producto de dos matrices aplicando la regla fila por columna, y localizar de qué fila y de qué columna procede cada elemento del resultado.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM03-3",
+     "statement": "Justificar con ejemplos que el producto de matrices no es conmutativo, que puede existir en un orden y no en el otro, y que un producto nulo no obliga a que un factor sea nulo.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MM09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM03-4",
+     "statement": "Usar las propiedades que sí tiene el producto (asociativa, distributiva, elemento neutro) para simplificar expresiones y calcular potencias de una matriz cuadrada.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM10"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-07",
+     "statement": "Conocer la dimensión de una matriz y saber identificar su fila $i$ y su columna $j$.",
+     "blocking": true,
+     "why_it_matters": "La definición del producto se formula en términos de filas y columnas: sin ellas no hay regla que seguir."
+    },
+    {
+     "id": "P-MM-08",
+     "statement": "Calcular una suma de productos del tipo $4 \\cdot 2 + 5 \\cdot 3 + 6 \\cdot 4$ con soltura y con signos.",
+     "blocking": true,
+     "why_it_matters": "Cada elemento del producto es exactamente una de estas sumas, y en un producto de matrices $3 \\times 3$ hay que hacer nueve."
+    },
+    {
+     "id": "P-MM-09",
+     "statement": "Saber qué es la matriz unidad $I_n$ y qué es la matriz nula.",
+     "blocking": false,
+     "why_it_matters": "Son los dos casos especiales con los que se comprueban las propiedades del producto, y aparecen en casi todos los ejercicios."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Producto de matrices",
+     "definition": "Operación que a $A$ de dimensión $m \\times n$ y $B$ de dimensión $n \\times p$ asocia la matriz $m \\times p$ de elementos $c_{ij} = \\sum_k a_{ik}b_{kj}$.",
+     "concept_id": "C-MM08"
+    },
+    {
+     "term": "Condición de compatibilidad",
+     "definition": "Requisito para que exista $A \\cdot B$: el número de columnas de $A$ debe coincidir con el número de filas de $B$.",
+     "concept_id": "C-MM08"
+    },
+    {
+     "term": "Regla fila por columna",
+     "definition": "Procedimiento para calcular $c_{ij}$: recorrer la fila $i$ del primer factor y la columna $j$ del segundo, multiplicar los elementos emparejados y sumar.",
+     "concept_id": "C-MM08"
+    },
+    {
+     "term": "Matrices que conmutan",
+     "definition": "Par de matrices cuadradas que cumplen $AB = BA$. Es una propiedad particular del par, no una regla general.",
+     "concept_id": "C-MM09"
+    },
+    {
+     "term": "Divisores de cero",
+     "definition": "Matrices no nulas cuyo producto es la matriz nula. Su existencia impide trasladar a las matrices la regla del producto nulo.",
+     "concept_id": "C-MM09"
+    },
+    {
+     "term": "Elemento neutro del producto",
+     "definition": "La matriz unidad $I$, que cumple $AI = IA = A$. Las matrices $kI$ (y solo ellas) conmutan con todas las matrices del mismo orden.",
+     "concept_id": "C-MM10"
+    },
+    {
+     "term": "Potencia de una matriz",
+     "definition": "Producto repetido de una matriz cuadrada por sí misma: $A^2 = A \\cdot A$, $A^{k+1} = A^k A$, con $A^0 = I$.",
+     "concept_id": "C-MM10"
+    },
+    {
+     "term": "Propiedad asociativa del producto",
+     "definition": "$A(BC) = (AB)C$: los paréntesis se pueden mover, aunque el orden de los factores no.",
+     "concept_id": "C-MM10"
+    },
+    {
+     "term": "Forma matricial de un sistema",
+     "definition": "Escritura $AX = B$ de un sistema de ecuaciones lineales, en la que $A$ es la matriz de coeficientes, $X$ la columna de incógnitas y $B$ la de términos independientes.",
+     "concept_id": "C-MM08"
+    }
+   ],
+   "summary": {
+    "big_idea": "El producto de matrices no multiplica casillas: encadena dos relaciones a través de un índice común, que desaparece en el resultado. De ahí sale la condición de compatibilidad, la dimensión del producto y la pérdida de la conmutatividad.",
+    "key_points": [
+     "**Condición de compatibilidad:** $(m \\times \\mathbf{n})(\\mathbf{n} \\times p) = (m \\times p)$. Las interiores coinciden y desaparecen; las exteriores dan la dimensión del resultado.",
+     "**Cada casilla es fila por columna:** $c_{ij} = \\sum_k a_{ik}b_{kj}$, una suma de $n$ productos. El recuento de sumandos es el mejor control de errores.",
+     "**No conmuta, y de tres formas distintas:** puede que $BA$ no exista, que exista con otra dimensión, o que exista igual de grande y sea otra matriz.",
+     "**Tampoco vale la regla del producto nulo ni la cancelación:** hay matrices no nulas con $AB = 0$, y de $AB=AC$ no se sigue $B=C$.",
+     "**Sí hay asociativa, neutro ($AI=IA=A$), distributiva por los dos lados y potencias** $A^k$ para matrices cuadradas. Lo único que falta es conmutar, y es justo donde se concentran los errores."
+    ],
+    "formulas": [
+     "c_{ij} = \\sum_{k=1}^{n} a_{ik}\\,b_{kj} \\qquad (A \\text{ es } m\\times n, \\ B \\text{ es } n \\times p)",
+     "(A+B)^2 = A^2 + AB + BA + B^2",
+     "A(B+C) = AB+AC, \\qquad (B+C)A = BA+CA, \\qquad A\\,I = I\\,A = A"
+    ],
+    "what_to_remember_if_nothing_else": "Fila por columna, las dimensiones interiores deben coincidir, y nunca se supone que $AB$ sea $BA$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM03-0",
+     "type": "intuition",
+     "title": "Cuando hay que combinar dos tablas distintas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "objective_ids": [
+      "LO-MM03-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Una fábrica monta dos modelos de mueble. Cada unidad del modelo 1 consume 20 horas de trabajo y 15 kg de madera; cada unidad del modelo 2, 30 horas y 10 kg. Eso es una tabla, **modelos por recursos**:\n\n$$U = \\begin{pmatrix} 20 & 15 \\\\ 30 & 10 \\end{pmatrix}$$\n\nPor otro lado, la hora de trabajo cuesta 12 euros y el kilo de madera 3 euros. Eso es otra tabla, **recursos por precio**:\n\n$$P = \\begin{pmatrix} 12 \\\\ 3 \\end{pmatrix}$$\n\n¿Cuánto cuesta fabricar una unidad del modelo 1? Hay que recorrer su fila de $U$ emparejándola con la columna de precios: $20 \\cdot 12 + 15 \\cdot 3 = 240 + 45 = 285$ euros. Y para el modelo 2: $30 \\cdot 12 + 10 \\cdot 3 = 360 + 30 = 390$ euros.\n\nMírese bien lo que se ha hecho, porque **es** la definición del producto de matrices:\n\n- Se ha emparejado una **fila** de la primera tabla con una **columna** de la segunda.\n- Para que el emparejamiento funcione, la fila y la columna han de tener la misma longitud: lo que indexa las columnas de $U$ (los recursos) es lo mismo que indexa las filas de $P$.\n- El resultado, $\\begin{pmatrix} 285 \\\\ 390 \\end{pmatrix}$, es una tabla **modelos por precio**: se ha eliminado el índice intermedio.\n\nEsa última frase explica todo lo que viene. El producto de matrices existe para **encadenar** dos relaciones a través de un índice común, y al hacerlo ese índice desaparece.\n\nDe ahí la condición de compatibilidad, la dimensión del resultado y, en el fondo, también la falta de conmutatividad: encadenar modelos → recursos → precio tiene sentido, y encadenar recursos → precio → modelos no.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM03-1",
+     "type": "formalisation",
+     "title": "Definición del producto y condición de compatibilidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "objective_ids": [
+      "LO-MM03-1",
+      "LO-MM03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Sean $A$ de dimensión $m \\times n$ y $B$ de dimensión $n \\times p$ —es decir, el número de columnas de $A$ coincide con el número de filas de $B$. Se define el producto $A \\cdot B$ como la matriz $C$ de dimensión $m \\times p$ cuyos elementos son**\n\n$$c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \\cdots + a_{in}b_{nj} = \\sum_{k=1}^{n} a_{ik}\\,b_{kj}$$\n\nEn palabras: **el elemento $c_{ij}$ se obtiene recorriendo la fila $i$ de $A$ y la columna $j$ de $B$ a la vez, multiplicando los elementos que se van encontrando y sumando todos los productos.**\n\nTres consecuencias que hay que tener presentes antes de hacer una sola cuenta:\n\n- **La condición de compatibilidad.** Las dimensiones han de encajar como $(m \\times \\mathbf{n}) \\cdot (\\mathbf{n} \\times p)$. Si no coinciden las dos del centro, el producto **no está definido**.\n- **La dimensión del resultado** la dan las dos de los extremos: tantas filas como $A$ y tantas columnas como $B$.\n- **El número $n$ desaparece** del resultado. Es el índice por el que se ha encadenado, y es también el número de productos que hay que sumar en cada casilla.\n\nEl producto se escribe $A \\cdot B$ o simplemente $AB$, y **el orden forma parte de la notación**: $AB$ y $BA$ son expresiones distintas.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM03-2",
+     "type": "worked_rule",
+     "title": "Cómo se calcula en la práctica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "objective_ids": [
+      "LO-MM03-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "1. **Comprobar la compatibilidad y anotar la dimensión del resultado.** Escribir $(2 \\times 3) \\cdot (3 \\times 2) = (2 \\times 2)$ al margen cuesta tres segundos y evita rehacerlo todo.\n2. **Dibujar la cuadrícula vacía del resultado**, con sus $m \\cdot p$ huecos. Así se sabe cuántas cuentas hay que hacer y no se olvida ninguna.\n3. **Llenar hueco a hueco.** Para el hueco $(i,j)$: tapar todo menos la fila $i$ de $A$ y la columna $j$ de $B$, recorrerlas a la vez y sumar los productos. Conviene ir por filas completas del resultado.\n4. **Controlar la longitud.** Cada casilla es una suma de exactamente $n$ productos. Si en alguna salen más o menos, hay un error de emparejamiento.\n\nUn apoyo útil al principio: colocar $B$ **arriba a la derecha** y $A$ **abajo a la izquierda**, de modo que cada hueco del resultado quede justo en el cruce de su fila y su columna.\n\nCon esa disposición no hay que acordarse de nada: la casilla indica qué fila y qué columna le corresponden.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM03-3",
+     "type": "caveat",
+     "title": "Por qué no conmuta: tres situaciones distintas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM09"
+     ],
+     "objective_ids": [
+      "LO-MM03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La falta de conmutatividad es la propiedad más característica del producto de matrices y la causa habitual de la mitad de los errores del tema.\n\nA diferencia de la suma, donde $A+B=B+A$ siempre, con el producto de matrices hay que distinguir tres situaciones.\n\n**Caso 1: $AB$ existe y $BA$ no.** Si $A$ es $2\\times3$ y $B$ es $3\\times1$, el producto $AB$ está definido (las interiores, 3 y 3, coinciden) y da una matriz $2\\times1$. En cambio $BA$ exigiría que las columnas de $B$ (1) coincidieran con las filas de $A$ (2), y no coinciden: $BA$ ni siquiera existe.\n\n**Caso 2: existen los dos, pero con dimensiones distintas.** Si $A$ es $2\\times3$ y $B$ es $3\\times2$, tanto $AB$ como $BA$ están definidos, pero $AB$ es $2\\times2$ y $BA$ es $3\\times3$: ni siquiera se pueden comparar, porque no tienen la misma dimensión.\n\n**Caso 3: $A$ y $B$ son cuadradas del mismo orden, y $AB\\neq BA$.** Aquí sí tiene sentido comparar, y lo habitual es que salgan matrices distintas. Con $A=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}$ y $B=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$: $AB=\\begin{pmatrix}2&1\\\\4&3\\end{pmatrix}$ y $BA=\\begin{pmatrix}3&4\\\\1&2\\end{pmatrix}$. Son matrices distintas, luego $AB\\neq BA$.\n\nConmutar, por tanto, no es la norma: es una propiedad particular de cada par de matrices, que hay que comprobar caso por caso.\n\nHay pares que sí conmutan: la matriz unidad $I$ y sus múltiplos $kI$ conmutan con cualquier matriz del mismo orden, y una matriz siempre conmuta con sus propias potencias (por ejemplo, $A\\cdot A^2=A^2\\cdot A$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM03-4",
+     "type": "caveat",
+     "title": "Otras dos reglas de los números que aquí fallan",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM09"
+     ],
+     "objective_ids": [
+      "LO-MM03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**No vale la regla del producto nulo.** En los números, si $xy = 0$ entonces $x=0$ o $y=0$. Entre matrices es falso:\n\n$$\\begin{pmatrix} 2 & -1 \\\\ -4 & 2 \\end{pmatrix}\\begin{pmatrix} 1 & 1 \\\\ 2 & 2 \\end{pmatrix} = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}$$\n\nNinguno de los dos factores es la matriz nula. Y conviene notar que en el otro orden el producto **no** es\n\nnulo: $\\begin{pmatrix} 1 & 1 \\\\ 2 & 2 \\end{pmatrix}\\begin{pmatrix} 2 & -1 \\\\ -4 & 2 \\end{pmatrix} = \\begin{pmatrix} -2 & 1 \\\\ -4 & 2 \\end{pmatrix}$.\n\n**No se puede cancelar.** De $AB = AC$ **no** se sigue $B = C$, aunque $A$ no sea nula. La razón es la misma: cancelar equivale a multiplicar por un inverso, y no toda matriz tiene inverso. Esa es la pregunta que abre la lección siguiente.\n\nLa consecuencia práctica más importante aparece al desarrollar cuadrados. Lo correcto es\n\n$$(A+B)^2 = (A+B)(A+B) = A^2 + AB + BA + B^2$$\n\ny **no** se puede agrupar $AB + BA$ como $2AB$ salvo que se haya comprobado que $A$ y $B$ conmutan. Igualmente, $(A+B)(A-B) = A^2 - AB + BA - B^2$, que no es $A^2 - B^2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM03-5",
+     "type": "formalisation",
+     "title": "Las propiedades que sí tiene",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM10"
+     ],
+     "objective_ids": [
+      "LO-MM03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Perdida la conmutativa, el producto conserva lo demás. Para matrices de dimensiones compatibles:\n\n| Propiedad | Enunciado |\n|---|---|\n| Asociativa | $A(BC) = (AB)C$ |\n| Elemento neutro | $A \\, I_n = I_m \\, A = A$ si $A$ es $m \\times n$ |\n| Distributiva por la izquierda | $A(B+C) = AB + AC$ |\n| Distributiva por la derecha | $(B+C)A = BA + CA$ |\n| Con escalares | $k(AB) = (kA)B = A(kB)$ |\n\nHay que fijarse en que la distributiva aparece **dos veces**, una por cada lado, y que son enunciados independientes: justamente porque no hay conmutativa, de una no se deduce la otra.\n\nAl aplicarlas, el factor de fuera del paréntesis conserva su lado.\n\nComo hay asociativa y neutro, en una matriz **cuadrada** tienen sentido las potencias:\n\n$$A^1 = A, \\qquad A^2 = A \\cdot A, \\qquad A^{k+1} = A^k \\cdot A, \\qquad A^0 = I$$\n\nY se cumple $A^r A^s = A^{r+s}$, porque todos los factores son la misma matriz y el orden entre ellos no plantea ningún problema; también $(A^r)^s = A^{rs}$. En cambio $(AB)^2 = ABAB$, que en general **no** es $A^2B^2$.\n\n**Potencias periódicas.** Algunas matrices cuadradas cumplen $A^2=I$ o $A^3=I$, y entonces las potencias se repiten en ciclos: basta dividir el exponente entre el periodo y quedarse con el resto. Por ejemplo, $A=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ cumple $A^2=I$. Como $2025 = 2\\cdot1012+1$, se tiene $A^{2025}=(A^2)^{1012}\\cdot A = I^{1012}\\cdot A = A$. El mismo truco sirve con $A^3=I$: si el exponente es $3q+r$, $A^{\\text{exponente}}=A^r$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM03-6",
+     "type": "connection",
+     "title": "Para qué servirá este producto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM08"
+     ],
+     "objective_ids": [
+      "LO-MM03-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La definición del producto parece arbitraria hasta que se ve lo que permite escribir.\n\n**Un sistema de ecuaciones lineales cabe en una igualdad.** El sistema $\\begin{cases} 2x + y = 5 \\\\ 3x - 4y = 1 \\end{cases}$ se escribe $A X = B$ con\n\n$$A = \\begin{pmatrix} 2 & 1 \\\\ 3 & -4 \\end{pmatrix}, \\quad X = \\begin{pmatrix} x \\\\ y \\end{pmatrix}, \\quad B = \\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix}$$\n\nY no es un truco de notación: al hacer el producto $AX$ reaparecen exactamente los dos miembros izquierdos del sistema. Esto convierte resolver un sistema en despejar $X$, y para despejar hará falta algo parecido a dividir: la matriz inversa.\n\n**Encadenar relaciones.** Si una matriz recoge las conexiones de un grupo de ciudades y otra las de un segundo grupo con un tercero, el producto recoge las conexiones del primero con el tercero pasando por el segundo. El índice intermedio desaparece, igual que desapareció el recurso en el ejemplo de los muebles.\n\n**Encadenar procesos de producción por etapas.** Si una matriz recoge cuánto transforma cada fase de un proceso (por ejemplo, de materias primas a productos intermedios) y otra el paso siguiente (de productos intermedios a productos finales), el producto de las dos da directamente la relación de materias primas a productos finales, sin pasar por el paso intermedio. Y aquí la no conmutatividad deja de ser una rareza: hacer primero una etapa y luego otra no es, en general, intercambiable, igual que no da lo mismo encender el horno y luego añadir la masa que al revés.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: fila por columna",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es $c_{ij}=a_{ij}\\cdot b_{ij}$?**\n\n> No: eso sería casilla a casilla. El producto es **fila por columna**: $c_{ij}$ es la suma de productos de la fila $i$ de $A$ por la columna $j$ de $B$. Y se empareja fila con **columna**, nunca fila con fila.\n\n**2. ¿Es $A\\cdot B=B\\cdot A$?**\n\n> **No** en general, y puede incluso existir uno y no el otro. Es lo que más distingue a las matrices de los números.\n\n**3. Por qué el orden tiene sentido económico.**\n\n> Si $A$ son unidades por producto y $B$ precios por producto, solo **uno** de los dos órdenes da euros. El producto que «significa algo» es el que respeta esa correspondencia, y comprobar las dimensiones es la forma de verificarlo.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_muestreo_inferencia.json",
+   "lesson_key": "02_El_teorema_central_del_límite_y_la_distribución.json",
+   "title": "El teorema central del límite y la distribución de la media muestral",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Muestreo e inferencia estadística",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 4 'worked_rule' 1044 car, densidad 0.48"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "3 salto(s) sin enlace ni vocabulario comun: bloque 4→5 (coh 0.035), bloque 6→7 (coh 0.049), bloque 7→8 (coh 0.051)"
+    }
+   ],
+   "prioridad": 10.6,
+   "objectives": [
+    {
+     "id": "LO-02-1",
+     "statement": "Enunciar el teorema central del límite para la media muestral: $\\bar X$ se distribuye, de forma exacta o aproximada según el caso, según $N\\!\\left(\\mu,\\dfrac{\\sigma}{\\sqrt n}\\right)$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-2",
+     "statement": "Calcular probabilidades sobre $\\bar X$ tipificando con $z=\\dfrac{\\bar x-\\mu}{\\sigma/\\sqrt n}$ y usando la distribución normal estándar.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-3",
+     "statement": "Explicar, de forma cuantitativa, por qué la dispersión de $\\bar X$ disminuye al aumentar $n$, y calcular cuánto hay que aumentar $n$ para lograr una reducción concreta de esa dispersión.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-4",
+     "statement": "Aplicar la distribución de la suma de las $n$ variables de la muestra, $\\sum X_i \\sim N(n\\mu,\\sigma\\sqrt n)$, deducida de la de $\\bar X$, para resolver problemas sobre totales o agregados.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-02-5",
+     "statement": "Distinguir cuándo la distribución de $\\bar X$ es **exactamente** normal (población de partida normal, cualquier $n$) de cuándo es solo una **aproximación** razonable (población no normal, $n$ grande).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MU-3",
+     "statement": "Tipificar una variable normal, $z=(x-\\mu)/\\sigma$, y calcular probabilidades con la curva o la tabla de la normal estándar $N(0,1)$.",
+     "blocking": true,
+     "why_it_matters": "Todo el cálculo de probabilidades de esta lección es exactamente esa misma tipificación, cambiando $\\sigma$ por $\\sigma/\\sqrt n$: si la tipificación no está automatizada, el contenido nuevo (el teorema) queda tapado por un obstáculo de curso anterior."
+    },
+    {
+     "id": "P-MU-4",
+     "statement": "La notación fijada en la lección anterior: $\\mu,\\sigma$ (parámetros), $\\bar x$ (valor muestral), $\\bar X$ (media muestral como variable aleatoria), $n$ (tamaño de muestra).",
+     "blocking": true,
+     "why_it_matters": "El enunciado del teorema se apoya constantemente en distinguir $\\bar x$ (un número) de $\\bar X$ (una variable con distribución): sin esa distinción, frases como 'la distribución de $\\bar X$' no tienen sujeto."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Teorema central del límite",
+     "definition": "Resultado que garantiza que la media muestral $\\bar X$ se distribuye, de forma exacta o aproximada, como una normal $N(\\mu,\\sigma/\\sqrt n)$.",
+     "concept_id": "C-MU05"
+    },
+    {
+     "term": "Media muestral como variable aleatoria ($\\bar X$)",
+     "definition": "La media de una muestra de tamaño $n$, vista antes de elegir la muestra: tiene su propia distribución de probabilidad.",
+     "concept_id": "C-MU05"
+    },
+    {
+     "term": "Desviación típica de $\\bar X$",
+     "definition": "$\\sigma/\\sqrt n$: disminuye al aumentar $n$, a diferencia de $\\sigma$, que es fija.",
+     "concept_id": "C-MU05"
+    },
+    {
+     "term": "Distribución de la suma",
+     "definition": "$\\sum X_i \\sim N(n\\mu,\\sigma\\sqrt n)$: distribución del total de las $n$ observaciones de la muestra.",
+     "concept_id": "C-MU05"
+    }
+   ],
+   "summary": {
+    "big_idea": "Si se repitiera el muestreo una y otra vez, las medias obtenidas no se dispersarían al azar: seguirían una normal centrada en $\\mu$ y tanto más estrecha cuanto mayor fuera el tamaño de la muestra.",
+    "key_points": [
+     "**Teorema central del límite**: $\\bar X\\sim N(\\mu,\\sigma/\\sqrt n)$, exacto si la población es normal, aproximado (con $n\\ge30$) si no lo es.",
+     "**El centro no cambia; la dispersión sí**: $\\mu$ es siempre la misma, pero $\\sigma/\\sqrt n$ disminuye al crecer $n$.",
+     "**Para calcular probabilidades**, se tipifica exactamente igual que siempre, cambiando $\\sigma$ por $\\sigma/\\sqrt n$.",
+     "**La suma de las $n$ variables** sigue $N(n\\mu,\\sigma\\sqrt n)$: útil para preguntas sobre totales, no sobre medias."
+    ],
+    "formulas": [
+     "\\bar X \\sim N\\!\\left(\\mu,\\dfrac{\\sigma}{\\sqrt n}\\right)",
+     "z=\\dfrac{\\bar x-\\mu}{\\sigma/\\sqrt n}",
+     "\\sum_{i=1}^n X_i \\sim N(n\\mu,\\ \\sigma\\sqrt n)"
+    ],
+    "what_to_remember_if_nothing_else": "$\\bar X\\sim N(\\mu,\\sigma/\\sqrt n)$: mismo centro que la población, dispersión dividida entre $\\sqrt n$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-02-0",
+     "type": "intuition",
+     "title": "Si se repitiera el muestreo muchas veces...",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Imagina que se elige una muestra de tamaño $n$ de una población, se calcula su media $\\bar x$, y **se repite** el proceso: otra muestra de tamaño $n$, otra media $\\bar x$, y así muchas veces.\n\nCada una de esas medias es, normalmente, un número distinto, porque la muestra ha cambiado.\n\nLa pregunta que responde esta lección es: si se pudieran coleccionar **todas** esas medias posibles (infinitas, en principio), ¿qué forma tendría esa colección?\n\n¿Se agruparían cerca de $\\mu$, o podrían alejarse mucho? ¿Dependería de lo grande que fuera cada muestra?\n\nLa respuesta —y es una de las más útiles de toda la Estadística— es que esas medias se agrupan, al menos aproximadamente cuando $n$ es grande, según una distribución **normal** centrada en $\\mu$ y tanto más estrecha cuanto mayor sea $n$.\n\nA este resultado general, válido además para infinidad de situaciones que no tienen nada que ver con la media (sumas, proporciones, conteos…), se le llama **teorema central del límite**.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-1",
+     "type": "formalisation",
+     "title": "Teorema central del límite para la media muestral",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "objective_ids": [
+      "LO-02-1",
+      "LO-02-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Sea una población con media $\\mu$ y desviación típica $\\sigma$, ambas finitas, de la que se extraen muestras aleatorias de tamaño $n$, de forma que las $n$ observaciones sean independientes (lo que ocurre siempre que se muestrea con reemplazamiento, o sin reemplazamiento cuando la población es muy grande frente a $n$).\n\nLa variable aleatoria **media muestral** $\\bar X$ cumple:\n\n$$\\bar X \\sim N\\!\\left(\\mu,\\ \\dfrac{\\sigma}{\\sqrt n}\\right)$$\n\nes decir: su media es la misma $\\mu$ de la población, y su desviación típica es $\\sigma/\\sqrt n$.\n\nEsta afirmación es:\n\n- **Exacta**, para cualquier $n$, si la población de partida ya es normal.\n- **Aproximada**, y tanto mejor cuanto mayor sea $n$, si la población de partida no es normal. En este curso se considera que $n$ es suficientemente grande cuando $n\\ge 30$. Es una **regla práctica (heurística)**, no una frontera universal: con fuerte asimetría o colas pesadas puede hacer falta un $n$ mayor, y si la población ya es normal la igualdad es exacta para cualquier $n$.\n\nFíjate en la clave del resultado: la media $\\mu$ **no cambia** al pasar de $X$ a $\\bar X$ —promediar no desplaza el centro, pero la dispersión sí: se divide entre $\\sqrt n$.\n\nCuanto más grande es la muestra, más se compensan los valores extremos al promediarlos, y más se concentra $\\bar X$ alrededor de $\\mu$.\n\n*Comprobación con una población pequeña dada por extensión*: sea la población $\\{2,4,6\\}$, con $\\mu=4$ y $\\sigma^2=\\frac{(2-4)^2+(4-4)^2+(6-4)^2}{3}=\\frac{8}{3}$. Tomando muestras de tamaño $n=2$ **con reemplazamiento** hay $3^2=9$ muestras igual de probables: (2,2), (2,4), (2,6), (4,2), (4,4), (4,6), (6,2), (6,4), (6,6), con medias $2,\\,3,\\,4,\\,3,\\,4,\\,5,\\,4,\\,5,\\,6$. La media de esas 9 medias es $\\frac{2+3+4+3+4+5+4+5+6}{9}=4=\\mu$, y su varianza es $\\frac{(2-4)^2+(3-4)^2+\\cdots+(6-4)^2}{9}=\\frac{4}{3}=\\dfrac{\\sigma^2}{2}$: se cumple exactamente $E(\\bar X)=\\mu$ y $\\operatorname{Var}(\\bar X)=\\sigma^2/n$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-02-2",
+     "type": "worked_rule",
+     "title": "Cómo calcular probabilidades sobre la media muestral",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "objective_ids": [
+      "LO-02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El procedimiento es el mismo que para cualquier variable normal, cambiando únicamente la desviación típica que se usa al tipificar:\n\n1. Identifica $\\mu$, $\\sigma$ y $n$ en el enunciado.\n2. Calcula $\\sigma/\\sqrt n$, la desviación típica de $\\bar X$.\n3. Tipifica: $z=\\dfrac{\\bar x-\\mu}{\\sigma/\\sqrt n}$.\n4. Calcula la probabilidad pedida con la curva normal estándar, usando estas cuatro reglas con la tabla $N(0,1)$ (que solo da valores de $z\\ge0$):\n\n$$P(Z\\le z)=\\Phi(z)\\qquad P(Z>z)=1-\\Phi(z)$$\n\n$$\\Phi(-z)=1-\\Phi(z)\\qquad P(a<Z<b)=\\Phi(b)-\\Phi(a)$$\n\n$$P(-z<Z<z)=2\\Phi(z)-1$$\n\n*Ejemplo*: si $z=1$, $\\Phi(-1)=1-\\Phi(1)=1-0{,}8413=0{,}1587$, y $P(-1<Z<1)=2\\cdot0{,}8413-1=0{,}6826$.\n\nEl paso que más se olvida es el 2: usar $\\sigma$ directamente en la tipificación (en vez de $\\sigma/\\sqrt n$) produce probabilidades completamente equivocadas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-2B",
+     "type": "worked_rule",
+     "title": "Intervalo característico de la media muestral",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "objective_ids": [
+      "LO-02-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Como $\\bar X\\sim N(\\mu,\\sigma/\\sqrt n)$, se puede acotar en qué rango caerá $\\bar X$ con una probabilidad fijada de antemano. El **intervalo característico** centrado en $\\mu$ con probabilidad $1-\\alpha$ es:\n\n$$P\\left(\\mu-z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}<\\bar X<\\mu+z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt n}\\right)=1-\\alpha$$\n\ndonde $z_{\\alpha/2}$ es el valor crítico que deja una probabilidad $\\alpha/2$ en cada cola, es decir, $\\Phi(z_{\\alpha/2})=1-\\alpha/2$.\n\nPara buscarlo en la tabla $N(0,1)$ se calcula $1-\\alpha/2$ y se busca ese valor entre los $\\Phi(z)$. Los más usados son:\n\n- $90\\,\\%$ de confianza ($\\alpha=0{,}10$): $z_{\\alpha/2}=1{,}645$.\n- $95\\,\\%$ de confianza ($\\alpha=0{,}05$): $z_{\\alpha/2}=1{,}96$.\n- $99\\,\\%$ de confianza ($\\alpha=0{,}01$): $z_{\\alpha/2}=2{,}576$.\n\n*Ejemplo*: con $\\mu=50$, $\\sigma=4$ y $n=25$, el intervalo centrado en $\\mu$ con probabilidad $0{,}95$ es $50\\pm1{,}96\\cdot\\frac{4}{\\sqrt{25}}=50\\pm1{,}568$, es decir, $(48{,}432;\\,51{,}568)$: el 95\\,\\% de las muestras de tamaño 25 darán una media en ese rango.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-3",
+     "type": "derivation",
+     "title": "La distribución de la suma de las n variables",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "objective_ids": [
+      "LO-02-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A veces no interesa la media de la muestra, sino el **total**: por ejemplo, el peso conjunto de $n$ paquetes, o la suma de $n$ medidas. Como $\\bar X = \\dfrac{1}{n}\\sum X_i$, despejando se obtiene $\\sum X_i = n\\bar X$.\n\nAl multiplicar por $n$ una variable normal, su media y su desviación típica quedan multiplicadas por $n$: como $\\bar X\\sim N(\\mu,\\sigma/\\sqrt n)$, su media queda multiplicada por $n$ (dando $n\\mu$) y su desviación típica también se multiplica por $n$ (dando $n\\cdot\\dfrac{\\sigma}{\\sqrt n}=\\sigma\\sqrt n$).\n\nDe ahí:\n\n$$\\sum_{i=1}^n X_i \\sim N\\!\\left(n\\mu,\\ \\sigma\\sqrt n\\right)$$\n\nFíjate en que la media del total se multiplica por $n$ (sumar $n$ cantidades parecidas a $\\mu$ da, en total, aproximadamente $n\\mu$), pero la desviación típica **no** se multiplica por $n$: se multiplica solo por $\\sqrt n$, porque al sumar variables independientes las desviaciones no se suman directamente, sino 'en cuadratura'.\n\nIgual que con la media, este resultado es **exacto** si las $X_i$ son normales independientes, y **aproximado** (por el teorema central del límite, con $n$ grande) en los demás casos.\n\n*Ejemplo*: en el control de calidad de una fábrica de conservas se envasan latas de $\\mu=100$ g con $\\sigma=2$ g. Se empaquetan cajas de $n=400$ latas. El peso total de una caja sigue $N(400\\cdot 100,\\ 2\\sqrt{400})=N(40\\,000,\\ 40)$ gramos. La probabilidad de que una caja pese más de 40\\,100 g es $P(Z>\\frac{40\\,100-40\\,000}{40})=P(Z>2{,}5)\\approx 0{,}0062$: poco más de 6 cajas de cada 1000 superarían ese peso.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-4",
+     "type": "caveat",
+     "title": "Lo que cambia con n, y lo que no cambia nunca",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05",
+      "C-MU04"
+     ],
+     "objective_ids": [
+      "LO-02-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Conviene separar con claridad tres cantidades que se parecen en la notación pero son objetos distintos:\n\n- $\\sigma$: desviación típica **de la población**. Es un dato fijo del problema; no depende de qué muestra se tome ni de su tamaño.\n- $\\sigma/\\sqrt n$: desviación típica **de la distribución de $\\bar X$**. Disminuye cuando $n$ crece, pero no es $\\sigma$: es una cantidad nueva, asociada a la media muestral, no a la población.\n- $s$: desviación típica **de una muestra concreta ya elegida**. Es un estadístico, un número que se calcularía sobre esos datos si se tuvieran delante.\n\nDecir que '$n$ aumenta y $\\sigma$ disminuye' mezcla la primera cantidad, que es fija, con la segunda, que sí depende de $n$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-02-5",
+     "type": "connection",
+     "title": "Qué viene después",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MU05"
+     ],
+     "objective_ids": [
+      "LO-02-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Todo lo visto aquí para la media vale, con un cambio de ropa, para una proporción: en vez de promediar números, se promedia 'éxito/no éxito', y la proporción muestral $\\hat p$ tendrá también su propia distribución, centrada en $p$ y cada vez más estrecha según crezca $n$.\n\nEs el contenido de la próxima lección.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: la media muestral varía menos",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Tiene $\\bar X$ la misma desviación típica que la población?**\n\n> No: **menor**, $\\sigma_{\\bar X}=\\dfrac{\\sigma}{\\sqrt n}$. Y es intuitivo: una media de 100 individuos es mucho más estable que un individuo suelto, porque los valores extremos se compensan entre sí. Usar $\\sigma$ sin dividir es el error central del bloque.\n\n**2. ¿Exige el teorema central del límite que la población sea normal?**\n\n> **No**, y ahí está su potencia. Para $n$ suficientemente grande (en la práctica $n\\geq30$), $\\bar X$ es aproximadamente normal **sea cual sea** la distribución de partida. Si la población ya es normal, vale para cualquier $n$.\n\n**3. Consecuencia práctica.**\n\n> Para reducir el error a la mitad hay que **cuadruplicar** la muestra, por el $\\sqrt n$.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_sistemas.json",
+   "lesson_key": "07_Regla_de_Cramer.json",
+   "title": "La regla de Cramer",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Sistemas de ecuaciones",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalization) densidad 0.04→0.59"
+    }
+   ],
+   "prioridad": 9,
+   "objectives": [
+    {
+     "id": "LO-MS07-1",
+     "statement": "Enunciar la regla de Cramer y las condiciones para su aplicación: el sistema debe ser cuadrado y el determinante de la matriz de coeficientes distinto de cero.",
+     "bloom": "recordar",
+     "concept_ids": [
+      "C-MS14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS07-2",
+     "statement": "Aplicar la regla de Cramer para resolver sistemas de 2 ecuaciones con 2 incógnitas, construyendo y evaluando los determinantes necesarios.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MS14"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS07-3",
+     "statement": "Aplicar la regla de Cramer para resolver sistemas de 3 ecuaciones con 3 incógnitas, identificando qué columna se sustituye para cada incógnita.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MS14",
+      "C-MS15"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS07-4",
+     "statement": "Decidir cuándo conviene usar Cramer frente a Gauss, valorando eficiencia y claridad.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-MS14"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MS-19",
+     "statement": "Calcular determinantes de orden 2 y 3 (regla de Sarrus o por adjuntos).",
+     "blocking": true,
+     "why_it_matters": "Cramer es, esencialmente, una fórmula basada en cocientes de determinantes: si no se saben calcular, la regla no se puede aplicar."
+    },
+    {
+     "id": "P-MS-20",
+     "statement": "Conocer la condición de existencia de solución única en un sistema cuadrado ($|A|\\neq0$).",
+     "blocking": true,
+     "why_it_matters": "Cramer solo funciona cuando el determinante del sistema es no nulo; es la misma condición que garantiza SCD."
+    },
+    {
+     "id": "P-MS-21",
+     "statement": "Sustituir una columna de una matriz por otra columna dada.",
+     "blocking": false,
+     "why_it_matters": "La mecánica de Cramer consiste en reemplazar, una por una, las columnas de la matriz de coeficientes por la columna de términos independientes."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Regla de Cramer",
+     "definition": "Fórmula que da la solución de un sistema cuadrado SCD como cociente de determinantes: cada incógnita es $|A_i|/|A|$.",
+     "concept_id": "C-MS14"
+    },
+    {
+     "term": "Determinante del sistema",
+     "definition": "Determinante de la matriz de coeficientes $A$; si es cero, Cramer no se aplica.",
+     "concept_id": "C-MS14"
+    },
+    {
+     "term": "Matriz modificada $A_x$",
+     "definition": "Matriz que resulta de sustituir la columna de la incógnita $x$ en $A$ por la columna de términos independientes $b$.",
+     "concept_id": "C-MS15"
+    },
+    {
+     "term": "Sistema compatible determinado (SCD)",
+     "definition": "Sistema con exactamente una solución; es el único caso en el que Cramer funciona.",
+     "concept_id": "C-MS14"
+    }
+   ],
+   "summary": {
+    "big_idea": "La regla de Cramer resuelve sistemas cuadrados SCD expresando cada incógnita como cociente de dos determinantes: el numerador es $|A|$ con la columna de esa incógnita sustituida por $b$, y el denominador es $|A|$.",
+    "key_points": [
+     "Cramer solo funciona si $|A|\\neq0$ (sistema compatible determinado).",
+     "Para $x_i$: se sustituye la columna $i$ de $A$ por la columna de términos independientes y se calcula el determinante.",
+     "En un sistema $3\\times3$ completo se necesitan 4 determinantes; si solo se pide una incógnita, bastan 2.",
+     "Cramer es especialmente eficiente en sistemas $2\\times2$ y cuando solo se pide una incógnita de un $3\\times3$.",
+     "En sistemas con parámetro en los coeficientes, Gauss suele ser preferible.",
+     "Siempre comprobar la solución sustituyendo en el sistema original."
+    ],
+    "formulas": [
+     "x_i = \\frac{|A_i|}{|A|}, \\quad \\text{donde } |A_i| \\text{ sustituye la columna } i \\text{ de } A \\text{ por } b"
+    ],
+    "what_to_remember_if_nothing_else": "Cramer: cada incógnita es un cociente de determinantes. El denominador es siempre $|A|$ (que debe ser $\\neq0$), y el numerador se obtiene poniendo $b$ en la columna de esa incógnita."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MS07-0",
+     "type": "intuition",
+     "title": "De los determinantes a la solución directa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS14"
+     ],
+     "objective_ids": [
+      "LO-MS07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "[[purple:Ampliación: este contenido no es estrictamente exigible en la PAU de Matemáticas Aplicadas a las CCSS, pero aparece en algunas convocatorias y ayuda a comprender mejor el tema.]]\n\nYa sabemos que un sistema cuadrado con $|A|\\neq0$ tiene solución única. La regla de Cramer convierte esa existencia abstracta en una **fórmula cerrada**: cada incógnita se obtiene como el cociente de dos determinantes, sin necesidad de escalonar ni de sustituir hacia atrás.\n\nLa idea geométrica es elegante: en un sistema $2\\times2$, el determinante de $A$ mide el área del paralelogramo que forman los vectores columna de $A$. Sustituir una columna por el vector de términos independientes $b$ produce otro paralelogramo cuya área, comparada con la original, da exactamente el valor de la incógnita correspondiente.\n\nEn la práctica, Cramer es especialmente útil en dos situaciones: **(1)** sistemas $2\\times2$, donde es más rápido que Gauss; **(2)** cuando solo se necesita el valor de **una** incógnita concreta de un sistema $3\\times3$, porque basta con calcular dos determinantes en vez de cuatro.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS07-1",
+     "type": "formalization",
+     "title": "La fórmula de Cramer para sistemas 2×2",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS14"
+     ],
+     "objective_ids": [
+      "LO-MS07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dado el sistema $\\begin{cases}a_{11}x+a_{12}y=b_1\\\\a_{21}x+a_{22}y=b_2\\end{cases}$, con $|A|=\\begin{vmatrix}a_{11}&a_{12}\\\\a_{21}&a_{22}\\end{vmatrix}\\neq0$, la solución es:\n\n$$x=\\frac{|A_x|}{|A|}=\\frac{\\begin{vmatrix}b_1&a_{12}\\\\b_2&a_{22}\\end{vmatrix}}{\\begin{vmatrix}a_{11}&a_{12}\\\\a_{21}&a_{22}\\end{vmatrix}},\\qquad y=\\frac{|A_y|}{|A|}=\\frac{\\begin{vmatrix}a_{11}&b_1\\\\a_{21}&b_2\\end{vmatrix}}{\\begin{vmatrix}a_{11}&a_{12}\\\\a_{21}&a_{22}\\end{vmatrix}}$$\n\ndonde $|A_x|$ se obtiene sustituyendo la **primera columna** (la de $x$) de $A$ por la columna de términos independientes $b$, y $|A_y|$ sustituyendo la **segunda columna** (la de $y$).\n\n[[blue:Regla mnemotécnica]]: para la incógnita $x$, se tapa la columna de $x$ y se pone $b$ en su lugar; para $y$, se tapa la de $y$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MS07-2",
+     "type": "formalization",
+     "title": "La fórmula de Cramer para sistemas 3×3",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS14",
+      "C-MS15"
+     ],
+     "objective_ids": [
+      "LO-MS07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dado $\\begin{cases}a_{11}x+a_{12}y+a_{13}z=b_1\\\\a_{21}x+a_{22}y+a_{23}z=b_2\\\\a_{31}x+a_{32}y+a_{33}z=b_3\\end{cases}$ con $|A|\\neq0$:\n\n$$x=\\frac{|A_x|}{|A|},\\quad y=\\frac{|A_y|}{|A|},\\quad z=\\frac{|A_z|}{|A|}$$\n\ndonde:\n\n- $|A_x|$: determinante de $A$ sustituyendo la **columna 1** por $b$.\n- $|A_y|$: determinante de $A$ sustituyendo la **columna 2** por $b$.\n- $|A_z|$: determinante de $A$ sustituyendo la **columna 3** por $b$.\n\n[[orange:Importante]]: el denominador $|A|$ es el mismo para las tres incógnitas, así que **solo se calcula una vez**. Se necesitan en total **cuatro** determinantes $3\\times3$: $|A|$, $|A_x|$, $|A_y|$ y $|A_z|$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS07-3",
+     "type": "procedure",
+     "title": "Procedimiento paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS14",
+      "C-MS15"
+     ],
+     "objective_ids": [
+      "LO-MS07-2",
+      "LO-MS07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Paso 1.** Escribir el sistema en forma estándar: todas las incógnitas a la izquierda, en el mismo orden, y los términos independientes a la derecha.\n\n**Paso 2.** Calcular $|A|$. Si $|A|=0$, Cramer **no se puede aplicar** (el sistema no es SCD; hay que usar otro método).\n\n**Paso 3.** Para cada incógnita, construir la matriz $A_x$, $A_y$, $A_z$, … sustituyendo la columna correspondiente de $A$ por la columna $b$.\n\n**Paso 4.** Calcular cada $|A_x|$, $|A_y|$, $|A_z|$.\n\n**Paso 5.** Dividir: $x=|A_x|/|A|$, $y=|A_y|/|A|$, $z=|A_z|/|A|$.\n\n**Paso 6.** [[red:Comprobación]]: sustituir los valores obtenidos en **todas** las ecuaciones del sistema original. Si alguna no se cumple, hay un error de cálculo en algún determinante.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS07-4",
+     "type": "caveat",
+     "title": "Cuándo no usar Cramer",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS14"
+     ],
+     "objective_ids": [
+      "LO-MS07-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cramer **no funciona** si:\n\n- El sistema no es cuadrado (más ecuaciones que incógnitas, o al revés).\n- $|A|=0$ (el sistema es SCI o SI; Cramer solo sirve para SCD).\n\nAdemás, en sistemas $4\\times4$ o mayores, Cramer es **mucho más lento** que Gauss: requiere 5 determinantes de orden 4, cada uno con 24 sumandos. En la práctica (y en Selectividad), Cramer se usa casi exclusivamente en sistemas $2\\times2$ y $3\\times3$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS07-5",
+     "type": "worked_rule",
+     "title": "Cramer frente a Gauss: cuándo elegir cada uno",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS14"
+     ],
+     "objective_ids": [
+      "LO-MS07-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "En un examen, si el enunciado dice explícitamente \"resuélvase por Cramer\", no hay elección. Cuando el método no se impone:\n\n- **Sistema $2\\times2$**: Cramer suele ser más rápido (dos determinantes $2\\times2$ frente a una eliminación).\n- **Sistema $3\\times3$ completo**: ambos métodos son comparables en trabajo. Cramer es más \"mecánico\" (menos decisiones), Gauss más flexible.\n- **Solo se pide una incógnita** de un sistema $3\\times3$: Cramer ahorra trabajo, porque solo se necesitan dos determinantes ($|A|$ y $|A_x|$), frente a escalonar todo el sistema.\n- **Sistema con parámetro**: Gauss suele ser mejor (Cramer da expresiones complicadas con el parámetro en numerador y denominador).\n\n[[blue:Consejo de examen]]: si el enunciado no especifica método y el sistema es $3\\times3$ sin parámetro, Cramer es una opción segura y organizada que, bien ejecutada, minimiza errores de signo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de aplicar Cramer",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Funciona Cramer con $|A|=0$?**\n\n> No: habría que **dividir entre cero**. Si el determinante se anula hay que pasar a Gauss o Rouché. Es una limitación del método, no una conclusión sobre el sistema.\n\n**2. ¿Qué columna se sustituye por $b$?**\n\n> La de la **incógnita que estás calculando**: la primera para $x$, la segunda para $y$, la tercera para $z$. Sustituir siempre la primera es el error mecánico del tema.\n\n**3. Cuándo conviene.**\n\n> Cuando el sistema es cuadrado, $|A|\\neq0$ y piden **una sola** incógnita: se obtiene directamente sin resolver el resto. Para el sistema completo, Gauss suele ser más rápido.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_derivadas.json",
+   "lesson_key": "09_Problemas_de_optimización.json",
+   "title": "Problemas de optimización",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Derivadas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 2→3 (worked_rule→formalisation) densidad 0.02→0.36"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 5→6 (coh 0.041)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 760 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 8.8,
+   "objectives": [
+    {
+     "id": "LO-MD11-1",
+     "statement": "Plantear una función objetivo y sus restricciones (ligaduras) a partir de un enunciado de optimización.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD11-2",
+     "statement": "Reducir la función objetivo a una sola variable, usando la restricción para eliminar las demás.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD11-3",
+     "statement": "Resolver problemas de optimización con restricciones aplicando las técnicas de extremos de funciones desarrolladas en las lecciones 7 y 8.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD11-4",
+     "statement": "Interpretar la solución matemática en el contexto del problema original, comprobando el dominio restringido y el sentido físico del resultado.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD11-1",
+     "statement": "Hallar y clasificar extremos relativos con el criterio de la primera o la segunda derivada (lecciones 7 y 8).",
+     "blocking": true,
+     "why_it_matters": "El paso final de cualquier problema de optimización es, exactamente, hallar y clasificar un extremo de la función objetivo ya reducida a una variable."
+    },
+    {
+     "id": "P-MD11-2",
+     "statement": "Despejar una variable en función de otra a partir de una ecuación (ligadura), y sustituirla en una segunda expresión.",
+     "blocking": true,
+     "why_it_matters": "Reducir la función objetivo a una sola variable exige, precisamente, despejar y sustituir correctamente usando la restricción del problema."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Función objetivo",
+     "definition": "La magnitud que se quiere maximizar o minimizar en un problema de optimización.",
+     "concept_id": "C-MD11"
+    },
+    {
+     "term": "Restricción (ligadura)",
+     "definition": "La condición que limita las variables del problema, usada para reducir la función objetivo a una sola variable.",
+     "concept_id": "C-MD11"
+    },
+    {
+     "term": "Dominio del problema (dominio contextual)",
+     "definition": "El intervalo de valores de la variable que tiene sentido en el contexto del problema: longitudes positivas, unidades producidas entre $0$ y la capacidad máxima, precios no negativos, etc.",
+     "concept_id": "C-MD11"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un problema de optimización se resuelve traduciendo el enunciado a una función objetivo y una restricción, usando la restricción para reducir la función a una sola variable, y aplicando los criterios de las lecciones 7 y 8 para hallar y clasificar su extremo, sin olvidar comprobar el dominio físico ni traducir la respuesta al contexto.",
+    "key_points": [
+     "Procedimiento: identificar objetivo y restricción, reducir a una variable, derivar y clasificar, comprobar dominio y dar la respuesta completa.",
+     "Resolver $f'(x)=0$ solo localiza un candidato: siempre hay que clasificarlo (máximo o mínimo).",
+     "El dominio físico de la variable (longitudes positivas, cotas del enunciado) puede descartar soluciones matemáticamente válidas.",
+     "La respuesta final debe traducir el valor de $x$ a todas las magnitudes que pregunta realmente el enunciado."
+    ],
+    "formulas": [
+     "B(x)=I(x)-C(x)",
+     "\\text{En }[a,b]\\text{: comparar } f(a),\\ f(b)\\ \\text{y}\\ f(x_c)",
+     "f'(x_0)=0,\\ f''(x_0)<0\\Rightarrow\\text{máximo};\\ f''(x_0)>0\\Rightarrow\\text{mínimo}"
+    ],
+    "what_to_remember_if_nothing_else": "Resolver la ecuación de la derivada es solo la mitad del trabajo: clasifica siempre el extremo, comprueba el dominio físico, y traduce la respuesta al contexto completo del problema."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD11-0",
+     "type": "intuition",
+     "title": "De un problema con palabras a una función de una variable",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Un taller fabrica cajas y quiere gastar el mínimo cartón posible para un volumen dado. Un comercial quiere el precio que maximiza el ingreso sabiendo que, si sube el precio, vende menos. Los dos problemas tienen la misma forma: una cantidad que optimizar y una condición que ataría las manos.\n\nUn problema de optimización pide hallar el valor máximo o mínimo de alguna magnitud (área, volumen, coste, tiempo...) sujeta a alguna condición (perímetro fijo, cantidad de material limitada...).\n\nEl truco siempre es el mismo: traducir el enunciado a dos ecuaciones (la magnitud a optimizar, llamada **función objetivo**, y la condición o **restricción**), usar la restricción para dejar la función objetivo en **una sola variable**, y aplicar entonces las herramientas ya conocidas (lecciones 7 y 8) para hallar su extremo.\n\nDos avisos valen puntos. No se puede derivar mientras queden dos variables: si siguen ahí, es que falta usar la restricción. Y hay que acotar el **dominio real** del problema —no se producen $-20$ unidades ni se vende a precio negativo— y comprobar que el óptimo cae dentro; en los problemas de empresa, el extremo a veces está en el borde del intervalo y no donde $f'=0$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD11-1",
+     "type": "worked_rule",
+     "title": "El procedimiento completo, paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-1",
+      "LO-MD11-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "1. **Identifica** la magnitud que hay que maximizar o minimizar (función objetivo) y la condición que la limita (restricción).\n2. **Escribe** ambas como ecuaciones, usando las variables que haga falta (normalmente dos).\n3. **Despeja** una variable de la restricción y **sustitúyela** en la función objetivo, dejándola en función de una sola variable.\n4. **Deriva** la función objetivo (ya de una variable), resuelve $f'(x)=0$ y **clasifica** el punto crítico (máximo o mínimo) con el criterio de la primera o la segunda derivada.\n5. **Comprueba** que el valor hallado tiene sentido en el contexto del problema (dominio físico razonable) y **traduce** la respuesta completa (valor de $x$, de las demás magnitudes pedidas, y de la función objetivo en ese punto).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD11-2",
+     "type": "formalisation",
+     "title": "Ejemplo guía: área máxima con perímetro fijo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-2",
+      "LO-MD11-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un rectángulo tiene perímetro $20$ m. Si un lado mide $x$, el otro mide $10-x$ (de $2x+2y=20\\Rightarrow x+y=10$, la restricción). Función objetivo (área): $A(x)=x(10-x)=10x-x^2$, con $x\\in(0,10)$ (dominio físico: los dos lados deben ser positivos).\n\n$A'(x)=10-2x=0\\Rightarrow x=5$. $A''(x)=-2<0$: máximo. El rectángulo de área máxima es un cuadrado de lado $5$ m, con área $A(5)=25\\,\\mathrm{m}^2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD11-3",
+     "type": "caveat",
+     "title": "No olvides el dominio ni la respuesta completa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Dos comprobaciones imprescindibles al final de cualquier problema: (1) que el valor de $x$ hallado **caiga dentro del dominio físico** razonable (en el ejemplo anterior, $5\\in(0,10)$, correcto);\n\ny (2) que la respuesta final **responda realmente a la pregunta**, traduciendo el valor de $x$ a las magnitudes pedidas (en el ejemplo, no basta con decir \"$x=5$\": hay que decir que el rectángulo es un cuadrado de lado $5$ m y área $25$ m²).\n\n**Extremos absolutos en un intervalo cerrado.** Cuando la variable está en un intervalo cerrado $[a,b]$ (muy habitual en la PAU de CCSS: 'la producción diaria está entre $0$ y $50$ unidades'), el máximo o mínimo absoluto puede estar en un extremo del intervalo, no solo en un punto crítico interior.\n\nSi $f$ es continua en $[a,b]$, sus extremos absolutos están entre $f(a)$, $f(b)$ y los valores de $f$ en los puntos críticos de $(a,b)$: se calculan todos y se comparan.\n\nEjemplo: el beneficio $B(x)=-x^2+12x-20$ con $x\\in[0,4]$ (miles de unidades). $B'(x)=-2x+12=0\\Rightarrow x=6\\notin[0,4]$: no hay punto crítico dentro del intervalo.\n\nComparando los extremos, $B(0)=-20$ y $B(4)=-16+48-20=12$: el beneficio máximo es $12$ y se alcanza en $x=4$, un extremo del intervalo.\n\nSi, en cambio, el intervalo es abierto y hay un único punto crítico que resulta ser máximo (o mínimo) relativo, ese punto es directamente el máximo (o mínimo) absoluto.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD11-4",
+     "type": "worked_rule",
+     "title": "Un segundo ejemplo: volumen máximo de una caja",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-2",
+      "LO-MD11-3",
+      "LO-MD11-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "De una lámina cuadrada de lado $12$ cm se recortan cuadrados de lado $x$ en cada esquina y se doblan los bordes hacia arriba para formar una caja sin tapa.\n\nEl volumen es $V(x)=x(12-2x)^2$, con $x\\in(0,6)$ (el lado recortado no puede ser negativo ni superar la mitad del lado de la lámina).\n\nDesarrollando: $V(x)=144x-48x^2+4x^3$. $V'(x)=144-96x+12x^2=12(x-2)(x-6)$, raíces $x=2$ y $x=6$ (esta última queda fuera del dominio abierto $(0,6)$, así que se descarta). $V''(2)=24(2)-96=-48<0$: máximo.\n\nEl volumen máximo se obtiene recortando cuadrados de lado $2$ cm, con $V(2)=2\\cdot8^2=128$ cm³.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: responde a lo que se pregunta",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Obtienes $x=25$ al resolver $f'(x)=0$. ¿Has terminado?**\n\n> Casi nunca. El enunciado suele pedir el **beneficio máximo**, el **coste mínimo** o las dimensiones, no el valor de $x$. Hay que sustituir y dar la magnitud pedida **con unidades**.\n\n**2. ¿Hace falta comprobar que es máximo?**\n\n> Sí: con el signo de $f'$ o con $f''(x_0)<0$. Sin esa justificación el ejercicio está incompleto aunque el número sea correcto.\n\n**3. ¿Es el dominio todo $\\mathbb{R}$?**\n\n> No: hay un **dominio con sentido económico**. No existen producciones negativas, y a veces hay un tope de capacidad. Conviene comprobar también los **extremos** del intervalo, porque el óptimo puede estar ahí y no en un punto crítico.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

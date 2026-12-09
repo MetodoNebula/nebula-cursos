@@ -1,0 +1,1512 @@
+{
+ "paquete": "SEL_QUIMICA_01",
+ "area": "SEL_QUIMICA",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_quimica__U04_Termoquimica.json",
+   "lesson_key": "05_Ley_de_Hess.json",
+   "title": "Ley de Hess",
+   "course_label": "Química · 2º Bachillerato · Transformaciones energéticas y espontaneidad",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 3→4 (worked_rule→worked_rule) densidad 0.00→0.62"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 4 'worked_rule' 1559 car, densidad 0.62"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 772 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 19.6,
+   "objectives": [
+    {
+     "id": "LO-Q04-05-1",
+     "statement": "Enunciar formalmente la ley de Hess y justificarla como consecuencia de que la entalpía es una función de estado.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q04-05-1"
+     ]
+    },
+    {
+     "id": "LO-Q04-05-2",
+     "statement": "Combinar algebraicamente dos o más ecuaciones termoquímicas (multiplicándolas por un factor, invirtiéndolas, o ambas cosas) para obtener una reacción objetivo dada.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q04-05-2"
+     ]
+    },
+    {
+     "id": "LO-Q04-05-3",
+     "statement": "Calcular el ΔH de la reacción objetivo aplicando a cada ΔH de partida el mismo factor y/o inversión usado para combinar las ecuaciones.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q04-05-2"
+     ]
+    },
+    {
+     "id": "LO-Q04-05-4",
+     "statement": "Resolver problemas de Hess con tres o más ecuaciones de partida, identificando qué especies intermedias deben cancelarse.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-Q04-05-2",
+      "C-Q04-05-3"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q04-05-1",
+     "statement": "Saber que invertir una reacción invierte el signo de su ΔH (ley de Lavoisier-Laplace, vista en la lección 3).",
+     "blocking": true,
+     "why_it_matters": "Combinar ecuaciones de Hess exige, con frecuencia, invertir alguna de las ecuaciones de partida, y hacerlo sin cambiar el signo de su ΔH es el error más común."
+    },
+    {
+     "id": "P-Q04-05-2",
+     "statement": "Ajustar ecuaciones químicas con coeficientes fraccionarios si es necesario.",
+     "blocking": true,
+     "why_it_matters": "Multiplicar una ecuación termoquímica por un factor (entero o fraccionario) para que sus coeficientes encajen con la reacción objetivo es el paso algebraico central de esta lección."
+    },
+    {
+     "id": "P-Q04-05-3",
+     "statement": "Calcular ΔH_r° a partir de entalpías de formación (lección 4), como método alternativo para comprobar un resultado de Hess.",
+     "blocking": false,
+     "why_it_matters": "Cuando se dispone de entalpías de formación, resolver por Hess y por la fórmula de formación debe dar el mismo resultado; es una forma útil de autocomprobación."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Ley de Hess (forma algebraica)",
+     "definition": "Las ecuaciones termoquímicas pueden sumarse, multiplicarse por un factor e invertirse, aplicando las mismas operaciones a sus ΔH, para obtener el ΔH de una reacción objetivo."
+    },
+    {
+     "term": "Especie intermedia",
+     "definition": "Sustancia que aparece en las ecuaciones de partida pero no en la reacción objetivo, y que debe cancelarse al sumar las ecuaciones."
+    },
+    {
+     "term": "Fase 1 / Fase 2 del procedimiento de Hess",
+     "definition": "Fase 1: álgebra de las ecuaciones químicas (factores, inversiones, cancelación). Fase 2: álgebra de los valores de ΔH correspondientes."
+    },
+    {
+     "term": "Función de estado",
+     "definition": "Magnitud que depende solo del estado del sistema, no del camino por el que se alcanzó; la entalpía es la función de estado que justifica la ley de Hess."
+    }
+   ],
+   "summary": {
+    "big_idea": "La ley de Hess convierte las ecuaciones termoquímicas en objetos algebraicos: se pueden multiplicar, invertir y sumar, aplicando las mismas operaciones a sus ΔH, para calcular el ΔH de reacciones que no se pueden medir directamente.",
+    "key_points": [
+     "La ley de Hess es consecuencia de que H es función de estado.",
+     "Procedimiento en dos fases: primero decidir factores e inversiones de las ecuaciones químicas (comprobando que los intermedios se cancelan), después aplicar esas mismas operaciones a los valores de ΔH.",
+     "Multiplicar una ecuación por k multiplica su ΔH por k; invertirla cambia el signo de su ΔH; ambas operaciones pueden combinarse.",
+     "Los problemas con tres o más ecuaciones de partida exigen especial cuidado en identificar qué especies deben cancelarse."
+    ],
+    "formulas": [
+     "\\Delta H_{\\text{objetivo}}=\\sum_i k_i\\cdot(\\pm\\Delta H_i)"
+    ],
+    "what_to_remember_if_nothing_else": "Primero decide, sin números, cómo combinar las ecuaciones (factor e inversión de cada una) para que los intermedios se cancelen; después aplica esas mismas operaciones a los ΔH y suma.",
+    "exit_check": {
+     "question": "Al combinar ecuaciones por la ley de Hess, ¿qué haces con cada $\\Delta H$ si inviertes o multiplicas una ecuación?",
+     "answer": "Le aplicas la misma operación: invertir cambia el signo; multiplicar por un factor multiplica el $\\Delta H$. Primero decides las operaciones para cancelar intermedios, luego sumas."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q04-05-1",
+     "type": "intuition",
+     "title": "De la intuición cualitativa al álgebra de reacciones",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q04-05-1"
+     ],
+     "objective_ids": [
+      "LO-Q04-05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En la lección 3 (Entalpía de reacción y ecuaciones termoquímicas) se presentó la ley de Hess de forma cualitativa: el ΔH de una reacción no depende del número de etapas del camino.\n\nAhora toca convertir esa idea en una **técnica de cálculo** sistemática: dadas varias ecuaciones termoquímicas conocidas,\n\n¿cómo se combinan exactamente (con qué factores, con qué inversiones) para obtener el ΔH de una reacción que no se puede medir directamente?\n\nEsta técnica es, probablemente, el procedimiento de cálculo más examinado de toda la unidad de termoquímica, porque combina el razonamiento químico (ajustar ecuaciones, decidir qué cancelar) con el cálculo numérico (sumar y restar con signo).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q04-05-2",
+     "type": "formalisation",
+     "title": "Enunciado formal de la ley de Hess",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q04-05-1"
+     ],
+     "objective_ids": [
+      "LO-Q04-05-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Ley de Hess**: la variación de entalpía de una reacción química es la misma, independientemente de que la reacción se produzca en una sola etapa o en varias etapas sucesivas (siempre que los estados inicial y final sean los mismos en todos los casos).\n\nEsta ley es una consecuencia directa de que la entalpía H es una **función de estado**: H solo depende del estado del sistema (su composición, temperatura, presión), no de cómo se ha llegado a ese estado.\n\nPor tanto, ΔH=H_final-H_inicial es siempre el mismo valor, sea cual sea el camino recorrido entre esos dos estados.\n\nLa consecuencia práctica más importante es que las ecuaciones termoquímicas se pueden tratar como **ecuaciones algebraicas**: se pueden sumar, restar, multiplicar por un factor constante,\n\ne invertir (lo que invierte el signo de su ΔH), y el resultado de aplicar esas mismas operaciones a los valores de ΔH da el ΔH correcto de la ecuación resultante.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q04-05-3",
+     "type": "worked_rule",
+     "title": "Procedimiento general para resolver un problema de Hess",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q04-05-2",
+      "C-Q04-05-3"
+     ],
+     "objective_ids": [
+      "LO-Q04-05-2",
+      "LO-Q04-05-3",
+      "LO-Q04-05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para resolver un problema típico de ley de Hess (obtener el ΔH de una reacción objetivo a partir de varias ecuaciones de partida), conviene seguir un procedimiento en dos fases:\n\n**Fase 1 — álgebra de las ecuaciones químicas** (sin números todavía):\n1. Escribir la reacción objetivo y marcar en qué lado (reactivo o producto) debe quedar cada especie.\n2. Para cada ecuación de partida, decidir si hay que usarla tal cual, invertida, multiplicada por un factor, o ambas cosas, de forma que, al sumarlas todas, las especies que no aparecen en la reacción objetivo (los **intermedios**) se cancelen exactamente y el resto coincida con la reacción objetivo.\n\n**Fase 2 — álgebra de los valores de ΔH:**\n3. A cada ΔH de partida, aplicar exactamente las mismas operaciones decididas en la Fase 1 (si la ecuación se invirtió, cambiar el signo de su ΔH; si se multiplicó por k, multiplicar también su ΔH por k).\n4. Sumar los ΔH resultantes de la Fase 2: ese es el ΔH de la reacción objetivo.\n\n> Separar las dos fases evita el error más frecuente: sumar los números antes de haber decidido correctamente la combinación de ecuaciones que reproduce la reacción objetivo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q04-05-4",
+     "type": "worked_rule",
+     "title": "Un ciclo de Hess con dos ecuaciones",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q04-05-2",
+      "C-Q04-05-3"
+     ],
+     "objective_ids": [
+      "LO-Q04-05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Como ilustración del procedimiento, considérese obtener el ΔH de $2\\,\\mathrm{C(s)}+\\mathrm{O_2(g)}\\rightarrow2\\,\\mathrm{CO(g)}$ a partir de: (1) $\\mathrm{C(s)+O_2(g)\\rightarrow CO_2(g)}$, $\\Delta H_1=-393{,}5\\,\\mathrm{kJ}$;\n\n(2) $2\\,\\mathrm{CO(g)}+\\mathrm{O_2(g)}\\rightarrow2\\,\\mathrm{CO_2(g)}$, $\\Delta H_2=-566{,}0\\,\\mathrm{kJ}$.\n\n**Fase 1:** la reacción objetivo tiene $\\mathrm{CO(g)}$ como producto; en (2) el $\\mathrm{CO(g)}$ aparece como reactivo, así que (2) debe invertirse: $2\\,\\mathrm{CO_2(g)}\\rightarrow2\\,\\mathrm{CO(g)}+\\mathrm{O_2(g)}$. Además, la reacción objetivo tiene $2\\,\\mathrm{C(s)}$, y el $\\mathrm{CO_2}$ intermedio debe aparecer 2 veces para cancelarse con los $2\\,\\mathrm{CO_2}$ de (2) invertida: por eso (1) se multiplica por 2: $2\\,\\mathrm{C(s)}+2\\,\\mathrm{O_2(g)}\\rightarrow2\\,\\mathrm{CO_2(g)}$.\n\nSumando [2×(1)] + [(2) invertida]:\n\n$$\\begin{aligned} 2\\times(1):&\\ 2\\,\\mathrm{C(s)}+2\\,\\mathrm{O_2(g)}\\rightarrow2\\,\\mathrm{CO_2(g)} & \\Delta H=-787{,}0\\,\\mathrm{kJ}\\\\ -(2):&\\ 2\\,\\mathrm{CO_2(g)}\\rightarrow2\\,\\mathrm{CO(g)}+\\mathrm{O_2(g)} & \\Delta H=+566{,}0\\,\\mathrm{kJ}\\end{aligned}$$\n\nCancelando $2\\,\\mathrm{CO_2(g)}$ en ambos lados y simplificando el $\\mathrm{O_2(g)}$ ($2\\,\\mathrm{O_2}$ a la izquierda menos el $\\mathrm{O_2}$ que sobra a la derecha, queda $1\\,\\mathrm{O_2}$ neto a la izquierda): $2\\,\\mathrm{C(s)}+\\mathrm{O_2(g)}\\rightarrow2\\,\\mathrm{CO(g)}$,\n\nque es exactamente la reacción objetivo.\n\n**Fase 2:** $\\Delta H=2\\times\\Delta H_1+(-\\Delta H_2)=2\\times(-393{,}5)+(-(-566{,}0))=-787{,}0+566{,}0=-221{,}0\\,\\mathrm{kJ}$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-Q04-05-5",
+     "type": "worked_rule",
+     "title": "Cómo elegir el factor de cada ecuación",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q04-05-2",
+      "C-Q04-05-3"
+     ],
+     "objective_ids": [
+      "LO-Q04-05-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando el problema da **tres o más ecuaciones** de partida, decidir a ojo qué factor e inversión corresponde a cada una puede ser complicado. Conviene seguir esta estrategia:\n\n1. Localizar, en la reacción objetivo, una especie que aparezca en **una sola** de las ecuaciones de partida (y no en las demás): esa ecuación es la más fácil de ajustar primero.\n2. El coeficiente y el lado (reactivo o producto) en el que debe quedar esa especie fijan, sin ambigüedad, el factor y el signo (invertir o no) de esa ecuación.\n3. Las especies **intermedias** (las que no están en la reacción objetivo) deben, tras aplicar todos los factores e inversiones, cancelarse exactamente solas: si no se cancelan, hay un error en algún factor o inversión.\n4. Comprobar siempre que los **estados de agregación** coinciden entre las distintas ecuaciones: $\\mathrm{H_2O(l)}$ y $\\mathrm{H_2O(g)}$ no son intercambiables en un ciclo de Hess (como en el ejercicio guiado 1).\n\nUn buen ejemplo para practicar esta estrategia con tres ecuaciones de partida es la reducción del $\\mathrm{Fe_2O_3}$ con carbono (ejemplo resuelto 4): el $\\mathrm{Fe_2O_3}$ y el $\\mathrm{Fe}$ solo aparecen en una ecuación,\n\nlo que fija de inmediato que esa ecuación se usa tal cual.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: qué le pasa a $\\Delta H$ al manipular",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Multiplicas una ecuación termoquímica por 3. ¿Qué le pasa a $\\Delta H$?**\n\n> Se multiplica **también por 3**. El factor afecta a la ecuación **y** a su entalpía: si triplicas las cantidades, triplicas el calor. Multiplicar solo los coeficientes y dejar $\\Delta H$ intacto es el error más frecuente de este bloque.\n\n**2. Inviertes una ecuación. ¿Y su $\\Delta H$?**\n\n> **Cambia de signo**. Lo que era exotérmico en un sentido es endotérmico en el contrario, con el mismo valor absoluto.\n\n**3. ¿Basta con sumar las tres $\\Delta H$ tal cual vienen?**\n\n> Casi nunca. Primero hay que **manipular** cada ecuación (invertir, multiplicar) para que al sumarlas se cancelen las especies que no aparecen en la reacción objetivo, y aplicar a cada $\\Delta H$ la misma operación. La comprobación final es que las especies intermedias desaparezcan por completo.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U05_Equilibrio.json",
+   "lesson_key": "11_Constante_Kp_y_relación_Kp-Kc.json",
+   "title": "Constante Kp y relación Kp-Kc",
+   "course_label": "Química · 2º Bachillerato · Cinética y equilibrio químico",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.08→0.41"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 3 'worked_rule' 1008 car, densidad 0.51"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 4→5 (coh 0.038)"
+    }
+   ],
+   "prioridad": 16.2,
+   "objectives": [
+    {
+     "id": "LO-Q05-11-1",
+     "statement": "Escribir $K_p$ con presiones parciales para un equilibrio en fase gas, en paralelo a $K_c$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q05-11-1"
+     ]
+    },
+    {
+     "id": "LO-Q05-11-2",
+     "statement": "Deducir la relación $K_p=K_c(RT)^{\\Delta n}$ a partir de $P_i=n_iRT/V$, identificando $\\Delta n$ como moles de gas de productos menos de reactivos.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-Q05-11-2"
+     ]
+    },
+    {
+     "id": "LO-Q05-11-3",
+     "statement": "Reconocer el caso particular $\\Delta n=0\\Rightarrow K_p=K_c$ y explicar por qué ocurre.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q05-11-3"
+     ]
+    },
+    {
+     "id": "LO-Q05-11-4",
+     "statement": "Convertir numéricamente entre $K_c$ y $K_p$ dados $T$ y la ecuación ajustada, usando $R$ de forma consistente con las unidades de presión.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q05-11-2"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q05-11-1",
+     "statement": "Conocer la expresión y las unidades de $K_c$.",
+     "blocking": true,
+     "why_it_matters": "$K_p$ se construye en paralelo a $K_c$, y la relación entre ambas parte directamente de la expresión de $K_c$."
+    },
+    {
+     "id": "P-Q05-11-2",
+     "statement": "Manejar la ecuación de los gases ideales $PV=nRT$ y despejar la presión parcial de un componente de una mezcla gaseosa.",
+     "blocking": true,
+     "why_it_matters": "Toda la deducción de $K_p=K_c(RT)^{\\Delta n}$ consiste en sustituir $P_i=n_iRT/V=[\\,]_iRT$ en la expresión de $K_p$."
+    },
+    {
+     "id": "P-Q05-11-3",
+     "statement": "Operar con potencias de exponente negativo o fraccionario.",
+     "blocking": false,
+     "why_it_matters": "$\\Delta n$ puede ser negativo (más moles de reactivo que de producto), y entonces $(RT)^{\\Delta n}$ es una potencia negativa."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Constante de equilibrio $K_p$",
+     "definition": "Análoga a $K_c$, construida con presiones parciales en vez de concentraciones.",
+     "concept_id": "C-Q05-11-1"
+    },
+    {
+     "term": "$\\Delta n$ (gas)",
+     "definition": "Moles de gas de productos menos moles de gas de reactivos; fija el exponente de $(RT)$ en $K_p=K_c(RT)^{\\Delta n}$.",
+     "concept_id": "C-Q05-11-2"
+    },
+    {
+     "term": "Presión parcial",
+     "definition": "Presión que ejercería un componente de una mezcla gaseosa si ocupara él solo todo el volumen; $P_i=n_iRT/V$.",
+     "concept_id": "C-Q05-11-2"
+    },
+    {
+     "term": "$K_x$",
+     "definition": "Constante de equilibrio expresada con fracciones molares; depende de $T$ y, si $\\Delta n\\neq0$, también de la presión total.",
+     "concept_id": "C-Q05-11-2"
+    },
+    {
+     "term": "Fracción molar $\\chi_i$",
+     "definition": "Cociente entre los moles de un componente y los moles totales de la mezcla gaseosa.",
+     "concept_id": "C-Q05-11-2"
+    }
+   ],
+   "summary": {
+    "big_idea": "$K_p$ describe el mismo equilibrio que $K_c$ con presiones parciales; ambas se relacionan por $K_p=K_c(RT)^{\\Delta n}$, y coinciden solo si $\\Delta n=0$.",
+    "key_points": [
+     "$K_p=P_C^cP_D^d/(P_A^aP_B^b)$, construida igual que $K_c$ con presiones.",
+     "$K_p=K_c(RT)^{\\Delta n}$, con $\\Delta n=$ moles de gas de productos $-$ de reactivos.",
+     "Si $\\Delta n=0$, $K_p=K_c$ exactamente, para cualquier $T$.",
+     "$R$ debe ser consistente con las unidades de presión que se pidan (atm: $0{,}082$; Pa: $8{,}314$)."
+    ],
+    "formulas": [
+     "K_p=K_c\\,(RT)^{\\Delta n}"
+    ],
+    "what_to_remember_if_nothing_else": "$K_p=K_c(RT)^{\\Delta n}$; solo coinciden si $\\Delta n=0$.",
+    "exit_check": {
+     "question": "¿Qué relación hay entre $K_p$ y $K_c$ y cuándo coinciden?",
+     "answer": "$K_p=K_c(RT)^{\\Delta n}$. Coinciden solo si $\\Delta n=0$ (mismo número de moles de gas a los dos lados)."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q05-11-1",
+     "type": "intuition",
+     "title": "La misma idea, con presiones en vez de concentraciones",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-11-1"
+     ],
+     "objective_ids": [
+      "LO-Q05-11-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Si el equilibrio ocurre entre gases, medir presiones con un manómetro es mucho más cómodo que medir concentraciones. No hace falta una teoría nueva para eso: hace falta traducir.\n\nPara un equilibrio en fase gas, además de describirlo con concentraciones ($K_c$), es igual de legítimo describirlo con **presiones parciales**: la presión que cada gas ejercería si ocupara él solo todo el recipiente.\n\nComo concentración y presión parcial están relacionadas por la propia ecuación de los gases ideales, $K_p$ y $K_c$ no son dos ideas distintas: son la **misma** constante de equilibrio, expresada en dos lenguajes distintos.\n\nEsta lección construye $K_p$ y traduce entre los dos lenguajes.\n\nLa traducción es $K_p=K_c(RT)^{\\Delta n}$, y todo el cuidado está en ese $\\Delta n$: cuenta **solo los moles de gas**, productos menos reactivos, ignorando sólidos y líquidos. Fíjate en la consecuencia útil: si $\\Delta n=0$, entonces $K_p=K_c$ y no hay nada que convertir.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-11-2",
+     "type": "formalisation",
+     "title": "Definición de Kp",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-11-1"
+     ],
+     "objective_ids": [
+      "LO-Q05-11-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para $aA(g)+bB(g)\\rightleftharpoons cC(g)+dD(g)$ en equilibrio, $K_p$ se construye exactamente igual que $K_c$, cambiando concentraciones por presiones parciales:\n\n$$K_p=\\frac{P_C^{\\,c}\\,P_D^{\\,d}}{P_A^{\\,a}\\,P_B^{\\,b}}$$\n\nIgual que $K_c$, $K_p$ tiene unidades en general (de presión, elevadas a $\\Delta n$) y solo es adimensional si $\\Delta n=0$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-11-3B",
+     "type": "worked_rule",
+     "title": "Ley de Dalton: Kp a partir de presiones parciales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-11-2"
+     ],
+     "objective_ids": [
+      "LO-Q05-11-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En una mezcla de gases, la presión parcial de cada uno es $P_i=\\chi_i\\,P_{total}$, donde $\\chi_i=n_i/n_{total}$ es su fracción molar; además $P_{total}=\\sum_i P_i$ (ley de Dalton).\n\nEsto permite calcular $K_p$ directamente a partir de los moles de equilibrio y la presión total, sin pasar por $K_c$, que es el tipo de problema más frecuente en los exámenes de Selectividad.\n\n**Ejemplo:** para $\\text{N}_2\\text{O}_4(g)\\rightleftharpoons2\\,\\text{NO}_2(g)$, en el equilibrio hay 0,40 mol de $\\text{N}_2\\text{O}_4$ y 0,20 mol de $\\text{NO}_2$, con una presión total $P_{total}=1{,}5$ atm. Los moles totales son $n_{total}=0{,}40+0{,}20=0{,}60$ mol, así que $\\chi_{\\text{N}_2\\text{O}_4}=0{,}40/0{,}60=0{,}667$ y $\\chi_{\\text{NO}_2}=0{,}20/0{,}60=0{,}333$. Las presiones parciales son $P_{\\text{N}_2\\text{O}_4}=0{,}667\\times1{,}5=1{,}0$ atm y $P_{\\text{NO}_2}=0{,}333\\times1{,}5=0{,}50$ atm, con las que:\n\n$$K_p=\\frac{P_{\\text{NO}_2}^{\\,2}}{P_{\\text{N}_2\\text{O}_4}}=\\frac{(0{,}50)^2}{1{,}0}=0{,}25\\ \\mathrm{atm}$$",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-11-4",
+     "type": "caveat",
+     "title": "El caso particular Δn=0",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-11-3"
+     ],
+     "objective_ids": [
+      "LO-Q05-11-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si el número de moles de gas es el mismo en productos que en reactivos, $\\Delta n=0$ y $(RT)^{\\Delta n}=(RT)^0=1$, así que\n\n$$K_p=K_c$$\n\nEste es el único caso en que ambas constantes **coinciden numéricamente**, y ocurre precisamente porque es el mismo caso en que ambas resultan adimensionales.\n\nNo hay que extrapolar esta coincidencia a los demás casos: en cuanto $\\Delta n\\neq0$, $K_p$ y $K_c$ son números distintos, relacionados por un factor que además depende de $T$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-11-5",
+     "type": "worked_rule",
+     "title": "Para ir más allá: una tercera forma, Kx con fracciones molares",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-11-2"
+     ],
+     "objective_ids": [
+      "LO-Q05-11-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para gases también puede describirse el equilibrio con fracciones molares, $\\chi_i=n_i/n_{total}$, mediante $K_x$, usando que $P_i=\\chi_i\\,P_{total}$:\n\n$$K_x=\\frac{\\chi_C^{\\,c}\\chi_D^{\\,d}}{\\chi_A^{\\,a}\\chi_B^{\\,b}} \\qquad K_p=K_x\\,(P_{total})^{\\Delta n}$$\n\nEsta forma deja ver algo que $K_c$ y $K_p$ no muestran tan directamente: $K_x$ depende, además de $T$ (a través de $K_p$), **también de la presión total**, salvo que $\\Delta n=0$.\n\nNo es necesaria para resolver los problemas habituales de conversión $K_c\\leftrightarrow K_p$, pero aclara por qué, estrictamente, solo $K_c$ y $K_p$ (no $K_x$) dependen exclusivamente de la temperatura.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-11-3",
+     "type": "derivation",
+     "title": "Deducción de Kp=Kc(RT)^Δn",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-Q05-11-2"
+     ],
+     "objective_ids": [
+      "LO-Q05-11-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nLa presión parcial de un gas $i$ en una mezcla de volumen $V$ a temperatura $T$ es $P_i=n_iRT/V=[\\,i\\,]\\,RT$ (es la ecuación de los gases ideales aplicada a ese componente, y $n_i/V$ es justamente su concentración).\n\nSustituyendo en $K_p$:\n\n$$K_p=\\frac{([C]RT)^{c}([D]RT)^{d}}{([A]RT)^{a}([B]RT)^{b}}=\\frac{[C]^c[D]^d}{[A]^a[B]^b}\\cdot(RT)^{(c+d)-(a+b)}$$\n\nEl primer factor es exactamente $K_c$; el exponente de $(RT)$ es $\\Delta n=(c+d)-(a+b)$, el mismo que fija las unidades de $K_c$. Queda:\n\n$$K_p=K_c\\,(RT)^{\\Delta n}$$\n\ncon $\\Delta n=$ moles de gas en productos $-$ moles de gas en reactivos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: $\\Delta n$ cuenta solo gases",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Son iguales $K_p$ y $K_c$?**\n\n> Solo si $\\Delta n=0$. En general, $K_p=K_c(RT)^{\\Delta n}$, donde $\\Delta n$ es la diferencia de **moles de gas** entre productos y reactivos.\n\n**2. ¿Importa el signo de $\\Delta n$?**\n\n> Mucho: va en el **exponente**. Si $\\Delta n=-1$, entonces $K_p=K_c/(RT)$, no $K_c\\cdot RT$. Multiplicar siempre por $(RT)$ sin mirar el signo es el error mecánico del bloque y cambia el resultado por un factor $(RT)^{2}$.\n\n**3. Y el detalle que más problemas arruina:**\n\n> $\\Delta n$ cuenta **solo los moles de gas**. En $\\mathrm{CaCO_3(s)\\rightleftharpoons CaO(s)+CO_2(g)}$, $\\Delta n=1$ (solo el $\\mathrm{CO_2}$), no $1$ frente a $1$. Los sólidos no entran ni aquí ni en la expresión de $K$.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U06_Acido_Base.json",
+   "lesson_key": "07_Grado_de_disociación.json",
+   "title": "Grado de disociación",
+   "course_label": "Química · 2º Bachillerato · Ácidos y bases",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.15→0.52"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "alta",
+     "det": "bloque 2 'formalisation' 1103 car, densidad 0.52"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 2→3 (coh 0.011)"
+    }
+   ],
+   "prioridad": 16.2,
+   "objectives": [
+    {
+     "id": "LO-Q06-07-1",
+     "statement": "Definir el grado de disociación $\\alpha$ (fracción disociada, $0\\le\\alpha\\le1$, o en tanto por ciento) y relacionarlo con $K_a$ mediante $K_a=\\dfrac{c_0\\,\\alpha^{2}}{1-\\alpha}$ para un ácido monoprótico débil.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q06-07-1"
+     ]
+    },
+    {
+     "id": "LO-Q06-07-2",
+     "statement": "Calcular $\\alpha$ con la aproximación $\\alpha\\approx\\sqrt{K_a/c_0}$ cuando sea válida, y resolver la ecuación de segundo grado completa cuando no lo sea.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q06-07-1"
+     ]
+    },
+    {
+     "id": "LO-Q06-07-3",
+     "statement": "Predecir el efecto de diluir una disolución de ácido o base débil sobre $\\alpha$ (ley de dilución de Ostwald), sobre $[\\text{H}_3\\text{O}^{+}]$ (o $[\\text{OH}^{-}]$) y sobre el pH, aplicando correctamente el principio de Le Chatelier.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-Q06-07-2"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q06-07-1",
+     "statement": "Plantear la tabla ICE y la constante $K_a$ (o $K_b$) de un ácido o base débil (lecciones «Ácidos débiles y Ka» y «Bases débiles y Kb»).",
+     "blocking": true,
+     "why_it_matters": "El grado de disociación $\\alpha$ es, literalmente, el cociente $x/c_0$ de esa misma tabla; sin ella no hay nada que definir."
+    },
+    {
+     "id": "P-Q06-07-2",
+     "statement": "Resolver una ecuación de segundo grado con la fórmula general.",
+     "blocking": true,
+     "why_it_matters": "Cuando la aproximación de disociación pequeña no es válida, la única vía es resolver $c_0\\alpha^{2}+K_a\\alpha-K_a=0$ de forma exacta."
+    },
+    {
+     "id": "P-Q06-07-3",
+     "statement": "Conocer el principio de Le Chatelier y en qué tipo de perturbaciones se aplica (equilibrio químico).",
+     "blocking": false,
+     "why_it_matters": "Al diluir un sistema ya en equilibrio cambian todas las concentraciones y hay que razonar qué ocurre con el cociente de reacción, no limitarse a decir que 'todo disminuye'."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Grado de disociación $\\alpha$",
+     "definition": "Fracción (entre 0 y 1, o en %) de las moléculas iniciales de un ácido o base débil que se han disociado en el equilibrio."
+    },
+    {
+     "term": "Ley de dilución de Ostwald",
+     "definition": "Expresión $K_a=c_0\\alpha^2/(1-\\alpha)$ que relaciona la constante de un ácido o base débil con su grado de disociación; de ella se deduce que, al diluir (disminuir $c_0$) con $K_a$ constante, $\\alpha$ aumenta."
+    },
+    {
+     "term": "$K_a=c_0\\alpha^{2}/(1-\\alpha)$",
+     "definition": "Constante de un ácido monoprótico débil expresada en función del grado de disociación, en vez de la concentración disociada $x$."
+    }
+   ],
+   "summary": {
+    "big_idea": "El grado de disociación $\\alpha=x/c_0$ relaciona $K_a$ con $c_0$ mediante $K_a=c_0\\alpha^{2}/(1-\\alpha)$; al diluir, $Q$ disminuye respecto de $K_a$, el equilibrio avanza hacia los productos y $\\alpha$ aumenta (ley de Ostwald), aunque $[\\text{H}_3\\text{O}^{+}]$ disminuya y el pH se acerque a 7.",
+    "key_points": [
+     "$K_a=\\dfrac{c_0\\alpha^{2}}{1-\\alpha}$; aproximadamente, $\\alpha\\approx\\sqrt{K_a/c_0}$ si el resultado no supera aproximadamente el 5 %.",
+     "Si $\\alpha$ supera ese margen, hay que resolver la ecuación de segundo grado completa y descartar la raíz sin sentido físico.",
+     "Al diluir un ácido o base débil, $\\alpha$ aumenta (ley de Ostwald), pero $[\\text{H}_3\\text{O}^{+}]$ (o $[\\text{OH}^{-}]$) disminuye, porque $c_0$ baja más de lo que $\\alpha$ sube.",
+     "Diluir una disolución ácida acerca su pH a 7 desde abajo; diluir una básica lo acerca a 7 desde arriba. Ninguna de las dos llega a cruzar la neutralidad solo por añadir agua."
+    ],
+    "formulas": [
+     "K_a=\\dfrac{c_0\\,\\alpha^{2}}{1-\\alpha}",
+     "\\alpha\\approx\\sqrt{K_a/c_0}"
+    ],
+    "what_to_remember_if_nothing_else": "Al diluir un ácido o base débil, el grado de disociación $\\alpha$ aumenta: el cociente $Q$ baja respecto de $K_a$ y el equilibrio se desplaza hacia los productos. La concentración de iones sí disminuye, por lo que la disolución se acerca a pH = 7.",
+    "exit_check": {
+     "question": "Al diluir un ácido débil, ¿aumenta o disminuye su grado de disociación $\\alpha$?",
+     "answer": "Aumenta: al bajar $Q$ respecto de $K_a$, el equilibrio se desplaza hacia los productos. Aun así, la concentración de iones disminuye."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q06-07-1",
+     "type": "intuition",
+     "title": "Una forma más de mirar la misma tabla ICE",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-07-1"
+     ],
+     "objective_ids": [
+      "LO-Q06-07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En las dos lecciones anteriores resolviste el equilibrio de un ácido (o base) débil hallando $x=[\\text{H}_3\\text{O}^{+}]$ (o $[\\text{OH}^{-}]$) directamente.\n\nEl **grado de disociación** $\\alpha$ es, sencillamente, ese mismo valor $x$ pero expresado como **fracción de $c_0$** en vez de como una concentración absoluta: $\\alpha=x/c_0$.\n\nTrabajar con $\\alpha$ en vez de con $x$ tiene una ventaja: permite comparar directamente 'qué proporción se ha disociado', con independencia de cuál sea la concentración de partida, y es la herramienta natural para estudiar qué pasa al diluir.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q06-07-2",
+     "type": "formalisation",
+     "title": "$K_a$ en función de $\\alpha$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-07-1"
+     ],
+     "objective_ids": [
+      "LO-Q06-07-1",
+      "LO-Q06-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para un ácido monoprótico débil $\\text{AH}$, con concentración inicial $c_0$ y grado de disociación $\\alpha$ (de modo que $x=c_0\\alpha$), la tabla ICE da en el equilibrio $[\\text{AH}]=c_0(1-\\alpha)$, $[\\text{A}^{-}]=[\\text{H}_3\\text{O}^{+}]=c_0\\alpha$.\n\nSustituyendo en $K_a=[\\text{A}^{-}][\\text{H}_3\\text{O}^{+}]/[\\text{AH}]$:\n\n$$K_a=\\dfrac{(c_0\\alpha)(c_0\\alpha)}{c_0(1-\\alpha)}=\\dfrac{c_0\\,\\alpha^{2}}{1-\\alpha}$$\n\nEsta es la misma información que $K_a=x^{2}/(c_0-x)$ de las lecciones anteriores, escrita ahora en función de $\\alpha$ en vez de $x$. Si $\\alpha$ es pequeño ($1-\\alpha\\approx1$), se recupera la aproximación habitual:\n\n$$K_a\\approx c_0\\,\\alpha^{2}\\ \\Longrightarrow\\ \\alpha\\approx\\sqrt{\\dfrac{K_a}{c_0}}$$\n\nSi $\\alpha$ no resulta pequeño, hay que resolver $c_0\\alpha^{2}+K_a\\alpha-K_a=0$ con la fórmula general, quedándose con la raíz entre 0 y 1 (la única con sentido físico).\n\nPara una base débil B, el razonamiento es idéntico cambiando de especies: $[\\text{OH}^-]=[\\text{BH}^+]=c_0\\alpha$, $K_b=\\dfrac{c_0\\alpha^2}{1-\\alpha}\\approx c_0\\alpha^2\\Rightarrow\\alpha\\approx\\sqrt{K_b/c_0}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q06-07-3",
+     "type": "caveat",
+     "title": "Ley de dilución de Ostwald: $\\alpha$ aumenta al diluir",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-07-2"
+     ],
+     "objective_ids": [
+      "LO-Q06-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "De $K_a\\approx c_0\\alpha^{2}$ se obtiene directamente que, a $K_a$ constante, $\\alpha\\propto 1/\\sqrt{c_0}$: si $c_0$ disminuye, $\\alpha$ **aumenta**.\n\nLa relación $K_a=c_0\\alpha^{2}/(1-\\alpha)$ se conoce como ley de dilución de Ostwald; su consecuencia directa es que, a $K_a$ constante, $\\alpha$ aumenta al diluir, y coincide con el desplazamiento hacia la derecha que predice Le Chatelier.\n\nConviene ser cuidadoso con la intuición aquí. Diluir una disolución ya equilibrada sí es una perturbación a la que puede aplicarse Le Chatelier, pero hay que considerar el cambio simultáneo de todas las concentraciones.\n\nSi el volumen aumenta por un factor $d$, el cociente $Q=[\\text{A}^{-}][\\text{H}_3\\text{O}^{+}]/[\\text{AH}]$ pasa inicialmente a $Q/d$, por lo que queda por debajo de $K_a$ y el equilibrio avanza hacia los productos.\n\nEse avance incrementa $\\alpha$ hasta alcanzar el nuevo equilibrio.\n\nQue $\\alpha$ aumente no significa que haya **más** iones en la disolución: $[\\text{H}_3\\text{O}^{+}]=c_0\\alpha$ sigue **disminuyendo** al diluir, porque la caída de $c_0$ pesa más que la subida de $\\alpha$.\n\nSon dos magnitudes distintas, y conviene no confundirlas.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-Q06-07-4",
+     "type": "connection",
+     "title": "Qué le pasa al pH al diluir un ácido o una base débil",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-07-2"
+     ],
+     "objective_ids": [
+      "LO-Q06-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El pH neutro es 7. Diluir con agua acerca cualquier disolución hacia la neutralidad, tanto si es ácida como si es básica:\n\n- Diluir una disolución **ácida** reduce su acidez: $[\\text{H}_3\\text{O}^{+}]$ disminuye, así que **el pH aumenta**, acercándose a 7 (sin llegar a superarlo mientras quede ácido en disolución).\n- Diluir una disolución **básica** reduce su basicidad: $[\\text{OH}^{-}]$ disminuye, así que **el pH disminuye**, acercándose igualmente a 7.\n\nEsto es coherente con todo lo anterior: $\\alpha$ aumenta al diluir, pero $[\\text{H}_3\\text{O}^{+}]=c_0\\alpha$ (o $[\\text{OH}^{-}]=c_0\\alpha$) disminuye,\n\nporque la caída de $c_0$ domina sobre la subida de $\\alpha$ — y es justamente esa concentración de iones, no el grado de disociación, la que determina directamente el pH.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: lo que sube y lo que baja al diluir",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Al diluir un ácido débil ocurren dos cosas que parecen contradictorias. Comprueba que las tienes separadas:\n\n**1. ¿Qué le pasa al grado de disociación $\\alpha$?**\n\n> **Aumenta.** Le Châtelier: al añadir agua, el equilibrio se desplaza hacia el lado con más partículas en disolución, es decir, hacia los iones. La fracción disociada crece.\n\n**2. ¿Y a $[\\mathrm{H_3O^+}]$?**\n\n> **Disminuye**, y por tanto el pH **sube**. Aunque se disocie una fracción mayor, se parte de mucho menos ácido por litro, y el segundo efecto domina.\n\n> La forma de no liarse: $\\alpha$ es una **proporción**, $[\\mathrm{H_3O^+}]$ es una **cantidad por litro**. Una proporción mayor de una cantidad mucho menor da un total menor. Si tu respuesta dice que las dos suben o las dos bajan, has mezclado las dos magnitudes.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U00_Fundamentos.json",
+   "lesson_key": "F03_Proporcionalidad_y_factores_de_conversi_n.json",
+   "title": "Proporcionalidad y factores de conversión",
+   "course_label": "Química · 2º Bachillerato · Fundamentos",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→worked_rule) densidad 0.02→0.45"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "alta",
+     "det": "3 salto(s) sin enlace ni vocabulario comun: bloque 1→2 (coh 0.045), bloque 2→3 (coh 0.026), bloque 3→4 (coh 0.038)"
+    }
+   ],
+   "prioridad": 14,
+   "objectives": [
+    {
+     "id": "LO-QF03-1",
+     "statement": "Resolver problemas de proporcionalidad química encadenando factores de conversión con control de unidades.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-QF-PROP"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-QF03-1",
+     "statement": "Multiplicar y dividir cantidades arrastrando sus unidades, y simplificar fracciones.",
+     "blocking": true,
+     "why_it_matters": "Encadenar factores de conversión consiste, literalmente, en cancelar unidades."
+    },
+    {
+     "id": "P-QF03-2",
+     "statement": "Resolver una proporción sencilla (regla de tres).",
+     "blocking": false,
+     "why_it_matters": "Cada factor de conversión equivale a una proporción escrita de otra forma."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Factor de conversión",
+     "definition": "Fracción que vale 1 porque su numerador y denominador son equivalentes; se usa para cambiar de unidad cancelando la anterior."
+    },
+    {
+     "term": "Relación estequiométrica",
+     "definition": "Proporción en moles entre dos especies de una reacción, tomada de sus coeficientes ajustados."
+    }
+   ],
+   "summary": {
+    "big_idea": "La estequiometría es proporcionalidad: factores de conversión encadenados (equivalencias escritas como fracciones) que transforman la unidad de partida en la pedida, con las unidades cancelándose por el camino. La proporción de la reacción es siempre en moles.",
+    "key_points": [
+     "Multiplicar por factores que valen 1 hasta cancelar unidades y dejar la pedida.",
+     "Los coeficientes de la ecuación ajustada son la proporción en moles.",
+     "La proporción se aplica en MOLES, no en gramos: g→mol→ratio→mol→g.",
+     "Control final: deben quedar exactamente las unidades pedidas."
+    ],
+    "formulas": [],
+    "what_to_remember_if_nothing_else": "Pasa a moles, aplica la proporción de coeficientes, vuelve a la unidad pedida. Las unidades mandan.",
+    "exit_check": {
+     "question": "Al encadenar factores de conversión, ¿por qué la unidad que quieres eliminar debe ir en el denominador del factor?",
+     "answer": "Para que se cancele con la del numerador anterior y quede solo la unidad pedida. Cada factor vale $1$, así que no cambia la cantidad, solo la unidad."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-QF03-0",
+     "type": "intuition",
+     "title": "La estequiometría es una regla de tres encadenada",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-QF-PROP"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_q_v2",
+     "body": "Casi todos los cálculos de química son, en el fondo, **proporciones**: si 1 mol de CH$_4$ produce 1 mol de CO$_2$, entonces 3 moles producen 3.\n\nEl método que no falla es el de **factores de conversión**: multiplicar por fracciones que valen 1 (porque numerador y denominador son equivalentes) hasta que las unidades que sobran se cancelen y quede la unidad pedida.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-QF03-1",
+     "type": "worked_rule",
+     "title": "Cómo se encadena, con las unidades cancelándose",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-QF-PROP"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_q_v2",
+     "body": "Cada factor es una equivalencia escrita como fracción. Por ejemplo, de la ecuación $\\text{CH}_4+2\\,\\text{O}_2\\to\\text{CO}_2+2\\,\\text{H}_2\\text{O}$, la relación «1 mol CH$_4$ ↔ 1 mol CO$_2$» se escribe $\\dfrac{1\\ \\text{mol CO}_2}{1\\ \\text{mol CH}_4}$.\n\nPara calcular los gramos de CO$_2$ a partir de los gramos de CH$_4$:\n\n$$g\\ \\text{CH}_4\\xrightarrow{\\div M}\\text{mol CH}_4\\xrightarrow{\\text{ratio}}\\text{mol CO}_2\\xrightarrow{\\times M}g\\ \\text{CO}_2$$\n\nLa unidad de cada paso se cancela con la del siguiente; si al final no queda la unidad pedida, el montaje está mal.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-QF03-USE",
+     "type": "connection",
+     "title": "¿Dónde se usa esto más adelante?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-QF-PROP"
+     ],
+     "objective_ids": [],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Encadenar factores de conversión es el motor de cálculo de la estequiometría (U01) y de cualquier problema posterior que combine una ecuación ajustada con masas, volúmenes o concentraciones (termoquímica, equilibrio, ácido-base, redox).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: la proporción es en moles",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. La reacción dice $2\\mathrm{H_2}+\\mathrm{O_2}\\to2\\mathrm{H_2O}$. ¿Significa que 2 g de $\\mathrm{H_2}$ reaccionan con 1 g de $\\mathrm{O_2}$?**\n\n> No. Los coeficientes son proporciones de **moles**, nunca de gramos. Son 2 mol de $\\mathrm{H_2}$ con 1 mol de $\\mathrm{O_2}$, que en masa son 4 g con 32 g. Aplicar la proporción a los gramos es el error conceptual central de toda la estequiometría.\n\n**2. ¿Puedes ignorar los coeficientes si parecen pequeños?**\n\n> No: una relación $1{:}1$ supuesta donde en realidad es $2{:}1$ falsea el resultado por un factor dos.\n\n> La ruta que nunca falla: **gramos → moles → (proporción de coeficientes) → moles → gramos**. Si en algún momento aplicas la proporción fuera del tramo central, el problema está mal.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U07_Electroquimica.json",
+   "lesson_key": "14_Corrosión_electroquímica_y_métodos_de_prevención.json",
+   "title": "Corrosión electroquímica y métodos de prevención",
+   "course_label": "Química · 2º Bachillerato · Electroquímica",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "sev": "alta",
+     "det": "primer bloque 'intuition' densidad 0.32"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "alta",
+     "det": "parrafo de 1217 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 14,
+   "objectives": [
+    {
+     "id": "LO-Q07-14-1",
+     "statement": "Explicar la corrosión de un metal como una micropila galvánica, identificando la semirreacción anódica (oxidación del metal) y catódica (reducción del oxígeno).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q07-14-1"
+     ]
+    },
+    {
+     "id": "LO-Q07-14-2",
+     "statement": "Describir los principales métodos de prevención de la corrosión: protección por recubrimiento, modificación del material y protección catódica con ánodo de sacrificio.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q07-14-2"
+     ]
+    },
+    {
+     "id": "LO-Q07-14-3",
+     "statement": "Elegir, usando potenciales estándar de reducción, un metal adecuado como ánodo de sacrificio para proteger catódicamente una estructura metálica dada.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q07-14-2",
+      "C-Q07-14-3"
+     ]
+    },
+    {
+     "id": "LO-Q07-14-4",
+     "statement": "Predecir y justificar el efecto de una corrosión galvánica accidental cuando dos metales distintos entran en contacto eléctrico en presencia de un electrolito.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-Q07-14-1",
+      "C-Q07-14-3"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q07-14-1",
+     "statement": "Comparar el carácter reductor de dos metales a partir de sus potenciales estándar de reducción (tabla de potenciales).",
+     "blocking": true,
+     "why_it_matters": "Elegir un ánodo de sacrificio, o predecir qué metal se corroe en un contacto accidental, depende por completo de comparar dos valores de E° en una tabla."
+    },
+    {
+     "id": "P-Q07-14-2",
+     "statement": "Identificar el ánodo (oxidación) y el cátodo (reducción) en una pila galvánica, y calcular su potencial E°pila.",
+     "blocking": true,
+     "why_it_matters": "La corrosión se explica exactamente con el mismo esquema ánodo/cátodo de cualquier pila galvánica, solo que a escala microscópica y sin que nadie la haya diseñado a propósito."
+    },
+    {
+     "id": "P-Q07-14-3",
+     "statement": "Ajustar semirreacciones de reducción de oxígeno en medio neutro o básico.",
+     "blocking": false,
+     "why_it_matters": "La semirreacción catódica de la corrosión atmosférica es la reducción del oxígeno disuelto en la humedad, no la de un ion metálico."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Micropila de corrosión",
+     "definition": "Modelo electroquímico de la corrosión de un metal, con zonas anódicas (oxidación del metal) y catódicas (reducción del O2) conectadas por el metal y el electrolito.",
+     "concept_id": "C-Q07-14-1"
+    },
+    {
+     "term": "Pasivación",
+     "definition": "Formación de una capa de óxido fina y adherente que protege al metal de base, como la del cromo en el acero inoxidable.",
+     "concept_id": "C-Q07-14-2"
+    },
+    {
+     "term": "Protección catódica",
+     "definition": "Método de prevención de la corrosión que conecta la estructura a proteger a un metal más reductor (ánodo de sacrificio), que se oxida preferentemente.",
+     "concept_id": "C-Q07-14-2"
+    },
+    {
+     "term": "Ánodo de sacrificio",
+     "definition": "Metal con potencial de reducción más negativo que el de la estructura a proteger, que se oxida preferentemente en su lugar.",
+     "concept_id": "C-Q07-14-2"
+    },
+    {
+     "term": "Corrosión galvánica accidental",
+     "definition": "Aceleración de la corrosión del metal más reductor cuando dos metales distintos entran en contacto eléctrico sin protección planeada, por el mismo mecanismo que la protección catódica.",
+     "concept_id": "C-Q07-14-3"
+    }
+   ],
+   "summary": {
+    "big_idea": "La corrosión de un metal es una micropila galvánica no deseada (ánodo: oxidación del metal; cátodo: reducción del O2; electrolito: la humedad), y los métodos de prevención —recubrimiento, modificación del material y protección catódica— se basan en bloquear, evitar o redirigir ese mismo mecanismo.",
+    "key_points": [
+     "La corrosión atmosférica del hierro sigue el esquema: ánodo $\\text{Fe}\\rightarrow\\text{Fe}^{2+}+2e^-$, cátodo $\\text{O}_2+2\\text{H}_2\\text{O}+4e^-\\rightarrow4\\text{OH}^-$, global $2\\text{Fe}+\\text{O}_2+2\\text{H}_2\\text{O}\\rightarrow2\\text{Fe}^{2+}+4\\text{OH}^-$.",
+     "Protección por recubrimiento: bloquea el contacto físico con el electrolito (pintura, estañado, cromado). El galvanizado (cinc) es un caso especial: además de barrera, si se raya sigue protegiendo como ánodo de sacrificio, porque el cinc es más reductor que el hierro; el estañado u hojalata, al ser menos reductor, solo protege intacto. Modificación del material: cambia la composición del metal para que se autoproteja (acero inoxidable, pasivación por el cromo).",
+     "Protección catódica: un ánodo de sacrificio con potencial de reducción MÁS NEGATIVO que el de la estructura se oxida preferentemente, protegiéndola como cátodo.",
+     "La corrosión galvánica accidental es el mismo mecanismo que la protección catódica, pero sin planearlo: el metal más reductor de un contacto accidental se oxida de forma acelerada."
+    ],
+    "formulas": [
+     "$E^\\circ_{\\text{pila}}=E^\\circ_{\\text{cátodo}}-E^\\circ_{\\text{ánodo}}$"
+    ],
+    "what_to_remember_if_nothing_else": "La corrosión es una micropila galvánica, no una reacción directa; y un ánodo de sacrificio solo protege si su potencial de reducción es más negativo que el del metal a proteger.",
+    "exit_check": {
+     "question": "¿Por qué un ánodo de sacrificio protege un metal de la corrosión?",
+     "answer": "Porque tiene un potencial de reducción más negativo que el metal protegido, así que se oxida él en su lugar (la corrosión es una micropila galvánica, no una reacción directa)."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q07-14-1",
+     "type": "intuition",
+     "title": "La corrosión como una pila galvánica no deseada",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-14-1"
+     ],
+     "objective_ids": [
+      "LO-Q07-14-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando un trozo de hierro se oxida al aire libre, lo que ocurre microscópicamente es idéntico a lo que ocurre en cualquier pila galvánica, solo que nadie la ha diseñado a propósito: es una **micropila de corrosión**.\n\nEn zonas concretas de la superficie metálica —las **zonas anódicas**— el metal se oxida y libera electrones:\n\n$$\\text{Fe(s)}\\rightarrow\\text{Fe}^{2+}(aq)+2e^-$$\n\nEsos electrones circulan por el propio metal (que es buen conductor) hasta otras zonas de la misma superficie —las **zonas catódicas**— donde reducen el oxígeno disuelto en la humedad que recubre el metal, que actúa como electrolito.\n\nEn medio neutro o básico (la humedad normal del ambiente):\n\n$$\\text{O}_2(g)+2\\,\\text{H}_2\\text{O}(l)+4e^-\\rightarrow4\\,\\text{OH}^-(aq)\\qquad E^\\circ=+0{,}40\\,\\mathrm{V}$$\n\nLa fem de esta micropila es $E^\\circ=E^\\circ(\\text{O}_2/\\text{OH}^-)-E^\\circ(\\text{Fe}^{2+}/\\text{Fe})=0{,}40-(-0{,}44)=0{,}84\\,\\mathrm{V}>0$: al ser positiva, la reacción es espontánea, que es justo lo que hace que el hierro se oxide solo, sin ningún aporte de energía externo.\n\nEn medio ácido (lluvia ácida, atmósferas industriales) el oxígeno se reduce de forma algo distinta, y además puede desprenderse hidrógeno gaseoso:\n\n$$\\text{O}_2(g)+4\\,\\text{H}^+(aq)+4e^-\\rightarrow2\\,\\text{H}_2\\text{O}(l)\\qquad E^\\circ=+1{,}23\\,\\mathrm{V}$$\n\n$$2\\,\\text{H}^+(aq)+2e^-\\rightarrow\\text{H}_2(g)\\qquad E^\\circ=0{,}00\\,\\mathrm{V}$$\n\nLos iones $\\text{Fe}^{2+}$ (del ánodo) y $\\text{OH}^-$ (del cátodo) se combinan después en la disolución y precipitan como hidróxido de hierro(II):\n\n$$\\text{Fe}^{2+}(aq)+2\\,\\text{OH}^-(aq)\\rightarrow\\text{Fe(OH)}_2(s)$$\n\nque se oxida posteriormente, con más oxígeno, a hidróxido de hierro(III), que se deshidrata parcialmente dando el óxido rojizo —herrumbre— que vemos a simple vista:\n\n$$4\\,\\text{Fe(OH)}_2(s)+\\text{O}_2(g)+2\\,\\text{H}_2\\text{O}(l)\\rightarrow4\\,\\text{Fe(OH)}_3(s)\\ (\\rightarrow\\text{Fe}_2\\text{O}_3\\cdot x\\text{H}_2\\text{O})$$\n\nLa reacción global simplificada de la corrosión es:\n\n$$2\\,\\text{Fe(s)}+\\text{O}_2(g)+2\\,\\text{H}_2\\text{O}(l)\\rightarrow2\\,\\text{Fe}^{2+}(aq)+4\\,\\text{OH}^-(aq)$$\n\nVarios factores aceleran este proceso: la presencia de sales disueltas (agua de mar), que aumentan la conductividad del electrolito; un pH ácido, que añade la vía de reducción del $\\text{H}^+$;\n\ny el contacto con otro metal menos reductor, que añade superficie catódica (corrosión galvánica accidental, lección siguiente).\n\nLa clave de toda la lección es esta: la corrosión no es una reacción química directa de un solo paso, sino un proceso electroquímico con ánodo, cátodo y electrolito, exactamente como una pila galvánica.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-Q07-14-2",
+     "type": "worked_rule",
+     "title": "Protección por recubrimiento y modificación del material",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-14-2"
+     ],
+     "objective_ids": [
+      "LO-Q07-14-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La forma más directa de evitar la corrosión es impedir que el metal entre en contacto con el electrolito (la humedad con oxígeno disuelto):\n\n- **Recubrimientos**: pintura, barnices, o una capa de otro metal (galvanizado: cinc sobre acero; cromado; estañado). Mientras el recubrimiento permanezca intacto, el metal de base queda aislado del electrolito y no se forma ninguna micropila. Pero si el recubrimiento se raya, no todos se comportan igual: hay dos tipos. Si el metal del recubrimiento es más reductor que el hierro (galvanizado, $\\text{Zn}$: $E^\\circ=-0{,}76\\,\\mathrm{V}$), la protección continúa aunque la capa se raye, porque el cinc expuesto sigue actuando como ánodo de sacrificio y se oxida en lugar del hierro. Si es menos reductor que el hierro (estañado u hojalata, $\\text{Sn}$: $E^\\circ=-0{,}14\\,\\mathrm{V}$; cromado), la capa solo protege mientras está intacta: si se raya, el hierro expuesto pasa a ser el ánodo de la micropila y se corroe MÁS rápido que si no tuviera ningún recubrimiento.\n- **Modificación del material**: aleaciones diseñadas para resistir la corrosión, como el acero inoxidable (hierro con cromo y níquel). El cromo forma en la superficie una capa finísima e invisible de óxido de cromo que se adhiere fuertemente al metal y lo protege —un fenómeno llamado **pasivación**— sin necesidad de ningún recubrimiento añadido.\n\nAmbos métodos comparten la misma lógica: evitar que se forme la micropila de corrosión, ya sea bloqueando físicamente el contacto con el electrolito o haciendo que el propio metal genere su protección.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q07-14-3",
+     "type": "formalisation",
+     "title": "Protección catódica: el ánodo de sacrificio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-14-2",
+      "C-Q07-14-3"
+     ],
+     "objective_ids": [
+      "LO-Q07-14-2",
+      "LO-Q07-14-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La **protección catódica** convierte deliberadamente la estructura que se quiere proteger en el cátodo de una pila galvánica, conectándola eléctricamente a un metal más reactivo —el **ánodo de sacrificio**— que se oxida preferentemente él mismo.\n\nPara que esto funcione, el ánodo de sacrificio tiene que tener un potencial estándar de reducción **más negativo** que el de la estructura a proteger: así, al comparar los dos,\n\nes el ánodo de sacrificio el que se oxida (actúa como ánodo) y la estructura queda protegida (actúa como cátodo, donde solo se reduce el oxígeno, sin que el metal estructural se oxide).\n\nUn ejemplo clásico es el casco de un barco de acero (hierro), protegido con bloques de cinc o magnesio atornillados al casco y en contacto eléctrico con él.\n\nComo E°(Zn2+/Zn)=-0,76 V y E°(Mg2+/Mg)=-2,37 V son ambos más negativos que E°(Fe2+/Fe)=-0,44 V, tanto el cinc como el magnesio se oxidan preferentemente, protegiendo al hierro del casco.\n\nLos bloques se van consumiendo con el tiempo —de ahí «de sacrificio»— y se sustituyen periódicamente antes de que se agoten del todo.\n\nTambién puede lograrse protección catódica sin ánodo de sacrificio, mediante **corriente impresa**: la estructura a proteger se conecta al polo negativo de una fuente de corriente continua, y un ánodo inerte (grafito, titanio platinado) se conecta al polo positivo.\n\nLa fuente obliga a los electrones a fluir hacia la estructura, que así recibe electrones y actúa como cátodo sin oxidarse, mientras el ánodo inerte apenas se consume.\n\nEsta técnica se usa en oleoductos y tuberías enterradas, donde reponer ánodos de sacrificio periódicamente sería muy costoso.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-Q07-14-4",
+     "type": "caveat",
+     "title": "Corrosión galvánica accidental: el contacto que no se diseñó",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q07-14-1",
+      "C-Q07-14-3"
+     ],
+     "objective_ids": [
+      "LO-Q07-14-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La misma idea que hace funcionar la protección catódica, usada sin querer, puede **acelerar** la corrosión: es la **corrosión galvánica accidental**.\n\nOcurre cuando dos metales distintos entran en contacto eléctrico en presencia de un electrolito (agua, humedad) sin que nadie lo haya planeado como protección.\n\nEn ese contacto, el metal más reductor (de E° más negativo) se oxida preferentemente, actuando como ánodo, y acelera su propia corrosión —exactamente igual que un ánodo de sacrificio, pero sin que fuera esa la intención.\n\nEl metal menos reductor queda protegido como cátodo, pero a costa de sacrificar al otro, normalmente de forma más rápida que si cada metal estuviera expuesto por separado, porque ahora tiene una «ruta» definida para ceder sus electrones.\n\nUn caso típico: tornillos de acero (hierro) en contacto con una estructura de cobre. El hierro (E°=-0,44 V) es más reductor que el cobre (E°=+0,34 V), así que el hierro se corroe de forma acelerada en los puntos de contacto, mientras el cobre queda protegido.\n\nPor eso en instalaciones reales se evita mezclar metales muy distintos en contacto directo sin un aislante entre ellos, o se usa esa misma idea a propósito, de forma controlada, como protección catódica.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: la corrosión es electroquímica",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es la corrosión una oxidación química directa con el oxígeno del aire?**\n\n> No, y de ahí su nombre. Es un proceso **electroquímico**: se forman micropilas sobre la superficie del metal, con zonas anódicas donde el hierro se oxida y zonas catódicas donde se reduce el oxígeno, y necesita un **electrolito** (agua con iones) para cerrar el circuito. Por eso el hierro se oxida mucho más rápido en ambiente húmedo o salino que en aire seco.\n\n**2. ¿Sirve cualquier metal como ánodo de sacrificio?**\n\n> No: tiene que ser **más oxidable** que el metal protegido, es decir, con $E^{\\circ}$ de reducción **menor**. Se usan cinc o magnesio para proteger hierro. Conectar un metal menos oxidable (cobre) **acelera** la corrosión del hierro en lugar de evitarla, porque invierte los papeles.\n\n**3. ¿Cómo funciona entonces?**\n\n> El ánodo de sacrificio se oxida él en lugar del hierro, y se repone periódicamente.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U05_Equilibrio.json",
+   "lesson_key": "18_Ion_común_y_relación_solubilidad-pH.json",
+   "title": "Ion común y relación solubilidad-pH",
+   "course_label": "Química · 2º Bachillerato · Cinética y equilibrio químico",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.00→0.39"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 2 'formalisation' 969 car, densidad 0.39"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "2 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.03), bloque 4→5 (coh 0.02)"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-Q05-18-1",
+     "statement": "Explicar, con Le Châtelier y con Qi, por qué la presencia de un ion común reduce la solubilidad de una sal poco soluble.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q05-18-1"
+     ]
+    },
+    {
+     "id": "LO-Q05-18-2",
+     "statement": "Calcular la solubilidad molar s' de una sal en presencia de una concentración conocida de ion común, usando la aproximación de que esa concentración apenas cambia.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q05-18-2"
+     ]
+    },
+    {
+     "id": "LO-Q05-18-3",
+     "statement": "Calcular el pH de una disolución saturada de un hidróxido metálico poco soluble a partir de su Ksp.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q05-18-3"
+     ]
+    },
+    {
+     "id": "LO-Q05-18-4",
+     "statement": "Explicar cualitativamente por qué la solubilidad de una sal con anión básico (como un carbonato o un fluoruro) aumenta al bajar el pH del medio.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q05-18-4"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q05-18-1",
+     "statement": "Calcular la solubilidad molar s de una sal a partir de Ksp en agua pura (sin ion común), para los casos AB y AB2/A2B.",
+     "blocking": true,
+     "why_it_matters": "El cálculo con ion común parte siempre de comparar con el valor s en agua pura, para ver cuánto se reduce."
+    },
+    {
+     "id": "P-Q05-18-2",
+     "statement": "Aplicar el principio de Le Châtelier para predecir el sentido de desplazamiento ante un cambio de concentración de una especie del equilibrio.",
+     "blocking": true,
+     "why_it_matters": "El efecto del ion común es, en esencia, un caso particular de Le Châtelier aplicado al equilibrio de solubilidad."
+    },
+    {
+     "id": "P-Q05-18-3",
+     "statement": "Calcular pH y pOH a partir de [H+] u [OH-], y usar $K_w=[H^+][OH^-]=10^{-14}$ a 25 °C.",
+     "blocking": true,
+     "why_it_matters": "El cálculo de pH de una disolución saturada de un hidróxido depende enteramente de esta relación."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Efecto del ion común",
+     "definition": "Disminución de la solubilidad de una sal poco soluble al añadir una disolución que ya contiene uno de sus iones.",
+     "concept_id": "C-Q05-18-1"
+    },
+    {
+     "term": "Solubilidad con ion común (s')",
+     "definition": "Solubilidad molar de una sal en presencia de una concentración conocida de uno de sus iones, menor que la solubilidad en agua pura.",
+     "concept_id": "C-Q05-18-2"
+    },
+    {
+     "term": "pH de un hidróxido poco soluble",
+     "definition": "pH de su disolución saturada, calculado a partir de [OH-]=n·s, donde s se obtiene de Ksp.",
+     "concept_id": "C-Q05-18-3"
+    },
+    {
+     "term": "Anión básico (en el contexto de Ksp)",
+     "definition": "Anión que es base conjugada de un ácido débil; su solubilidad aumenta al bajar el pH, porque el H+ lo consume.",
+     "concept_id": "C-Q05-18-4"
+    }
+   ],
+   "summary": {
+    "big_idea": "El ion común reduce la solubilidad de una sal poco soluble (Ksp no cambia, pero s' sí disminuye), y el pH afecta a la solubilidad solo cuando el anión de la sal es básico (base conjugada de un ácido débil), en cuyo caso bajar el pH aumenta la solubilidad.",
+    "key_points": [
+     "Ksp depende solo de T; la solubilidad s' sí disminuye con ion común presente.",
+     "Para s' con ion común, se aproxima la concentración del ion común como prácticamente constante (C≫s') y se despeja s'.",
+     "El pH de un hidróxido poco soluble se calcula desde s, pasando por [OH-]=n·s, pOH y pH=14-pOH.",
+     "El pH solo afecta a la solubilidad de sales con anión básico; para aniones de ácidos fuertes, el pH no tiene efecto apreciable."
+    ],
+    "formulas": [
+     "s'\\approx\\dfrac{K_{sp}}{C}\\ (\\text{sal tipo AB con ion común }C)",
+     "[OH^-]=n\\,s,\\quad pOH=-\\log[OH^-],\\quad pH=14-pOH"
+    ],
+    "what_to_remember_if_nothing_else": "Ion común: reduce s' (Ksp fijo). pH: solo afecta si el anión es básico, y entonces bajar el pH aumenta la solubilidad.",
+    "exit_check": {
+     "question": "¿Cómo afecta un ion común a la solubilidad de una sal poco soluble?",
+     "answer": "La reduce (por Le Châtelier), con $K_{ps}$ fijo. El pH solo influye si el anión es básico; entonces bajar el pH aumenta la solubilidad."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q05-18-1",
+     "type": "intuition",
+     "title": "Menos espacio para disolverse",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-18-1"
+     ],
+     "objective_ids": [
+      "LO-Q05-18-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si una sal poco soluble ya tiene uno de sus iones presente en la disolución —aportado por otra sal soluble, no por ella misma— hay «menos espacio» para que esa misma sal se disuelva: el producto de sus concentraciones no puede superar Ksp,\n\ny si uno de los factores ya es grande, el otro tiene que ser más pequeño que en agua pura.\n\nEste es el efecto del ion común, y es completamente coherente con lo visto en Le Châtelier: añadir un producto de la disociación (el ion común) desplaza el equilibrio hacia el sólido, reduciendo cuánto se disuelve.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-18-2",
+     "type": "formalisation",
+     "title": "Cálculo de s' con ion común",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-18-2"
+     ],
+     "objective_ids": [
+      "LO-Q05-18-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si una sal $AB(s)\\rightleftharpoons A^++B^-$ se disuelve en una disolución que ya contiene una concentración $C$ de $B^-$ (aportada por otra sal soluble), la solubilidad propia $s'$ de $AB$ cumple:\n$$K_{sp}=[A^+][B^-]=s'\\,(C+s')$$\nSi $C\\gg s'$ (aproximación habitual, que conviene comprobar al final), se simplifica a $K_{sp}\\approx s'\\,C$, de donde $s'\\approx\\dfrac{K_{sp}}{C}$: un valor mucho menor que la solubilidad $s=\\sqrt{K_{sp}}$ en agua pura.\n\nPara una sal tipo $AB_2$, $A_xB_y(s)\\rightleftharpoons A^{2+}+2\\,B^-$, hay dos casos según cuál sea el ion común:\n- Si el ion común es el anión $B^-$ (concentración $C$): $K_{sp}=s'(C+2s')^2\\approx s'C^2$ (si $2s'\\ll C$), de donde $s'\\approx K_{sp}/C^2$.\n- Si el ion común es el catión $A^{2+}$ (concentración $C$): $K_{sp}=(C+s')(2s')^2\\approx4Cs'^2$ (si $s'\\ll C$), de donde $s'\\approx\\sqrt{K_{sp}/(4C)}$.\n\nEn ambos casos conviene comprobar al final que la aproximación usada ($2s'\\ll C$ o $s'\\ll C$) es razonable.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-18-3",
+     "type": "caveat",
+     "title": "Ksp no cambia; s' sí",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-18-1"
+     ],
+     "objective_ids": [
+      "LO-Q05-18-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Igual que con cualquier factor de Le Châtelier, hay que separar dos ideas: **Ksp** es una constante que solo depende de la temperatura, y no cambia por añadir ion común.\n\n**La solubilidad s'**, en cambio, sí disminuye, porque para mantener el mismo producto Ksp con una concentración mayor de un ion, la del otro tiene que ser menor.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-18-4",
+     "type": "formalisation",
+     "title": "pH de un hidróxido poco soluble",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-18-3"
+     ],
+     "objective_ids": [
+      "LO-Q05-18-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para un hidróxido $M(OH)_n(s)\\rightleftharpoons M^{n+}(ac)+n\\,OH^-(ac)$, se calcula primero la solubilidad molar s a partir de Ksp (con la fórmula correspondiente a su estequiometría),\n\nluego $[OH^-]=n\\,s$, después $pOH=-\\log[OH^-]$, y finalmente $pH=14-pOH$ (a 25 °C).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q05-18-5",
+     "type": "connection",
+     "title": "Aniones básicos: la solubilidad depende del pH",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q05-18-4"
+     ],
+     "objective_ids": [
+      "LO-Q05-18-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando el anión de una sal poco soluble es la base conjugada de un ácido débil (como $CO_3^{2-}$, $F^-$, $S^{2-}$ o el propio $OH^-$), bajar el pH del medio añade $H^+$ que reacciona con ese anión, consumiéndolo.\n\nPor Le Châtelier, consumir un producto de la disociación desplaza el equilibrio hacia disolver más sólido: **la solubilidad de estas sales aumenta al bajar el pH**.\n\nEn cambio, para sales cuyo anión es la base conjugada de un ácido fuerte ($Cl^-$, $Br^-$, $I^-$, $NO_3^-$), el pH no tiene este efecto sobre la solubilidad.\n\nEl caso de $SO_4^{2-}$ es intermedio: es la base conjugada de $HSO_4^-$, un ácido débil pero no muy débil ($K_a\\approx10^{-2}$), así que la solubilidad de sulfatos como $BaSO_4$ aumenta algo en medio muy ácido,\n\naunque mucho menos que en carbonatos o fosfatos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: $K_{sp}$ constante, solubilidad variable",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Añades ion común. ¿Cambia la solubilidad?**\n\n> **Disminuye**, aunque $K_{sp}$ no cambie. Y no es contradictorio: $K_{sp}$ es el producto de las dos concentraciones, así que si subes una, la otra tiene que bajar para mantener el producto. La sal se disuelve menos. Razonar que «si $K_{sp}$ no cambia, la solubilidad tampoco» es confundir la constante con una de sus variables.\n\n**2. ¿Afecta el pH a la solubilidad?**\n\n> **Sí**, cuando uno de los iones es ácido o básico. El $\\mathrm{CaCO_3}$ se disuelve mucho más en medio ácido porque el $\\mathrm{H^+}$ consume carbonato, y al retirarlo el equilibrio de solubilidad se desplaza hacia la disolución. Es el mecanismo de las cuevas calizas y de la caries.\n\n> Es un ejemplo de equilibrios **acoplados**: dos equilibrios que comparten una especie se influyen mutuamente.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U06_Acido_Base.json",
+   "lesson_key": "02_Kw_pH_y_pOH.json",
+   "title": "Kw, pH y pOH",
+   "course_label": "Química · 2º Bachillerato · Ácidos y bases",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.00→0.41"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 2 'formalisation' 1054 car, densidad 0.41"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.042)"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-Q06-02-1",
+     "statement": "Enunciar el equilibrio de autoionización del agua y su constante $K_w=[\\text{H}_3\\text{O}^+][\\text{OH}^-]=10^{-14}$ a 25 $^\\circ$C, y justificar que en agua pura $[\\text{H}_3\\text{O}^+]=[\\text{OH}^-]=10^{-7}$ M.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q06-02-1"
+     ]
+    },
+    {
+     "id": "LO-Q06-02-2",
+     "statement": "Definir pH$=-\\log_{10}[\\text{H}_3\\text{O}^+]$ y pOH$=-\\log_{10}[\\text{OH}^-]$, y aplicar la relación pH+pOH$=14$ a 25 $^\\circ$C.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q06-02-2"
+     ]
+    },
+    {
+     "id": "LO-Q06-02-3",
+     "statement": "Calcular cualquiera de las cuatro magnitudes $[\\text{H}_3\\text{O}^+]$, $[\\text{OH}^-]$, pH y pOH conocida una de ellas, y clasificar una disolución como ácida, neutra o básica.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q06-02-2",
+      "C-Q06-02-3"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q06-02-1",
+     "statement": "Manejar logaritmos decimales y su propiedad $\\log_{10}(10^x)=x$.",
+     "blocking": true,
+     "why_it_matters": "pH y pOH se definen directamente como logaritmos decimales de una concentración; sin esta propiedad, pasar de $[\\text{H}_3\\text{O}^+]$ a pH (o al revés) es un paso opaco."
+    },
+    {
+     "id": "P-Q06-02-2",
+     "statement": "Despejar una incógnita que aparece como exponente de una potencia de base 10 (por ejemplo, de $-\\log_{10}(x)=5$ obtener $x=10^{-5}$).",
+     "blocking": true,
+     "why_it_matters": "Calcular una concentración a partir de un pH o un pOH dado exige invertir exactamente esta operación."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "$K_w$ (producto iónico del agua)",
+     "definition": "Constante de equilibrio de la autoionización del agua: $K_w=[\\text{H}_3\\text{O}^+][\\text{OH}^-]=10^{-14}$ a 25 $^\\circ$C."
+    },
+    {
+     "term": "pH",
+     "definition": "$-\\log_{10}[\\text{H}_3\\text{O}^+]$; mide la acidez de una disolución en una escala logarítmica."
+    },
+    {
+     "term": "pOH",
+     "definition": "$-\\log_{10}[\\text{OH}^-]$; relacionado con el pH mediante pH+pOH$=14$ a 25 $^\\circ$C."
+    },
+    {
+     "term": "Autoionización del agua",
+     "definition": "Reacción $2\\,\\text{H}_2\\text{O}\\rightleftharpoons \\text{H}_3\\text{O}^++\\text{OH}^-$, origen de $K_w$."
+    }
+   ],
+   "summary": {
+    "big_idea": "El agua se autoioniza en una cantidad mínima pero constante a una temperatura dada; esa constante, $K_w$, se cumple en toda disolución acuosa y es lo que permite definir pH y pOH como una escala logarítmica común para medir la acidez.",
+    "key_points": [
+     "$K_w=[\\text{H}_3\\text{O}^+][\\text{OH}^-]=10^{-14}$ a 25 $^\\circ$C, válido en toda disolución acuosa.",
+     "$\\text{pH}=-\\log_{10}[\\text{H}_3\\text{O}^+]$, $\\text{pOH}=-\\log_{10}[\\text{OH}^-]$, y pH+pOH$=14$.",
+     "pH$<7$ ácida, pH$=7$ neutra, pH$>7$ básica, con el agua pura ($[\\text{H}_3\\text{O}^+]=10^{-7}$ M) como referencia.",
+     "Una unidad de pH es un factor 10 en concentración: la escala es logarítmica, no lineal."
+    ],
+    "formulas": [
+     "K_w=[\\text{H}_3\\text{O}^+][\\text{OH}^-]=10^{-14}",
+     "\\text{pH}=-\\log_{10}[\\text{H}_3\\text{O}^+],\\ \\ \\text{pH}+\\text{pOH}=14"
+    ],
+    "what_to_remember_if_nothing_else": "Cuanto menor es el pH, mayor es $[\\text{H}_3\\text{O}^+]$; y en toda disolución acuosa, por ácida o básica que sea, el producto $[\\text{H}_3\\text{O}^+][\\text{OH}^-]$ vale siempre $10^{-14}$ a 25 $^\\circ$C.",
+    "exit_check": {
+     "question": "¿Cuánto vale el producto $[\\text{H}_3\\text{O}^+][\\text{OH}^-]$ en cualquier disolución acuosa a $25\\,^\\circ$C?",
+     "answer": "Siempre $10^{-14}$ ($K_w$), por ácida o básica que sea la disolución. A menor pH, mayor $[\\text{H}_3\\text{O}^+]$."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q06-02-1",
+     "type": "intuition",
+     "title": "El agua pura también conduce (un poco) la corriente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-02-1"
+     ],
+     "objective_ids": [
+      "LO-Q06-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si el agua pura fuera una colección de moléculas neutras sin ningún ion, no debería conducir en absoluto la corriente eléctrica.\n\nSin embargo, medida con suficiente precisión, el agua pura conduce muy ligeramente: existe una pequeñísima cantidad de iones, procedentes de un equilibrio en el que unas moléculas de agua reaccionan con otras.\n\nEste fenómeno, la **autoionización del agua**, es el punto de partida de toda la lección: igual que cualquier equilibrio, tiene su propia constante, y de esa constante salen directamente las definiciones de pH y pOH.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q06-02-2",
+     "type": "formalisation",
+     "title": "Autoionización del agua y la constante $K_w$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-02-1"
+     ],
+     "objective_ids": [
+      "LO-Q06-02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dos moléculas de agua pueden reaccionar entre sí, una cediendo un protón a la otra:\n\n$$2\\,\\text{H}_2\\text{O}(l)\\rightleftharpoons \\text{H}_3\\text{O}^+(ac)+\\text{OH}^-(ac)$$\n\nComo en cualquier equilibrio se puede escribir su constante $K_c$; como la concentración del agua (el disolvente) es enormemente mayor que la de los iones y prácticamente no cambia, se incorpora dentro de una nueva constante:\n\n$$K_c\\cdot[\\text{H}_2\\text{O}]^2=K_w=[\\text{H}_3\\text{O}^+][\\text{OH}^-]=10^{-14}\\ \\ (\\text{a }25\\ ^\\circ\\text{C})$$\n\nEn agua pura, por la propia estequiometría de la reacción, se forma exactamente un ion OH$^-$ por cada H$_3$O$^+$, así que $[\\text{H}_3\\text{O}^+]=[\\text{OH}^-]$.\n\nLlamando $x$ a ese valor común, $x^2=10^{-14}$, de donde $x=10^{-7}$ M: en agua pura, $[\\text{H}_3\\text{O}^+]=[\\text{OH}^-]=10^{-7}$ M.\n\n$K_w$ depende solo de la temperatura (la autoionización del agua es endotérmica, así que $K_w$ aumenta al calentar): $K_w\\approx1{,}0\\times10^{-14}$ a 25 °C, $\\approx2{,}4\\times10^{-14}$ a 37 °C y $\\approx5{,}5\\times10^{-14}$ a 50 °C.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q06-02-3",
+     "type": "formalisation",
+     "title": "Definición de pH y pOH",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-02-2"
+     ],
+     "objective_ids": [
+      "LO-Q06-02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Los valores de $[\\text{H}_3\\text{O}^+]$ y $[\\text{OH}^-]$ son casi siempre números muy pequeños y que varían en muchos órdenes de magnitud de una disolución a otra,\n\nasí que en vez de manejarlos directamente se usa su logaritmo decimal cambiado de signo:\n\n$$\\text{pH}=-\\log_{10}[\\text{H}_3\\text{O}^+]\\qquad \\text{pOH}=-\\log_{10}[\\text{OH}^-]$$\n\nTomando logaritmos decimales en la expresión de $K_w$ y cambiando de signo:\n\n$$-\\log_{10}[\\text{H}_3\\text{O}^+]-\\log_{10}[\\text{OH}^-]=-\\log_{10}(10^{-14})\\ \\Longrightarrow\\ \\text{pH}+\\text{pOH}=14\\ \\ (\\text{a }25\\ ^\\circ\\text{C})$$\n\nEsta relación permite obtener directamente pOH a partir de pH (o al revés), sin necesidad de volver a pasar por las concentraciones.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q06-02-4",
+     "type": "worked_rule",
+     "title": "La escala de pH: ácida, neutra, básica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-02-3"
+     ],
+     "objective_ids": [
+      "LO-Q06-02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Con la definición de pH ya fijada, la clasificación de una disolución queda directamente ligada al valor 7, el pH del agua pura a 25 °C ($[\\text{H}_3\\text{O}^+]=10^{-7}$ M):\n\n- pH$<7$: disolución **ácida** ($[\\text{H}_3\\text{O}^+]>10^{-7}$ M, hay más H$_3$O$^+$ que en agua pura).\n- pH$=7$: disolución **neutra**.\n- pH$>7$: disolución **básica** ($[\\text{H}_3\\text{O}^+]<10^{-7}$ M, hay menos H$_3$O$^+$ que en agua pura).\n\nUn matiz importante, por ser una escala **logarítmica**: una diferencia de una unidad de pH no es una diferencia pequeña, sino un **factor 10** en la concentración.\n\nPasar de pH$=5$ a pH$=3$ no supone «un poco más» de H$_3$O$^+$: supone cien veces más.\n\nOtro matiz importante: la definición rigurosa de neutralidad es $[\\text{H}_3\\text{O}^+]=[\\text{OH}^-]$, no «pH = 7». Solo a 25 °C ambas cosas coinciden.\n\nComo $K_w$ aumenta con la temperatura, a 37 °C (temperatura corporal) el agua pura neutra tiene pH ≈ 6,81,\n\ny sigue siendo neutra aunque su pH sea menor que 7: lo que importa es que $[\\text{H}_3\\text{O}^+]$ y $[\\text{OH}^-]$ sigan siendo iguales entre sí.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-Q06-02-5",
+     "type": "caveat",
+     "title": "$K_w$ se cumple siempre, no solo en agua pura",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-02-1",
+      "C-Q06-02-3"
+     ],
+     "objective_ids": [
+      "LO-Q06-02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Es fácil pensar que $[\\text{H}_3\\text{O}^+][\\text{OH}^-]=10^{-14}$ es una propiedad exclusiva del agua pura, precisamente porque ahí es donde se calcula por primera vez.\n\nNo es así: $K_w$ es la constante de equilibrio de la autoionización del agua como disolvente, y esa reacción (y su constante) sigue ocurriendo exactamente igual dentro de **cualquier** disolución acuosa a 25 $^\\circ$C, disuelva lo que disuelva.\n\nLo que cambia de una disolución a otra no es si se cumple $K_w$, sino los valores concretos que toman $[\\text{H}_3\\text{O}^+]$ y $[\\text{OH}^-]$ por separado.\n\nEn una disolución ácida, $[\\text{H}_3\\text{O}^+]$ es grande y, por tanto, $[\\text{OH}^-]$ es muy pequeño (pero nunca cero); en una básica ocurre lo contrario.\n\nEsto es justamente lo que permite calcular, a partir de una sola de las cuatro magnitudes (pH, pOH, $[\\text{H}_3\\text{O}^+]$ o $[\\text{OH}^-]$), las otras tres.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: el signo del logaritmo",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Significa un pH bajo que hay poco $\\mathrm{H_3O^+}$?**\n\n> Al contrario: **mucho**. El signo menos de $\\mathrm{pH}=-\\log[\\mathrm{H_3O^+}]$ invierte la escala, así que pH pequeño equivale a concentración grande. Es contraintuitivo y conviene fijarlo con un valor: pH 1 son $0{,}1$ M de $\\mathrm{H_3O^+}$; pH 13 son $10^{-13}$ M.\n\n**2. ¿Vale $K_w=10^{-14}$ solo en agua pura?**\n\n> No: vale en **cualquier disolución acuosa** a 25 °C, ácida o básica. El producto $[\\mathrm{H_3O^+}][\\mathrm{OH^-}]$ es constante; lo que cambia es el reparto entre los dos. De ahí que $\\mathrm{pH}+\\mathrm{pOH}=14$ siempre, a esa temperatura.\n\n**3. ¿Y a otra temperatura?**\n\n> $K_w$ cambia, y con él el pH del agua neutra. A 50 °C el agua pura tiene pH algo menor que 7 y sigue siendo neutra.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U06_Acido_Base.json",
+   "lesson_key": "03_Ácidos_y_bases_fuertes.json",
+   "title": "Ácidos y bases fuertes",
+   "course_label": "Química · 2º Bachillerato · Ácidos y bases",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.05→0.42"
+    },
+    {
+     "c": "MURO_SIMBOLICO",
+     "sev": "media",
+     "det": "bloque 2 'formalisation' 1869 car, densidad 0.42"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 3→4 (coh 0.048)"
+    }
+   ],
+   "prioridad": 12.8,
+   "objectives": [
+    {
+     "id": "LO-Q06-03-1",
+     "statement": "Identificar los ácidos (HClO$_4$, HI, HBr, HCl, HNO$_3$, H$_2$SO$_4$) y las bases (NaOH, KOH y, en general, los hidróxidos de los grupos 1 y 2, salvo Be(OH)$_2$ y Mg(OH)$_2$) considerados fuertes, y justificar que se disocian totalmente ($\\alpha=1$).",
+     "bloom": "recordar",
+     "concept_ids": [
+      "C-Q06-03-1"
+     ]
+    },
+    {
+     "id": "LO-Q06-03-2",
+     "statement": "Calcular directamente $[\\text{H}_3\\text{O}^+]$, $[\\text{OH}^-]$, pH y pOH de una disolución de ácido o base fuerte a partir de su concentración inicial, sin plantear ningún equilibrio.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-Q06-03-2"
+     ]
+    },
+    {
+     "id": "LO-Q06-03-3",
+     "statement": "Usar los nombres tradicionales aceptados por la IUPAC para estos ácidos, reconociendo que para los hidrácidos (HCl, HBr, HI) el nombre «ácido …hídrico» solo se admite en disolución acuosa, mientras que para los oxoácidos (HNO$_3$, HClO$_4$, H$_2$SO$_4$) el nombre tradicional vale también para el compuesto puro.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-Q06-03-3"
+     ]
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-Q06-03-1",
+     "statement": "Manejar la definición de pH y pOH, y la relación pH+pOH$=14$ a 25 $^\\circ$C.",
+     "blocking": true,
+     "why_it_matters": "Todo cálculo de esta lección termina en un pH o un pOH, obtenidos a partir de la concentración de H$_3$O$^+$ u OH$^-$ exactamente como en la lección anterior."
+    },
+    {
+     "id": "P-Q06-03-2",
+     "statement": "Escribir la ecuación de disociación de un ácido o una base en agua, identificando cuántos iones H$^+$ u OH$^-$ libera cada fórmula.",
+     "blocking": true,
+     "why_it_matters": "Un ácido o una base con más de un H o un OH por fórmula libera más de un ion por cada mol disuelto, y eso afecta directamente al cálculo de la concentración de H$_3$O$^+$ u OH$^-$."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Ácido/base fuerte",
+     "definition": "Especie que se disocia totalmente en agua ($\\alpha=1$); su $[\\text{H}_3\\text{O}^+]$ o $[\\text{OH}^-]$ se calcula directamente de la concentración inicial, sin plantear ningún equilibrio."
+    },
+    {
+     "term": "Grado de disociación $\\alpha$",
+     "definition": "Fracción de la cantidad inicial que se disocia; en un ácido o base fuerte, $\\alpha=1$."
+    },
+    {
+     "term": "Nombre tradicional aceptado por la IUPAC",
+     "definition": "Nombre como 'ácido clorhídrico', admitido solo para la disolución acuosa de la especie, no para el compuesto puro."
+    }
+   ],
+   "summary": {
+    "big_idea": "Un pequeño grupo de ácidos y bases, memorizado de antemano, se disocia totalmente en agua; para ellos, el pH se calcula directamente de la concentración inicial (multiplicada por el número de iones que libera cada fórmula), sin plantear ningún equilibrio.",
+    "key_points": [
+     "Ácidos fuertes: HClO$_4$, HI, HBr, HCl, HNO$_3$, H$_2$SO$_4$. Bases fuertes: NaOH, KOH (y, en general, otros hidróxidos de los grupos 1 y 2, salvo Be(OH)$_2$ y Mg(OH)$_2$).",
+     "Para un ácido o base fuerte monoprótico/monohidroxilado, $[\\text{H}_3\\text{O}^+]=c_0$ o $[\\text{OH}^-]=c_0$ directamente.",
+     "Si la fórmula libera más de un ion, se multiplica $c_0$ por ese número. Para **Ba(OH)$_2$** (base fuerte) es exacto; para el **H$_2$SO$_4$** el $\\times 2$ es una **aproximación/convención de PAU** (EXAM_CONVENTION): el segundo protón ($K_{a2}\\approx0{,}012$) no se disocia al 100 %, así que $[\\text{H}_3\\text{O}^+]$ real es algo menor que $2c_0$.",
+     "Los nombres tradicionales (ácido clorhídrico, bromhídrico, yodhídrico) solo se admiten para la disolución acuosa, no para el compuesto puro."
+    ],
+    "formulas": [
+     "[\\text{H}_3\\text{O}^+]=n\\cdot c_0\\ \\ (\\text{ácido fuerte})\\quad(\\text{exacto si } n=1 \\text{ o base fuerte}; \\text{para } \\mathrm{H_2SO_4}, n=2 \\text{ es convención PAU})",
+     "[\\text{OH}^-]=n\\cdot c_0\\ \\ (\\text{base fuerte})"
+    ],
+    "what_to_remember_if_nothing_else": "Si el ácido o la base está en la lista de fuertes, no se plantea ningún equilibrio: $[\\text{H}_3\\text{O}^+]$ o $[\\text{OH}^-]$ salen directamente de la concentración inicial, multiplicada por el número de iones que libera cada fórmula.",
+    "exit_check": {
+     "question": "¿Hay que plantear un equilibrio para calcular el pH de un ácido o una base fuerte?",
+     "answer": "No: al estar totalmente disociados, $[\\text{H}_3\\text{O}^+]$ o $[\\text{OH}^-]$ salen directamente de la concentración inicial por el número de iones que libera la fórmula."
+    }
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-Q06-03-1",
+     "type": "intuition",
+     "title": "Qué significa que un ácido o una base sea \"fuerte\"",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-03-1"
+     ],
+     "objective_ids": [
+      "LO-Q06-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En la lección anterior, el pH se obtuvo siempre a partir de una magnitud ya dada ($[\\text{H}_3\\text{O}^+]$, pH, pOH o $[\\text{OH}^-]$), sin preguntarse de dónde salía ese dato.\n\nAhora toca dar el primer paso hacia atrás: obtener esa magnitud a partir de la concentración con la que se prepara la disolución.\n\nPara eso hace falta saber hasta qué punto se disocia el ácido o la base disuelto. Un puñado de ácidos y bases, de uso constante en los problemas de este nivel, se disocian **completamente** al disolverse en agua: no queda, en la práctica, ni rastro de la molécula sin disociar.\n\nA estos se los llama **fuertes**, y son precisamente los que permiten calcular el pH de forma directa, sin plantear ningún equilibrio.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q06-03-2",
+     "type": "formalisation",
+     "title": "La lista de ácidos y bases fuertes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-03-1"
+     ],
+     "objective_ids": [
+      "LO-Q06-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El grado de disociación $\\alpha$ de un ácido o una base es la fracción de moles iniciales que se disocian: $\\alpha=\\dfrac{\\text{moles disociados}}{\\text{moles iniciales}}$ (un número entre 0 y 1, o en %).\n\nUn ácido o una base se consideran **fuertes** cuando su constante de acidez o de basicidad es muy grande ($K_a\\gg1$ o $K_b\\gg1$): el equilibrio está tan desplazado hacia la derecha que,\n\nen la práctica, $\\alpha\\approx1$ (disociación total), y la reacción se escribe con una flecha simple ($\\rightarrow$) en vez de con el símbolo de equilibrio.\n\nLos ácidos fuertes más habituales son:\n\n$$\\text{HCl}(ac)\\rightarrow \\text{H}^+(ac)+\\text{Cl}^-(ac)\\qquad \\text{HBr}(ac)\\rightarrow \\text{H}^+(ac)+\\text{Br}^-(ac)\\qquad \\text{HI}(ac)\\rightarrow \\text{H}^+(ac)+\\text{I}^-(ac)$$\n$$\\text{HNO}_3(ac)\\rightarrow \\text{H}^+(ac)+\\text{NO}_3^-(ac)\\qquad \\text{HClO}_4(ac)\\rightarrow \\text{H}^+(ac)+\\text{ClO}_4^-(ac)\\qquad \\text{H}_2\\text{SO}_4(ac)\\rightarrow \\text{H}^+(ac)+\\text{HSO}_4^-(ac)\\ (\\text{primera ionización})$$\n\nOjo con el HF: a pesar de ser, como el HCl, el HBr y el HI, un hidrácido de un halógeno, **es un ácido débil** ($K_a\\approx6{,}6\\times10^{-4}$), porque el enlace H-F es mucho más fuerte que H-Cl, H-Br o H-I y no se rompe por completo en agua.\n\nTener H y un halógeno en la fórmula no basta para ser fuerte: hay que mirar el valor de $K_a$.\n\nLas bases fuertes son los hidróxidos de los metales alcalinos (LiOH, NaOH, KOH…) y los de los alcalinotérreos Ca(OH)$_2$, Sr(OH)$_2$ y Ba(OH)$_2$, que se disocian totalmente liberando todos sus OH$^-$:\n\n$$\\text{NaOH}(s)\\xrightarrow{\\text{H}_2\\text{O}} \\text{Na}^+(ac)+\\text{OH}^-(ac)\\qquad \\text{Ba(OH)}_2(s)\\xrightarrow{\\text{H}_2\\text{O}} \\text{Ba}^{2+}(ac)+2\\,\\text{OH}^-(ac)$$\n\nQuedan fuera de esta lista el Be(OH)$_2$ (anfótero) y el Mg(OH)$_2$ (poco soluble, se trata como base débil en estas condiciones).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q06-03-3",
+     "type": "worked_rule",
+     "title": "Cálculo directo de pH y pOH",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-03-2"
+     ],
+     "objective_ids": [
+      "LO-Q06-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para un ácido fuerte **monoprótico** (libera un solo H$^+$ por fórmula, como HCl, HBr, HI, HNO$_3$ o HClO$_4$) de concentración inicial $c_0$:\n\n$$[\\text{H}_3\\text{O}^+]=c_0$$\n\nPara una base fuerte monohidroxilada (un solo OH$^-$ por fórmula, como NaOH o KOH) de concentración inicial $c_0$:\n\n$$[\\text{OH}^-]=c_0$$\n\nEn ambos casos, a partir de aquí el pH (o el pOH) se calcula exactamente igual que en la lección anterior: no hace falta ninguna tabla de equilibrio, porque la disociación es total.\n\nSi la especie libera más de un ion por fórmula (una base como $\\text{Ba(OH)}_2$, con dos OH$^-$, o el H$_2$SO$_4$, tratado en esta lección como si liberase sus dos protones), hay que multiplicar $c_0$ por ese número antes de calcular el pH o el pOH: por ejemplo, para $\\text{Ba(OH)}_2$ de concentración $c_0$, $[\\text{OH}^-]=2c_0$: $\\text{Ba(OH)}_2(s)\\xrightarrow{\\text{H}_2\\text{O}} \\text{Ba}^{2+}(ac)+2\\,\\text{OH}^-(ac)$ (inicial: $c_0$ de sólido disuelto; final: $c_0$ de Ba$^{2+}$ y $2c_0$ de OH$^-$).\n\nEl caso monoprótico, escrito con la ecuación química completa frente al agua, es $\\text{HCl}(ac)+\\text{H}_2\\text{O}(l)\\rightarrow \\text{Cl}^-(ac)+\\text{H}_3\\text{O}^+(ac)$.\n\nEn los problemas de PAU, salvo que el enunciado dé $K_{a2}$, se acepta por convenio que el H$_2$SO$_4$ cede sus dos protones ($[\\text{H}_3\\text{O}^+]=2c_0$).\n\nEs una aproximación: como $K_{a2}\\approx0{,}012$, en realidad el segundo protón solo se disocia parcialmente (H$_2$SO$_4$ 0,10 M → $[\\text{H}_3\\text{O}^+]\\approx0{,}11$ M, no 0,20 M).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-Q06-03-4",
+     "type": "connection",
+     "title": "Nombres tradicionales aceptados por la IUPAC",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-Q06-03-3"
+     ],
+     "objective_ids": [
+      "LO-Q06-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Los **hidrácidos** (HCl, HBr, HI) solo pueden llamarse «ácido …hídrico» cuando están en disolución acuosa; puros se nombran cloruro/bromuro/yoduro de hidrógeno (o, con la nomenclatura de sustitución, clorano, bromano, yodano):\n\n| Fórmula (en disolución acuosa) | Nombre tradicional aceptado |\n|---|---|\n| HI (ac) | ácido yodhídrico |\n| HBr (ac) | ácido bromhídrico |\n| HCl (ac) | ácido clorhídrico |\n\nSi la misma especie no está en disolución acuosa, la IUPAC **no admite** el nombre tradicional: el HCl gaseoso, por ejemplo, se nombra como cloruro de hidrógeno,\n\nnunca como «ácido clorhídrico» (ese nombre describe la disolución, no el compuesto puro).\n\nEn cambio, los **oxoácidos** fuertes conservan su nombre tradicional aceptado también como compuestos puros, estén o no disueltos: ácido nítrico (HNO$_3$), ácido perclórico (HClO$_4$) y ácido sulfúrico (H$_2$SO$_4$).\n\nLa restricción «solo en disolución acuosa» no se aplica a estos tres.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de practicar: fuerte significa total",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Hay que plantear tabla de equilibrio para un ácido fuerte?**\n\n> No, y hacerlo es perder el tiempo: un ácido fuerte se disocia **completamente**, así que $[\\mathrm{H_3O^+}]$ es directamente la concentración del ácido. No hay equilibrio que resolver porque la reacción es total. La tabla se reserva para los débiles.\n\n**2. ¿Se trata el $\\mathrm{H_2SO_4}$ como un ácido monoprótico?**\n\n> No: es **diprótico**, así que cede dos protones y $[\\mathrm{H_3O^+}]$ es aproximadamente el doble de su concentración (la primera disociación es total, la segunda parcial). Olvidar el factor dos da un pH una unidad largo de error.\n\n**3. Comprobación de sentido.**\n\n> El pH de un ácido fuerte diluido nunca pasa de 7: si tu cálculo da un pH básico para un ácido, hay un error de signo o de logaritmo.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

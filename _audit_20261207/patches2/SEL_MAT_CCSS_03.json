@@ -1,0 +1,204 @@
+{
+ "paquete": "SEL_MAT_CCSS_03",
+ "patches": [
+  {
+   "bundle": "selectividad_matematicas_ccss__fundamentos.json",
+   "lesson_key": "CF04_Combinatoria_basica.json",
+   "diagnostico_propio": "El contenido es correcto y el orden es el bueno, pero los bloques de factorial, variaciones y combinaciones arrancan los tres con la definición ya formalizada y sin decir qué problema nuevo resuelven respecto del anterior. Se añade en cada uno un escalón concreto de entrada y la glosa de símbolos detrás de las dos fórmulas destacadas.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-CF04-1",
+     "body": "El principio de multiplicación contaba pasos con opciones independientes. Ahora hacemos un conteo distinto: todas las maneras de **colocar en fila** los objetos de un conjunto. Con tres libros en una estantería salen seis órdenes, porque para el primer hueco hay tres candidatos, para el segundo quedan dos y para el tercero solo uno.\n\nEse producto que va bajando de uno en uno aparece en cuanto se ordena algo, y con diez libros ya no cabe escribirlo entero cada vez. Por eso tiene nombre y símbolo propios.\n\n$n! = n\\times(n-1)\\times\\cdots\\times2\\times1$. Cuenta las formas de ordenar $n$ objetos distintos en fila (**permutaciones**).\n\nAquí $n$ es el número de objetos distintos que se ordenan —un entero positivo, sin unidades— y $n!$ se lee «factorial de $n$»; el resultado es el número de ordenaciones posibles, también un número puro.\n\nValores que conviene memorizar: $1!=1$, $2!=2$, $3!=6$, $4!=24$, $5!=120$, $6!=720$.\n\nPor convenio, $0!=1$ (hay exactamente una forma de ordenar cero objetos: no hacer nada). Este convenio es esencial para que las fórmulas de combinaciones funcionen cuando $r=0$ o $r=n$.\n\n**Propiedad útil**: $n! = n\\cdot(n-1)!$, que permite simplificar fracciones de factoriales."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-CF04-2",
+     "body": "El factorial ordena **todos** los objetos a la vez, y muchos problemas no piden tanto: en una carrera de ocho corredores solo interesan los tres primeros puestos, no la fila completa de los ocho. Hace falta contar ordenaciones **parciales**.\n\nLas **variaciones** cuentan las formas de elegir $r$ elementos de $n$ **donde el orden importa** (el podio oro-plata-bronce es distinto si se intercambian medallistas).\n\n$$V_{n,r}=\\frac{n!}{(n-r)!}$$\n\ndonde $n$ es el número total de elementos disponibles, $r$ los que se eligen y se colocan en orden (con $r\\leq n$) y $V_{n,r}$ el número de resultados distintos; las tres son cantidades sin unidades. El cociente de factoriales hace justo lo dicho: ordena los $n$ elementos y descarta las $(n-r)!$ maneras de ordenar a los que se quedan fuera.\n\n**Con repetición** (se puede repetir elemento): $VR_{n,r}=n^r$.\n\nEjemplo: formar un número de 3 cifras con los dígitos 1-5 sin repetir → $V_{5,3}=\\dfrac{5!}{2!}=60$.\n\n**Clave de examen**: «¿importa el orden?» y «¿se puede repetir?» son las dos preguntas que determinan qué fórmula usar."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-CF04-3",
+     "body": "Las variaciones separaban el oro, la plata y el bronce. Pero si lo que se reparte son tres plazas idénticas —tres delegados, tres butacas iguales—, intercambiar a dos de los elegidos no produce un resultado nuevo, y contarlo como tal infla la cuenta.\n\nLas **combinaciones** cuentan los subconjuntos de $r$ elementos tomados de $n$, **sin importar el orden** (elegir {A,B} es lo mismo que {B,A}).\n\n$$\\binom{n}{r}=\\frac{n!}{r!\\,(n-r)!}=\\frac{V_{n,r}}{r!}$$\n\ndonde $n$ es el número de elementos disponibles, $r$ el tamaño del subconjunto que se elige y $\\binom{n}{r}$ —que se lee «$n$ sobre $r$»— el número de subconjuntos distintos, de nuevo sin unidades.\n\nLa segunda igualdad es clave: las combinaciones son variaciones divididas entre las $r!$ reordenaciones internas.\n\nEjemplo: elegir 3 delegados de 8 candidatos → $\\binom{8}{3}=\\dfrac{8!}{3!\\cdot5!}=56$.\n\n**Propiedades útiles**: $\\binom{n}{0}=\\binom{n}{n}=1$ y $\\binom{n}{r}=\\binom{n}{n-r}$ (simetría)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_derivadas.json",
+   "lesson_key": "12_Teorema_del_Valor_Medio.json",
+   "diagnostico_propio": "La lección entra bien por el viaje en coche y luego el enunciado formal empieza en seco, con la notación de la hipótesis y la fórmula destacada sin decir qué es cada símbolo ni que el miembro derecho es la velocidad media del ejemplo. Se añaden el puente desde el coche y las dos glosas, y se enlaza el bloque de desigualdades con el procedimiento anterior.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD12-1",
+     "body": "El viaje en coche y la tangente paralela a la secante dicen lo mismo de dos maneras. Para poder usar esa idea en un ejercicio hay que fijar con precisión qué se le exige a la función y qué se obtiene a cambio.\n\nSea $f:[a,b]\\to\\mathbb{R}$ una función que cumple:\n\n1. $f$ es **continua** en $[a,b]$.\n2. $f$ es **derivable** en $(a,b)$.\n\nEntonces **existe** al menos un $c\\in(a,b)$ tal que:\n\n$$f'(c)=\\frac{f(b)-f(a)}{b-a}$$\n\ndonde $a$ y $b$ son los extremos del intervalo, $f(b)-f(a)$ el incremento total de la función entre ellos y el cociente $\\frac{f(b)-f(a)}{b-a}$ la **tasa de variación media** en $[a,b]$ (en el viaje: los kilómetros divididos entre las horas). El punto $c$ es interior al intervalo y $f'(c)$ es la derivada ahí, o sea la tasa instantánea (el velocímetro). Los dos miembros van en las mismas unidades: unidades de $f$ por unidad de $x$.\n\n[[blue:Observaciones]]:\n\n- El miembro derecho es la **pendiente de la secante** entre $(a,f(a))$ y $(b,f(b))$.\n- La igualdad dice que la **tangente** en $c$ tiene la misma pendiente que esa secante.\n- Si $f(a)=f(b)$, la pendiente de la secante es $0$ y se recupera Rolle: $f'(c)=0$.\n\n[[orange:Dos hipótesis]] (no tres como Rolle): no se exige $f(a)=f(b)$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MD12-3",
+     "body": "Los cinco pasos anteriores sirven para localizar ese $c$ cuando la ecuación se puede resolver. Pero el teorema también se usa justo al contrario: cuando no interesa dónde está $c$, sino solo poner cota a cuánto ha podido crecer la función.\n\nUna aplicación potente del TVM es **acotar** el valor de una función. Si sabemos que $m\\leq f'(x)\\leq M$ para todo $x\\in(a,b)$, entonces:\n\n$$m(b-a)\\leq f(b)-f(a)\\leq M(b-a)$$\n\ndonde $m$ y $M$ son una cota inferior y una cota superior de la derivada en todo el intervalo (la pendiente más suave y la más empinada que la función puede llegar a tener ahí), $b-a$ la amplitud del intervalo y $f(b)-f(a)$ el incremento total de la función. Los tres miembros van en unidades de $f$: una pendiente multiplicada por una amplitud deja de ser una pendiente.\n\n¿Por qué? Por el TVM, $f(b)-f(a)=f'(c)(b-a)$ para algún $c\\in(a,b)$. Como $m\\leq f'(c)\\leq M$, se tiene la desigualdad.\n\n[[green:Ejemplo]]: demostrar que $\\sqrt{26}<5{,}1$. Sea $f(x)=\\sqrt{x}$. Aplicamos el TVM en $[25,26]$: $f'(c)=\\frac{1}{2\\sqrt{c}}$ para $c\\in(25,26)$. Como $c>25$, $f'(c)<\\frac{1}{2\\sqrt{25}}=\\frac{1}{10}=0{,}1$. Entonces $\\sqrt{26}-\\sqrt{25}=f'(c)\\cdot1<0{,}1$, es decir, $\\sqrt{26}<5+0{,}1=5{,}1$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_integrales.json",
+   "lesson_key": "06_El_teorema_del_valor_medio_integral.json",
+   "diagnostico_propio": "La intuición del rectángulo está muy bien construida, pero el enunciado llega como un único párrafo en el que la fórmula destacada va pegada al texto y nadie dice qué es cada símbolo ni en qué unidades queda cada miembro. Se separa el enunciado en escalones, se añade la glosa y se ancla la interpretación aplicada antes de que aparezca la notación de tasas.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-08-1",
+     "body": "El rectángulo que acumula lo mismo que la curva irregular es exactamente lo que afirma el teorema. Dicho con precisión, queda así.\n\n**Teorema del valor medio integral.** Si $f$ es continua en $[a,b]$, existe al menos un punto $c\\in[a,b]$ tal que\n\n$$f(c) = \\frac{1}{b-a}\\int_a^b f(x)\\,dx$$\n\ndonde $a$ y $b$ son los extremos del intervalo, $b-a$ su amplitud, $\\int_a^b f(x)\\,dx$ el área con signo bajo la gráfica y $f(c)$ la altura de ese rectángulo, el valor que toma la función en el punto $c$. Las unidades se reparten: si $f$ son euros por día y $x$ se mide en días, la integral sale en euros y el valor medio vuelve a ser euros por día.\n\nAl número $\\dfrac1{b-a}\\displaystyle\\int_a^bf(x)dx$ se le llama **valor medio** de $f$ en $[a,b]$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-08-3",
+     "body": "Cambiar una curva por una altura constante es también la lectura que piden los enunciados aplicados, donde la función no es una curva abstracta sino un ritmo: solicitudes que entran cada hora, euros que se ingresan cada día, grados que marca el termómetro.\n\nSi $r(t)$ es una tasa (solicitudes por hora, ingresos por día, temperatura…), $\\dfrac1{b-a}\\displaystyle\\int_a^b r(t)\\,dt$ es la **tasa media** en el periodo $[a,b]$, mientras que $\\displaystyle\\int_a^b r(t)\\,dt$ (sin dividir) es el **total acumulado**.\n\nEl teorema del valor medio integral garantiza que, en algún instante $c$ del periodo, la tasa instantánea $r(c)$ coincide exactamente con esa tasa media."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_representacion.json",
+   "lesson_key": "03_Asíntotas_verticales_horizontales_y_oblicuas.json",
+   "diagnostico_propio": "El contenido está completo y el orden de comprobación es impecable, pero los tres bloques de definición abren con la condición de límite ya escrita y con la fórmula destacada sin glosa, y hay dos bloques con frases cortadas por una línea en blanco que el visor muestra como párrafos sueltos. Se añaden entrada concreta y glosa en los tres, y se recomponen las frases partidas sin cambiar ninguna palabra.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-0",
+     "body": "Cuando $x$ toma valores muy grandes (tiende a $+\\infty$ o a $-\\infty$) o se acerca a un punto donde la función explota, la gráfica de $f$ puede comportarse de una forma muy concreta: acercarse cada vez más a una recta fija (la distancia entre la curva y la recta tiende a 0).\n\nEsa recta es una **asíntota**. La gráfica nunca corta una asíntota vertical, pero sí puede cortar una horizontal u oblicua en puntos concretos (incluso infinitas veces): por ejemplo, $f(x)=\\dfrac{x}{x^2+1}$ pasa por $(0,0)$ y tiene asíntota horizontal $y=0$.\n\nHay tres tipos, según la recta sea vertical, horizontal u oblicua, y cada uno responde a una pregunta distinta: ¿se dispara la función cerca de un punto concreto? (vertical); ¿se estabiliza en un valor fijo cuando $x\\to\\pm\\infty$? (horizontal); ¿crece sin estabilizarse, pero siguiendo una recta inclinada? (oblicua)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-1",
+     "body": "De los tres tipos que acabamos de distinguir, el primero que se busca es el vertical, el de la función que se dispara junto a un punto. Piensa en el precio por persona de un viaje de coste fijo: cuando el número de viajeros se acerca a cero, el precio sube sin tope y la gráfica se pega a una recta vertical.\n\nLa recta $x=x_0$ es una asíntota vertical de $f$ si se cumple alguna de estas condiciones:\n\n$$\\lim_{x\\to x_0^-} f(x) = \\pm\\infty \\qquad \\text{o} \\qquad \\lim_{x\\to x_0^+} f(x) = \\pm\\infty$$\n\ndonde $x_0$ es el punto conflictivo al que se acerca la variable —un valor de $x$, no un valor de la función— y los dos límites son los laterales, por la izquierda y por la derecha. La asíntota es la recta $x=x_0$, y lo que se va a infinito es $f(x)$.\n\nEs decir, basta con que **uno solo** de los dos límites laterales sea infinito. Los candidatos naturales a asíntota vertical son los puntos que quedan **fuera del dominio** de $f$ (raíces del denominador en una racional, extremos donde el logaritmo se dispara, etc.).\n\nPara cada candidato se calcula el límite. Si es $k/0$ con $k\\ne0$, hay asíntota vertical, y el signo de cada límite lateral ($+\\infty$ o $-\\infty$) se obtiene a partir del signo del numerador y del denominador a cada lado del candidato.\n\nSi en cambio es $0/0$ (indeterminación), se simplifica la expresión: si el límite resultante es finito, no hay asíntota, sino un «agujero» en la gráfica (ejemplo: $\\dfrac{x^2-1}{x-1}=x+1$ para $x\\ne1$, con límite $2$, sin asíntota en $x=1$).\n\nUna función puede no tener ninguna asíntota vertical (las polinómicas, por ejemplo) o tener varias."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-2",
+     "body": "Con los puntos conflictivos ya revisados, el segundo tipo mira al otro extremo del dibujo: no junto a un punto, sino muy lejos, cuando la variable crece o decrece sin parar. Lo que a veces ocurre allí es que la función se estabiliza en una altura fija, como el rendimiento de una máquina que se acerca a un tope y ya no lo pasa.\n\nLa recta $y=y_0$ es una asíntota horizontal de $f$ si existe (como número real finito) alguno de estos dos límites:\n\n$$\\lim_{x\\to+\\infty} f(x) = y_0 \\qquad \\text{o} \\qquad \\lim_{x\\to-\\infty} f(x) = y_0$$\n\ndonde $y_0$ es esa altura a la que se estabiliza la función: un número real finito, en las unidades de $f$, y la asíntota es la recta horizontal $y=y_0$. Cada sentido del infinito se estudia por separado, uno para $x\\to+\\infty$ y otro para $x\\to-\\infty$.\n\nUna función puede tener como máximo **dos** asíntotas horizontales: una para cada sentido del infinito (pueden coincidir o ser distintas).\n\nSi en un sentido el límite es $y_0$ finito, en ese mismo sentido **no** puede haber además asíntota oblicua: son excluyentes."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-3",
+     "body": "Cuando la función no se estabiliza en ninguna altura pero tampoco se dispara de cualquier manera, queda el tercer caso: crece pegándose a una recta inclinada.\n\nSolo se busca asíntota oblicua en un sentido del infinito **después** de comprobar que no hay asíntota horizontal en ese mismo sentido. La asíntota oblicua, si existe, es la recta $y=mx+n$ con:\n\n$$m = \\lim_{x\\to\\pm\\infty} \\frac{f(x)}{x} \\qquad\\qquad n = \\lim_{x\\to\\pm\\infty} \\big[f(x) - mx\\big]$$\n\ndonde $m$ es la pendiente de esa recta (cuánto sube por cada unidad que avanza $x$) y $n$ su ordenada en el origen, es decir la altura a la que corta el eje vertical. Las dos se obtienen como límites y el orden no es intercambiable: $n$ se calcula con el valor de $m$ ya hallado.\n\npero **solo** si $m$ resulta ser un número real distinto de cero. Si $m=0$, no hay asíntota oblicua (y habría que revisar la horizontal); si $m$ no existe como número finito, la rama es parabólica (se ve en la lección de funciones polinómicas). Si $m\\ne0$ es finito pero $n$ no es finito, tampoco hay asíntota oblicua.\n\nUna función puede tener como máximo dos asíntotas oblicuas, una por cada sentido del infinito en que no haya horizontal."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-03-4",
+     "body": "El orden de comprobación siempre es el mismo: (1) **verticales**: se buscan en los puntos fuera del dominio, calculando los límites laterales; (2) **horizontal**: se calcula $\\lim_{x\\to+\\infty}f(x)$ y $\\lim_{x\\to-\\infty}f(x)$ por separado; (3) solo si en ese lado **no** hay horizontal, se busca la **oblicua** $y=mx+n$ con $m=\\lim\\frac{f(x)}{x}$ y $n=\\lim\\big(f(x)-mx\\big)$; (4) si $m$ no existe como número finito (o $m\\ne0$ finito pero $n$ es infinito), no hay asíntota en ese lado y la rama es **parabólica**: la diferencia con cualquier recta tiende a infinito.\n\nEn las funciones racionales, comparar el grado del numerador $P$ con el del denominador $Q$ anticipa el resultado sin calcular límites: si $\\operatorname{gr}P<\\operatorname{gr}Q$, horizontal $y=0$; si son iguales, horizontal igual al cociente de los coeficientes principales; si $\\operatorname{gr}P$ es una unidad mayor, oblicua (se obtiene dividiendo $P$ entre $Q$); si $\\operatorname{gr}P$ supera a $\\operatorname{gr}Q$ en dos o más, rama parabólica (sin asíntota). Ejemplo de rama parabólica: $f(x)=\\dfrac{x^3}{x-1}$, donde $\\operatorname{gr}P-\\operatorname{gr}Q=2$."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__fundamentos.json",
+   "lesson_key": "CF01_Ecuaciones_y_sistemas_2x2.json",
+   "diagnostico_propio": "La lección pasa de la balanza a la fórmula general y de ahí a los sistemas sin explicar en ningún momento por qué hace falta cada cosa nueva: la ecuación de segundo grado llega ya formalizada y los sistemas aparecen sin que se haya dicho nunca por qué dos incógnitas necesitan dos ecuaciones. Se ancla el segundo grado en un caso concreto con glosa de los coeficientes y se inserta el escalón que faltaba antes de los métodos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-CF01-1",
+     "body": "La balanza del bloque anterior sigue valiendo, pero hay ecuaciones que no se dejan despejar con ella. Un terreno rectangular mide 2 metros más de largo que de ancho y tiene 24 metros cuadrados de superficie: al escribir el área, el ancho queda multiplicado por sí mismo.\n\nY ahí agrupar términos ya no basta, porque la incógnita aparece a la vez sola y al cuadrado, y no se puede sacar factor común de los números. Para estas ecuaciones hay una fórmula propia que las resuelve todas de golpe.\n\nToda ecuación de segundo grado puede escribirse como $ax^2+bx+c=0$ ($a\\neq0$). Se resuelve con la **fórmula general**:\n\n$$x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}$$\n\ndonde $a$, $b$ y $c$ son los coeficientes de la ecuación una vez escrita con todo a un lado y el cero al otro: $a$ es el que multiplica a $x^2$, $b$ el que multiplica a $x$ y $c$ el término sin incógnita. El signo $\\pm$ no es una errata, es lo que da las dos soluciones: una con la suma y otra con la resta. En el terreno de antes, $a=1$, $b=2$ y $c=-24$.\n\nEl **discriminante** $\\Delta=b^2-4ac$ determina cuántas soluciones hay:\n\n- $\\Delta>0$: dos soluciones reales distintas.\n- $\\Delta=0$: una solución doble ($x=-b/2a$).\n- $\\Delta<0$: sin soluciones reales.\n\n**Truco de examen**: antes de usar la fórmula, comprueba si puedes factorizar directamente (p. ej., $x^2-5x+6=(x-2)(x-3)$) — es más rápido y evita errores de signo."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-CF01-1",
+     "block": {
+      "id": "TH-CF01-1B",
+      "type": "intuition",
+      "title": "Dos incógnitas piden dos condiciones",
+      "scope": "CORE",
+      "concept_ids": [],
+      "objective_ids": [],
+      "body": "Tanto en la balanza como en la fórmula general había una sola incógnita. Muchos enunciados, en cambio, traen dos cantidades desconocidas a la vez: en una cafetería, un café y un bollo cuestan 3,50 € juntos, y dos cafés y un bollo cuestan 5,00 €.\n\nCon una sola de esas dos frases no hay nada que hacer: hay infinitas parejas de precios que suman 3,50 €. Con las dos a la vez, los precios quedan determinados, y de hecho basta comparar las dos compras —la segunda tiene un café más y cuesta 1,50 € más— para saber que el café vale 1,50 € y el bollo, 2,00 €.\n\nEso es un **sistema**: dos condiciones que han de cumplirse al mismo tiempo. Y los dos métodos que vienen a continuación persiguen siempre lo mismo que acabamos de hacer con las compras: convertir las dos ecuaciones con dos incógnitas en **una sola** ecuación con una sola incógnita, que ya sabemos resolver."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-CF01-2",
+     "body": "El primero de los dos métodos da ese paso por la vía más directa: escribe una incógnita en términos de la otra y la mete en la ecuación que queda.\n\nUn sistema lineal 2×2 tiene dos ecuaciones con dos incógnitas. Por **sustitución**: despejamos una incógnita de una ecuación y sustituimos en la otra.\n\nPasos:\n\n1. Despejar: de $x+2y=7$, obtenemos $x=7-2y$.\n2. Sustituir en la otra: $3(7-2y)-y=7$.\n3. Resolver la ecuación resultante en una sola incógnita.\n4. Retro-sustituir para hallar la otra.\n\n**Clave**: elegir la ecuación y la variable que sea más fácil de despejar (coeficiente 1 o −1)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_matrices.json",
+   "lesson_key": "07_Matrices_como_modelo_grafos_y_tablas_de_doble_entrada.json",
+   "diagnostico_propio": "Es una lección bien escalonada: el único salto real es que el bloque de grafos estrena vértices y aristas sin decir que son los pueblos y las carreteras de la tabla de arriba. Lo demás son dos listas de viñetas que se han hecho demasiado largas de un tirón y se parten en dos, sin tocar el procedimiento numerado de seis pasos (ver avisos).",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM07-1",
+     "body": "Los cuatro pueblos y sus carreteras tienen nombre propio en matemáticas: los pueblos son los **vértices** y las carreteras que los unen, las **aristas**. El par formado por unos y otras es lo que se llama un grafo, y la tabla de ceros y unos que acabamos de construir es su matriz.\n\n**Un grafo está formado por un conjunto de vértices (o nodos) y un conjunto de aristas que los unen.** Si las aristas tienen sentido se habla de **grafo dirigido** y se dibujan con flecha; si no lo tienen, de **grafo no dirigido**.\n\n**Dado un grafo con $n$ vértices numerados, su matriz de adyacencia es la matriz cuadrada $A$ de orden $n$ cuyo elemento $a_{ij}$ es el número de aristas que van del vértice $i$ al vértice $j$.**\n\nEn los casos habituales, $a_{ij}$ vale 0 o 1; si entre dos vértices hay varias aristas, puede valer más.\n\nTres lecturas que conviene fijar:\n\n- **Las filas son el origen y las columnas el destino.** $a_{ij}=1$ significa que hay arista **de** $i$ **a** $j$. Es el mismo convenio que en toda matriz (fila primero), pero aquí tiene un significado concreto.\n- **A cada grafo le corresponde una única matriz**, una vez numerados los vértices, y a cada matriz un único grafo. Son dos descripciones de lo mismo.\n\n- **La diagonal registra los bucles.** Un bucle es una arista de un vértice a sí mismo, y aporta un uno en $a_{ii}$. Si no hay bucles, la diagonal es nula.\n- **La suma de una fila o de una columna cuenta aristas.** La suma de la fila $i$ es el número de aristas que salen de $i$; la suma de la columna $j$, el número de las que llegan a $j$. En un grafo no dirigido sin bucles las dos coinciden para un mismo vértice, y a ese número se le llama **grado** del vértice.\n\nY la propiedad más útil de todas:\n\n> **La matriz de un grafo no dirigido es simétrica.** Y al contrario: si la matriz es simétrica, cada conexión existe en los dos sentidos y el grafo se puede dibujar sin flechas.\n\nLa razón es inmediata: en un grafo no dirigido, que haya arista entre $i$ y $j$ es lo mismo que haya arista entre $j$ e $i$, luego $a_{ij}=a_{ji}$. En un grafo dirigido no hay ninguna razón para que eso ocurra, y en general no ocurre."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM07-4",
+     "body": "La comprobación anterior —que el índice intermedio desaparezca— caza los errores de planteamiento. Quedan los de lectura, que son silenciosos porque la cuenta sale igual:\n\n- **$A$ y $A^2$ cuentan cosas distintas.** $A$ cuenta aristas (caminos de longitud 1) y $A^2$ caminos de longitud 2. Un 1 en la misma posición de las dos matrices no significa que sea el mismo camino.\n- **$A^2 \\neq$ elevar cada casilla al cuadrado.** Con entradas 0 y 1 el error es invisible, porque $0^2=0$ y $1^2=1$; pero el producto correcto puede dar números mayores que 1, y es ahí donde se ve.\n- **Simetría y diagonal son dos propiedades independientes.** Una matriz puede ser simétrica con bucles (diagonal no nula) o no simétrica sin bucles. No hay que deducir una de la otra.\n\n- **Para caminos de longitud hasta $k$** hay que sumar: $A + A^2 + \\cdots + A^k$. Una sola potencia cuenta caminos de longitud **exactamente** $k$.\n- **El orden de los factores es la dirección de la cadena.** Al encadenar dos tablas, cambiar el orden no es un detalle: suele dar un producto no definido, y cuando está definido responde a otra pregunta."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_sistemas.json",
+   "lesson_key": "05_El_teorema_de_Rouché-Frobenius.json",
+   "diagnostico_propio": "La intuición y la tabla están bien, pero el enunciado formal suelta $m$, $n$, $A$ y la matriz ampliada sin glosarlos, y esa matriz aparece con tres notaciones distintas a lo largo de la lección, lo que para quien va justo de álgebra es un obstáculo real. Se añade la glosa que identifica las tres notaciones, se recompone una enumeración partida y se enlazan los dos bloques que entraban de golpe.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MS05-1",
+     "body": "Los dos números que hay que comparar son los rangos de dos matrices casi iguales: la de los coeficientes y esa misma con la columna de los términos independientes pegada a la derecha. Enunciado con precisión, el atajo cabe en una tabla de tres filas.\n\nDado un sistema de $m$ ecuaciones con $n$ incógnitas, de matriz de coeficientes $A$ y matriz ampliada $(A\\mid B)$:\n\n| comparación de rangos | tipo de sistema |\n|---|---|\n| $\\mathrm{rg}(A)\\neq \\mathrm{rg}(A\\mid B)$ | **Incompatible** (SI) |\n| $\\mathrm{rg}(A)=\\mathrm{rg}(A\\mid B)=n$ | **Compatible determinado** (SCD) |\n| $\\mathrm{rg}(A)=\\mathrm{rg}(A\\mid B)<n$ | **Compatible indeterminado** (SCI) |\n\ndonde $m$ es el número de ecuaciones, $n$ el de incógnitas, $A$ la matriz de los coeficientes y $(A\\mid B)$ la **matriz ampliada**, que es $A$ con la columna $B$ de los términos independientes añadida al final; la barra solo recuerda dónde acaba una parte y empieza la otra. Esa misma matriz ampliada aparece escrita $A^{*}$ o $M^{*}$ en otros bloques de la lección: son tres nombres para lo mismo.\n\nNótese que $\\mathrm{rg}(A\\mid B)\\geq \\mathrm{rg}(A)$ siempre (añadir una columna no puede disminuir el rango), así que solo hay tres casos posibles, no cuatro: la desigualdad estricta $\\mathrm{rg}(A)<\\mathrm{rg}(A\\mid B)$ es, automáticamente, incompatibilidad."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MS05-2",
+     "body": "Para clasificar un sistema con el teorema: **(1)** escribir $A$ y $(A\\mid B)$; **(2)** escalonar la matriz ampliada (basta una sola vez: la forma escalonada de $(A\\mid B)$ contiene, en sus primeras $n$ columnas, la forma escalonada de $A$); **(3)** contar las filas no nulas de cada una para obtener $\\mathrm{rg}(A)$ y $\\mathrm{rg}(A\\mid B)$; **(4)** aplicar la tabla del bloque «Enunciado del teorema».\n\nEsto conecta directamente con la lección del método de Gauss: el rango se calcula escalonando y contando filas no nulas (pivotes), exactamente el mismo procedimiento ya practicado; si tu temario incluye determinantes, también puede calcularse por menores."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MS05-3",
+     "body": "La tercera fila de la tabla —rangos iguales, pero por debajo del número de incógnitas— deja una pregunta abierta: si hay infinitas soluciones, ¿cuántas elecciones libres hacen falta para concretar una? Es decir, cuántos valores hay que fijar a mano antes de que el resto quede determinado.\n\nSi el sistema resulta compatible indeterminado ($\\mathrm{rg}(A)=\\mathrm{rg}(A\\mid B)=r<n$), el número de **parámetros libres** de la solución es exactamente\n\n$$n-r,$$\n\ndonde $n$ es el número de incógnitas y $r$ el rango común. No es necesariamente $1$ (error frecuente): con $r=1$ y $n=4$, por ejemplo, hay $3$ parámetros libres."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MS05-5",
+     "body": "Incluso en el caso homogéneo, donde la compatibilidad se sabe de antemano, el teorema se detiene en la clasificación: asegura que hay solución, pero no dice cuál es.\n\nEl valor del teorema está, precisamente, en que **no hace falta resolver** el sistema para clasificarlo: basta con escalonar y contar filas no nulas.\n\nResolver (dar los valores o la parametrización) es un paso aparte, que tiene sentido solo después de confirmar que el sistema es compatible, y que se hace con las técnicas ya vistas (Gauss, inversa)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_matrices.json",
+   "lesson_key": "01_Qué_es_una_matriz_dimensión_igualdad_y_tipos.json",
+   "diagnostico_propio": "La apertura con la tabla de juguetes es excelente y el contenido no tiene fisuras, pero el bloque de igualdad entra directamente con la definición simbólica y el de tipos empieza diciendo «no todos estos tipos exigen ser cuadrada» cuando nadie ha dicho todavía qué es una matriz cuadrada. Se añaden esos dos escalones y una entrada en prosa al bloque de confusiones, que arrancaba con una viñeta de subíndices.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM01-2",
+     "body": "Con los nombres ya puestos —mayúscula para la matriz, minúscula con dos subíndices para cada elemento— se puede responder a una pregunta que parece trivial y no lo es: ¿cuándo dos matrices son la misma? Con la recogida de juguetes se ve enseguida: dos semanas dan la misma matriz solo si coinciden los tres recuentos, uno por uno y cada uno en su sitio.\n\n**Dos matrices $A = (a_{ij})$ y $B = (b_{ij})$ son iguales cuando tienen la misma dimensión y coinciden elemento a elemento:**\n\n$$A = B \\iff \\begin{cases} A \\text{ y } B \\text{ son ambas } m \\times n \\\\ a_{ij} = b_{ij} \\quad \\text{para todo } i, j \\end{cases}$$\n\nSon dos condiciones, y la primera no es un formalismo: si las dimensiones no coinciden, no hay nada que comparar y las matrices son distintas sin mirar ni un número. Solo cuando la forma es la misma tiene sentido ir casilla por casilla.\n\nLa consecuencia práctica es que **una igualdad de matrices $m \\times n$ equivale a $m \\cdot n$ ecuaciones numéricas**, una por posición, y todas se cumplen a la vez.\n\nDe ahí sale el tipo de ejercicio más frecuente de esta lección: se da una igualdad con letras dentro y se pide el valor de las letras. Cada posición aporta su ecuación y ninguna se puede ignorar.\n\nA veces una misma posición combina varias incógnitas, como $x+y$ en una casilla y $x-y$ en otra: esa posición ya no despeja una letra sola, sino que aporta una ecuación con varias, y el conjunto de ecuaciones forma un **sistema**.\n\nEse sistema, igual que cualquier otro, puede ser compatible determinado (una única solución), compatible indeterminado (infinitas, como cuando la única ecuación informativa es $x+y=7$) o incompatible (ninguna, si dos posiciones exigen cosas contradictorias, como $4=5$)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM01-3",
+     "body": "La dimensión no solo dice el tamaño: cuando el número de filas y el de columnas coinciden, la matriz se llama **cuadrada** y a ese número común se le llama su **orden**. Esa única distinción organiza todo el catálogo de tipos con nombre propio que viene a continuación.\n\nNo todos estos tipos exigen ser cuadrada. Fuera de las cuadradas están la **matriz fila** ($1 \\times n$, una sola fila), la **matriz columna** ($m \\times 1$, una sola columna), la **rectangular** (cualquiera con $m \\neq n$) y la **nula** $O$ (todos los elementos cero, en cualquier dimensión).\n\nDentro de las cuadradas de orden $n$ hay una familia de tipos que conviene reconocer de un vistazo:\n\n| Tipo | Condición | Ejemplo |\n|---|---|---|\n| Triangular superior | $a_{ij} = 0$ si $i > j$ (ceros por debajo de la diagonal) | $\\begin{pmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6 \\end{pmatrix}$ |\n| Triangular inferior | $a_{ij} = 0$ si $i < j$ (ceros por encima de la diagonal) | $\\begin{pmatrix} 1 & 0 & 0 \\\\ 2 & 3 & 0 \\\\ 4 & 5 & 6 \\end{pmatrix}$ |\n| Diagonal | $a_{ij} = 0$ si $i \\neq j$ (ceros fuera de la diagonal; dentro, libres) | $\\begin{pmatrix} 2 & 0 \\\\ 0 & -5 \\end{pmatrix}$ |\n| Escalar | Diagonal con $a_{11} = a_{22} = \\cdots = a_{nn} = k$ | $\\begin{pmatrix} 3 & 0 \\\\ 0 & 3 \\end{pmatrix}$ |\n| Unidad $I_n$ | Escalar con $k = 1$ | $\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}$ |\n| Nula cuadrada | Escalar con $k = 0$ | $\\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}$ |\n\nEstos tipos se encajan unos dentro de otros con precisión: la matriz unidad y la nula cuadrada son escalares (con $k=1$ y $k=0$ respectivamente); toda escalar es diagonal; y las matrices diagonales son exactamente las que son a la vez triangular superior **y** triangular inferior.\n\nEn cambio, ser triangular superior sin más no implica nada sobre ser triangular inferior: son dos familias que solo coinciden en las diagonales, no una incluida en la otra."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-MM01-4",
+     "body": "Los tipos anteriores se reconocen mirando dónde están los ceros. Estas tres confusiones, en cambio, no son de tipos sino de lectura de la notación, y son las que cuestan puntos en un examen aunque el cálculo esté bien hecho:\n\n- **$a_{23}$ no es el número 23.** Los subíndices son una dirección. En $\\begin{pmatrix} 5 & -1 & 4 \\\\ 1 & 7 & -9 \\end{pmatrix}$ se tiene $a_{23} = -9$ y $a_{13} = 4$, mientras que $a_{31}$ no existe: no hay fila 3.\n- **$3 \\times 4$ no es $4 \\times 3$.** La dimensión es un par ordenado. Las dos tienen 12 elementos y ninguna operación las confunde.\n- **Las diagonales solo existen en las cuadradas.** En una matriz $2 \\times 4$ no hay diagonal principal, aunque uno pueda trazar una raya en el dibujo.\n\nY una cuestión de escritura: una matriz se encierra entre **paréntesis o corchetes**, nunca entre barras verticales.\n\nLas barras verticales $|A|$ denotan el **determinante** de $A$, que es un único número, no una matriz, y ponerlas en vez de paréntesis cambia por completo el significado de lo escrito."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "12_Teorema_del_Valor_Medio.json / TH-AUTOTEST: usa la sigla «TVM» con el significado de «tasa de variación media» («porque entonces la TVM vale cero», «$f'(c)$ igual a la TVM del intervalo»), mientras que el resto de la lección y el propio título usan TVM = teorema del valor medio. Colisión de siglas confusa, pero el bloque es de formato fijo y no es un error de contenido: no se ha tocado.",
+  "12_Teorema_del_Valor_Medio.json / TH-MD12-3: la marca ENTRADA_SECA no se sostiene (la primera frase es prosa, «Una aplicación potente del TVM es acotar…»). Solo se ha añadido el enlace con el procedimiento anterior y la glosa de $m$, $M$, que esa sí faltaba.",
+  "06_El_teorema_del_valor_medio_integral.json / TH-08-2: lista numerada de 4 pasos de 452 caracteres; entra bien y no se ha tocado.",
+  "CF04_Combinatoria_basica.json / TH-CF04-3: la marca ENTRADA_SECA (29%) se debe a la fórmula destacada que cae dentro de los primeros 220 caracteres, no a la primera frase, que es prosa. Se ha añadido el enlace con las variaciones y la glosa, no una entrada postiza.",
+  "CF04_Combinatoria_basica.json / TH-AUTOTEST y CF01_Ecuaciones_y_sistemas_2x2.json / TH-AUTOTEST y 05_El_teorema_de_Rouché-Frobenius.json / TH-AUTOTEST: marcas ENTRADA_SECA en bloques de autotest, de formato fijo (pregunta en negrita + respuesta en cita). Falsos positivos: no tocados.",
+  "CF01_Ecuaciones_y_sistemas_2x2.json / TH-CF01-3 y 01_Qué_es_una_matriz…json / TH-MM01-2: el contenido usa $\\begin{cases}$ y $\\begin{pmatrix}$ dentro de $...$ y $$...$$. No figuran en la lista de sintaxis admitida del briefing, aunque MathJax los renderiza sin problema y son uso establecido en todo el paquete. No se han tocado ni se han introducido nuevos.",
+  "07_Matrices_como_modelo…json / TH-MM07-1: el párrafo de entrada a las viñetas dice «Tres lecturas que conviene fijar:» y a continuación hay CUATRO viñetas (filas/columnas, unicidad grafo-matriz, diagonal y bucles, suma de filas y columnas). Posible errata de recuento; no se ha corregido el texto original.",
+  "07_Matrices_como_modelo…json / TH-MM07-3: la marca PARRAFO_LARGO (1143 caracteres) es real pero el párrafo es una lista numerada de 6 pasos, y no se puede partir: el visor (index.html, línea 558) genera `<ol>` sin atributo `start`, de modo que una segunda mitad que empezara en «4.» se renumeraría desde 1 y los pasos quedarían mal. El lector ya recibe seis ítems separados, así que se ha dejado intacto. Mismo criterio aplicable a cualquier otra lista numerada larga del paquete.",
+  "01_Qué_es_una_matriz_dimensión_igualdad_y_tipos.json / TH-MM01-3: la marca PARRAFO_LARGO (782 caracteres) corresponde a la tabla de tipos de matriz (6 filas con ejemplos en LaTeX). Partirla exigiría duplicar la cabecera y rompería la comparación visual: se deja como está.",
+  "01_Qué_es_una_matriz_dimensión_igualdad_y_tipos.json / TH-MM01-5: la marca SALTO_SIN_ENLACE no se sostiene; el bloque abre con «Ordenar datos en una tabla es útil; ordenarlos en una matriz es el primer paso de algo más grande», que recoge el hilo tabla/matriz de la apertura de la lección. No tocado.",
+  "05_El_teorema_de_Rouché-Frobenius.json: la matriz ampliada aparece con tres notaciones distintas en la misma lección: $A^{*}$ en TH-MS05-0, $(A\\mid B)$ en TH-MS05-1 a TH-MS05-4 y $M^{*}$ en TH-AUTOTEST. No se ha cambiado ninguna (es convenio de notación); en TH-MS05-1 se ha añadido una glosa que dice explícitamente que las tres nombran lo mismo.",
+  "05_El_teorema_de_Rouché-Frobenius.json / TH-MS05-5: la marca SALTO_SIN_ENLACE era débil (el bloque es un cierre temático). Se ha añadido un enlace con contenido real —que ni en el caso homogéneo el teorema da la solución— en vez de una frase de transición vacía.",
+  "03_Asíntotas…json / TH-03-0 y TH-03-4, y 05_El_teorema_de_Rouché-Frobenius.json / TH-MS05-2: tenían frases y enumeraciones cortadas por una línea en blanco, que el visor convierte en párrafos sueltos («…? (vertical);» + «¿se estabiliza…»). Recompuestas sin cambiar ni una palabra."
+ ]
+}

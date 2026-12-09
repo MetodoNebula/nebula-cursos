@@ -1,0 +1,514 @@
+{
+ "paquete": "GCSE_MATES_01",
+ "patches": [
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "06_Indices_II.json",
+   "diagnostico_propio": "El contenido es correcto, pero a la escalera le faltan dos escalones enteros. Las leyes llegan como un muro de nueve formulas destacadas sin una palabra sobre que son $a$, $m$ y $n$, y las ecuaciones exponenciales aparecen de la nada a mitad de leccion, sin ningun caso concreto del que agarrarse. He construido el puente desde la imagen de las duplicaciones hasta las leyes, he puesto glosa de simbolos detras de cada formula destacada y he anclado el bloque de ecuaciones exponenciales; ademas he recompuesto tres frases que una linea en blanco habia partido en dos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-06-0",
+     "body": "Start with one grain of rice on the first square of a chessboard and double it on every square after that: one, two, four, eight, sixteen, thirty-two. By the sixth square you are already counting in dozens, and saying \"two multiplied by itself five times\" out loud has become unbearable.\n\nThe bars in the figure are that same doubling, each one labelled with the shorthand that saves all those words: the big number says what is being multiplied, and the small raised number says how many of them are in the product.\n\nAn index is a shorthand for repeated multiplication, and every law of indices is just that idea written compactly: $x^3\\times x^2=(x\\cdot x\\cdot x)(x\\cdot x)=x^5$.\n\nIf you ever forget a rule, write out a small case and count. Negative and fractional indices are then defined so that the same laws keep working for them too."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-ALG-06-0",
+     "block": {
+      "id": "TH-ALG-06-0B",
+      "type": "connection",
+      "title": "Four questions the shorthand has to answer",
+      "scope": "CORE",
+      "body": "Writing out a small case and counting always works, but it stops being practical the moment the index is large or the base is a letter. Before any rule is stated, notice that there are only four things you ever do to powers, and each one raises a question that a small case can settle once and for all:\n\n- **Multiplying** two powers of the same base: $x^3\\times x^2$ is five $x$'s multiplied together, so what happens to the $3$ and the $2$?\n- **Dividing** one by another: $x^5\\div x^2$ cancels two $x$'s from top and bottom, so what is left?\n- **Raising a power to a power**: $(x^3)^2$ means $x^3$ twice over, so how many $x$'s in total?\n- **Putting a product or a fraction inside the bracket**: in $(xy)^3$, does the index reach both letters?\n\nThe laws in the next block are nothing but the four answers, written once in a form that holds for any base and any index. They also reach two cases that counting cannot: an index of $0$ and a negative index, where \"how many $x$'s\" stops making sense — which is why the block after that has to go back and justify them separately."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-06-1",
+     "body": "Each of those four questions has the same answer whatever the base happens to be, so the answers are stated once for a general base $a$. These are the **laws of indices**, and every one of them can be recovered by writing out a small case and counting, exactly as with the doubling bars.\n\nFor any non-zero number or expression $a$ and any indices $m,n$:\n$$a^m\\times a^n=a^{m+n},\\quad a^m\\div a^n=a^{m-n},\\quad (a^m)^n=a^{mn},$$\n$$(ab)^n=a^nb^n,\\quad \\left(\\frac ab\\right)^n=\\frac{a^n}{b^n},\\quad a^0=1,$$\n$$a^{-n}=\\frac1{a^n},\\quad \\left(\\frac ab\\right)^{-n}=\\left(\\frac ba\\right)^n,\\quad a^1=a.$$\n\nIn all of them $a$ is the **base**, the quantity being multiplied by itself, and $m$ and $n$ are the **indices** (or exponents), each a count of how many factors of the base the expression contains; $b$ is simply a second base of the same kind. The base may be a number, a letter or a whole bracket. Indices are pure counts and carry no units of their own: if $a$ is a length in cm, then $a^2$ is an area in $\\text{cm}^2$, while $m$ and $n$ stay unitless. The base must be non-zero wherever a division or a negative index appears, since $\\tfrac10$ has no value."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-06-2",
+     "body": "Two entries in that list cannot be checked by counting: $a^0$ would have to mean \"no $a$'s at all\" and $a^{-3}$ would have to mean \"minus three $a$'s\", and neither phrase means anything. Those two are not counted but **forced** — the division law decides what they have to mean if it is to keep working.\n\nDividing $a^3$ by $a^3$ gives $1$; the division law gives $a^{3-3}=a^0$; so $a^0=1$. In the same way, $a^2\\div a^5=\\tfrac{a\\cdot a}{a\\cdot a\\cdot a\\cdot a\\cdot a}=\\tfrac1{a^3}$, and the law gives $a^{-3}$; so $a^{-3}=\\tfrac1{a^3}$. A negative index does **not** make the answer negative: it means 'reciprocal'.\n\nThe powers of $2$ ($\\ldots,\\tfrac18,\\tfrac14,\\tfrac12,1,2,4,8,\\ldots$ for $n=-3,\\ldots,3$) show the pattern continuing smoothly across $n=0$: each step left divides by $2$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-06-3",
+     "body": "The laws are easy to agree with and easy to misapply. Each of the four slips below comes from attaching an index to the wrong thing: to the whole bracket instead of one letter, to the base instead of the index, or to the coefficient instead of the letter it sits beside.\n\n- [[green:$x^3\\times x^2=x^5$]], not [[red:$x^6$]]: **add** the indices when multiplying, **multiply** them only for a power of a power.\n- $(2x)^3=8x^3$, not $2x^3$: the power applies to the number **and** to the letter.\n- $3x^{-2}$ means $\\tfrac3{x^2}$, not $\\tfrac1{3x^2}$: the index $-2$ belongs to $x$ only.\n- $2^3\\times2^4=2^7$, not $4^7$: the base does not change."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-06-4",
+     "body": "Knowing the four traps is not the same as having an order of work. When an expression mixes brackets, coefficients and several letters, deal with it in this fixed order rather than attacking whichever part catches the eye first:\n\n1. Deal with brackets and powers of brackets first.\n2. Simplify the numerical coefficients.\n3. For each letter, add indices when multiplying, subtract when dividing.\n4. If the question asks for positive indices, move any factor with a negative index to the other side of the fraction line and change the sign of its index."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-06-5",
+     "body": "The four-step order tells you what to do; it says nothing about whether you did it correctly. One substitution does, and it costs about ten seconds.\n\nSubstitute a simple value (for example $x=2,\\ y=1$) into the original expression and into the answer; if they give different numbers, there is a slip.\n\nFor $(2x^{-3}y)^{-2}=\\tfrac{x^6}{4y^2}$: at $x=2,y=1$, the original gives $(2\\cdot2^{-3})^{-2}=(\\tfrac14)^{-2}=16$, and the answer gives $\\tfrac{2^6}{4\\cdot1}=16$. ✓"
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-ALG-06-5",
+     "block": {
+      "id": "TH-ALG-06-5B",
+      "type": "intuition",
+      "title": "When the unknown sits in the index",
+      "scope": "CORE",
+      "body": "Everything so far has had the unknown in the base: a letter multiplied by itself a known number of times. Now turn the question round. A colony of bacteria doubles every hour, and you want to know how long it takes to become $1024$ times its starting size.\n\nNo amount of simplifying answers that, because what you are looking for is the number of doublings — the index itself. But the doubling bars at the start of the lesson are a list of powers of two, and carrying that list on gives $1024=2^{10}$, so \"two to the what makes $1024$?\" is answered by reading off the index: ten hours.\n\nThat is the whole idea of the next block. An equation with the unknown in the index needs no new machinery, provided both sides can be rewritten as powers of the **same base** — and the laws of indices are what let you rewrite them."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-06-9",
+     "body": "The bacteria question worked because both sides could be written as powers of $2$: once they were, the two indices had to match. That is the general method, and it rests on one fact about powers of a fixed base.\n\nAn **exponential equation** has the unknown in the index. Since (for a base such as $2,3,5$) different indices always give different values, **if $a^p=a^q$ with $a>0,\\ a\\neq1$, then $p=q$**.\n\nIn that statement $a$ is the common base, positive and not equal to $1$, while $p$ and $q$ are the two indices — whatever expressions in $x$ they happen to be, such as $x+1$ and $2x$. The base is used once and then disappears: equating the indices leaves an ordinary equation in $x$ of the kind you already solve.\n\nMethod: write both sides as a power of the SAME base, then equate the indices — no logarithms are needed. The graph of $y=2^x$ crosses any horizontal line $y=k>0$ exactly once, confirming each such equation has exactly one solution; it never crosses $y=0$, so $2^x=k$ has no solution for $k\\le0$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-06-10",
+     "body": "Equating the indices turns an exponential equation into an ordinary one, and an ordinary one is easy to get slightly wrong. Check the solution in the exponential form it came from, not in the equation you derived from it.\n\nPut a solution back into the original equation to check it: for $5^{x+1}=25^x$ with $x=1$, left $=5^2=25$, right $=25^1=25$ ✓.\n\nOn non-calculator papers, expect bases such as $2,3,5,10$ and powers you can recognise ($2^{10}=1024$, $3^4=81$, $5^3=125$). 'Solve' requires the value of $x$; marks are given for writing both sides with the same base even if a later step slips. Give answers as exact fractions, never rounded decimals."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-06-6",
+     "body": "Zero and negative indices were not counted but forced: they are whatever the laws require them to be. A fractional index is forced in exactly the same way, by the same multiplication law, and this is where the second reading of the lesson begins.\n\nSince $a^{1/2}\\times a^{1/2}=a^1=a$ by the multiplication law, $a^{1/2}$ must be a number which, multiplied by itself, gives $a$: the square root. In general:\n$$a^{1/n}=\\sqrt[n]a,\\qquad a^{m/n}=\\left(\\sqrt[n]a\\right)^m=\\sqrt[n]{a^m},\\qquad a^{-m/n}=\\frac1{a^{m/n}}.$$\n\nHere $a$ is the base, which must be positive whenever the root is an even one, $n$ is the **denominator** of the index and says which root to take ($n=2$ for a square root, $n=3$ for a cube root), and $m$ is the **numerator** and says which power that root is then raised to. The symbol $\\sqrt[n]a$ means the $n$-th root of $a$; $m$ and $n$ are pure numbers, as every index is."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-06-7",
+     "body": "Reading $a^{m/n}$ as \"$n$-th root, then $m$-th power\" still leaves a choice, because the root and the power can be taken in either order and both give the same answer. By hand, the order matters a great deal.\n\nTo evaluate $a^{m/n}$ by hand, take the **root first**, then the power: the numbers involved stay much smaller this way (e.g. $\\sqrt[3]{27}=3$, then $3^2=9$, rather than attempting $27^2=729$ first).\n\nFor a negative index, take the reciprocal at the end, or flip the fraction at the start when the base is itself a fraction."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-06-8",
+     "body": "Taking the root first keeps the arithmetic small, but that only helps if the index is read as a root at all. Two misreadings account for almost every wrong answer here, and both treat the fraction as something done to the base rather than as an instruction to take a root.\n\n$a^{1/2}$ is a **root**, not half of $a$: $16^{1/2}=4$, not $8$. And $a^{-1/2}$ is a reciprocal root: $16^{-1/2}=\\tfrac14$, not $-4$."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "17_Surds.json",
+   "diagnostico_propio": "La entrada es de las mejores del paquete (la calculadora que 'se queda sin papel'), asi que el problema no esta ahi: esta en todo lo que viene detras de la primera formula. Las reglas $\\sqrt a\\times\\sqrt b=\\sqrt{ab}$ y $(a+\\sqrt b)(a-\\sqrt b)=a^2-b$ se sueltan como lineas destacadas sin decir que pueden ser $a$ y $b$, tres bloques arrancan en seco con una lista numerada o con una enumeracion de fallos sin presentacion, y dos frases estaban cortadas por la mitad por una linea en blanco. No hacia falta ningun bloque nuevo: la escalera esta, le faltaban los pasamanos.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-1",
+     "body": "Keeping $\\sqrt2$ instead of $1.414$ only pays off if the root sign can be worked with, so the first job is to say exactly which roots are being talked about and what may legitimately be done to them.\n\nA **surd** is a root of a rational number whose value is irrational, for example $\\sqrt2$, $\\sqrt{15}$, $\\sqrt[3]5$. A root such as $\\sqrt{16}=4$ or $\\sqrt{\\tfrac49}=\\tfrac23$ is rational, so it is **not** a surd. The key rules, for $a,b>0$:\n$$\\sqrt a\\times\\sqrt b=\\sqrt{ab},\\qquad \\frac{\\sqrt a}{\\sqrt b}=\\sqrt{\\frac ab},\\qquad \\sqrt a\\times\\sqrt a=(\\sqrt a)^2=a.$$\n\nIn those three rules $a$ and $b$ stand for any positive numbers — whole numbers, fractions, even other surds — and the condition $a,b>0$ is doing real work, because the square root of a negative number is not a real number at all. Read the first two as \"the root of a product is the product of the roots\" and \"the root of a quotient is the quotient of the roots\". The third is just the case $b=a$, and it is the one that destroys a root: multiplying $\\sqrt a$ by itself gives back the plain number $a$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-2",
+     "body": "Those rules say what may be done to a surd, but not where surds come from. They are not invented to be awkward: the moment a right-angled triangle is drawn, irrational roots appear on their own.\n\nStart with a right-angled triangle with two sides of length $1$: by Pythagoras the hypotenuse is $\\sqrt{1^2+1^2}=\\sqrt2$.\n\nBuild the next triangle on that hypotenuse, again with a side of $1$, and the new hypotenuse is $\\sqrt{(\\sqrt2)^2+1^2}=\\sqrt3$, and so on. Every short side is $1$.\n\nThe figure shows the first few of these triangles wound into a spiral, each new hypotenuse serving as the long side of the next triangle, with every short side kept at $1$.\n\nThe spokes have lengths $\\sqrt2,\\sqrt3,2,\\sqrt5,\\sqrt6$. Notice that $\\sqrt4=2$ is a whole number, so it is **not** a surd, while $\\sqrt2,\\sqrt3,\\sqrt5,\\sqrt6$ are surds.\n\nA root is a surd exactly when the number under it is not a perfect square (or, in the fraction case, not a square of a fraction)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-3",
+     "body": "Every spoke of that spiral came from Pythagoras: add two squares, then take one root of the total. That order — add first, root afterwards — is exactly what the commonest mistake with surds gets backwards.\n\n[[red:Believing $\\sqrt{a+b}=\\sqrt a+\\sqrt b$ is false]]: $\\sqrt{9+16}=5$ but $\\sqrt9+\\sqrt{16}=7$. Roots do not split over addition or subtraction, only over multiplication and division. Also, believing every root is a surd is wrong: $\\sqrt{25}$, $\\sqrt{0.04}=0.2$ and $\\sqrt{\\tfrac19}=\\tfrac13$ are rational numbers."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-4",
+     "body": "Roots do split over multiplication, which is the piece of good news the previous block leaves intact. Simplifying a surd is nothing more than that rule used on purpose: hunt for a factor that is a perfect square, because its root comes out from under the sign as a whole number.\n\n1. Find the **largest square number** that is a factor of $n$ (learn $4,9,16,25,36,49,\\ldots$).\n2. Write $n$ as (square) $\\times$ (other factor), then use $\\sqrt{ab}=\\sqrt a\\sqrt b$.\n3. Take the square root of the square factor. The number left under the root should have no square factor.\n\nIf you do not see the largest square factor, use smaller ones repeatedly: $\\sqrt{72}=\\sqrt{4\\times18}=2\\sqrt{18}=2\\sqrt{9\\times2}=6\\sqrt2$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-5",
+     "body": "Once every surd is in simplest form, with no square factor left under the root, surds start to behave like something already familiar from algebra.\n\nSurds behave like algebraic terms: you can add or subtract only **like** surds, those with the same number under the root, just as $3x+5x=8x$.\n\nSimplify each surd first, because unlike surds may turn out to be like: $\\sqrt{200}=10\\sqrt2$ and $\\sqrt{32}=4\\sqrt2$ are 'unlike' as first written, but become like once simplified."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-6",
+     "body": "Treating surds as algebraic terms is a safe habit precisely because it also tells you when two things must be left alone.\n\n$\\sqrt2+\\sqrt3$ cannot be written as a single surd: it is not $\\sqrt5$. (Check on a calculator: $1.414+1.732=3.146$ but $\\sqrt5=2.236$.) Also $3+\\sqrt2$ cannot be simplified: a whole number and a surd are unlike terms, exactly as $3+x$ cannot be combined into a single term in algebra."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-7",
+     "body": "Adding surds required them to be like terms. Multiplying requires no such condition: any two surds can be multiplied, and the answer is often tidier than either of the things that went into it.\n\nTo multiply, multiply the numbers outside the roots together and the numbers inside together: $a\\sqrt b\\times c\\sqrt d=ac\\sqrt{bd}$.\n\nBrackets are expanded exactly as in algebra, and the fact that $(\\sqrt a)^2=a$ removes the roots when a surd is multiplied by itself.\n\nThe **conjugate** of $a+\\sqrt b$ is $a-\\sqrt b$ (change the sign of the surd term). Multiplying conjugates always gives a rational number:\n$$(a+\\sqrt b)(a-\\sqrt b)=a^2-b.$$\n\nIn the conjugate rule $a$ is the rational part of the bracket and $b$ is the number under the root, so $a^2-b$ comes out rational whatever they are: the two middle terms of the expansion, $-a\\sqrt b$ and $+a\\sqrt b$, cancel exactly. The two brackets are conjugates of each other — swapping the sign of the surd term is the whole operation, and it is the only reliable way of making a surd disappear from a sum."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-8",
+     "body": "Making a surd disappear from a sum has one obvious use. A root sitting underneath a fraction line is the hardest place to compare exact values, and the conjugate is the tool that clears it out.\n\nA fraction is easier to use and to compare if its denominator is a whole number. **Rationalising** means rewriting the fraction so there is no surd in the denominator, by multiplying top and bottom by the same number (which does not change the value).\n\n- **One surd in the denominator** ($\\frac a{\\sqrt b}$): multiply top and bottom by $\\sqrt b$, since $\\sqrt b\\times\\sqrt b=b$.\n- **Two terms in the denominator** ($\\frac a{c+\\sqrt d}$): multiply top and bottom by the **conjugate** $c-\\sqrt d$; the denominator becomes $c^2-d$.\n\nAlways simplify the result and give it in its lowest terms."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-9",
+     "body": "Multiplying top and bottom by the same thing changes the appearance of a fraction and not its value — which is exactly what makes a rationalised answer easy to check.\n\nUse the calculator as a check of an exact answer: evaluate the original expression and your final form as decimals; they must agree.\n\nFor example, $\\tfrac1{-1+\\sqrt3}=\\tfrac1{0.7320\\ldots}=1.3660\\ldots$ and $\\tfrac{1+\\sqrt3}2=\\tfrac{2.7320\\ldots}2=1.3660\\ldots$.\n\nAlso check that no surd is left in the denominator and that you did not change the value of the fraction (same multiplier on top and bottom)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-10",
+     "body": "The decimal check in the previous block catches all three of the slips below, but it is quicker to recognise them on sight. Each one changes the value of the fraction rather than just its appearance:\n\nMultiplying only the denominator, not the numerator. Using the wrong conjugate, or forgetting the sign: $\\frac1{3+\\sqrt2}$ needs [[green:$3-\\sqrt2$]], not [[red:$3+\\sqrt2$]] (that gives $9+6\\sqrt2+2$, still with a surd).\n\nCancelling terms in a sum: $\\frac{6+\\sqrt3}3\\neq2+\\sqrt3$; you may cancel only a **common factor of the whole numerator**."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-17-11",
+     "body": "Keeping the value while tidying the appearance is also what the exam pays for, and the wording of the question is what tells you that an exact form is being demanded.\n\nSurds are Extended content, so they are assessed on Paper 2 (non-calculator) and Paper 4 (calculator).\n\nOn either paper, the instruction 'give your answer in the form $a+b\\sqrt c$' or 'simplify' or 'rationalise the denominator' means the answer must be **exact**, so a decimal from the calculator does not earn the marks.\n\nIn a 'show that' question every step must appear, and the final line must be the required expression. Use the calculator only to check. If the question asks for a length in a diagram with exact values, use Pythagoras and simplify the surd at the end."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U07_Transformations_and_Vectors.json",
+   "lesson_key": "02_Vectors_in_Two_Dimensions.json",
+   "diagnostico_propio": "Dos bloques de formalizacion son muros simbolicos: la regla 'final menos inicial' y la suma por componentes llegan como formulas destacadas sin decir cuales letras son coordenadas y cuales son cuadraditos de la cuadricula, y con las tres figuras de la leccion casi sin aprovechar. El bloque de entrada abre con la definicion en vez de con un caso, el metodo de vectores paralelos esconde cuatro pasos dentro de un parrafo, y dos frases estaban partidas por una linea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-VEC2-02-0",
+     "body": "A lift takes you up two floors. It makes no difference whether you got in on the ground floor or the fifth: \"up two floors\" describes the journey, not the place you end up in, and the same instruction works from anywhere in the building.\n\nA vector has **size** and **direction** but no fixed position. The vector $\\begin{pmatrix}3\\\\2\\end{pmatrix}$ means '$3$ right, $2$ up' wherever it starts.\n\nTwo arrows of the same length pointing the same way are the [[blue:SAME vector]], exactly as 'walk three blocks east' is the same instruction from any street corner — it describes a movement, not a place."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-VEC2-02-1",
+     "body": "\"Three right, two up\" is the instruction; a column vector is just a tidy way of writing it down, with the horizontal step always on top and the vertical step underneath.\n\nA **column vector** $\\begin{pmatrix}x\\\\y\\end{pmatrix}$ describes a movement of $x$ units horizontally (right if $x>0$, left if $x<0$) and $y$ units vertically (up if $y>0$, down if $y<0$).\n\nA vector can be named by its start and end points, $\\overrightarrow{AB}$ ('from $A$ to $B$'), or by a single bold letter, $\\mathbf a$ (underlined, $\\underline a$, when handwritten).\n\n$$\\text{If }A(x_1,y_1)\\text{ and }B(x_2,y_2):\\qquad \\overrightarrow{AB}=\\begin{pmatrix}x_2-x_1\\\\y_2-y_1\\end{pmatrix}.$$\n\nIn that rule $(x_1,y_1)$ are the coordinates of the start point $A$ and $(x_2,y_2)$ those of the end point $B$, so each entry of the column is a difference of coordinates: how far right, then how far up. The entries are counts of units along the grid, not a position — which is why the same column may be drawn starting anywhere on the diagram.\n\nReversing direction reverses the signs: $\\overrightarrow{BA}=-\\overrightarrow{AB}$.\n\nIn the figure, the blue arrow goes from $A(1,1)$ to $B(4,3)$: $3$ right and $2$ up, so $\\overrightarrow{AB}=\\begin{pmatrix}3\\\\2\\end{pmatrix}$.\n\nThe red arrow goes from $C(4,5)$ to $D(1,3)$: $3$ left and $2$ down, so $\\overrightarrow{CD}=\\begin{pmatrix}-3\\\\-2\\end{pmatrix}$ — the opposite direction to $\\overrightarrow{AB}$, with the same length."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VEC2-02-2",
+     "body": "Both entries of the column are differences of coordinates, and both of the errors below come from forgetting it: once by subtracting the two points in the wrong order, once by reading the pair as a position.\n\n- Subtracting in the wrong order: $\\overrightarrow{AB}$ is [[green:**end minus start**]] ($B$ minus $A$), never [[red:$A$ minus $B$]].\n- Writing a column vector as coordinates, $(3,2)$, or treating a point as if it were a column vector. A vector is a movement; $(3,2)$ is a place. The column form $\\begin{pmatrix}3\\\\2\\end{pmatrix}$ is the one required for a vector answer."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VEC2-02-3",
+     "body": "A column vector describes one movement. Apply that same movement to every point of a shape at once and it has a name already met in transformations.\n\nA **translation** slides every point of a shape by the same vector; the shape keeps its size, shape and orientation.\n\nThe vector $\\begin{pmatrix}x\\\\y\\end{pmatrix}$ tells you how far every point moves: add $x$ to every $x$-coordinate and $y$ to every $y$-coordinate.\n\nTo **describe** a translation given an object and its image, take any one point and its image and find the vector between them (end minus start); in an exam, the description must give both the word 'translation' AND the column vector."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-VEC2-02-4",
+     "body": "Translating a shape by one vector and then by another leaves it exactly where a single translation would have put it. Finding that single vector is what adding two vectors means.\n\nFollowing one movement then another gives a single movement that does the same job overall — the **sum**, or **resultant**. Add the top numbers and add the bottom numbers:\n\n$$\\begin{pmatrix}a\\\\b\\end{pmatrix}+\\begin{pmatrix}c\\\\d\\end{pmatrix}=\\begin{pmatrix}a+c\\\\b+d\\end{pmatrix},\\qquad \\begin{pmatrix}a\\\\b\\end{pmatrix}-\\begin{pmatrix}c\\\\d\\end{pmatrix}=\\begin{pmatrix}a-c\\\\b-d\\end{pmatrix}.$$\n\nHere $a$ and $b$ are the components of the first vector, $a$ horizontal and $b$ vertical, and $c$ and $d$ are the components of the second in the same order. Only matching components meet: tops with tops, bottoms with bottoms. A horizontal step never affects a vertical one, which is why a two-dimensional vector sum is really two separate one-dimensional sums done side by side.\n\nSubtracting a vector is the same as adding its opposite: $\\mathbf a-\\mathbf b=\\mathbf a+(-\\mathbf b)$, and $\\mathbf a+\\mathbf b=\\mathbf b+\\mathbf a$.\n\nOn a diagram, place $\\mathbf b$ nose-to-tail at the END of $\\mathbf a$: the sum is the single arrow from the start of $\\mathbf a$ to the end of $\\mathbf b$.\n\nThe figure shows precisely that: the second arrow begins where the first one ends, and the sum is the single arrow closing the path from the very start to the very end — $3+1=4$ across and $1+2=3$ up.\n\nThis is the **triangle law**: $\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$, the key tool used throughout vector geometry (Lesson 7.4)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VEC2-02-5",
+     "body": "Adding a vector to itself gives twice the journey, and there is a shorter way of writing that than $\\mathbf a+\\mathbf a$.\n\nA **scalar** is an ordinary number. Multiplying a vector by a scalar $k$ multiplies BOTH components: $k\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}kx\\\\ky\\end{pmatrix}$.\n\nTake $\\mathbf a=\\begin{pmatrix}2\\\\1\\end{pmatrix}$: $2\\mathbf a=\\begin{pmatrix}4\\\\2\\end{pmatrix}$ is twice as long in the SAME direction; $-\\mathbf a=\\begin{pmatrix}-2\\\\-1\\end{pmatrix}$ has the SAME length but the OPPOSITE direction; $\\tfrac12\\mathbf a=\\begin{pmatrix}1\\\\0.5\\end{pmatrix}$ is half as long, same direction.\n\nThe figure puts all three multiples on one grid, so the pattern is visible at a glance: the size of the scalar stretches or shrinks the arrow, and the sign of the scalar decides whether the arrow keeps its direction or turns round."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VEC2-02-6",
+     "body": "All the scalar multiples of one vector lie along the same straight direction, however long or short they are and whichever way round they point. That observation is the whole test for parallel vectors.\n\nTwo vectors are **parallel** if one is a scalar multiple of the other. $\\begin{pmatrix}2\\\\3\\end{pmatrix}$, $\\begin{pmatrix}4\\\\6\\end{pmatrix}$ and $\\begin{pmatrix}-6\\\\-9\\end{pmatrix}$ are all parallel, because they are $1$, $2$ and $-3$ times $\\begin{pmatrix}2\\\\3\\end{pmatrix}$.\n\nParallel vectors have the same 'slope'; a negative multiple simply points the opposite way. Two vectors are **equal** when they have exactly the same components (same length AND same direction), wherever they are drawn."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-VEC2-02-7",
+     "body": "A standard question gives two parallel vectors with one component missing and asks for it. Since parallel means \"one is a scalar multiple of the other\", the missing number follows from that scalar in four steps:\n\n1. Write one vector as $m$ times the other.\n2. Use the component whose numbers you already know (both values given) to find $m$.\n3. Use $m$ to find the unknown component.\n4. Check by multiplying the whole vector out and comparing both components.\n\nHere $m$ is the scalar linking the two vectors: a single number that has to work for both components at once. That is what makes the last step worth doing rather than optional — a value of $m$ that fits one component and not the other means the vectors were never parallel."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VEC2-02-8",
+     "body": "Checking a missing component by multiplying the whole vector out is one case of a habit worth having for every vector answer: each operation has a visible meaning, so each answer can be tested against a picture.\n\nSketch the vectors involved. A sum should lead from the start of the first vector to the end of the second; the answer to $\\mathbf a-\\mathbf b$ should agree with $\\mathbf a+(-\\mathbf b)$; a multiple such as $3\\mathbf a$ must be three times as far in the same direction, not '$3$ added to each component'."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "01_Types_of_Number_Factors_and_Multiples.json",
+   "diagnostico_propio": "La leccion esta completa y bien ordenada, pero se lee como una lista de definiciones: el bloque de los primos son tres lineas entre dos bloques largos y no dice en ningun momento para que sirven, la cadena $\\mathbb N\\subset\\mathbb Z\\subset\\mathbb Q\\subset\\mathbb R$ aparece en un titulo y nunca se glosa el simbolo $\\subset$, y tres bloques (cuadrados y cubos, numeros en palabras, HCF y LCM) arrancan sin una sola frase que los ate a lo anterior. Tres frases estaban cortadas por la mitad por una linea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-0",
+     "body": "Every number in this lesson is built from smaller pieces, in exactly the same way every word is built from letters.\n\nA number like $72$ is not just 'seventy-two': it is $2\\times2\\times2\\times3\\times3$, and that particular combination of [[blue:prime building blocks]] is unique to $72$ — no other number is built from exactly that set of primes.\n\nNumbers also belong to families, one nested inside the next: every whole counting number is also an integer, every integer is also a rational number, and the rational and irrational numbers together make up every number on the number line.\n\nOnce this double structure — families of numbers, and numbers built from prime pieces — is visible, comparing numbers (HCF, LCM), simplifying fractions and later working with indices and surds all become applications of the same two ideas, not separate new topics."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-01-1",
+     "body": "Of the two structures just described, the families are the one to settle first: before anything is done with a number, it helps to know which family it lives in.\n\nNumbers can be sorted into families, each one sitting inside a bigger one.\n\nEach family has a one-letter name, and the symbol $\\subset$ in the title of this block means \"sits inside\". So $\\mathbb N\\subset\\mathbb Z\\subset\\mathbb Q\\subset\\mathbb R$ reads: every natural number is also an integer, every integer is also a rational number, every rational number is also a real number. The letters name sets of numbers, so they carry no units and no value of their own.\n\n- **Natural numbers** $\\mathbb N$: $0,1,2,3,\\ldots$ (the counting numbers $1,2,3,\\ldots$ together with $0$).\n- **Integers** $\\mathbb Z$: whole numbers, positive, zero or negative: $\\ldots,-2,-1,0,1,2,\\ldots$\n\n- **Rational numbers** $\\mathbb Q$: any number that can be written as a fraction $\\tfrac ab$ with $a,b$ integers and $b\\neq0$. Terminating decimals (such as $0.25$) and recurring decimals (such as $0.\\dot3$) are both rational.\n- **Irrational numbers**: numbers that cannot be written as a fraction. Their decimals never end and never repeat, e.g. $\\sqrt2=1.41421\\ldots$ and $\\pi=3.14159\\ldots$\n\nEvery natural number is an integer, every integer is rational, and the rational and irrational numbers together make up all the **real numbers** $\\mathbb R$.\n\nThis is why the diagram below draws each family as a ring inside the next one: nothing is ever in $\\mathbb Z$ without also being in $\\mathbb Q$ and $\\mathbb R$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-2",
+     "body": "Of the four families in that diagram, the irrationals are the newest and the least familiar, and they attract more misunderstanding than the other three together.\n\nTwo errors are extremely common with irrational numbers.\n\n- [[red:Thinking $\\pi=3.142$ or $\\pi=\\tfrac{22}{7}$.]] These are only [[green:**approximations**]]; the number $\\pi$ itself is irrational, and neither decimal nor fraction ever equals it exactly.\n- Thinking every square root is irrational. $\\sqrt{16}=4$ and $\\sqrt{0.25}=0.5$ are rational, while $\\sqrt{15}$ is irrational. For a positive whole number, its square root is rational exactly when the number itself is a perfect square."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-3",
+     "body": "Families tell you where a number lives. The second structure promised at the start tells you what a number is made of, and the pieces it is made of are the primes.\n\nA number with several factors can be broken up in more than one way — $12$ is $2\\times6$ and also $3\\times4$ — but every chain of breakings comes to a stop, because some numbers cannot be broken at all. Those are the building blocks, and they have a precise definition.\n\nA **prime number** has exactly two factors: $1$ and itself. The first primes are\n$$2,\\ 3,\\ 5,\\ 7,\\ 11,\\ 13,\\ 17,\\ 19,\\ 23,\\ 29,\\ 31,\\ 37,\\ 41,\\ 43,\\ 47,\\ldots$$\n\nRead that list as the beginning of something endless rather than a table to memorise: $2$ is the only even number that will ever appear in it, every later prime is odd, and the dots at the end are doing real work, because the primes never run out — the last block of this lesson proves exactly that."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-4",
+     "body": "\"Exactly two factors\" is a demanding condition, and two kinds of number slip past a careless reading of it: one that has too few factors to qualify, and several that have more factors than they appear to.\n\n[[red:$1$ is **not** prime]] (it has only one factor, not two), and [[green:$2$ is the only even prime]] — every other even number has $2$ as a factor beyond itself. Numbers such as $51=3\\times17$ and $91=7\\times13$ look prime because they fail only the obvious tests ($2$, $3$, $5$), but they are not prime: always keep testing primes up to $\\sqrt n$ before deciding."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-5",
+     "body": "Testing primes up to $\\sqrt n$ means recognising square numbers on sight, so this is the moment to fix the squares and the cubes in memory.\n\nA **square number** is what you get when an integer is multiplied by itself; a **cube number** is what you get when an integer is multiplied by itself twice.\n\n| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| $n^2$ | 1 | 4 | 9 | 16 | 25 | 36 | 49 | 64 | 81 | 100 |\n| $n^3$ | 1 | 8 | 27 | 64 | 125 | 216 | 343 | 512 | 729 | 1000 |"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-6",
+     "body": "That table is not a reference to look things up in; it is a list to know by heart, and the reason is practical.\n\nLearn the squares up to $15^2=225$ and the cubes of $1,2,3,4,5$ and $10$. They are needed on the non-calculator papers (Paper 1 and Paper 2), and recognising them instantly makes prime factorisation, roots and estimation much quicker throughout the whole course."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-01-7",
+     "body": "Squares and cubes are numbers built by multiplying. Factors and multiples are the two ways of looking at that same multiplication from outside: what a number is made of, and what it helps to make.\n\n**Factors** of $n$ are the whole numbers that divide $n$ exactly; for example the factors of $12$ are $1,2,3,4,6,12$.\n\n**Multiples** of $n$ are the numbers in its times table; the multiples of $5$ are $5,10,15,20,\\ldots$ A **common factor** (or **common multiple**) of two numbers is a factor (multiple) of both.\n\nThe **reciprocal** of a number $x\\neq0$ is $\\tfrac1x$. For a fraction, turn it upside down:\n\n$$\\text{reciprocal of }5=\\tfrac15,\\qquad\\text{reciprocal of }\\tfrac23=\\tfrac32,\\qquad\\text{reciprocal of }0.25=4.$$\n\nHere $x$ is any number other than $0$, and its reciprocal is written $\\tfrac1x$; zero is excluded because nothing multiplied by $0$ can give $1$. For a fraction the reciprocal is found by swapping numerator and denominator, and a mixed number must be turned into a single improper fraction before it is turned upside down.\n\nA number multiplied by its reciprocal always gives $1$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-8",
+     "body": "Factors can be listed for any number; primes are the factors that cannot be broken down further. Putting those two ideas together gives the single most useful way of writing a number down.\n\nEvery integer greater than $1$ is either prime or can be written in exactly one way as a product of primes (apart from the order they're multiplied in) — this is called the **Fundamental Theorem of Arithmetic**.\n\nTo find the prime factors, divide repeatedly by the smallest prime that works; a **factor tree** shows the same process as a picture."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-9",
+     "body": "Once both numbers are written as products of primes, the highest common factor and the lowest common multiple can be read straight off, without listing a single factor or counting through a times table.\n\nWrite each number as a product of primes.\n\n- **HCF**: multiply the primes that appear in **both** numbers, each with the **smaller** power.\n- **LCM**: multiply all primes that appear in **either** number, each with the **larger** power."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-10",
+     "body": "The HCF takes the smaller power of each shared prime and the LCM takes the larger, so between them they use every prime factor of both numbers exactly once. That is why their product is so predictable.\n\nFor any two positive integers $a$ and $b$: $\\operatorname{HCF}(a,b)\\times\\operatorname{LCM}(a,b)=a\\times b$.\n\nHere $a$ and $b$ are the two positive whole numbers, $\\operatorname{HCF}(a,b)$ is their highest common factor and $\\operatorname{LCM}(a,b)$ their lowest common multiple. All four quantities are plain counts with no units, and the identity holds for any pair — including the easy case where one number is a factor of the other.\n\nUse this identity to test an HCF/LCM answer you've just calculated, or to find a missing number when the other three values in the identity are known."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-11",
+     "body": "Prime factors, HCFs and LCMs are all written in figures. Reading and writing large numbers in words is the other direction, and it is examined in its own right, usually on the easiest marks of the paper.\n\n| In words | In figures |\n|---|---|\n| six billion | $6\\,000\\,000\\,000$ |\n| ten thousand and seven | $10\\,007$ |\n| three million, two hundred thousand | $3\\,200\\,000$ |\n\nUse a $0$ as a place holder for any empty place value. In this course a *billion* is $10^9$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-01-12",
+     "body": "Primes never run out — however far you count, a new one is always waiting. [[blue:Euclid's proof]], from around 300 BC, is one of the oldest and most elegant arguments in all of mathematics, and it uses nothing beyond what this lesson has already covered: factors and prime factorisation.\n\nSuppose, for contradiction, that there were only **finitely many primes**: $p_1,p_2,\\ldots,p_n$. Multiply them all together and add $1$:\n$$N=p_1\\times p_2\\times\\cdots\\times p_n+1.$$\nDividing $N$ by any of the primes $p_1,\\ldots,p_n$ always leaves a [[orange:remainder of $1$]], since each $p_i$ divides the product exactly but not the extra $+1$.\n\nSo none of the primes on the list divides $N$. Yet by the Fundamental Theorem of Arithmetic, $N$ itself is either prime or has some prime factor — and that factor cannot be any of $p_1,\\ldots,p_n$.\n\n[[red:This contradicts the assumption that the list was complete]], so no finite list can ever contain every prime: **there are infinitely many primes**.\n\nThis is a *proof by contradiction*, a technique that reappears throughout A-level and university mathematics: assume the opposite of what you want to prove, and show it leads to something impossible."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "10_Rates_and_Average_Speed.json",
+   "diagnostico_propio": "El contenido esta bien; la entrada de los bloques no. El bloque de velocidad abre directamente con la formula destacada y nada mas: ni enlace con la idea de 'por cada uno' que se acaba de establecer, ni una palabra sobre en que unidades van la distancia y el tiempo, ni mencion de la figura del triangulo que tiene al lado. Densidad y presion entran igual, y los dos bloques de errores empiezan en seco con una lista. Lo que falta aqui es glosa y pasamanos, no contenido nuevo.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-10-0",
+     "body": "A plumber charges by the hour, a car swallows a litre of fuel every so many miles, a market stall sells apples by the kilo. In each case one quantity is being measured against another, and the price is quoted for one of something: per hour, per mile, per kilo.\n\nThe word \"per\" means \"for each one\", and \"for each one\" always means divide: $\\pounds8.50$ per hour, $60$ kilometres per hour, $2.7$ grams per cubic centimetre are all rates built the same way.\n\nOnce you have a rate, you can also run the calculation BACKWARDS: multiply the rate by an amount of the second quantity to get back the first quantity ($\\text{cost}=\\text{rate}\\times\\text{hours}$, $\\text{distance}=\\text{speed}\\times\\text{time}$).\n\nEvery problem in this lesson — pay, exchange rates, flow, fuel, speed, density, pressure, population density — is this one idea applied to a different pair of quantities."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-10-1",
+     "body": "Running the same division both ways is what makes a rate useful, and also what makes it easy to get backwards: multiply where you should have divided and the answer still looks like arithmetic. The cure is to decide how big the answer ought to be before touching the numbers.\n\nFor any rate question, ask: \"should my answer be a BIGGER or a SMALLER number than the amount I started with?\" If $\\pounds1=\\text{€}1.17$, then one pound is worth more than one euro, so any amount of money is a bigger NUMBER in euros than in pounds: to change pounds into euros, multiply by $1.17$.\n\nGoing back from euros to pounds gives a smaller number: divide by $1.17$. This sense check on the SIZE of the answer catches a wrong operation before it is written down."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-10-2",
+     "body": "Speed is the rate that appears most often in the exam, and it is the same \"per\" idea with distance measured against time: a speed in kilometres per hour is the number of kilometres covered for each single hour of travel.\n\n$$\\text{speed}=\\frac{\\text{distance}}{\\text{time}},\\qquad \\text{distance}=\\text{speed}\\times\\text{time},\\qquad \\text{time}=\\frac{\\text{distance}}{\\text{speed}}.$$\n\nIn these three forms, distance is a length (km, m or miles), time is a duration in the unit that matches the speed (hours for km/h, seconds for m/s), and speed is the compound unit built from the two — distance per one unit of time. They are one relationship rearranged three ways, not three separate facts: fix any two of the quantities and the third is forced.\n\nThe **average speed** of a whole journey is $\\tfrac{\\text{total distance}}{\\text{total time}}$, worked out from the WHOLE journey, never from averaging two speed values.\n\nYou must know this formula and its rearrangements from memory: unlike density or pressure, it is never given to you in the exam.\n\nThe figure beside this block is the usual memory aid for those rearrangements: cover the quantity you want with a finger, and what is left shows the operation — two quantities side by side mean multiply, one above the other means divide."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-10-3",
+     "body": "The formula hides a trap that has nothing to do with the formula itself: the time given in the question is hardly ever in the unit the speed needs, and a clock time looks deceptively like a decimal.\n\nWhen the speed is in km/h, the time MUST be converted to hours first. $3$ hours $45$ minutes is [[green:$3.75$ hours]], since $45\\div60=0.75$ — it is [[red:**not** $3.45$ hours]].\n\nLikewise $2$ h $20$ min $=2\\tfrac13$ h, not $2.2$ h. Convert with $\\text{minutes}\\div60$, every time, before the division for speed."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-10-4",
+     "body": "Converting minutes into hours repairs the time part of a speed. Converting the speed itself means dealing with both parts at once, the distance and the time, which is why a single number does the whole job.\n\nTo change km/h to m/s, multiply the distance part by $1000$ (km to m) and divide the time part by $3600$ (hours to seconds); overall this is the same as dividing by $3.6$. To go from m/s to km/h, multiply by $3.6$ instead.\n\n$$\\text{km/h}\\ \\div3.6\\ \\longrightarrow\\ \\text{m/s},\\qquad \\text{m/s}\\ \\times3.6\\ \\longrightarrow\\ \\text{km/h}.$$\n\nThose arrows summarise the two conversions above rather than adding new ones: $3.6$ is simply $3600\\div1000$, the seconds in an hour divided by the metres in a kilometre. Dividing by $3.6$ gives the smaller number of the two (metres per second), multiplying by $3.6$ gives the larger (kilometres per hour) — which is the sense check that tells you at once whether you went the right way."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-10-5",
+     "body": "Speed measures distance against time. Three other compound measures in this course measure one quantity against another in exactly the same way, and they behave identically — only the names and the units change.\n\nIn the exam, the formula for each of these measures is **given** in the question; your job is to use it correctly and give the right compound unit (a unit formed by dividing one unit by another).\n\n$$\\text{density}=\\frac{\\text{mass}}{\\text{volume}}\\ \\ (\\text{g/cm}^3,\\ \\text{kg/m}^3),\\qquad \\text{pressure}=\\frac{\\text{force}}{\\text{area}}\\ \\ (\\text{N/m}^2),\\qquad \\text{population density}=\\frac{\\text{population}}{\\text{area}}\\ \\ (\\text{people/km}^2).$$\n\nIn these three, mass is in grams or kilograms and volume in cubic centimetres or cubic metres, so density comes out in g/cm$^3$ or kg/m$^3$; force is in newtons and area in square metres, giving a pressure in N/m$^2$; population is a count of people and area is in square kilometres, giving people per km$^2$. In every case the unit of the answer is the unit on top divided by the unit underneath, which is what the word compound means here."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-10-6",
+     "body": "Every measure in this lesson is a division, and a division can only go wrong in a few ways. These are the three that cost marks:\n\n- Writing a time such as $3$ h $45$ min as $3.45$ h, or dividing the wrong way round (which can produce a nonsensical speed such as $0.083$ km/h for a cyclist). Always check that the size of the answer is sensible for the context.\n- Averaging two speeds to find the average speed of a journey: [[red:the mean of the two speed values]] is wrong — the correct method is always [[green:total distance $\\div$ total time]].\n- Forgetting units, or mixing them (km with minutes, g with kg). Convert everything to consistent units FIRST, then divide."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-10-7",
+     "body": "Each of those three slips changes the answer by a factor — ten, sixty, or a complete reversal — and one reverse calculation exposes all three.\n\nA rate answer can always be tested by running the calculation the other way: if a speed comes out as $12$ km/h, then in $3.75$ hours the distance should be $12\\times3.75=45$ km — if that does not match the question, something has gone wrong.\n\nAlso check that the UNIT of your final answer matches exactly what the question is asking for."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U00_Foundations.json",
+   "lesson_key": "02_Fractions_Decimals_Percentages.json",
+   "diagnostico_propio": "Es la leccion de fundamentos y se lee como una ficha de recetas: once bloques de procedimiento, cada uno correcto, y en ninguna parte se dice por que existen tres notaciones para la misma cantidad ni cuando conviene cada una. Cada linea destacada es un ejemplo numerico sin una frase detras que diga que se ha hecho, un bloque usa el caracter de vineta que el visor no soporta y otros dos pegan la formula destacada en la misma linea que el texto. He anadido el porque, la glosa de cada ejemplo y el aviso que faltaba sobre los denominadores.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-02-0",
+     "body": "Cut a pizza into four equal slices and take three of them. There is no arithmetic in that sentence, but there are already two numbers doing two different jobs: how many equal pieces the whole was cut into, and how many of those pieces you took.\n\nA fraction $\\tfrac{a}{b}$ means $a$ equal parts out of $b$. The top number (numerator) counts how many parts you have; the bottom number (denominator) tells you how many equal parts make the whole.\n\n[[green:$\\tfrac{3}{4}$ means 3 parts out of 4 equal pieces.]]"
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-FND-02-0",
+     "block": {
+      "id": "TH-FND-02-0B",
+      "type": "intuition",
+      "title": "Three ways of saying the same amount",
+      "scope": "CORE",
+      "body": "Those three slices out of four can be written in three different ways, and all three mean exactly the same amount of pizza: as a fraction, $\\tfrac34$; as a decimal, $0.75$; as a percentage, $75\\%$.\n\nNothing is gained or lost in the translation, so why keep all three? Because each one is convenient for a different job. A fraction stays exact even when the division never ends, as with $\\tfrac13$. A decimal lines up in columns, which makes it the easiest form to order or to type into a calculator. A percentage forces the denominator to be $100$, so two proportions can be compared at a glance.\n\nThat is what the rest of this lesson is for. Every procedure below is either a translation between the three forms, or an operation that is only safe once everything has been put into the same form."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-02-1",
+     "body": "The two numbers in $\\tfrac34$ can both be changed without changing the amount, provided they are changed together. Every conversion in this lesson rests on that one idea.\n\nTwo fractions are **equivalent** if they represent the same amount. You create an equivalent fraction by multiplying (or dividing) both the numerator and denominator by the same non-zero number:\n\n$$\\frac{2}{3} = \\frac{2 \\times 4}{3 \\times 4} = \\frac{8}{12}$$\n\nMultiplying top and bottom by $4$ has cut every piece into four smaller ones: the two pieces out of three have become $8$ pieces out of $12$, and $\\tfrac{8}{12}$ covers exactly as much of the whole as $\\tfrac23$ did. Only the size of the pieces changed.\n\n[[red:You must do the same to top and bottom — otherwise the value changes.]]"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-02-2",
+     "body": "Running that same idea backwards — dividing top and bottom instead of multiplying — makes the two numbers smaller instead of larger. That is all simplifying is.\n\nTo simplify a fraction, divide the numerator and denominator by their highest common factor (HCF):\n\n$$\\frac{12}{18} = \\frac{12 \\div 6}{18 \\div 6} = \\frac{2}{3}$$\n\nHere $6$ is the highest common factor of $12$ and $18$, so once it has been divided out there is nothing left to take out of either number.\n\nA fraction is in its **lowest terms** when the HCF of the numerator and denominator is $1$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-02-3",
+     "body": "A fraction in its lowest terms is still a fraction. To turn it into a decimal, read the fraction line for what it has always been: a division waiting to be carried out.\n\nDivide the numerator by the denominator:\n\n$$\\frac{3}{8} = 3 \\div 8 = 0.375$$\n\nThe division $3\\div8$ comes to an end, which is why $\\tfrac38$ becomes a decimal that stops: $0.375$.\n\nSome fractions give recurring decimals: $\\tfrac{1}{3} = 0.333\\ldots = 0.\\dot{3}$"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-02-4",
+     "body": "Going the other way is easier, because a decimal already announces its own denominator: the number of decimal places tells you whether the whole was cut into tenths, hundredths or thousandths.\n\nWrite the decimal as a fraction over a power of $10$, then simplify:\n\n$$0.45 = \\frac{45}{100} = \\frac{9}{20}$$\n\nTwo decimal places mean hundredths, so $0.45$ is $45$ hundredths; dividing top and bottom by their highest common factor, $5$, leaves $\\tfrac{9}{20}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-02-5",
+     "body": "A percentage is the third notation for the same amount, and the word says what it is: \"per cent\" means \"out of one hundred\", so a percentage is a fraction whose denominator is always $100$. All four conversions follow from that single fact:\n\n- **Fraction → percentage:** multiply by $100$: $\\tfrac{3}{5} \\times 100 = 60\\%$\n- **Percentage → fraction:** write over $100$, simplify: $35\\% = \\tfrac{35}{100} = \\tfrac{7}{20}$\n- **Decimal → percentage:** multiply by $100$: $0.72 \\times 100 = 72\\%$\n- **Percentage → decimal:** divide by $100$: $45\\% = 0.45$\n\nEach of the four is the same step taken in a different direction: multiplying by $100$ turns a proportion into a count out of a hundred, and dividing by $100$ turns it back into a proportion."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-02-6",
+     "body": "Translating between the three forms is half of the lesson. The other half is arithmetic with fractions, and addition is where the size of the pieces suddenly matters.\n\nTo add or subtract fractions, they must share a common denominator.\n\n$$\\frac{2}{5} + \\frac{1}{3} = \\frac{6}{15} + \\frac{5}{15} = \\frac{11}{15}$$\n\nFifths and thirds cannot be counted against each other directly, so both are rewritten in fifteenths — $\\tfrac25=\\tfrac6{15}$ and $\\tfrac13=\\tfrac5{15}$ — and only then are the numerators added.\n\n**Steps:**\n\n1. Find the lowest common denominator (LCD): $\\text{LCM}(5, 3) = 15$.\n2. Convert each fraction.\n3. Add (or subtract) the numerators.\n4. Simplify if possible."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-FND-02-6",
+     "block": {
+      "id": "TH-FND-02-6B",
+      "type": "caveat",
+      "title": "Why denominators are never added",
+      "scope": "CORE",
+      "body": "The step most often skipped is the first one, and skipping it always produces the same wrong answer: adding the tops and the bottoms separately.\n\nDone that way, $\\tfrac25+\\tfrac13$ would come to $\\tfrac{2+1}{5+3}=\\tfrac38$, which is $0.375$, while the correct answer $\\tfrac{11}{15}$ is $0.7333\\ldots$ — nearly twice as much. The reason is in what the denominator means: it names the SIZE of the pieces, and a fifth and a third are not the same size, so their counts cannot be added until both have been rewritten with the same denominator.\n\n[[orange:Multiplication is different.]] There the numerators are multiplied together and the denominators together, with no common denominator needed at all. It is worth saying out loud before the next two blocks: adding and subtracting need a common denominator, multiplying and dividing do not."
+     }
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-FND-02-7",
+     "body": "Multiplying needs no common denominator, which makes it the most forgiving of the four operations.\n\n[[green:Multiply numerators together and denominators together:]]\n\n$$\\frac{2}{3} \\times \\frac{4}{5} = \\frac{2 \\times 4}{3 \\times 5} = \\frac{8}{15}$$\n\nYou can cancel common factors before multiplying to keep numbers small:\n\n$$\\frac{3}{4} \\times \\frac{8}{9} = \\frac{\\cancel{3}^{1}}{\\cancel{4}^{1}} \\times \\frac{\\cancel{8}^{2}}{\\cancel{9}^{3}} = \\frac{2}{3}$$"
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-FND-02-8",
+     "body": "Dividing is multiplication in disguise. Instead of dividing by a fraction, multiply by that fraction turned upside down — its reciprocal.\n\nTo divide by a fraction, [[green:multiply by its reciprocal (flip the second fraction):]]\n\n$$\\frac{3}{4} \\div \\frac{2}{5} = \\frac{3}{4} \\times \\frac{5}{2} = \\frac{15}{8} = 1\\tfrac{7}{8}$$\n\nRemember: **K**eep the first fraction, **F**lip the second, **C**hange to multiplication (KFC)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-02-9",
+     "body": "With the conversions and the four operations in place, ordering a mixed list stops being a puzzle and becomes a two-step job: translate everything into one form, then compare.\n\nTo compare a mixture of fractions, decimals and percentages, convert them all to the same form (decimals are usually easiest):\n\n**Example:** Order $\\tfrac{3}{8}$, $0.4$, $37\\%$ from smallest to largest.\n\n$\\tfrac{3}{8} = 0.375$, $0.4 = 0.4$, $37\\% = 0.37$\n\nOrder: $37\\% < \\tfrac{3}{8} < 0.4$"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-02-10",
+     "body": "One more pair of names is needed, because an answer above $1$ can be written in two ways and the question often demands a particular one of them.\n\nAn **improper fraction** has a numerator larger than its denominator: $\\tfrac{7}{4}$.\n\nA **mixed number** combines a whole number and a fraction: $1\\tfrac{3}{4}$.\n\nTo convert: $\\tfrac{7}{4} = 1$ remainder $3$, so $\\tfrac{7}{4} = 1\\tfrac{3}{4}$.\n\nTo go the other way: $2\\tfrac{1}{3} = \\tfrac{2 \\times 3 + 1}{3} = \\tfrac{7}{3}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-02-11",
+     "body": "The conversions above will produce any equivalence you ever need. The handful in this table come up so often, though, that recognising them on sight saves time in every percentage question that follows.\n\nKey equivalences to memorise:\n\n| Fraction | Decimal | Percentage |\n|---|---|---|\n| $\\tfrac{1}{2}$ | $0.5$ | $50\\%$ |\n| $\\tfrac{1}{4}$ | $0.25$ | $25\\%$ |\n| $\\tfrac{3}{4}$ | $0.75$ | $75\\%$ |\n| $\\tfrac{1}{5}$ | $0.2$ | $20\\%$ |\n| $\\tfrac{1}{10}$ | $0.1$ | $10\\%$ |\n| $\\tfrac{1}{3}$ | $0.\\dot{3}$ | $33.\\dot{3}\\%$ |"
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "04_Completing_the_Square.json",
+   "diagnostico_propio": "Es la leccion mas solida del paquete en lo pedagogico: el arranque ('un cuadrado nunca es negativo') y la derivacion geometrica estan exactamente donde deben estar, asi que el trabajo era mas estrecho. Faltaba glosar las letras de $x^2+bx+c=(x+\\tfrac b2)^2+c-\\tfrac{b^2}4$ y de $a(x+p)^2+q$, referirse a la figura de areas que esta sin usar al lado del primer bloque, partir la derivacion de la formula cuadratica en un paso por parrafo, y recomponer una frase cortada por una linea en blanco.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-04-0",
+     "body": "Here is a question you can answer without any algebra: what is the smallest value $(x+3)^2$ can ever take? Not a negative number — you cannot square anything and get less than zero. It is $0$, and it happens when $x=-3$.\n\nThat single observation is the whole engine of this lesson. Any number squared is at least $0$, so in $a(x+p)^2+q$ the bracket can be $0$ (when $x=-p$) and is never negative. For $a>0$, the smallest value of the whole expression is therefore exactly $q$, reached at $x=-p$ — the vertex of the parabola, found without a graph or a derivative.\n\nCompleting the square hides no magic: it [[blue:**makes a perfect square appear**]] inside the expression and parks whatever is left over in $q$.\n\nThe figure beside this block shows where the name comes from. Drawn as areas, $x^2+6x$ is a square of side $x$ with two strips laid along two of its edges, and the shape is one small corner short of being a square of side $x+3$. The next block follows that picture through in algebra."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-04-1",
+     "body": "That picture is worth going through slowly, because it explains both halves of the recipe at once: where the number inside the bracket comes from, and why something always has to be subtracted afterwards.\n\nConsider $x^2+6x$. It is the area of a square of side $x$ together with two rectangles of size $x$ by $3$. Those pieces almost fit into a bigger square of side $x+3$; the only piece missing is the small $3\\times3$ corner: $x^2+6x+9=(x+3)^2$, so $x^2+6x=(x+3)^2-9$. Adding the missing corner ($9$) completes the square, and to keep the value unchanged we subtract $9$ again."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-04-2",
+     "body": "The missing corner in that square was $3\\times3$, and the $3$ was half of the $6$ in $6x$. Replace the particular numbers by letters and the picture becomes a formula that works for every quadratic whose first term is a plain $x^2$.\n\nFor any number $b$: $x^2+bx=\\left(x+\\tfrac b2\\right)^2-\\left(\\tfrac b2\\right)^2$. So $x^2+bx+c=\\left(x+\\tfrac b2\\right)^2+c-\\tfrac{b^2}{4}$. The number inside the bracket is **half** the coefficient of $x$.\n\nIn that identity $b$ is the coefficient of $x$ in the original expression and $c$ is its constant term, while $p=\\tfrac b2$ is the number that ends up inside the bracket and $q=c-\\tfrac{b^2}4$ is what is left outside it. All four are ordinary numbers and any of them may be negative or fractional; $b$ and $c$ come from the question, $p$ and $q$ are what the method produces.\n\n**Method.** Halve the coefficient of $x$ to get $p=b/2$. Write $(x+p)^2$. Subtract $p^2$ (the extra square the bracket creates) and add the original $c$: $q=c-p^2$. Expand to check."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-04-3",
+     "body": "Halving the coefficient of $x$ and subtracting its square are two short steps, and all three of the usual mistakes happen inside them.\n\n- Writing the sign of $p$ wrongly: $x^2-10x$ gives [[green:$(x-5)^2$]], not [[red:$(x+5)^2$]]. The sign inside the bracket matches the sign of the middle term.\n- Forgetting to subtract $p^2$: $x^2+6x+2\\neq(x+3)^2+2$. The bracket already contains an extra $9$.\n- Halving incorrectly for odd coefficients: half of $3$ is $\\tfrac32$ and its square is $\\tfrac94$, not $\\tfrac32$ or $\\tfrac92$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-04-4",
+     "body": "All three traps assume the expression begins with a plain $x^2$. When there is a number in front of it, one extra step comes first: take that number outside a bracket so that what remains inside is a plain $x^2$ again.\n\nTake out the coefficient $a$ from the $x^2$ and $x$ terms only, complete the square inside, and then multiply out the outer factor:\n\n$$2x^2+12x+7=2(x^2+6x)+7=2\\bigl[(x+3)^2-9\\bigr]+7=2(x+3)^2-18+7=2(x+3)^2-11.$$\n\nHere $a$ is the coefficient of $x^2$ — the $2$ in this example — and it is taken out of the $x^2$ and $x$ terms only, never out of the constant. Everything inside the square bracket is then multiplied by $a$ when that bracket is removed, which is exactly why the $-9$ turns into $-18$.\n\nNotice that the $-9$ is multiplied by the $2$, because it sits inside the square brackets. The method works the same way when $a$ is negative: take out $-1$ (or the negative coefficient) from the first two terms before completing the square inside."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-04-5",
+     "body": "Multiplying the outer factor back in is where arithmetic slips hide, so a completed form is always worth testing before anything is read off it.\n\nExpand your completed form and compare with the original, or substitute a simple value such as $x=0$ or $x=1$ into both. The value at $x=0$ is especially quick: the original gives $c$, and the completed form gives $ap^2+q$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-04-6",
+     "body": "Once the completed form has survived that check, it pays for itself immediately: the two numbers in $a(x+p)^2+q$ are the coordinates of the turning point, available with no graph, no table of values and no differentiation.\n\nThe graph of $y=a(x+p)^2+q$ is a parabola whose **vertex** (turning point) is at $(-p,q)$, with axis of symmetry $x=-p$.\n\nHere $p$ and $q$ are the numbers produced by completing the square and $a$ is the coefficient of $x^2$. The value $-p$ is the $x$-coordinate of the vertex, the one value of $x$ that makes the bracket zero, and $q$ is the $y$-coordinate, the value of the whole expression there. The sign of $a$ says nothing about where the vertex is; it only decides whether that point is the lowest or the highest on the curve.\n\nThe vertex is a **minimum** when $a>0$ (the curve opens upward, a 'U') and a **maximum** when $a<0$ (opens downward, an '$\\cap$'). For $y=(x-3)^2-4$ ($a=1>0$): the minimum is $-4$ at $x=3$. For $y=5-(x-2)^2$ ($a=-1<0$): the maximum is $5$ at $x=2$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-04-7",
+     "body": "The vertex is one thing the completed form hands over. Two standard exam questions come from the same place, and both use the fact that the bracket can never be negative.\n\n**To solve an equation** such as $x^2-6x+2=0$: write it as $(x-3)^2-7=0$, so $(x-3)^2=7$, then take square roots (remembering **both** signs): $x-3=\\pm\\sqrt7$, giving $x=3\\pm\\sqrt7$ exactly.\n\n**To prove a sign:** since $(x+p)^2\\ge0$, the expression $(x+p)^2+q$ is at least $q$ for every real $x$. If $q>0$, the expression is always positive, so the equation $(x+p)^2+q=0$ has no real solution; if $q\\le0$, the equation has the real solutions $x=-p\\pm\\sqrt{-q}$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-04-9",
+     "body": "The quadratic formula is not a separate trick — it is completing the square done ONCE, in general, so it never has to be done again.\n\nStart from the general quadratic $ax^2+bx+c=0$ ($a\\neq0$) and divide every term by $a$:\n$$x^2+\\frac ba x+\\frac ca=0.$$\n\nComplete the square on the $x$ terms exactly as in this lesson, halving the coefficient of $x$:\n$$\\left(x+\\frac{b}{2a}\\right)^2-\\frac{b^2}{4a^2}+\\frac ca=0.$$\n\nMove the constants to the other side and combine them over a common denominator $4a^2$:\n$$\\left(x+\\frac{b}{2a}\\right)^2=\\frac{b^2-4ac}{4a^2}.$$\n\nSquare-root both sides (remembering $\\pm$) and subtract $\\tfrac{b}{2a}$:\n$$x=-\\frac{b}{2a}\\pm\\frac{\\sqrt{b^2-4ac}}{2a}=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}.$$\n\n[[blue:Every symbol in the formula traces back to a step of completing the square]]: the $2a$ in the denominator comes from halving $b/a$ and clearing the $a^2$, and the expression under the root, $b^2-4ac$, is exactly the **discriminant** explored further in Lesson 2.10."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U07_Transformations_and_Vectors.json",
+   "lesson_key": "03_Magnitude_of_a_Vector.json",
+   "diagnostico_propio": "El arranque del dron es bueno y el aviso automatico de 'arranque frio' es un falso positivo: lo que falta esta mas abajo. $|\\mathbf a|=\\sqrt{x^2+y^2}$ y $|k\\mathbf a|=|k|\\,|\\mathbf a|$ llegan sin decir que significan las barras ni por que aparece $|k|$ y no $k$, el bloque mas largo es una lista de 598 caracteres sin presentacion, y el bloque de metodo esconde cuatro pasos numerados dentro de dos parrafos.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-VECMAG-03-1",
+     "body": "The drone's two legs were $4$ and $3$, and its distance from base was $5$. Written in vector notation, that same calculation has a name and a symbol of its own.\n\nThe **magnitude** (or **modulus**) of $\\mathbf a=\\begin{pmatrix}x\\\\y\\end{pmatrix}$ is its length, written $|\\mathbf a|$:\n\n$$|\\mathbf a|=\\sqrt{x^2+y^2}.$$\n\nIn that formula $x$ is the horizontal component of $\\mathbf a$ and $y$ is the vertical one — the two numbers in the column — and the pair of straight bars means \"the length of\". So $|\\mathbf a|$ is a single number, measured in whatever unit the components are in: kilometres for the drone, grid squares on a plain diagram. The bars are not brackets and nothing can be multiplied out of them.\n\nFor a vector named by two points, $|\\overrightarrow{AB}|$ is the length of the line segment $AB$, i.e. the distance between $A$ and $B$.\n\nIn the figure, $\\mathbf a=\\begin{pmatrix}4\\\\3\\end{pmatrix}$ moves $4$ across and $3$ up; the length of the arrow is the hypotenuse of the right-angled triangle, so $|\\mathbf a|=\\sqrt{4^2+3^2}=\\sqrt{25}=5$.\n\nSquaring each component first removes every sign, so $\\left|\\begin{pmatrix}-2\\\\5\\end{pmatrix}\\right|=\\left|\\begin{pmatrix}2\\\\-5\\end{pmatrix}\\right|$: the signs of $x$ and $y$ never affect the magnitude."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VECMAG-03-2",
+     "body": "Because those bars measure a length, they also measure a distance: the gap between two points is just the length of the vector that joins them.\n\nThe distance from $A$ to $B$ is $|\\overrightarrow{AB}|$: first find the vector $\\overrightarrow{AB}$ (end minus start, as in Lesson 7.2), then find ITS magnitude.\n\nAll the vectors drawn from one fixed point to points on a circle of radius $r$ share the same magnitude $r$, however different their directions — magnitude measures length only, never direction."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VECMAG-03-3",
+     "body": "A magnitude is one number, and each of the three errors below quietly treats it as something else: as a quantity that can be added like a vector, as the sum of the two components, or as something that could come out negative.\n\n- **Adding magnitudes:** [[red:$|\\mathbf a+\\mathbf b|\\ne|\\mathbf a|+|\\mathbf b|$]] in general. Take $\\mathbf a=\\begin{pmatrix}3\\\\0\\end{pmatrix}$, $\\mathbf b=\\begin{pmatrix}0\\\\4\\end{pmatrix}$: $\\mathbf a+\\mathbf b=\\begin{pmatrix}3\\\\4\\end{pmatrix}$, so $|\\mathbf a+\\mathbf b|=5$, but $|\\mathbf a|+|\\mathbf b|=3+4=7$. Always add the VECTORS first, then find the magnitude of the result. (The two sides are equal only when the vectors point the same way.)\n- **Forgetting the square root**, or writing $\\sqrt{x^2+y^2}=x+y$.\n- **Writing $|\\mathbf a|$ as a column vector, or giving a negative magnitude.**"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VECMAG-03-4",
+     "body": "Adding the vectors first and measuring afterwards is the rule for a sum. For a scalar multiple the order makes no difference, and the effect on the length is exactly what the picture suggests.\n\nMultiplying a vector by a scalar $k$ multiplies its MAGNITUDE by $|k|$: $|k\\mathbf a|=|k|\\,|\\mathbf a|$.\n\nHere $k$ is the scalar and $|k|$ is its size with the sign thrown away, so a negative scalar stretches the arrow by the same amount as the matching positive one and then reverses it; $|\\mathbf a|$ is the original length. A length is never negative, which is why $|k|$ and not $k$ appears on the right-hand side.\n\nSo $|3\\mathbf a|=3|\\mathbf a|$, $|{-\\mathbf a}|=|\\mathbf a|$ (same length, opposite direction), and $\\left|\\tfrac12\\mathbf a\\right|=\\tfrac12|\\mathbf a|$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-VECMAG-03-5",
+     "body": "Those two results — scale or add the vectors first, take the magnitude last — fix the order of work for every magnitude question:\n\n1. Get the vector as a SINGLE column first (add, subtract or scale as needed).\n2. Square each component, then add.\n3. Take the square root.\n4. Round only at the end, as the question asks — leave as a surd or give $3$ significant figures.\n\nUseful whole-number triples to recognise on sight: $(3,4,5)$, $(5,12,13)$, $(8,15,17)$, $(7,24,25)$ and their multiples."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-VECMAG-03-6",
+     "body": "Rounding at the end keeps the answer accurate, but it says nothing about whether the number is plausible. A sketch does, through two inequalities that take seconds to check.\n\nSketch a right-angled triangle with legs $|x|$ and $|y|$. When both components are non-zero, the magnitude must be LONGER than either leg but SHORTER than their sum — if your answer fails either check, an arithmetic slip has crept in.\n\nFor example, $\\sqrt{29}=5.39$ lies sensibly between the legs $2$ and $5$ and their sum, $7$."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "Frases cortadas por la mitad por una linea en blanco (el visor las renderizaba como dos parrafos sueltos) recompuestas sin cambiar ni una palabra, solo uniendo las dos mitades con un espacio: TH-ALG-06-2, TH-ALG-06-9 y TH-ALG-06-10 (Indices II); TH-NUM-17-6 y TH-NUM-17-8 (Surds); TH-VEC2-02-5 y TH-VEC2-02-8 (Vectors in Two Dimensions); TH-NUM-01-0, TH-NUM-01-6 y TH-NUM-01-12 (Types of Number); TH-ALG-04-1 (Completing the Square). Son 11 casos en 5 de las 8 lecciones y el patron es siempre el mismo (la frase se corta justo despues de una coma o un punto y coma), asi que parece un defecto de generacion automatica que conviene buscar en el resto de paquetes.",
+  "Leccion «Fractions, Decimals and Percentages», bloque TH-FND-02-5: las cuatro lineas empezaban por el caracter de vineta «• », que NO esta en la sintaxis admitida por el visor, de modo que no se renderizaba como lista. Las he pasado a «- » sin tocar una sola palabra ni un solo numero. Merece la pena rastrear ese caracter en los demas bundles.",
+  "Leccion «Fractions, Decimals and Percentages», bloques TH-FND-02-7 y TH-FND-02-8: la formula destacada iba pegada al texto en la misma linea («[[green:...:]]$$\\frac23\\times\\frac45=...$$»). La he separado en su propio parrafo para que el $$ quede aislado; no he cambiado ni el texto ni la formula.",
+  "POSIBLE PROBLEMA DE RENDERIZADO NO CORREGIDO (leccion «Fractions, Decimals and Percentages», bloque TH-FND-02-7): el ejemplo de cancelacion usa \\cancel{...}, que en MathJax necesita la extension «cancel» (enclose). Si la configuracion del visor no la carga, ese bloque se vera roto. No he tocado la formula; que lo revise quien lleve la configuracion de MathJax.",
+  "Tres bloques de procedimiento tenian los pasos «(1) ... (2) ... (3) ...» metidos dentro de uno o dos parrafos corridos: TH-ALG-06-4 (Indices II), TH-VEC2-02-7 (Vectors) y TH-VECMAG-03-5 (Magnitude). Los he pasado a lista numerada «1. / 2. / 3. / 4.» con el texto literal de cada paso. AVISO TECNICO para quien aplique el parche: el validador de tools/apply_patches.py cuenta como «numero» un «1)» pero no un «1.» (su regex lleva un lookahead que excluye el punto), asi que esos tres bloques pueden salir con el aviso «N numeros del original no aparecen». Es solo eso, el texto esta completo.",
+  "Leccion «Fractions, Decimals and Percentages»: los bloques existentes usan los tipos «definition», «procedure» y «summary», que no estan en la lista de tipos permitidos para bloques nuevos del briefing (si los acepta apply_patches.py). Para no inventar convenio he dado a los dos bloques nuevos tipos de la lista del briefing: TH-FND-02-0B «intuition» y TH-FND-02-6B «caveat».",
+  "Leccion «Indices II»: el orden real de los bloques en el paquete es TH-ALG-06-0, -1, -2, -3, -4, -5, -9, -10, -6, -7, -8, es decir los tres bloques ADVANCED de indices fraccionarios van al final, detras de los CORE de ecuaciones exponenciales. No lo he cambiado (es coherente con dejar lo ADVANCED para una segunda lectura) y he escrito los enlaces en ese orden de lectura, no en orden de id. Los dos bloques nuevos (TH-ALG-06-0B y TH-ALG-06-5B) son CORE y van insertados donde hacian falta: el primero entre la intuicion y la tabla de leyes, el segundo justo antes de TH-ALG-06-9.",
+  "Leccion «Surds»: los 13 bloques de la leccion son scope ADVANCED y el unico CORE es TH-HIST, el bloque historico. Un alumno que solo vea el itinerario CORE se queda con la anecdota de los pitagoricos y con ninguna de las tecnicas. No he tocado los scope (estan en la lista de campos intocables), pero el reparto parece invertido y merece una mirada.",
+  "Leccion «Types of Number, Factors and Multiples», bloque TH-NUM-01-1: define $\\mathbb N$ como $0,1,2,3,\\ldots$ (incluyendo el cero). Hay especificaciones de GCSE e IGCSE donde los «natural numbers» empiezan en $1$ y el $0$ queda fuera. NO lo he corregido: el propio bloque se explica («the counting numbers $1,2,3,\\ldots$ together with $0$»), pero si el temario de referencia dice lo contrario, hay que cambiarlo ahi y en el resumen de la leccion a la vez.",
+  "Figuras: habia cinco bloques con «tiene_figura: true» cuyo texto no mencionaba la figura en ningun momento (TH-ALG-06-0, las duplicaciones de 2; TH-NUM-10-2, el circulo velocidad-distancia-tiempo; TH-ALG-04-0, el cuadrado por areas; TH-VEC2-02-4 y TH-VEC2-02-5). He anadido una referencia natural a cada una usando solo lo que dice su propio caption, sin describir nada nuevo ni inventar figuras.",
+  "Ninguna de las 8 lecciones estaba del todo bien, asi que las 8 llevan parche, pero no al mismo nivel: «Surds» y «Completing the Square» solo necesitaban pasamanos, glosa de simbolos y las frases recompuestas (cero bloques nuevos, su escalera ya estaba); «Indices II» y «Fractions, Decimals and Percentages» eran las que de verdad les faltaban escalones, y son las unicas donde he insertado bloques (dos en cada una).",
+  "Sobre el diagnostico automatico: el ARRANQUE_FRIO de «Magnitude of a Vector» (TH-VECMAG-03-0) y el de «Rates and Average Speed» (TH-NUM-10-0) son falsos positivos en cuanto a la idea: los dos bloques abren con un caso concreto (el dron, el «por cada uno»). Lo que si fallaba en esas dos lecciones es el bloque siguiente, donde la formula destacada entra sin glosa de simbolos ni unidades. He trabajado ahi."
+ ]
+}

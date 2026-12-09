@@ -1,0 +1,1499 @@
+{
+ "paquete": "GCSE_MATES_04",
+ "area": "GCSE_MATES",
+ "idioma": "en",
+ "lecciones": [
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "07_Constructing_and_Solving_Linear_Equations.json",
+   "title": "Constructing and Solving Linear Equations",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-ALG-07-7",
+     "det": "los primeros 220 caracteres van al 33% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ALG-07-3",
+     "det": "cohesion 0.034 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ALG-07-4",
+     "det": "cohesion 0.019 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ALG-07-7",
+     "det": "cohesion 0.027 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ALG-07-8",
+     "det": "cohesion 0.044 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.6,
+   "objectives": [
+    {
+     "id": "LO-ALG-07-1",
+     "statement": "Translate a worded description into an algebraic expression, equation, or formula, correctly handling order-sensitive phrases (e.g. 'less than') and phrases that require brackets.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG-07-TRANSLATE"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ALG-07-2",
+     "statement": "Solve a linear equation in one unknown, including brackets, the unknown on both sides, and a single numerical denominator such as $\\tfrac x3+2=7$, using the balance method and checking the solution by substitution. Equations containing two or more numerical denominators are Extended only (0580 E2.5.3) and are labelled as such.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG-07-SOLVE"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ALG-07-3",
+     "statement": "Construct a linear equation from a worded problem (geometry, ages, money, formulas), solve it, and answer the question actually asked, checking that the answer makes sense in context.",
+     "bloom": "analyze",
+     "concept_ids": [
+      "C-ALG-07-MODEL"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ALG-07-4",
+     "statement": "Write and simplify expressions for consecutive integers, even integers, and odd integers (and their products), and use them to construct and solve equations where quadratic terms cancel.",
+     "bloom": "analyze",
+     "concept_ids": [
+      "C-ALG-07-CONSEC"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-ALG-07-1",
+     "statement": "Expand a single bracket and a bracket preceded by a negative sign (Lesson 2.2).",
+     "why_it_matters": "Almost every equation with brackets in this lesson begins by expanding them; without this, the equation cannot be reduced to the simple collect-and-divide form the balance method needs.",
+     "blocking": true
+    },
+    {
+     "id": "PR-ALG-07-2",
+     "statement": "Collect like terms, including terms with a negative coefficient.",
+     "why_it_matters": "Once brackets are expanded, every equation-solving step depends on correctly moving and combining $x$-terms and number terms.",
+     "blocking": true
+    },
+    {
+     "id": "PR-ALG-07-3",
+     "statement": "Find the lowest common multiple (LCM) of two small numbers.",
+     "why_it_matters": "Clearing fractions from an equation requires multiplying every term by the LCM of the denominators; without this, the fractions cannot be removed cleanly.",
+     "blocking": true
+    },
+    {
+     "id": "PR-ALG-07-4",
+     "statement": "Write an algebraic expression from a worded description, handling order-sensitive phrases such as 'less than', and tell an expression, an equation and a formula apart (Lesson 2.1).",
+     "why_it_matters": "Every word problem in this lesson starts by turning English into algebra; a reversed subtraction or a confusion between an expression and an equation makes the equation wrong before any solving begins.",
+     "blocking": true
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Expression",
+     "definition": "An algebraic quantity with no equals sign, such as $3n+2$; it cannot be 'solved'."
+    },
+    {
+     "term": "Equation",
+     "definition": "A statement that two expressions are equal, such as $3n+2=11$, which can be solved for the unknown."
+    },
+    {
+     "term": "Formula",
+     "definition": "A general rule connecting two or more variables, such as $C=4+2.5h$."
+    },
+    {
+     "term": "Balance method",
+     "definition": "The technique of solving an equation by applying the same operation to both sides, keeping them equal, until the unknown stands alone."
+    },
+    {
+     "term": "Linear equation",
+     "definition": "An equation in which the unknown appears only to the first power (no $x^2$, $x^3$, etc.)."
+    },
+    {
+     "term": "Consecutive integers",
+     "definition": "Whole numbers that follow each other in order, differing by $1$ each time, such as $n,n+1,n+2$."
+    },
+    {
+     "term": "Lowest common multiple (LCM) of denominators",
+     "definition": "The smallest number that every denominator in an equation divides into exactly; multiplying every term by it clears all the fractions at once."
+    }
+   ],
+   "summary": {
+    "big_idea": "Algebra turns a worded description into a precise balance between two quantities; solving that balance always follows the same expand-collect-divide-check routine, whether the equation comes from a bare numeric puzzle or from a real-world problem about ages, shapes or costs, and the final answer must address exactly what was asked, not merely the value of the unknown letter.",
+    "key_points": [
+     "Translate carefully: 'A less than B' means $B-A$, and a multiplier on a whole worded sum needs brackets.",
+     "Solve by the balance method: expand brackets, clear fractions by multiplying every term by the LCM, collect $x$-terms and numbers separately, divide, then check.",
+     "Construct a word problem's equation by defining $x$ with units, expressing everything else in terms of it, and finding the fact that makes two quantities equal.",
+     "Always answer the question actually asked — often a quantity built from $x$, not $x$ itself — and check the answer makes sense in context.",
+     "Consecutive integers differ by $1$ ($n,n+1,n+2$); consecutive evens/odds differ by $2$ ($2n,2n+2$ or $2n+1,2n+3$); equal-area problems often collapse to a linear equation once matching $x^2$ terms cancel."
+    ],
+    "formulas": [
+     "\\text{'A less than B'}=B-A",
+     "n,\\ n+1,\\ n+2,\\ldots\\ (\\text{consecutive integers});\\quad 2n,\\ 2n+2,\\ldots\\ (\\text{consecutive evens})"
+    ],
+    "what_to_remember_if_nothing_else": "Translate order-sensitive phrases carefully, solve any linear equation with the same expand-collect-divide-check routine, and always finish by answering the actual question — substituting back if the question asked for something other than $x$ itself."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ALG-07-0",
+     "type": "intuition",
+     "title": "An equation is a balance",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG-07-SOLVE"
+     ],
+     "objective_ids": [
+      "LO-ALG-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "An equation is a balance: whatever you do to one side you must do to the other, so the two sides stay equal. Solving means undoing the operations applied to $x$ in the reverse order until $x$ stands alone.\n\nConstructing an equation is the same idea in reverse: describe a balance that the problem tells you must hold.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ALG-07-1",
+     "type": "formalisation",
+     "title": "Words to algebra, and three kinds of statement",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG-07-TRANSLATE"
+     ],
+     "objective_ids": [
+      "LO-ALG-07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Choose a letter for the unknown quantity (stating what it stands for), then translate each phrase: '$2$ more than $n$' is $n+2$; '$5$ less than $2p$' is $2p-5$;\n\n'the sum of $x$ and $y$, times $6$' is $6(x+y)$; 'an even number' is $2n$; 'an odd number' is $2n+1$. An **expression** has no equals sign ($3n+2$).\n\nAn **equation** states two expressions are equal and can be solved ($3n+2=11$). A **formula** connects two or more variables in a general rule (e.g. $C=4+2.5h$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-07-2",
+     "type": "caveat",
+     "title": "Three translation traps",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG-07-TRANSLATE"
+     ],
+     "objective_ids": [
+      "LO-ALG-07-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- '$5$ less than $x$' is $x-5$, not $5-x$: the order of subtraction is reversed compared with the words.\n- Forgetting brackets: '$3$ times the sum of $n$ and $2$' is $3(n+2)$, not $3n+2$.\n- Using a letter with no definition. Always write 'let $x$ be the number of…'.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-07-3",
+     "type": "worked_rule",
+     "title": "The balance method: a four-step strategy",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG-07-SOLVE"
+     ],
+     "objective_ids": [
+      "LO-ALG-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "(1) Expand brackets and clear fractions (multiply EVERY term by the LCM of the denominators). (2) Collect the $x$-terms on one side and the numbers on the other; keep the $x$-coefficient positive if possible. (3) Divide by the coefficient of $x$. (4) Check by substituting into the original equation. A linear equation has the unknown only to the first power; building it up from $x$ (e.g. $x\\to3x\\to3x+4$) and then undoing each step in reverse order (subtract $4$, divide by $3$) solves $3x+4=10$ to give $x=2$.\n\nClearing a single denominator, as in $\\tfrac x3+2=7$, is Core; an equation with two or more numerical denominators is Extended only (0580 E2.5.3) — see *Sign care when clearing fractions (Extended)* below.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-07-5",
+     "type": "worked_rule",
+     "title": "Constructing an equation from a problem",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG-07-MODEL"
+     ],
+     "objective_ids": [
+      "LO-ALG-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "(1) Read the problem and decide what is unknown; write 'let $x=\\ldots$' with units. (2) Express every other quantity in terms of $x$.\n\n(3) Find the fact that gives two equal quantities (a total, a perimeter, an angle sum) and write the equation. (4) Solve, then **answer the question asked** (often not the bare value of $x$ itself) and check it makes sense.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-07-6",
+     "type": "connection",
+     "title": "Checking a word-problem answer in the words",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG-07-MODEL"
+     ],
+     "objective_ids": [
+      "LO-ALG-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "After solving a word problem, test the answer in the WORDS, not only in the equation. If an age comes out negative, or a number of people is not a whole number, the equation (or its setup) was probably wrong — context is the final check, beyond the algebra itself.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-07-9",
+     "type": "connection",
+     "title": "Exam command words",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG-07-TRANSLATE",
+      "C-ALG-07-SOLVE",
+      "C-ALG-07-MODEL"
+     ],
+     "objective_ids": [
+      "LO-ALG-07-1",
+      "LO-ALG-07-2",
+      "LO-ALG-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "'Write an expression' needs no equals sign. 'Show that' needs every line of algebra shown. 'Solve' needs the value(s) of the unknown. In word problems, state your variable, and give the final answer with units.\n\nMarks are lost for solving correctly and then not answering the question that was actually asked.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-07-4",
+     "type": "caveat",
+     "title": "Sign care when clearing fractions (Extended)",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-07-SOLVE"
+     ],
+     "objective_ids": [
+      "LO-ALG-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Extended only (0580 E2.5.3).** Equations with two or more numerical denominators are examined on the Extended papers. When clearing fractions, the multiplying number must multiply EVERYTHING inside each numerator, and a minus sign in front of a fraction changes the signs of ALL terms in that numerator: $-\\tfrac{x-1}3\\times6=-2(x-1)=$[[green:$-2x+2$]], not [[red:$-2x-2$]].",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-07-7",
+     "type": "formalisation",
+     "title": "Consecutive integers, evens and odds",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-07-CONSEC"
+     ],
+     "objective_ids": [
+      "LO-ALG-07-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Consecutive integers: $n,\\ n+1,\\ n+2,\\ldots$ (each $1$ more than the last). Consecutive even integers: $2n,\\ 2n+2,\\ 2n+4,\\ldots$;\n\nconsecutive odd integers: $2n+1,\\ 2n+3,\\ldots$ (each $2$ more than the last, since skipping every other integer preserves parity). The product of two consecutive even integers: $2n(2n+2)=4n^2+4n=4n(n+1)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG-07-8",
+     "type": "connection",
+     "title": "Why the $x^2$ terms cancel in equal-area problems",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG-07-CONSEC",
+      "C-ALG-07-MODEL"
+     ],
+     "objective_ids": [
+      "LO-ALG-07-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Setting two quadratic expressions (such as two rectangle areas, each a product of two linear expressions in $x$) equal to each other produces an equation with an $x^2$ term on BOTH sides, which cancels, leaving an ordinary LINEAR equation.\n\nThis is why these 'Extended' problems, despite looking harder, are solved with exactly the same balance method as any other linear equation — the only new skill is expanding two brackets correctly first.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "18_Sketching_Curves.json",
+   "title": "Sketching Curves",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-ALG18-5",
+     "det": "los primeros 220 caracteres van al 47% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ALG18-2",
+     "det": "cohesion 0.048 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ALG18-5",
+     "det": "cohesion 0.019 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ALG18-6",
+     "det": "cohesion 0.019 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ALG18-7",
+     "det": "cohesion 0.045 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.6,
+   "objectives": [
+    {
+     "id": "LO-ALG18-1",
+     "statement": "Sketch a straight line $ax+by=c$ by finding its axis intercepts, and state its gradient.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG18-LINE"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ALG18-2",
+     "statement": "Sketch a quadratic curve from its equation, showing its shape, $y$-intercept, roots and axis of symmetry.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG18-QUAD"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ALG18-3",
+     "statement": "Find the turning point of a quadratic curve by completing the square, and state whether it is a maximum or a minimum.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG18-TURNPT"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-ALG18-4",
+     "statement": "Sketch a cubic curve from its factorised (or factorisable) form, showing its roots, end behaviour and any symmetry.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG18-CUBIC"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-ALG18-5",
+     "statement": "Sketch a reciprocal curve $y=\\tfrac ax+b$, stating its two asymptotes and any axis intercepts.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG18-RECIP"
+     ],
+     "scope": "ADVANCED"
+    },
+    {
+     "id": "LO-ALG18-6",
+     "statement": "Sketch an exponential curve $y=ar^x+b$, stating its horizontal asymptote and $y$-intercept.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-ALG18-EXP"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-ALG18-1",
+     "statement": "Factorise a quadratic expression $x^2+bx+c=(x+p)(x+q)$.",
+     "why_it_matters": "Finding the roots of a quadratic or cubic by factorising is the fastest route to the $x$-intercepts needed for every sketch in this lesson.",
+     "blocking": true
+    },
+    {
+     "id": "PR-ALG18-2",
+     "statement": "Expand a bracket such as $(x+p)^2$ or $(x-a)(x-b)$.",
+     "why_it_matters": "Completing the square and checking a turning point both rely on being able to expand a squared bracket back out and compare it with the original expression.",
+     "blocking": true
+    },
+    {
+     "id": "PR-ALG18-3",
+     "statement": "Substitute a value into an algebraic expression, including negative numbers.",
+     "why_it_matters": "Every $y$-intercept, turning-point value and intercept check in this lesson is a single substitution, and a sign slip there produces a wrongly placed sketch.",
+     "blocking": true
+    },
+    {
+     "id": "PR-ALG18-4",
+     "statement": "Recognise the shapes of plotted linear, quadratic, reciprocal and exponential graphs from a table of values (as drawn with a grid and scale in the previous lesson).",
+     "why_it_matters": "Sketching trades the grid and the table for direct recognition of the same shapes from the equation alone, so this lesson builds directly on having already seen each shape plotted accurately.",
+     "blocking": false
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Sketch",
+     "definition": "A quick graph showing only the correct overall shape and key features (intercepts, turning points, asymptotes), not drawn to scale.",
+     "concept_id": "C-ALG18-LINE"
+    },
+    {
+     "term": "Intercept",
+     "definition": "A point where a curve crosses an axis; the $y$-intercept is found by substituting $x=0$, the $x$-intercept(s) by setting $y=0$.",
+     "concept_id": "C-ALG18-LINE"
+    },
+    {
+     "term": "Axis of symmetry",
+     "definition": "The vertical line through a parabola's turning point, halfway between its two roots.",
+     "concept_id": "C-ALG18-QUAD"
+    },
+    {
+     "term": "Completing the square",
+     "definition": "Rewriting $x^2+bx+c$ as $(x+p)^2+q$, used to find a quadratic's exact turning point and roots.",
+     "concept_id": "C-ALG18-TURNPT"
+    },
+    {
+     "term": "Turning point",
+     "definition": "The point on a curve where it changes from increasing to decreasing (or vice versa); a maximum or a minimum.",
+     "concept_id": "C-ALG18-TURNPT"
+    },
+    {
+     "term": "Repeated root",
+     "definition": "A root where the curve touches the axis and turns back, rather than crossing straight through it.",
+     "concept_id": "C-ALG18-CUBIC"
+    },
+    {
+     "term": "Asymptote",
+     "definition": "A line that a curve approaches but never touches or crosses, in the relevant limit.",
+     "concept_id": "C-ALG18-RECIP"
+    },
+    {
+     "term": "Horizontal asymptote",
+     "definition": "A horizontal line that a curve's $y$-values approach as $x$ becomes very large (positive or negative).",
+     "concept_id": "C-ALG18-EXP"
+    },
+    {
+     "term": "End behaviour",
+     "definition": "What happens to a curve's $y$-values as $x$ becomes very large in the positive or negative direction.",
+     "concept_id": "C-ALG18-CUBIC"
+    },
+    {
+     "term": "S-shape",
+     "definition": "The characteristic shape of a cubic curve $y=ax^3+\\ldots$, rising (if $a>0$) or falling (if $a<0$) from one end to the other, possibly with up to two turning points.",
+     "concept_id": "C-ALG18-CUBIC"
+    }
+   ],
+   "summary": {
+    "big_idea": "Every function family has a characteristic shape that can be read directly from the FORM of its equation, and the equation's numbers then tell you exactly where to place that shape on the axes — so sketching trades the table and the grid of the drawing lesson for recognising the shape first and locating its key features (intercepts, turning points, asymptotes) second.",
+    "key_points": [
+     "A line needs just two intercepts (put $y=0$, then $x=0$) and extends beyond both.",
+     "A quadratic: shape from the sign of $a$, then $y$-intercept, roots (factorise), axis of symmetry (midpoint of roots), and turning point last.",
+     "Completing the square, $x^2+bx+c=(x+\\tfrac b2)^2+c-\\tfrac{b^2}4$, written as $(x+p)^2+q$, gives the exact turning point $(-p,q)$ directly, even when the quadratic does not factorise neatly.",
+     "A cubic's S-shape comes from the sign of the leading coefficient; its roots come from factorising, and a repeated root makes the curve touch rather than cross the axis.",
+     "$y=a/x+b$ has asymptotes $x=0$ and $y=b$; $y=ar^x+b$ has asymptote $y=b$ and $y$-intercept $(0,a+b)$ — in both cases, shifting by $b$ moves only the horizontal asymptote, leaving the shape unchanged."
+    ],
+    "formulas": [
+     "x^2+bx+c=\\left(x+\\dfrac b2\\right)^2+c-\\dfrac{b^2}4",
+     "\\text{axis of symmetry: } x=\\dfrac{x_1+x_2}2 \\text{ (midpoint of the roots)}",
+     "y=\\dfrac ax+b \\Rightarrow \\text{asymptotes } x=0,\\ y=b",
+     "y=ar^x+b \\Rightarrow \\text{asymptote } y=b,\\ y\\text{-intercept } (0,a+b)"
+    ],
+    "what_to_remember_if_nothing_else": "Identify the shape from the FORM of the equation first, then use the numbers in it to place that shape's intercepts, turning point or asymptotes — a sketch is judged on correct shape and labelled features, never on scale."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ALG18-0",
+     "type": "intuition",
+     "title": "Drawing versus sketching",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG18-LINE",
+      "C-ALG18-QUAD"
+     ],
+     "objective_ids": [
+      "LO-ALG18-1",
+      "LO-ALG18-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "To DRAW a graph you plot many points; to SKETCH a graph you draw only its shape and the features that matter: where it crosses the axes, where it turns, and the lines it approaches.\n\nA good sketch is quick, but it must be correct about every one of those features. Each family of functions has a CHARACTERISTIC SHAPE: a line, a U or cap, an S-shape, two hyperbola branches, a sweeping growth curve.\n\nThe equation tells you WHICH shape, and the numbers tell you WHERE the curve sits. Learn the shapes, then use the intercepts to place them on the axes.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ALG18-1",
+     "type": "formalisation",
+     "title": "What a sketch must show",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG18-LINE",
+      "C-ALG18-QUAD"
+     ],
+     "objective_ids": [
+      "LO-ALG18-1",
+      "LO-ALG18-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A sketch is NOT drawn to scale and needs no grid or scale on the axes. Marks are awarded for:\n\n- labelled axes and the correct overall SHAPE;\n- the coordinates of the points where the curve crosses the axes (INTERCEPTS);\n- turning points, when they are asked for or can be found;\n- the equations of any ASYMPTOTES (lines that the curve approaches in the relevant limit; a curve may cross a horizontal or oblique asymptote elsewhere);\n- smooth curves that behave correctly at the ends (for example not turning back where they should keep going).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG18-2",
+     "type": "worked_rule",
+     "title": "Sketching a line from its intercepts",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG18-LINE"
+     ],
+     "objective_ids": [
+      "LO-ALG18-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A line $ax+by=c$ needs just two points. The quickest are the INTERCEPTS: put $y=0$ to find where it cuts the $x$-axis, and $x=0$ for the $y$-axis.\n\nPlot the two intercepts and draw the line through them, extended beyond both points. Rearranging the equation into $y=mx+c$ form also gives the gradient $m$ directly.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG18-3",
+     "type": "worked_rule",
+     "title": "Sketching a quadratic",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG18-QUAD"
+     ],
+     "objective_ids": [
+      "LO-ALG18-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "The graph of $y=ax^2+bx+c$ is a PARABOLA. Read the equation in this order:\n\n1. SHAPE: $a>0$ gives a U-shape (smiling); $a<0$ gives a cap (frowning).\n2. $y$-INTERCEPT: put $x=0$: the curve crosses the $y$-axis at $(0,c)$.\n3. ROOTS: put $y=0$ and solve, usually by factorising. Roots are the $x$-intercepts. If there are none, the curve does not touch the $x$-axis.\n4. SYMMETRY: the axis of symmetry is the vertical line halfway between the roots, $x=\\tfrac{x_1+x_2}2$.\n5. TURNING POINT: lies on the axis of symmetry (find its $y$-value by substitution, or by completing the square).\n\nThe basic shapes $y=x^2$ (U), $y=-x^2$ (cap), $y=x^3$ (rising S) and $y=-x^3$ (falling S) are worth memorising: changing the coefficient only stretches, flips or moves them.\n\nWHAT CORE NEEDS: the Core syllabus (C2.11) asks you to recognise, sketch and interpret LINEAR and QUADRATIC graphs only, and for those, \"knowledge of symmetry and roots is required.\n\nKnowledge of turning points is not required\". So Core students can stop at step\n4. Step 5, completing the square, and the cubic, reciprocal and exponential curves later in this lesson all belong to Extended (E2.11),\n\nwhere turning points, asymptotes and completing the square ARE required.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ALG18-4",
+     "type": "caveat",
+     "title": "Four quadratic-sketch mistakes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ALG18-QUAD"
+     ],
+     "objective_ids": [
+      "LO-ALG18-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- Drawing the sketch with a sharp V or with a flat bottom. A parabola is smooth and rounded, and never has a straight part.\n- Getting the shape wrong from the sign of the $x^2$ term: $y=5-x^2$ has $a=-1$, so it is a [[blue:CAP]], even though it begins with a $5$.\n- Getting the sign of a root wrong: $(x+1)(x+3)=0$ gives $x=-1$ and $x=-3$, not $1$ and $3$; a bracket $(x+p)$ gives a root at $x=-p$.\n- Letting the two arms of the parabola bend back towards each other or cross the axis of symmetry.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG18-5",
+     "type": "formalisation",
+     "title": "Completing the square and the turning point",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG18-TURNPT"
+     ],
+     "objective_ids": [
+      "LO-ALG18-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "COMPLETING THE SQUARE rewrites $x^2+bx+c$ as $(x+p)^2+q$, using $x^2+bx+c=\\left(x+\\tfrac b2\\right)^2+c-\\tfrac{b^2}4$. Since the smallest value of $(x+p)^2$ is $0$ (at $x=-p$), the graph of $y=(x+p)^2+q$ has its MINIMUM at $(-p,q)$.\n\nFor $y=-(x+p)^2+q$, the turning point is a MAXIMUM at $(-p,q)$. For $y=a(x+p)^2+q$, the turning point is still $(-p,q)$, a minimum if $a>0$ and a maximum if $a<0$.\n\nCheck a completed-square result by expanding it back out and confirming it matches the original expression.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ALG18-6",
+     "type": "formalisation",
+     "title": "Cubic curves",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG18-CUBIC"
+     ],
+     "objective_ids": [
+      "LO-ALG18-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A cubic $y=ax^3+bx^2+cx$ has an S-SHAPED curve. If $a>0$ it starts low on the left and ends high on the right; if $a<0$ it is reversed. To locate it, FACTORISE to find the roots.\n\nThe curve may have two turning points, and it always crosses the $y$-axis at $(0,d)$ for $y=ax^3+bx^2+cx+d$.\n\nCurves such as $y=ax^3+b$ have the same S-shape WITHOUT turning points. A REPEATED factor gives a curve that TOUCHES the axis rather than crossing it: $y=x^2(x-3)$ touches at the origin and crosses at $x=3$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ALG18-7",
+     "type": "formalisation",
+     "title": "Reciprocal curves",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG18-RECIP"
+     ],
+     "objective_ids": [
+      "LO-ALG18-5"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "The curve $y=\\tfrac ax+b$ has two branches and TWO ASYMPTOTES: the vertical line $x=0$ (the $y$-axis) and the horizontal line $y=b$, which is the height the curve approaches for large $|x|$.\n\nThere is no $y$-intercept (the curve never reaches $x=0$). For the $x$-intercept, put $y=0$ and solve $\\tfrac ax=-b$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ALG18-8",
+     "type": "formalisation",
+     "title": "Exponential curves",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG18-EXP"
+     ],
+     "objective_ids": [
+      "LO-ALG18-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "An exponential curve $y=ar^x+b$ rises (or falls) ever more steeply on one side and flattens onto a HORIZONTAL ASYMPTOTE $y=b$ on the other. It passes through $(0,a+b)$, because $r^0=1$.\n\nAs $x\\to-\\infty$ (for $r>1$), $r^x\\to0$, so $y\\to b$: this is the asymptote.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ALG18-9",
+     "type": "worked_rule",
+     "title": "A sketching checklist",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-ALG18-LINE",
+      "C-ALG18-QUAD",
+      "C-ALG18-CUBIC",
+      "C-ALG18-RECIP",
+      "C-ALG18-EXP"
+     ],
+     "objective_ids": [
+      "LO-ALG18-1",
+      "LO-ALG18-2",
+      "LO-ALG18-4",
+      "LO-ALG18-5",
+      "LO-ALG18-6"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "1. IDENTIFY THE TYPE of function and its basic shape.\n2. AXES INTERCEPTS: $x=0$ for the $y$-intercept; $y=0$ for the roots.\n3. TURNING POINTS AND SYMMETRY (complete the square for quadratics).\n4. ASYMPTOTES for reciprocal and exponential curves; draw them dashed and label them with their equations.\n5. END BEHAVIOUR: what happens for large positive and negative $x$?\n6. Draw a smooth curve through the marked points and label the axes, intercepts and features.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "03_Ordering_and_the_Four_Operations.json",
+   "title": "Ordering and the Four Operations",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-NUM-03-4",
+     "det": "los primeros 220 caracteres van al 26% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-NUM-03-7",
+     "det": "los primeros 220 caracteres van al 36% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-NUM-03-6",
+     "det": "cohesion 0.000 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-NUM-03-8",
+     "det": "cohesion 0.000 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.2,
+   "objectives": [
+    {
+     "id": "LO-NUM-03-1",
+     "statement": "Place integers, decimals and fractions in order, and use the symbols $=,\\neq,>,<,\\geqslant,\\leqslant$ correctly.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-03-ORDER"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-NUM-03-2",
+     "statement": "Add, subtract, multiply and divide positive and negative (directed) numbers, and find the difference between two values.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-03-DIRECTED"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-NUM-03-3",
+     "statement": "Use the correct order of operations (BIDMAS) with brackets, powers, roots and fraction bars.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-03-BIDMAS"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-NUM-03-4",
+     "statement": "Calculate with decimals by hand (add, subtract, multiply, divide) and apply directed numbers and BIDMAS to real-life contexts such as temperature and money.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-03-DECIMAL",
+      "C-NUM-03-DIRECTED"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-NUM-03-1",
+     "statement": "Add, subtract, multiply and divide positive whole numbers fluently.",
+     "why_it_matters": "Every rule in this lesson for directed numbers and decimals builds on top of the same basic arithmetic facts; a shaky multiplication fact makes a correct sign-rule application still come out numerically wrong.",
+     "blocking": true
+    },
+    {
+     "id": "PR-NUM-03-2",
+     "statement": "Understand that integers include negative whole numbers as well as positive whole numbers and zero (from Lesson 1).",
+     "why_it_matters": "Ordering numbers and combining them with directed-number rules both require already accepting negative numbers as genuine numbers with a position on the number line, not merely 'positive numbers with a minus sign attached'.",
+     "blocking": true
+    },
+    {
+     "id": "PR-NUM-03-3",
+     "statement": "Recall squares and cubes, and evaluate a square or cube root (from Lesson 2).",
+     "why_it_matters": "The 'Indices' step of BIDMAS requires evaluating powers and roots correctly before combining them with the rest of an expression; a slip here corrupts every later step even if the order of operations itself is applied perfectly.",
+     "blocking": true
+    },
+    {
+     "id": "PR-NUM-03-4",
+     "statement": "Read and compare the place value of digits in a decimal number.",
+     "why_it_matters": "Lining up decimal points to add or subtract, and comparing two decimals of different lengths (e.g. $-0.6$ against $-0.06$), both depend on correctly reading which digit sits in which place.",
+     "blocking": false
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Directed number",
+     "definition": "A positive or negative number, where the sign shows its direction from zero on the number line.",
+     "concept_id": "C-NUM-03-DIRECTED"
+    },
+    {
+     "term": "Ascending order",
+     "definition": "Arrangement of numbers from smallest to largest.",
+     "concept_id": "C-NUM-03-ORDER"
+    },
+    {
+     "term": "Inequality symbol",
+     "definition": "One of $\\neq,>,<,\\geqslant,\\leqslant$, used to show that two numbers are not equal or to compare their sizes ($=$ is the equals sign, not an inequality).",
+     "concept_id": "C-NUM-03-ORDER"
+    },
+    {
+     "term": "BIDMAS",
+     "definition": "The order calculations must follow: Brackets, Indices, Division/Multiplication (left to right), Addition/Subtraction (left to right).",
+     "concept_id": "C-NUM-03-BIDMAS"
+    },
+    {
+     "term": "Difference",
+     "definition": "The result of subtracting the smaller of two values from the larger; always non-negative.",
+     "concept_id": "C-NUM-03-DIRECTED"
+    },
+    {
+     "term": "Bracket",
+     "definition": "A symbol that forces its contents to be evaluated as a single step, before any operation outside it.",
+     "concept_id": "C-NUM-03-BIDMAS"
+    },
+    {
+     "term": "Decimal place",
+     "definition": "A digit's position after the decimal point, used to control the accuracy of a decimal calculation.",
+     "concept_id": "C-NUM-03-DECIMAL"
+    }
+   ],
+   "summary": {
+    "big_idea": "A negative number is a direction on the number line, not just 'a positive number with a minus sign', and BIDMAS is simply the agreed order (brackets, indices, then $\\times/\\div$ left to right, then $+/-$ left to right) that gives every expression exactly one value — once both ideas are secure, every directed-number and order-of-operations question becomes mechanical.",
+    "key_points": [
+     "On the number line, numbers increase to the right; for NEGATIVE numbers, larger digits mean a SMALLER value ($-8<-3$).",
+     "$a-(-b)=a+b$ and $a+(-b)=a-b$; for multiplication/division, same signs give $+$, different signs give $-$.",
+     "BIDMAS: brackets, indices, division/multiplication (left to right), addition/subtraction (left to right); a fraction bar and a root sign both act as hidden brackets.",
+     "A difference is always larger minus smaller, and is never negative.",
+     "Decimals: align the decimal point to add/subtract; count the TOTAL decimal places of both numbers to multiply; make the divisor a whole number to divide."
+    ],
+    "formulas": [
+     "a-(-b)=a+b,\\qquad a+(-b)=a-b",
+     "(-a)\\times(-b)=ab,\\qquad (-a)\\times(b)=-ab"
+    ],
+    "what_to_remember_if_nothing_else": "Rewrite any 'subtract a negative' as 'add the positive' before calculating anything else, and always identify brackets and indices in an expression before touching $\\times/\\div$ or $+/-$."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-NUM-03-0",
+     "type": "intuition",
+     "title": "A negative number is just the other side of zero",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-ORDER",
+      "C-NUM-03-DIRECTED"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-1",
+      "LO-NUM-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A negative number is simply a number on the OTHER SIDE of zero on the number line. Adding moves you right; subtracting moves you left; and the sign of a number tells you which direction it points.\n\nThe order of operations (BIDMAS) is not a mathematical law of nature — it is a CONVENTION everyone agrees on, purely so that any expression has exactly one, unambiguous value.\n\nKeeping both pictures in mind (direction on a line; an agreed convention) turns both topics from a list of rules to memorise into something you can reconstruct by reasoning.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-03-1",
+     "type": "formalisation",
+     "title": "Ordering numbers on the number line",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-ORDER"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "On a number line, numbers increase to the right: a number is GREATER than another if it lies to its right. The larger the digits of a negative number, the SMALLER the number actually is: $-3.5<-1$.\n\n| Symbol | Meaning | Symbol | Meaning |\n|---|---|---|---|\n| $=$ | equal to | $\\neq$ | not equal to |\n| $>$ | greater than | $<$ | less than |\n| $\\geqslant$ | greater than or equal to | $\\leqslant$ | less than or equal to |\n\nThe symbol always 'opens' towards the larger number: $3>-2$ and $-2<3$ say exactly the same thing. In $-3\\leqslant n<2$, the integers satisfying both parts are $n=-3,-2,-1,0,1$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-NUM-03-2",
+     "type": "caveat",
+     "title": "Negative numbers with bigger digits are smaller",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-ORDER"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "[[red:Believing $-8>-3$ because $8>3$]] is one of the most common ordering errors in the whole course. On the number line, $-8$ lies to the LEFT of $-3$, so in fact [[green:$-8<-3$]]. A useful real-world check: owing £8 is a worse financial position than owing £3, even though $8>3$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-03-3",
+     "type": "formalisation",
+     "title": "Adding and subtracting directed numbers",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-DIRECTED"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Think of every calculation as MOVEMENT along the number line. Adding a positive number moves right; subtracting a positive number moves left. Subtracting a NEGATIVE number is the opposite of moving left, so it moves right instead.\n\n- Adding a negative is the same as subtracting: $a+(-b)=a-b$.\n- Subtracting a negative is the same as adding: $a-(-b)=a+b$.\n\nStarting at $2$: subtracting $8$ lands on $-6$; then adding $5$ reaches $-1$. So $2-8+5=-1$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-NUM-03-4",
+     "type": "formalisation",
+     "title": "Multiplying and dividing directed numbers",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-DIRECTED"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Multiplying or dividing: SAME signs give a positive answer; DIFFERENT signs give a negative answer.\n$$(+)(+)=+,\\qquad(-)(-)=+,\\qquad(+)(-)=-,\\qquad(-)(+)=-.$$\nThe same rule holds for division. With several factors, count the negatives: an EVEN number of negative factors gives $+$; an ODD number gives $-$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-03-5",
+     "type": "caveat",
+     "title": "A difference is always larger minus smaller",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-DIRECTED"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-2",
+      "LO-NUM-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A DIFFERENCE is always 'larger minus smaller', and is never negative. Between $5$ and $-10$ the difference is [[green:$5-(-10)=15$]], NOT [[red:$5-10=-5$]]. Count the steps on the number line if in doubt about which way round to subtract.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-03-6",
+     "type": "worked_rule",
+     "title": "BIDMAS: the order of operations",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-BIDMAS"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "To give every expression a single value, calculations are done in a fixed order, remembered as **BIDMAS**: **B**rackets (and fraction bars), **I**ndices (powers, roots), **D**ivision and **M**ultiplication (equal priority, left to right), **A**ddition and **S**ubtraction (equal priority, left to right).\n\nA fraction bar acts as a bracket around the top AND the bottom; a root sign acts as a bracket around what is inside it.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-NUM-03-7",
+     "type": "caveat",
+     "title": "Common BIDMAS slips",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-BIDMAS"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- Working strictly left to right regardless of operation type: $2+3\\times5$ is [[green:$17$]], not [[red:$25$]].\n- Doing $\\times$ before $\\div$ as a fixed habit: $24\\div4\\times3=(24\\div4)\\times3=18$, not $24\\div(4\\times3)=2$. They have EQUAL priority and go left to right.\n- Typing $-3^2$ into a calculator when meaning $(-3)^2$: use brackets.\n- For $\\tfrac{12+8}{7-3}$, typing $12+8\\div7-3$ loses the fraction bar's bracketing role; put the top and bottom in brackets instead.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-03-8",
+     "type": "worked_rule",
+     "title": "Decimals by hand",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-DECIMAL"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- **Add or subtract:** line up the decimal points and fill gaps with zeros.\n- **Multiply:** ignore the decimal points, multiply the whole numbers, then give the answer the same TOTAL number of decimal places as the two numbers together.\n- **Divide:** multiply both numbers by the same power of $10$ so that the divisor becomes a whole number.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-03-9",
+     "type": "self_explanation",
+     "title": "Check yourself before the exercises",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-DECIMAL",
+      "C-NUM-03-BIDMAS"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**1. Which is larger, $-8$ or $-3$?**\n\n> $-3$ is larger. On the number line $-8$ sits further to the left. For negative numbers the one with the **larger digits is the smaller number** — the positive-number rule reverses, and it has to be re-checked rather than carried over.\n\n**2. Work out $24\\div4\\times3$. Is the answer $2$ or $18$?**\n\n> $18$. Equal priority does **not** mean \"either order\": $\\times$ and $\\div$ are worked strictly left to right, so $24\\div4=6$ first, then $6\\times3=18$. Reading it as $24\\div(4\\times3)=2$ invents a bracket that is not there.\n\n**3. What does your calculator give for $-3^2$, and is that what you wanted?**\n\n> It gives $-9$, because the index binds only to the digit it touches. If you meant to square the whole negative number you must type $(-3)^2$ to get $9$. The missing bracket is the single most common calculator slip in this topic.\n\nIf any answer surprised you, go back to the number line and the BIDMAS left-to-right rule before practising.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-03-10",
+     "type": "connection",
+     "title": "Exam technique for directed numbers, BIDMAS and decimals",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-03-BIDMAS",
+      "C-NUM-03-DECIMAL"
+     ],
+     "objective_ids": [
+      "LO-NUM-03-3",
+      "LO-NUM-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Paper 1 and Paper 2 have no calculator, so directed numbers, decimals and BIDMAS must be done by hand with every step written down (method marks depend on it).\n\nOn the calculator paper, use the bracket and $(-)$ keys, and never round in the middle of a calculation: keep the full calculator value and round once at the end, to $3$ significant figures. For money, give two decimal places.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "15_Using_a_Calculator_Efficiently.json",
+   "title": "Using a Calculator Efficiently",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-NUM-15-2",
+     "det": "los primeros 220 caracteres van al 31% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-NUM-15-7",
+     "det": "los primeros 220 caracteres van al 44% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-NUM-15-1",
+     "det": "cohesion 0.041 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-NUM-15-3",
+     "det": "cohesion 0.048 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.2,
+   "objectives": [
+    {
+     "id": "LO-NUM-15-1",
+     "statement": "Carry a full, unrounded calculator value through a multi-step calculation using the answer memory or store key, and round only the final answer to the accuracy asked for.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-15-ROUNDING"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-NUM-15-2",
+     "statement": "Enter values correctly on a calculator, using brackets for multi-term numerators and denominators, the fraction and exponent keys, correct time entry, and standard form.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-15-ENTRY"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-NUM-15-3",
+     "statement": "Interpret a calculator display correctly as money, time, or standard form, and write a sensible final answer in the required form.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-NUM-15-DISPLAY"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-NUM-15-4",
+     "statement": "Use a quick estimate with rounded values to check that a calculator answer is reasonable, catching keying errors.",
+     "bloom": "analyze",
+     "concept_ids": [
+      "C-NUM-15-DISPLAY"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-NUM-15-1",
+     "statement": "Apply the order of operations (brackets, powers, multiplication/division, addition/subtraction) to a numerical expression.",
+     "why_it_matters": "A calculator follows this order automatically, so knowing it is the only way to predict what the calculator WILL do, and to spot when an unbracketed expression will be evaluated differently from what was intended.",
+     "blocking": true
+    },
+    {
+     "id": "PR-NUM-15-2",
+     "statement": "Convert between decimal hours and hours-and-minutes notation (from the Time lesson).",
+     "why_it_matters": "Entering a time correctly on a calculator means converting it to decimal hours first ($2$ h $30$ min $=2.5$ h); without this skill from the Time lesson, every time-based calculator calculation in this lesson starts from a wrong number.",
+     "blocking": true
+    },
+    {
+     "id": "PR-NUM-15-3",
+     "statement": "Write a number in standard form, $a\\times10^n$ with $1\\le a<10$ (from earlier in this unit).",
+     "why_it_matters": "Reading and entering a calculator's 'E' notation display correctly depends entirely on already knowing what standard form means and how the exponent affects the size of the number.",
+     "blocking": false
+    },
+    {
+     "id": "PR-NUM-15-4",
+     "statement": "Round a number to a given number of significant figures or decimal places.",
+     "why_it_matters": "This whole lesson is about WHEN to round (only at the very end); without already knowing HOW to round correctly, the final step of every calculation here cannot be completed accurately.",
+     "blocking": true
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Answer memory (Ans key)",
+     "definition": "A calculator key that recalls the full, unrounded result of the previous calculation, used to avoid retyping a rounded value.",
+     "concept_id": "C-NUM-15-ROUNDING"
+    },
+    {
+     "term": "Early rounding",
+     "definition": "Rounding an intermediate result and using the rounded value in a further calculation, which can introduce an avoidable error in the final answer.",
+     "concept_id": "C-NUM-15-ROUNDING"
+    },
+    {
+     "term": "Order of operations",
+     "definition": "The fixed sequence (brackets, powers, multiplication/division, addition/subtraction) a calculator follows when evaluating an expression.",
+     "concept_id": "C-NUM-15-ENTRY"
+    },
+    {
+     "term": "Standard form entry (EXP key)",
+     "definition": "The calculator key used to enter a number's power of $10$ directly, as in $3.2\\times10^8$.",
+     "concept_id": "C-NUM-15-ENTRY"
+    },
+    {
+     "term": "E notation",
+     "definition": "A calculator's way of displaying standard form on screen, e.g. $3.2\\text{E}8$ for $3.2\\times10^8$.",
+     "concept_id": "C-NUM-15-DISPLAY"
+    },
+    {
+     "term": "Estimation check",
+     "definition": "Using simply rounded values to predict the rough size of an answer, as a check against calculator keying errors.",
+     "concept_id": "C-NUM-15-DISPLAY"
+    }
+   ],
+   "summary": {
+    "big_idea": "Most calculator errors come from three habits, not a broken machine: rounding too early, entering a value in the wrong form (especially times), and misreading the display — all three are fixed by planning the calculation, keeping full precision with the Ans key until the final answer, and always finishing with a quick estimate.",
+    "key_points": [
+     "Never round in the middle of a calculation: use the Ans key or a store key, and round only the final answer to the accuracy asked for.",
+     "A fraction bar acts as brackets; a typed division sign does not — bracket any multi-term numerator or denominator explicitly.",
+     "Times are not decimals: convert minutes to a decimal fraction of an hour by dividing by $60$ before using a time in any calculation.",
+     "The calculator does not know units: $4.8$ might be $\\$4.80$ or $4$ h $48$ min depending on context, and 'E' notation means standard form.",
+     "Always finish with a quick estimate using rounded values, to catch a keying error before it reaches the final answer."
+    ],
+    "formulas": [
+     "x\\text{ h }y\\text{ min}=\\left(x+\\dfrac{y}{60}\\right)\\text{ h}",
+     "a\\text{E}n=a\\times10^{n}"
+    ],
+    "what_to_remember_if_nothing_else": "Treat the calculator as the LAST step: plan the calculation, enter it carefully with brackets where needed, keep the full display value with the Ans key throughout, and round only the final answer — then check it with a quick estimate."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-NUM-15-0",
+     "type": "intuition",
+     "title": "The calculator is the last step, not the first",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-15-ROUNDING"
+     ],
+     "objective_ids": [
+      "LO-NUM-15-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Think of the calculator as the [[blue:LAST step]], not the first. First decide what you want to calculate and roughly how big the answer should be; then key it in carefully; then read the display and decide how to write it in the required form.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-15-1",
+     "type": "worked_rule",
+     "title": "Never round in the middle of a calculation",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-15-ROUNDING"
+     ],
+     "objective_ids": [
+      "LO-NUM-15-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "The calculator stores about $10$ to $12$ significant figures. Every time you copy a ROUNDED number back into the calculator you lose accuracy, and the error can grow as the calculation continues.\n\nUse the **answer memory** (the Ans key) or a **store** key to carry a full value forward, and round only the **final** answer, to the accuracy asked for (usually $3$ significant figures, or $2$ decimal places for money).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-NUM-15-2",
+     "type": "caveat",
+     "title": "Three precision slips",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-15-ROUNDING"
+     ],
+     "objective_ids": [
+      "LO-NUM-15-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "[[red:Writing an intermediate result rounded to $2$ or $3$ figures and using THAT]]: $\\sqrt2\\approx1.41$ then $1.41\\times1000\\neq\\sqrt2\\times1000=1414.2$. Using a rounded value from an earlier part of a question in the next part: use the unrounded calculator value (or the Ans key) unless the question itself GIVES you the rounded value to use. Writing $\\tfrac13=0.33$ and then multiplying: use the fraction key, or keep the full display $0.3333333333$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-15-3",
+     "type": "formalisation",
+     "title": "Brackets and fractions",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-15-ENTRY"
+     ],
+     "objective_ids": [
+      "LO-NUM-15-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A calculator follows the order of operations (brackets, powers, division and multiplication, addition and subtraction).\n\nA long fraction bar acts as BRACKETS around the numerator and denominator on paper, but a typed division sign does NOT do this automatically — the brackets must be typed in explicitly.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-15-4",
+     "type": "worked_rule",
+     "title": "A practical rule for entering a fraction",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-15-ENTRY"
+     ],
+     "objective_ids": [
+      "LO-NUM-15-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Put brackets around any numerator or denominator that has more than one term, and around a negative number that is raised to a power: $(-3)^2=9$ but $-3^2=-9$.\n\nUse the fraction key or the exponent key for powers and roots. After keying in a long expression, READ IT BACK on the display before pressing equals.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-15-5",
+     "type": "formalisation",
+     "title": "Times and standard form are not ordinary decimals",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-15-ENTRY"
+     ],
+     "objective_ids": [
+      "LO-NUM-15-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Times are NOT decimals: $2$ h $30$ min is $2.5$ h, not $2.30$. Convert minutes to hours by dividing by $60$, or use a calculator's degrees-minutes-seconds key, which works in base $60$.\n\nFor very large or small numbers use the EXP (or $\\times10^{x}$) key: to enter $3.2\\times10^{8}$, press $3.2$, then the exponent key, then $8$ — this keeps the number together as ONE value.\n\nTyping $\\times10$ and then the power as separate steps can go wrong inside a division: $6\\div2\\times10^{3}$ is worked out as $(6\\div2)\\times10^{3}=3000$, not $6\\div(2\\times10^{3})=0.003$, so use the EXP key or brackets.\n\nUse the negative key $(-)$ for a negative NUMBER, and the subtraction key $-$ only BETWEEN two numbers.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-15-6",
+     "type": "formalisation",
+     "title": "Interpreting the display",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-15-DISPLAY"
+     ],
+     "objective_ids": [
+      "LO-NUM-15-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "The calculator does not know units, so it is YOUR job to decide what the number on the screen means.\n\n| Display | Context | Write as |\n|---|---|---|\n| $4.8$ | money in dollars | $\\$4.80$ (always 2 d.p.) |\n| $3.25$ | time in hours | $3$ h $15$ min ($0.25\\times60=15$) |\n| $2.7$ | time in hours | $2$ h $42$ min ($0.7\\times60=42$) |\n| $3.2\\text{E}8$ | large number | $3.2\\times10^{8}=320\\,000\\,000$ |\n| $4.5\\text{E}{-3}$ | small number | $4.5\\times10^{-3}=0.0045$ |\n| $0.6666666667$ | fraction $\\tfrac23$ | $\\tfrac23$, or $0.667$ to 3 s.f. |",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-NUM-15-7",
+     "type": "connection",
+     "title": "Always finish with a quick estimate",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-NUM-15-DISPLAY"
+     ],
+     "objective_ids": [
+      "LO-NUM-15-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "After every calculator answer do a QUICK ESTIMATE with rounded values. For $\\tfrac{45.7}{1.8+\\sqrt{2.5}}$: $\\sqrt{2.5}\\approx1.6$, $1.8+1.6\\approx3.4$, $45.7\\approx46$, so the answer should be around $46\\div3.4\\approx13.5$.\n\nA calculator answer of $135$ or $1.35$ would immediately show a keying error. Also check: units, sign, and whether the size is sensible for the context.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U03_Coordinate_Geometry.json",
+   "lesson_key": "03_Equations_of_Straight-Line_Graphs.json",
+   "title": "Equations of Straight-Line Graphs",
+   "course_label": "GCSE Mathematics",
+   "lang": "en",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-COORD-03-0",
+     "det": "la leccion abre al 10% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-COORD-03-3",
+     "det": "cohesion 0.054 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.0,
+   "objectives": [
+    {
+     "id": "LO-COORD-03-1",
+     "statement": "State the gradient and $y$-intercept of a line from its equation $y=mx+c$.",
+     "bloom": "understand",
+     "concept_ids": [
+      "C-COORD-03-MXC"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-COORD-03-2",
+     "statement": "Write down the equation of a line from its graph, in fully simplified $y=mx+c$ form.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-COORD-03-MXC"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-COORD-03-3",
+     "statement": "Use the equations $x=k$ and $y=k$ for vertical and horizontal lines.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-COORD-03-HV"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-COORD-03-4",
+     "statement": "Rearrange a line given as $ax+by=c$ into $y=mx+c$ form, and find the equation of the line through two given points.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-COORD-03-REARRANGE",
+      "C-COORD-03-TWOPTS"
+     ],
+     "scope": "ADVANCED"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "PR-COORD-03-1",
+     "statement": "Find the gradient of a line, either by reading a grid or from the coordinates of two points.",
+     "why_it_matters": "Every method of finding an equation in this lesson — from a graph or from two points — begins by finding the gradient $m$ exactly as in the previous lesson, before any new skill is applied.",
+     "blocking": true
+    },
+    {
+     "id": "PR-COORD-03-2",
+     "statement": "Substitute a pair of coordinates into an equation and solve the resulting one-step equation for an unknown constant.",
+     "why_it_matters": "Finding $c$ in $y=mx+c$, once $m$ is known, is always a substitute-and-solve step using one point's coordinates.",
+     "blocking": true
+    },
+    {
+     "id": "PR-COORD-03-3",
+     "statement": "Rearrange a simple equation to make a chosen letter the subject, such as turning $2y=6x-8$ into $y=3x-4$.",
+     "why_it_matters": "Reading the gradient and intercept from a line given as $ax+by=c$ (Extended) is impossible without first rearranging it into $y=mx+c$ form.",
+     "blocking": false
+    }
+   ],
+   "keywords": [
+    {
+     "term": "$y$-intercept",
+     "definition": "The value of $y$ where a line crosses the $y$-axis, the constant $c$ in $y=mx+c$.",
+     "concept_id": "C-COORD-03-MXC"
+    },
+    {
+     "term": "Standard form $y=mx+c$",
+     "definition": "The usual way of writing a non-vertical straight line's equation, showing its gradient $m$ and $y$-intercept $c$ directly.",
+     "concept_id": "C-COORD-03-MXC"
+    },
+    {
+     "term": "Rearranging",
+     "definition": "Changing the form of an equation, such as turning $ax+by=c$ into $y=mx+c$, without changing which points satisfy it.",
+     "concept_id": "C-COORD-03-REARRANGE"
+    },
+    {
+     "term": "Equation through two points",
+     "definition": "The line found by first computing the gradient between two given points, then substituting one point's coordinates to find $c$.",
+     "concept_id": "C-COORD-03-TWOPTS"
+    }
+   ],
+   "summary": {
+    "big_idea": "Just two numbers, the gradient $m$ and the $y$-intercept $c$, completely determine a non-vertical straight line; every method in this lesson — reading a graph, rearranging $ax+by=c$, or using two points — is simply a different route to finding those same two numbers.",
+    "key_points": [
+     "$y=mx+c$: $m$ is the gradient, $c$ is the $y$-intercept $(0,c)$; rearrange so the $x$-term comes first before reading either off.",
+     "From a graph: read $c$ directly, find $m$ with a gradient triangle, write the equation, check with a third point.",
+     "$y=c$ is horizontal; $x=k$ is vertical (no gradient, so no $y=mx+c$ form at all).",
+     "$ax+by=c$ (Extended): isolate $y$ to rearrange, or use $-\\tfrac ab$ as a quick check on the gradient.",
+     "Through two points (Extended): find $m$ first, then substitute ONE point's full coordinates to find $c$ — never mix coordinates from different points."
+    ],
+    "formulas": [
+     "y=mx+c",
+     "m=\\dfrac{y_B-y_A}{x_B-x_A}"
+    ],
+    "what_to_remember_if_nothing_else": "Any straight line's full equation comes from finding its gradient first, then substituting one known point's coordinates to find the $y$-intercept — always finish by writing $y=mx+c$ with both numbers in place."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-COORD-03-0",
+     "type": "intuition",
+     "title": "An equation is a recipe for building a line",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-COORD-03-MXC"
+     ],
+     "objective_ids": [
+      "LO-COORD-03-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Two numbers are enough to send someone a line by text message. Say \"$m=2$, $c=-1$\" and they can draw exactly the line you are looking at, with no further description.\n\nThe equation $y=mx+c$ is the recipe: start at height $c$ on the $y$-axis, then for every step of $1$ to the right, go up $m$. Follow it and the line builds itself.\n\nThat is the whole lesson in one sentence — just [[blue:two numbers, $m$ and $c$]], describe the ENTIRE line, and nothing else about it needs to be known. It also means the two things to extract from any line problem are always the same: how steep, and where it crosses the $y$-axis. Find those two and you have the equation.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-COORD-03-1",
+     "type": "formalisation",
+     "title": "The form $y=mx+c$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-COORD-03-MXC"
+     ],
+     "objective_ids": [
+      "LO-COORD-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A straight line that is not vertical has an equation of the form\n$$y=mx+c,$$\nwhere $m$ is the **gradient** and $c$ is the **$y$-intercept** — the value of $y$ where the line crosses the $y$-axis, i.e. the point $(0,c)$.\n\nThis works because: when $x=0$, $y=c$, so the line passes through $(0,c)$; and when $x$ increases by $1$, $y$ increases by $m$ — exactly the definition of the gradient from the previous lesson.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-03-2",
+     "type": "caveat",
+     "title": "Reading m and c correctly",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-COORD-03-MXC"
+     ],
+     "objective_ids": [
+      "LO-COORD-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Three errors are common when reading $m$ and $c$:\n\n- Reading the number in front of $x$ as the intercept, or swapping $m$ and $c$ entirely. In $y=7-2x$ the gradient is [[green:$-2$]], not [[red:$7$]].\n- Forgetting the sign: $y=x-5$ has $c=-5$; and $y=5-x$ has $m=-1$.\n- Writing the final answer as 'm=..., c=...' when the question asks for an equation — the answer must be $y=mx+c$ with the numbers substituted in.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-03-3",
+     "type": "worked_rule",
+     "title": "Finding the equation from a graph",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-COORD-03-MXC"
+     ],
+     "objective_ids": [
+      "LO-COORD-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "1. Read $c$ where the line crosses the $y$-axis.\n2. Find $m$ with a gradient triangle (pick two clear grid points; remember the sign).\n3. Write $y=mx+c$.\n4. Check with another point on the line.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-03-4",
+     "type": "formalisation",
+     "title": "Vertical and horizontal lines, revisited",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-COORD-03-HV"
+     ],
+     "objective_ids": [
+      "LO-COORD-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "A **horizontal** line has gradient $0$, so $y=0x+c$ simplifies to $y=c$. A **vertical** line has an undefined gradient and cannot be written as $y=mx+c$ at all; its equation is $x=k$.\n\n- $y=c$: horizontal line through $(0,c)$, e.g. $y=-2$ is parallel to the $x$-axis, $2$ units below it.\n- $x=k$: vertical line through $(k,0)$, e.g. $x=4$ is parallel to the $y$-axis.\n\nEquations must be fully simplified: write $y=2x+1$, not $2y=4x+2$ or an unsimplified fraction; for $ax+by=c$ (Extended), use integer coefficients with no common factor.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-03-5",
+     "type": "formalisation",
+     "title": "Lines in the form $ax+by=c$",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-03-REARRANGE"
+     ],
+     "objective_ids": [
+      "LO-COORD-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Extended questions give lines such as $5x+4y=8$. To find the gradient and $y$-intercept, rearrange into $y=mx+c$ by isolating $y$ step by step. The $y$-intercept can also be found directly by substituting $x=0$;\n\nthe gradient equals $-\\tfrac ab$ once the equation is written as $ax+by=c$ (provided $b\\ne0$), which gives a quick check on the rearranged value.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-03-6",
+     "type": "worked_rule",
+     "title": "The line through two points",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-03-TWOPTS"
+     ],
+     "objective_ids": [
+      "LO-COORD-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Given two points $A$ and $B$:\n\n1. Calculate $m=\\tfrac{y_B-y_A}{x_B-x_A}$.\n2. Write $y=mx+c$ and substitute the coordinates of ONE point (both $x$ and $y$ from the SAME point) to find $c$.\n3. State the equation and check it with the OTHER point.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-03-7",
+     "type": "caveat",
+     "title": "A common slip finding c",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-03-TWOPTS"
+     ],
+     "objective_ids": [
+      "LO-COORD-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Do not mix the coordinates when substituting: use the $x$ and $y$ of the SAME point. Also keep $y=mx+c$ in the final answer, with $x$ and $y$ as letters still present — a common slip is to give only the numerical values 'm=-2, c=2' without writing the equation itself.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-COORD-03-8",
+     "type": "connection",
+     "title": "Exam guidance for finding an equation",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-COORD-03-TWOPTS"
+     ],
+     "objective_ids": [
+      "LO-COORD-03-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "'Find the equation of the line through...' is usually worth about $3$ marks: one for the gradient, one for the method used to find $c$, and one for the final equation.\n\nThese questions appear on both the calculator and non-calculator papers, so showing the working matters. If the question says 'show that', every step must be shown explicitly, including the substitution of a point into the equation.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

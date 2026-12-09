@@ -1,0 +1,1040 @@
+{
+ "paquete": "SEL_MAT_II_04",
+ "area": "SEL_MAT_II",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "03_La_desigualdad_de_Chebyshev.json",
+   "title": "La desigualdad de Chebyshev",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Distribuciones de probabilidad",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.05→0.58"
+    }
+   ],
+   "prioridad": 9,
+   "objectives": [
+    {
+     "id": "LO-MN03-1",
+     "statement": "Enunciar la desigualdad de Chebyshev y explicar qué garantiza sobre CUALQUIER distribución, conocidas solo su media y su desviación típica.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MN05"
+     ],
+     "scope": "EXTENSION"
+    },
+    {
+     "id": "LO-MN03-2",
+     "statement": "Aplicar la desigualdad de Chebyshev para acotar la probabilidad de que una variable se aleje de su media más de k desviaciones típicas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN05"
+     ],
+     "scope": "EXTENSION"
+    },
+    {
+     "id": "LO-MN03-3",
+     "statement": "Reconocer que Chebyshev da una cota mínima garantizada, no el valor exacto, y que suele ser más conservadora que un cálculo exacto cuando se conoce la distribución.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MN05"
+     ],
+     "scope": "EXTENSION"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MN04",
+     "statement": "Media, varianza y desviación típica de una variable aleatoria (lección 1 de esta unidad).",
+     "blocking": true,
+     "why_it_matters": "La desigualdad de Chebyshev se enuncia enteramente en términos de $\\mu=E(X)$ y $\\sigma=\\sigma(X)$; sin esos dos valores no hay nada que sustituir en la fórmula."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Desigualdad de Chebyshev",
+     "definition": "$P(\\mu-k\\sigma<X<\\mu+k\\sigma)\\geq1-1/k^2$, válida para cualquier distribución con media y desviación típica finitas.",
+     "concept_id": "C-MN05"
+    },
+    {
+     "term": "Cota (en probabilidad)",
+     "definition": "Garantía mínima (o máxima) sobre un valor, sin ser necesariamente el valor exacto.",
+     "concept_id": "C-MN05"
+    }
+   ],
+   "summary": {
+    "big_idea": "La desigualdad de Chebyshev garantiza una probabilidad mínima de estar cerca de la media, para CUALQUIER distribución, usando solo la media y la desviación típica.",
+    "key_points": [
+     "**Fórmula:** $P(\\mu-k\\sigma<X<\\mu+k\\sigma)\\geq1-1/k^2$, válida para todo $k>0$, informativa solo si $k>1$.",
+     "**Válida para cualquier distribución:** no requiere conocer su forma exacta.",
+     "**Es una cota, no un valor exacto:** el valor real puede ser mayor.",
+     "**k=2 da 0,75; k=3 da 8/9≈0,889:** valores de referencia habituales."
+    ],
+    "formulas": [
+     "P(\\mu-k\\sigma<X<\\mu+k\\sigma)\\geq1-\\dfrac{1}{k^2}"
+    ],
+    "what_to_remember_if_nothing_else": "Chebyshev da un mínimo garantizado (con ≥), nunca el valor exacto de la probabilidad."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MN03-0",
+     "type": "intuition",
+     "title": "¿Qué podemos garantizar sin conocer la distribución exacta?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN05"
+     ],
+     "objective_ids": [
+      "LO-MN03-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si solo se conocen la media $\\mu$ y la desviación típica $\\sigma$ de una variable aleatoria, pero NO su distribución exacta (no se sabe si es binomial, normal, o ninguna de las anteriores), ¿se puede decir algo sobre cómo de probable es que un valor se aleje mucho de la media?\n\nSorprendentemente, sí: la **desigualdad de Chebyshev** da una garantía válida para CUALQUIER distribución, sea cual sea su forma, usando solo $\\mu$ y $\\sigma$. (Contenido de ampliación: no suele aparecer en la PAU.)",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MN03-1",
+     "type": "formalisation",
+     "title": "Enunciado de la desigualdad de Chebyshev",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN05"
+     ],
+     "objective_ids": [
+      "LO-MN03-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si $X$ tiene media $\\mu$ y desviación típica $\\sigma$ finitas, para cualquier $k>0$: $$P(|X-\\mu|<k\\sigma)\\geq1-\\dfrac1{k^2}\\quad\\Longleftrightarrow\\quad P(|X-\\mu|\\geq k\\sigma)\\leq\\dfrac1{k^2}$$ Es decir, $P(\\mu-k\\sigma<X<\\mu+k\\sigma)\\geq1-1/k^2$.\n\nSolo es informativa si $k>1$ (con $k=1$ la cota es 0 y con $k<1$ es negativa). Para un intervalo $(a,b)$ simétrico respecto de $\\mu$, $k=(b-\\mu)/\\sigma$.\n\nAlgunos valores de referencia: $k=1{,}5\\Rightarrow0{,}556$; $k=2\\Rightarrow0{,}75$; $k=3\\Rightarrow0{,}889$; $k=4\\Rightarrow0{,}9375$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN03-2",
+     "type": "caveat",
+     "title": "Una cota, no un valor exacto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN05"
+     ],
+     "objective_ids": [
+      "LO-MN03-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Chebyshev da una GARANTÍA MÍNIMA, válida siempre, pero casi nunca el valor exacto. Si se conoce la distribución real (por ejemplo, que es normal), el valor exacto suele ser bastante mayor que la cota: para una normal, $P(\\mu-2\\sigma<X<\\mu+2\\sigma)\\approx0{,}9545$ (95,45 %), muy por encima del 75 % que garantiza Chebyshev.\n\nLa ventaja de Chebyshev es que NO necesita saber la distribución; el precio es que, cuando sí se conoce, es mucho más pesimista de lo necesario.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN03-3",
+     "type": "worked_rule",
+     "title": "Cómo elegir $k$ según la probabilidad pedida",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN06"
+     ],
+     "objective_ids": [
+      "LO-MN03-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Chebyshev da cotas en función de $k$: $P(|X-\\mu|<k\\sigma)\\geq 1-1/k^2$. En examen suelen plantearse dos tipos de preguntas:\n\n**Tipo 1 — 'Halla un intervalo con probabilidad al menos $p$':** Se despeja $k$ de $1-1/k^2=p$, es decir, $k=1/\\sqrt{1-p}$. Ejemplo: para $p=0{,}75$, $k=1/\\sqrt{0{,}25}=2$. El intervalo es $(\\mu-2\\sigma,\\,\\mu+2\\sigma)$.\n\n**Tipo 2 — '¿Qué probabilidad tiene de estar a menos de $d$ unidades de la media?':** Se calcula $k=d/\\sigma$ y se sustituye en la cota: $P(|X-\\mu|<d)\\geq 1-\\sigma^2/d^2$.\n\nEn ambos casos, Chebyshev da un **mínimo garantizado**, no el valor exacto. Si además se sabe que $X$ es normal, el valor real se lee en la tabla de la $N(0,1)$ y será notablemente mayor.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: Chebyshev acota, no calcula",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Tres preguntas rápidas.\n\n**1. ¿Chebyshev da el valor exacto de $P(|X-\\mu|<k\\sigma)$?**\n\n> No: da una **cota inferior**, $P\\geq 1-\\frac{1}{k^{2}}$. La probabilidad real suele ser bastante mayor. Para $k=2$ Chebyshev garantiza al menos $0{,}75$; en una distribución normal el valor real es $0{,}95$. Confundir cota con valor es el error del bloque.\n\n**2. ¿Sirve con $k=1$?**\n\n> No: $1-\\frac{1}{1}=0$, y «la probabilidad es al menos 0» no informa de nada. La desigualdad solo es útil para $k>1$.\n\n**3. ¿Acota una cola o las dos?**\n\n> Las **dos a la vez**: el intervalo $(\\mu-k\\sigma,\\ \\mu+k\\sigma)$ es simétrico y la cota se refiere al conjunto. No se puede dividir por dos para obtener la probabilidad de una sola cola, porque Chebyshev no supone simetría de la distribución.\n\n> Su valor está justo en eso: vale para **cualquier** distribución, conocida o no, con solo saber $\\mu$ y $\\sigma$. A cambio de esa generalidad, la cota es floja.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_geometria_metrica.json",
+   "lesson_key": "03_Proyección_ortogonal_de_un_punto_y_de_una_recta.json",
+   "title": "Proyección ortogonal de un punto y de una recta",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Geometría métrica en el espacio",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "alta",
+     "det": "bloque 1→2 (intuition→formalisation) densidad 0.04→0.51"
+    }
+   ],
+   "prioridad": 9,
+   "objectives": [
+    {
+     "id": "LO-MG03-1",
+     "statement": "Hallar la proyección ortogonal de un punto sobre una recta, resolviendo el parámetro $t$ que hace perpendicular el vector $PQ$ al director de la recta.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG03-2",
+     "statement": "Hallar la proyección ortogonal de un punto sobre un plano, usando la recta perpendicular al plano que pasa por el punto.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG03-3",
+     "statement": "Hallar la proyección ortogonal de una recta sobre un plano, construyendo el plano auxiliar que la contiene y es perpendicular al plano dado.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MG03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MG03-4",
+     "statement": "Justificar por qué el plano auxiliar del método de proyección de una recta es automáticamente perpendicular al plano dado, sin necesidad de comprobarlo aparte.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MG03"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MG-07",
+     "statement": "Resolver el sistema formado por las ecuaciones de una recta y de un plano para hallar su punto de corte (lección 5 de la unidad anterior).",
+     "blocking": true,
+     "why_it_matters": "Toda proyección ortogonal se reduce, en el fondo, a cortar una recta auxiliar con el objeto sobre el que se proyecta."
+    },
+    {
+     "id": "P-MG-08",
+     "statement": "Escribir la ecuación de un plano a partir de un punto y un vector normal.",
+     "blocking": true,
+     "why_it_matters": "El plano auxiliar perpendicular a una recta (para proyectar un punto) y el plano auxiliar que contiene a una recta (para proyectarla) se construyen así."
+    },
+    {
+     "id": "P-MG-09",
+     "statement": "Calcular el producto vectorial de dos vectores para obtener un tercero perpendicular a ambos.",
+     "blocking": true,
+     "why_it_matters": "El plano auxiliar del método de proyección de una recta sobre un plano usa, como normal, el producto vectorial del director de la recta y el normal del plano."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Proyección ortogonal de un punto sobre una recta",
+     "definition": "El punto de la recta más cercano al punto dado; se obtiene exigiendo que el vector que los une sea perpendicular al director.",
+     "concept_id": "C-MG03"
+    },
+    {
+     "term": "Proyección ortogonal de un punto sobre un plano",
+     "definition": "El punto del plano más cercano al punto dado; se obtiene cortando el plano con la recta perpendicular a él que pasa por el punto.",
+     "concept_id": "C-MG03"
+    },
+    {
+     "term": "Proyección ortogonal de una recta sobre un plano",
+     "definition": "Otra recta, contenida en el plano, obtenida cortando el plano con el plano auxiliar que contiene a la recta original y es perpendicular al plano dado.",
+     "concept_id": "C-MG03"
+    }
+   ],
+   "summary": {
+    "big_idea": "Proyectar ortogonalmente un punto sobre una recta o un plano consiste en construir una recta perpendicular por el punto y cortarla con el objeto dado; proyectar una recta entera sobre un plano consiste en construir el plano auxiliar que la contiene y es automáticamente perpendicular al plano dado, y cortarlo con él.",
+    "key_points": [
+     "**Punto sobre recta:** $t=\\dfrac{\\overrightarrow{AP}\\cdot\\vec v}{|\\vec v|^2}$, $Q=A+t\\vec v$.",
+     "**Punto sobre plano:** $t=-\\dfrac{Ax_0+By_0+Cz_0+D}{A^2+B^2+C^2}$, $Q=(x_0+At,y_0+Bt,z_0+Ct)$.",
+     "**Recta sobre plano:** plano auxiliar $\\pi'$ (por $A$, normal $\\vec u\\times\\vec n$); proyección $=\\pi\\cap\\pi'$.",
+     "$\\pi'$ es perpendicular a $\\pi$ SIEMPRE, automáticamente, por ser $\\vec u\\times\\vec n$ perpendicular a $\\vec n$ por definición."
+    ],
+    "formulas": [
+     "t=\\dfrac{\\overrightarrow{AP}\\cdot\\vec v}{|\\vec v|^2}",
+     "t=-\\dfrac{Ax_0+By_0+Cz_0+D}{A^2+B^2+C^2}"
+    ],
+    "what_to_remember_if_nothing_else": "Toda proyección termina en un punto explícito ($A+t\\vec v$, nunca solo $t$); y el plano auxiliar para proyectar una recta se construye con su director MÁS el normal del plano dado."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MG03-0",
+     "type": "intuition",
+     "title": "La sombra que deja un objeto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG03"
+     ],
+     "objective_ids": [
+      "LO-MG03-1",
+      "LO-MG03-2",
+      "LO-MG03-3"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Con el sol justo encima, tu sombra se reduce a una mancha a tus pies: el punto del suelo que tienes más cerca. Cambia el sol por una luz que llegue siempre perpendicular al objeto y tienes la proyección ortogonal.\n\nLa proyección ortogonal de un punto $P$ sobre una recta o un plano es, intuitivamente, la 'sombra' que $P$ proyectaría sobre ese objeto si la luz llegara perpendicularmente a él: el punto $Q$ del objeto más cercano a $P$.\n\nLa proyección de una recta entera sobre un plano es, igualmente, la sombra que esa recta proyectaría sobre el plano: otra recta, contenida en el plano.\n\nGuárdate esa frase —*el punto más cercano*— porque es la bisagra con la lección 5: en cuanto sabes proyectar, la distancia de $P$ al objeto es simplemente la distancia de $P$ a su sombra. Y la comprobación de que has proyectado bien es siempre la misma: el vector $\\overrightarrow{PQ}$ tiene que ser perpendicular al objeto.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MG03-1",
+     "type": "formalisation",
+     "title": "Proyección de un punto sobre una recta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG03"
+     ],
+     "objective_ids": [
+      "LO-MG03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dado $P$ y la recta $r$ (punto $A$, director $\\vec v$), la proyección $Q$ es el punto de $r$ tal que $\\overrightarrow{PQ}\\perp\\vec v$. Escribiendo $Q=A+t\\vec v$ e imponiendo $\\overrightarrow{PQ}\\cdot\\vec v=0$:\n\n$$(A+t\\vec v-P)\\cdot\\vec v=0\\ \\Longrightarrow\\ t=\\dfrac{\\overrightarrow{AP}\\cdot\\vec v}{|\\vec v|^2}$$\n\ny la proyección buscada es $Q=A+t\\vec v$ (cuidado: $t$ por sí solo NO es la respuesta, hay que sustituirlo de vuelta).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG03-2",
+     "type": "formalisation",
+     "title": "Proyección de un punto sobre un plano",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG03"
+     ],
+     "objective_ids": [
+      "LO-MG03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dado $P(x_0,y_0,z_0)$ y el plano $\\pi:Ax+By+Cz+D=0$, se construye la recta perpendicular a $\\pi$ por $P$ (usando el normal $(A,B,C)$ como director): $x=x_0+At,\\ y=y_0+Bt,\\ z=z_0+Ct$. Sustituyendo en $\\pi$:\n\n$$A(x_0+At)+B(y_0+Bt)+C(z_0+Ct)+D=0\\ \\Longrightarrow\\ t=-\\dfrac{Ax_0+By_0+Cz_0+D}{A^2+B^2+C^2}$$\n\ny la proyección es $Q=(x_0+At,\\,y_0+Bt,\\,z_0+Ct)$. El signo menos y el denominador no son arbitrarios: salen directamente de despejar $t$ en esa ecuación, y conviene reconstruirlos cada vez en vez de memorizarlos sueltos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG03-3",
+     "type": "formalisation",
+     "title": "Proyección de una recta sobre un plano",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG03"
+     ],
+     "objective_ids": [
+      "LO-MG03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dada $r$ (punto $A$, director $\\vec u$) y $\\pi$ (normal $\\vec n$):\n\n1) Se construye el plano auxiliar $\\pi'$ que contiene a $r$ y es perpendicular a $\\pi$: pasa por $A$ y tiene normal $\\vec n_{\\pi'}=\\vec u\\times\\vec n$.\n2) La proyección es la recta $s=\\pi\\cap\\pi'$ (se puede dar en implícitas o pasarla a paramétricas).\n\nEsto vale siempre que $\\vec u\\times\\vec n\\neq\\vec 0$, es decir, que $r$ no sea perpendicular a $\\pi$. Si $r\\perp\\pi$ (es decir, $\\vec u\\parallel\\vec n$), la proyección degenera en un único punto: el de corte $r\\cap\\pi$.\n\nMétodo alternativo: proyectar dos puntos de $r$ (o, si $r$ corta a $\\pi$, el punto de corte y la proyección de otro punto cualquiera) y unirlos.\n\nCasos particulares: si $r\\parallel\\pi$ (y no está contenida en él), $s$ es paralela a $r$ y tiene su mismo director $\\vec u$; si $r\\subset\\pi$, entonces $s=r$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG03-4",
+     "type": "connection",
+     "title": "Por qué el plano auxiliar es perpendicular a π sin comprobarlo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG03"
+     ],
+     "objective_ids": [
+      "LO-MG03-4"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "El normal de $\\pi'$ es $\\vec u\\times\\vec n$. Por la propia definición del producto vectorial, $\\vec u\\times\\vec n$ es perpendicular tanto a $\\vec u$ como a $\\vec n$;\n\nen particular, $(\\vec u\\times\\vec n)\\cdot\\vec n=0$. Pero esa es exactamente la condición de perpendicularidad entre dos planos (recuérdese: dos planos son perpendiculares cuando el producto escalar de sus normales es 0): por tanto, $\\pi'\\perp\\pi$ se cumple SIEMPRE,\n\nautomáticamente, sin necesidad de comprobarlo, mientras se use $\\vec u\\times\\vec n$ como normal de $\\pi'$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MG03-5",
+     "type": "worked_rule",
+     "title": "Un segundo método, más directo, para proyectar un punto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MG03"
+     ],
+     "objective_ids": [
+      "LO-MG03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Método 2 (el del bloque anterior, visto desde el plano): se construye el plano $\\sigma$ perpendicular a $r$ que pasa por $P$, usando como normal el propio director $\\vec v$ de la recta: $v_1(x-x_0)+v_2(y-y_0)+v_3(z-z_0)=0$ (con $P(x_0,y_0,z_0)$).\n\nLa proyección es $Q=r\\cap\\sigma$. Sustituyendo las paramétricas de $r$ en $\\sigma$ se obtiene exactamente la misma ecuación en $t$ que en el método 1 ($t=\\dfrac{\\overrightarrow{AP}\\cdot\\vec v}{|\\vec v|^2}$): no es casualidad,\n\nes el mismo cálculo algebraico visto de dos formas.\n\nEjemplo (con los datos de WE1, $P(3,1,-1)$, $r$ por $A(0,0,0)$ con $\\vec v=(1,1,1)$): $\\sigma:1(x-3)+1(y-1)+1(z+1)=0\\Rightarrow x+y+z-3=0$. Cortando con $r$ se obtiene, de nuevo, $Q=(1,1,1)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba qué es lo que te piden: punto, no parámetro",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Dos preguntas, y la primera es la que más puntos cuesta en todo el bloque de geometría.\n\n**1. Resuelves el sistema de la proyección y obtienes $t=2$. ¿Es esa la respuesta?**\n\n> No. $t$ es el **valor del parámetro**; la proyección es el **punto** que se obtiene al sustituir ese $t$ en la ecuación paramétrica de la recta. Dar $t=2$, o dar el vector $t\\vec v$, es dejar el ejercicio a medias. Lo mismo ocurre con las distancias y los simétricos: siempre hay un último paso de sustitución.\n\n**2. Para proyectar una recta $r$ sobre un plano $\\pi$, ¿qué plano auxiliar construyes?**\n\n> El plano que **contiene a $r$ y es perpendicular a $\\pi$**. Se construye con dos vectores: el director de $r$ y la **normal de $\\pi$**. Si eliges cualquier otro vector, el plano auxiliar no es perpendicular y la intersección que obtengas no es la proyección ortogonal.\n\n> Sobre la fórmula de proyección de un punto en un plano: el signo menos y el denominador $A^{2}+B^{2}+C^{2}$ no son decorativos. Si no quieres memorizarla, el método general nunca falla: recta perpendicular al plano por el punto, y se corta con el plano. Dos pasos, cero fórmulas.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_limites.json",
+   "lesson_key": "04_Límites_infinitos_y_límites_en_el_infinito.json",
+   "title": "Límites infinitos y límites en el infinito",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Límites y continuidad",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "sev": "alta",
+     "det": "primer bloque 'intuition' densidad 0.34"
+    }
+   ],
+   "prioridad": 9,
+   "objectives": [
+    {
+     "id": "LO-ML04-1",
+     "statement": "Interpretar que $\\lim_{x\\to a} f(x)=\\pm\\infty$ significa que los valores de $f(x)$ crecen o decrecen sin ninguna cota cuando $x$ se acerca a $a$, y asociarlo a una asíntota vertical en $x=a$ (basta con que uno de los límites laterales sea infinito, aunque no coincidan en signo).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML04-2",
+     "statement": "Calcular límites infinitos en un punto finito de una función racional, determinando el signo de cada límite lateral a partir del signo del numerador en el punto y del signo del denominador a cada lado de ese punto.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML04-3",
+     "statement": "Interpretar $\\lim_{x\\to\\pm\\infty} f(x)=L$ (finito) como la existencia de una asíntota horizontal, y calcular ese límite en funciones racionales comparando los grados del numerador y del denominador.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML04-4",
+     "statement": "Clasificar el comportamiento en el infinito de una función racional (límite $0$, finito no nulo, o infinito) según la comparación de los grados de numerador y denominador.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ML04-1",
+     "statement": "Conocer la idea de límite y de límite lateral de las lecciones 1 y 2.",
+     "blocking": true,
+     "why_it_matters": "Un límite infinito es una variante de la misma idea: lo que cambia es que ahora el valor al que se acerca la función no es finito, sino que crece sin cota."
+    },
+    {
+     "id": "P-ML04-2",
+     "statement": "Identificar el grado y el coeficiente líder (el del término de mayor grado) de un polinomio.",
+     "blocking": true,
+     "why_it_matters": "Toda la clasificación del comportamiento en el infinito de una función racional se basa en comparar estos dos datos del numerador y del denominador."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Asíntota vertical",
+     "definition": "Recta $x=a$ tal que al menos uno de los límites laterales de $f$ en $a$ es $+\\infty$ o $-\\infty$.",
+     "concept_id": "C-ML05"
+    },
+    {
+     "term": "Asíntota horizontal",
+     "definition": "Recta $y=L$ a la que se pega la gráfica cuando $x\\to\\pm\\infty$ y el límite es el número finito $L$.",
+     "concept_id": "C-ML05"
+    },
+    {
+     "term": "Grado de un polinomio",
+     "definition": "Exponente más alto que aparece en el polinomio.",
+     "concept_id": "C-ML05"
+    },
+    {
+     "term": "Coeficiente líder",
+     "definition": "Coeficiente que acompaña al término de mayor grado de un polinomio.",
+     "concept_id": "C-ML05"
+    },
+    {
+     "term": "Comparación de infinitos",
+     "definition": "Técnica para decidir el límite de un cociente analizando cuál de sus dos partes crece más deprisa.",
+     "concept_id": "C-ML05"
+    }
+   ],
+   "summary": {
+    "big_idea": "El infinito aparece en los límites de dos maneras: la función puede crecer sin cota cerca de un punto (límite infinito → asíntota vertical) o la variable puede crecer sin cota mientras la función se acerca a un valor fijo (límite en el infinito → asíntota horizontal).",
+    "key_points": [
+     "Una asíntota vertical en $x=a$ aparece cuando algún límite lateral de $f$ en $a$ es $+\\infty$ o $-\\infty$; el signo de cada lateral se determina con el signo del numerador en $a$ y el del denominador a cada lado.",
+     "Si $q(a)=0$ y $p(a)\\neq0$ hay asíntota vertical; si ambos se anulan, se simplifica y se vuelve a mirar: puede quedar un límite finito (agujero) o seguir habiendo asíntota, como en $\\dfrac{x-2}{x^2-4x+4}=\\dfrac{1}{x-2}$.",
+     "$\\lim_{x\\to\\pm\\infty} f(x)=L$ (finito) describe una asíntota horizontal $y=L$.",
+     "Para funciones racionales, el comportamiento en el infinito se clasifica comparando los grados de numerador y denominador.",
+     "$\\infty$ no es un número: operaciones como $\\infty-\\infty$ no tienen un valor fijo sin analizar las funciones concretas."
+    ],
+    "formulas": [
+     "\\lim_{x\\to\\pm\\infty} \\frac{p(x)}{q(x)} = 0 \\text{ si grado}(p)<\\text{grado}(q)",
+     "\\lim_{x\\to\\pm\\infty} \\frac{p(x)}{q(x)} = \\frac{\\text{coef. líder } p}{\\text{coef. líder } q} \\text{ si grado}(p)=\\text{grado}(q)"
+    ],
+    "what_to_remember_if_nothing_else": "Asíntota vertical = algún límite lateral infinito en un punto; asíntota horizontal = límite finito en el infinito; para funciones racionales, todo se decide comparando grados."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ML04-0",
+     "type": "intuition",
+     "title": "Cuando los valores no se acercan a ningún número",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Estudia $f(x)=\\dfrac{1}{(x-2)^2}$ cerca de $x=2$. Con $x=2{,}1$: $f(x)=100$. Con $x=2{,}01$: $f(x)=10\\,000$. Con $x=2{,}001$: $f(x)=1\\,000\\,000$.\n\nLos valores no se acercan a ningún número: **crecen sin ninguna cota**. A esta situación se la describe con la notación\n\n$$\\lim_{x\\to2} \\dfrac{1}{(x-2)^2} = +\\infty.$$\n\nGráficamente, esto se traduce en que la curva se pega cada vez más a la recta vertical $x=2$, que recibe el nombre de **asíntota vertical**.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML04-1",
+     "type": "formalisation",
+     "title": "Definición de límite infinito en un punto",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "$$\\lim_{x\\to a} f(x) = +\\infty \\iff \\text{para todo } K>0 \\text{ existe } \\delta>0 \\text{ tal que, si } 0<|x-a|<\\delta, \\text{ entonces } f(x)>K.$$\n\nEs la misma estructura que la definición de límite finito, pero ahora el reto no es un margen de error $\\varepsilon$ alrededor de un número $L$, sino una cota $K$ tan grande como se quiera: por grande que sea $K$, la función debe superarla cerca de $a$.\n\nLa definición de $\\lim_{x\\to a} f(x)=-\\infty$ es análoga, con $f(x)<-K$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML04-2",
+     "type": "worked_rule",
+     "title": "El signo del límite infinito, por laterales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Una asíntota vertical en $x=a$ es una recta tal que al menos uno de los límites laterales de $f$ en $a$ es $+\\infty$ o $-\\infty$ (no hace falta que ambos lo sean ni que coincidan en signo).\n\nPara una función racional con denominador que se anula en $a$ (y numerador que no), el signo de cada límite lateral se decide con el **signo del cociente**: el signo del numerador\n\nen $a$ (que no es $0$) por el signo del denominador a cada lado de $a$.\n\nCon $f(x)=\\dfrac{1}{x-2}$ (numerador positivo): para $x$ ligeramente menor que $2$ (por ejemplo $1{,}9$), $x-2<0$ y pequeño, así que $f(x)$ es un número negativo muy grande en valor absoluto: $\\lim_{x\\to2^-} f(x) = -\\infty$.\n\nPara $x$ ligeramente mayor que $2$, $x-2>0$ y pequeño, así que $f(x)$ es positivo y enorme: $\\lim_{x\\to2^+} f(x) = +\\infty$.\n\nCuando el numerador es negativo el resultado se invierte: con $f(x)=\\dfrac{-3}{x-4}$, por la izquierda $(-)/(-)\\to+\\infty$ y por la derecha $(-)/(+)\\to-\\infty$.\n\nComo en estos ejemplos los dos laterales son infinitos de **signo distinto**, el límite bilateral no existe (ni siquiera como infinito), por la misma condición de coincidencia de la lección 2.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-ML04-3",
+     "type": "formalisation",
+     "title": "Límite finito en el infinito: asíntota horizontal",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando $x$ crece sin cota, los valores de muchas funciones se acercan a un número fijo $L$. Se escribe $\\lim_{x\\to+\\infty} f(x) = L$, y gráficamente la curva se pega cada vez más a la recta horizontal $y=L$, la **asíntota horizontal**.\n\nLo mismo puede ocurrir cuando $x\\to-\\infty$, con el mismo valor de $L$ o con otro distinto.\n\nPara una función racional $f(x)=\\dfrac{p(x)}{q(x)}$, ese límite se calcula comparando el grado de $p$ con el de $q$: si tienen el **mismo grado**, el límite es el cociente de sus coeficientes líderes (como en la figura: $3/1=3$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML04-4",
+     "type": "worked_rule",
+     "title": "Clasificación completa por comparación de grados",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para justificar por qué «gana» el de mayor grado, basta dividir numerador y denominador por la mayor potencia de $x$ que aparezca. Por ejemplo, en $\\dfrac{5x^2-3}{2x^2+7}$, dividiendo arriba y abajo por $x^2$:\n\n$$\\dfrac{5x^2-3}{2x^2+7} = \\dfrac{5-\\frac{3}{x^2}}{2+\\frac{7}{x^2}} \\longrightarrow \\dfrac{5-0}{2+0} = \\dfrac{5}{2} \\quad (x\\to\\pm\\infty).$$\n\nporque $k/x^m\\to0$ cuando $x\\to\\pm\\infty$. El mismo truco (dividir por la mayor potencia, o sacar $x^n$ factor común) justifica los tres casos siguientes para $f(x)=\\dfrac{p(x)}{q(x)}$ con $x\\to\\pm\\infty$:\n\n- **grado$(p)$ < grado$(q)$**: el límite es $0$ (el denominador crece más deprisa).\n- **grado$(p)$ = grado$(q)$**: el límite es el cociente de los coeficientes líderes (finito, no nulo).\n- **grado$(p)$ > grado$(q)$**: el límite es $\\pm\\infty$ (el numerador crece más deprisa; el signo depende de los coeficientes líderes y de si $x\\to+\\infty$ o $x\\to-\\infty$).\n\nEsta comparación es una forma de **comparación de infinitos**. Cuidado con $x\\to-\\infty$, donde el signo puede cambiar: por ejemplo, $\\dfrac{2x^3+1}{x^2+5}\\to-\\infty$ cuando $x\\to-\\infty$ (grado mayor en el numerador y $x^3\\to-\\infty$).\n\nCon raíces no sirve comparar grados directamente: hay que dividir por $|x|$ a la potencia adecuada; así, $\\dfrac{\\sqrt{x^2+1}}{x}\\to-1$ cuando $x\\to-\\infty$ (porque $\\sqrt{x^2+1}\\sim|x|=-x$ para $x<0$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML04-5",
+     "type": "caveat",
+     "title": "$\\infty$ no es un número, y una asíntota se puede cruzar",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML05"
+     ],
+     "objective_ids": [
+      "LO-ML04-1",
+      "LO-ML04-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Dos precauciones que conviene fijar ya:\n\n- $\\infty$ es un símbolo para un comportamiento (crecer sin cota), no un número con el que se pueda operar libremente. Expresiones como $\\infty-\\infty$ o $\\infty/\\infty$ no tienen, por sí solas, un valor determinado: dependen de las funciones concretas, y esa es la cuestión central de la próxima lección.\n- Una asíntota horizontal describe solo el comportamiento **lejos del origen**. Nada impide que la gráfica cruce esa recta para valores de $x$ moderados; lo único garantizado es que, cuanto más lejos, más cerca estará de ella.\n\n**Operaciones con infinito que sí están determinadas.** Aunque $\\infty$ no es un número, algunas combinaciones dan siempre el mismo resultado, sea cual sea la función concreta (aquí $k$ representa cualquier número real distinto de $0$ cuando haga falta un signo):\n\n$$k\\pm(\\pm\\infty)=\\pm\\infty \\qquad (+\\infty)+(+\\infty)=+\\infty \\qquad k\\cdot(\\pm\\infty)=\\pm\\infty\\ \\text{(signo según el de }k)$$\n\n$$\\infty\\cdot\\infty=\\infty \\qquad \\dfrac{k}{\\pm\\infty}=0 \\qquad \\dfrac{k}{0}=\\pm\\infty\\ \\text{(según los signos laterales, } k\\neq0) \\qquad \\dfrac{\\infty}{k}=\\pm\\infty$$\n\nQuedan **sin determinar**, porque el resultado depende de qué funciones concretas estén implicadas: $\\infty-\\infty$, $\\dfrac{\\infty}{\\infty}$, $0\\cdot\\infty$, $\\dfrac{0}{0}$, $1^{\\infty}$, $0^{0}$, $\\infty^{0}$.\n\nSon, precisamente, las siete indeterminaciones que se estudian en la próxima lección.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Autotest: el infinito no es un número",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Cuánto vale $\\infty-\\infty$?**\n\n> **No vale nada**: es una indeterminación. El símbolo $\\infty$ no es un número y no se puede cancelar, sumar ni dividir como tal. Lo mismo con $\\dfrac{\\infty}{\\infty}$, que no es $1$.\n\n**2. El denominador de una racional se anula en $x=3$. ¿Hay asíntota vertical ahí?**\n\n> No necesariamente: hay que mirar el **numerador**. Si también se anula, puede tratarse de una discontinuidad evitable y no de una asíntota. Solo hay asíntota vertical si el límite se va a $\\pm\\infty$, y eso hay que comprobarlo.\n\n**3. Para una asíntota horizontal, ¿qué límite calculas?**\n\n> $\\lim_{x\\to\\pm\\infty}f(x)$. Si da un número finito $L$, la asíntota es $y=L$. Conviene calcular los dos lados: pueden ser distintos.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_rectas_planos.json",
+   "lesson_key": "01_Las_cuatro_ecuaciones_de_la_recta_en_el_espacio.json",
+   "title": "Las cuatro ecuaciones de la recta en el espacio",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Rectas y planos en el espacio",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "sev": "alta",
+     "det": "4 formulas destacadas sin explicar sus simbolos"
+    }
+   ],
+   "prioridad": 9,
+   "objectives": [
+    {
+     "id": "LO-MR01-1",
+     "statement": "Obtener las ecuaciones vectorial y paramétricas de una recta a partir de un punto y un vector director, y recíprocamente identificar ambos elementos leyendo unas ecuaciones dadas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MR01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MR01-2",
+     "statement": "Deducir la ecuación continua de una recta a partir de las paramétricas, y reconocer cuándo no puede escribirse en esa forma.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MR01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MR01-3",
+     "statement": "Obtener las ecuaciones implícitas (cartesianas) de una recta, y a la inversa, extraer un punto y un vector director de una recta dada como intersección de dos planos.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MR02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MR01-4",
+     "statement": "Hallar las ecuaciones de la recta que pasa por dos puntos dados, y decidir si tres puntos dados están alineados.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MR01",
+      "C-MR02"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MR-01",
+     "statement": "Operar con vectores del espacio: sumar, multiplicar por un escalar y hallar $\\vec{AB}=B-A$ a partir de dos puntos.",
+     "blocking": true,
+     "why_it_matters": "Toda la lección consiste en manejar un punto (vector de posición) y un vector director; sin esto no hay forma de empezar ningún apartado."
+    },
+    {
+     "id": "P-MR-02",
+     "statement": "Despejar una incógnita de una ecuación lineal y combinar dos ecuaciones para eliminarla.",
+     "blocking": false,
+     "why_it_matters": "Pasar de las paramétricas a la continua, y de ahí a las implícitas, es despejar el parámetro $t$ e igualar, o eliminarlo combinando ecuaciones."
+    },
+    {
+     "id": "P-MR-03",
+     "statement": "Reconocer cuándo dos vectores son proporcionales: sus componentes guardan la misma razón, componente a componente.",
+     "blocking": true,
+     "why_it_matters": "La idea que organiza toda la lección —que el vector director no es único y que las ecuaciones implícitas tampoco— se entiende exactamente a partir de esta noción."
+    },
+    {
+     "id": "P-MR-04",
+     "statement": "Calcular el producto vectorial de dos vectores.",
+     "blocking": true,
+     "why_it_matters": "Para recuperar el vector director de una recta dada como intersección de dos planos hay que calcular $\\vec v=\\vec n_1\\times\\vec n_2$, el producto vectorial de los dos normales."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Recta",
+     "definition": "Figura del espacio con una sola dimensión (longitud), determinada por un punto y un vector director.",
+     "concept_id": "C-MR01"
+    },
+    {
+     "term": "Vector de posición",
+     "definition": "Vector $\\overrightarrow{OP_0}$ que localiza un punto concreto de la recta respecto del origen.",
+     "concept_id": "C-MR01"
+    },
+    {
+     "term": "Vector director",
+     "definition": "Vector no nulo que marca la dirección de la recta; cualquier proporcional a él sirve igual.",
+     "concept_id": "C-MR01"
+    },
+    {
+     "term": "Ecuación continua",
+     "definition": "Las tres fracciones iguales que resultan de despejar e igualar el parámetro $t$; exige componentes no nulas.",
+     "concept_id": "C-MR01"
+    },
+    {
+     "term": "Ecuaciones implícitas (cartesianas)",
+     "definition": "Par de ecuaciones de planos cuya intersección es la recta.",
+     "concept_id": "C-MR02"
+    },
+    {
+     "term": "Parámetro",
+     "definition": "Variable auxiliar $t$ que recorre $\\mathbb R$ y genera, uno a uno, todos los puntos de la recta.",
+     "concept_id": "C-MR01"
+    },
+    {
+     "term": "Puntos alineados",
+     "definition": "Tres o más puntos que pertenecen a una misma recta; equivale a que los vectores $\\vec{AB}$ y $\\vec{AC}$ sean proporcionales ($\\vec{AB}\\times\\vec{AC}=\\vec 0$).",
+     "concept_id": "C-MR02"
+    }
+   ],
+   "summary": {
+    "big_idea": "Una recta en el espacio se fija con un punto y una dirección, y esa misma idea se escribe de cuatro formas distintas —vectorial, paramétrica, continua e implícita, cada una útil para una tarea distinta; ninguna de ellas, ni el punto, ni el vector director, son únicos.",
+    "key_points": [
+     "**Vectorial/paramétrica:** $\\overrightarrow{OP}=\\overrightarrow{OP_0}+t\\vec v$; existen siempre.",
+     "**Continua:** $\\dfrac{x-x_0}{v_1}=\\dfrac{y-y_0}{v_2}=\\dfrac{z-z_0}{v_3}$; solo si las tres componentes de $\\vec v$ son no nulas.",
+     "**Implícitas:** intersección de dos planos; se recupera $\\vec v=\\vec n_1\\times\\vec n_2$ a partir de sus normales.",
+     "**Recta por dos puntos:** se usa $\\vec{AB}$ como director; la alineación de tres puntos se comprueba con $\\vec{AB}\\times\\vec{AC}=\\vec 0$.",
+     "**Nada de esto es único**: ni el punto, ni el vector director (salvo proporcionalidad), ni las ecuaciones implícitas (salvo combinación lineal)."
+    ],
+    "formulas": [
+     "\\overrightarrow{OP}=\\overrightarrow{OP_0}+t\\vec v",
+     "\\dfrac{x-x_0}{v_1}=\\dfrac{y-y_0}{v_2}=\\dfrac{z-z_0}{v_3}",
+     "\\vec v=\\vec n_1\\times\\vec n_2"
+    ],
+    "what_to_remember_if_nothing_else": "Un punto más una dirección determinan la recta; todo lo demás (otro punto, otro vector proporcional, otras implícitas) son formas distintas de decir exactamente lo mismo."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MR01-0",
+     "type": "intuition",
+     "title": "Qué hace falta para fijar una recta en el espacio",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR01"
+     ],
+     "objective_ids": [
+      "LO-MR01-1"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "En el plano, una recta queda determinada por un punto y una pendiente (o por una única ecuación $y=mx+n$). En el espacio, una sola ecuación con $x,y,z$ ya **no** basta: define un plano entero, no una recta (lo veremos en la próxima lección).\n\nPara fijar una recta en tres dimensiones hacen falta dos ingredientes de naturaleza distinta:\n\n- Un **punto** $P_0$ por el que pasa, dado por su vector de posición $\\overrightarrow{OP_0}=(x_0,y_0,z_0)$.\n- Un **vector director** $\\vec v=(v_1,v_2,v_3)$, no nulo, que marca la dirección de la recta (hacia dónde apunta), pero no un punto concreto.\n\nCon esos dos datos, cualquier punto $P$ de la recta se alcanza partiendo de $P_0$ y avanzando un múltiplo de $\\vec v$: un paso $t\\cdot\\vec v$, donde $t$ recorre todos los números reales.\n\nCambiar $t$ mueve el punto a lo largo de la recta; cambiar $\\vec v$ por otra dirección cambiaría de recta.\n\nEsta misma idea admitirá **cuatro** formas distintas de escribirse algebraicamente, cada una útil para una tarea distinta: unas para generar puntos, otras para comprobar si un punto pertenece a la recta, otras para cruzarla con un plano.\n\nDominarlas todas —y saber pasar de una a otra— es el objetivo de esta lección.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MR01-1",
+     "type": "formalisation",
+     "title": "Ecuación vectorial y ecuaciones paramétricas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR01"
+     ],
+     "objective_ids": [
+      "LO-MR01-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Sea $r$ la recta que pasa por $P_0(x_0,y_0,z_0)$ con vector director $\\vec v=(v_1,v_2,v_3)$. Un punto genérico $P(x,y,z)$ está en $r$ exactamente cuando su vector de posición se escribe como:\n\n$$\\overrightarrow{OP}=\\overrightarrow{OP_0}+t\\cdot\\vec v,\\qquad t\\in\\mathbb{R}$$\n\nEsta es la **ecuación vectorial** de $r$. Separando por coordenadas se obtienen las **ecuaciones paramétricas**:\n\n$$x=x_0+t\\cdot v_1,\\qquad y=y_0+t\\cdot v_2,\\qquad z=z_0+t\\cdot v_3,\\qquad t\\in\\mathbb{R}$$\n\nCada valor de $t$ produce un punto concreto de la recta; $t=0$ devuelve exactamente $P_0$. Nótese que **ambas formas usan los mismos dos datos**, un punto y un vector: la paramétrica es,\n\nsimplemente, la vectorial escrita componente a componente, lo que la hace más cómoda para sustituir valores numéricos.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MR01-2",
+     "type": "formalisation",
+     "title": "Ecuación continua",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR01"
+     ],
+     "objective_ids": [
+      "LO-MR01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si **ninguna** componente de $\\vec v$ es nula, puede despejarse $t$ de cada una de las tres ecuaciones paramétricas:\n\n$$t=\\dfrac{x-x_0}{v_1}=\\dfrac{y-y_0}{v_2}=\\dfrac{z-z_0}{v_3}$$\n\nComo las tres expresiones son el mismo $t$, tienen que ser iguales entre sí. Igualándolas se obtiene la **ecuación continua**:\n\n$$\\dfrac{x-x_0}{v_1}=\\dfrac{y-y_0}{v_2}=\\dfrac{z-z_0}{v_3}$$\n\nEs, en el fondo, la misma información que la paramétrica —un punto y una dirección— pero escrita sin el parámetro $t$ a la vista,\n\nlo que la hace muy rápida de leer: el punto se lee en los numeradores (con el signo cambiado) y el vector director, en los denominadores.\n\nEsta forma exige dividir entre $v_1$, $v_2$ y $v_3$, así que **requiere que ninguna de las tres sea cero**.\n\nCuando alguna lo es, hay que recurrir a las otras formas (ver el Ejemplo 3: recta $s$ con vector director $(3,0,-2)$, donde se obtienen directamente sus ecuaciones implícitas).\n\nEn muchos libros y exámenes se admite como notación $\\dfrac{x-x_0}{v_1}=\\dfrac{y-y_0}{0}=\\dfrac{z-z_0}{v_3}$, que no es una división: se interpreta como $y-y_0=0$ junto con $\\dfrac{x-x_0}{v_1}=\\dfrac{z-z_0}{v_3}$.\n\nSi te la dan así en un examen, léela de ese modo; al escribirla tú, es más seguro dar directamente las ecuaciones implícitas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MR01-3",
+     "type": "worked_rule",
+     "title": "Ecuaciones implícitas (cartesianas), y el camino de vuelta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR02"
+     ],
+     "objective_ids": [
+      "LO-MR01-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Partiendo de la ecuación continua, cada una de las tres igualdades de fracciones, leída de dos en dos, es una proporción que se puede escribir como un producto cruzado, dando una ecuación de un plano.\n\nTomando dos de esas tres proporciones (la tercera es combinación de las otras dos) se obtienen las **ecuaciones implícitas o cartesianas** de la recta:\n\n$$r:\\begin{cases}Ax+By+Cz+D=0\\\\A'x+B'y+C'z+D'=0\\end{cases}$$\n\nGeométricamente, cada una de esas dos ecuaciones es un plano, y la recta $r$ es precisamente su **intersección**: el conjunto de puntos que verifican las dos a la vez.\n\nPara que el sistema defina realmente una recta, los dos planos deben cortarse: sus vectores normales no pueden ser proporcionales (el sistema debe tener rango 2);\n\nsi lo fueran, las dos ecuaciones describirían planos paralelos o coincidentes, no una recta.\n\nEsta lectura tiene una consecuencia práctica inmediata en el sentido contrario: **dada una recta como intersección de dos planos, se puede recuperar un vector director sin resolver ningún sistema**.\n\nSi $\\vec n_1$ y $\\vec n_2$ son los vectores normales de esos dos planos, la recta está contenida en ambos, luego su dirección $\\vec v$ es perpendicular a los dos normales a la vez — y el vector perpendicular a otros dos es,\n\nprecisamente, su producto vectorial:\n\n$$\\vec v=\\vec n_1\\times\\vec n_2$$\n\nPara completar la descripción falta un punto: basta fijar el valor de una variable (la que dé cuentas más simples) y resolver el sistema $2\\times2$ resultante para las otras dos.\n\nHay también un método alternativo, muy usado en PAU, que da las paramétricas directamente sin pasar por el producto vectorial: se toma una de las incógnitas como parámetro (por ejemplo $z=\\lambda$) y se resuelve el sistema $2\\times2$ resultante en las otras dos, dejándolas en función de $\\lambda$.\n\nPor ejemplo, con $\\pi_1:x+2y-z-3=0$ y $\\pi_2:2x-y+z+1=0$ (los mismos planos del Ejemplo 4),\n\ntomando $z=\\lambda$ el sistema $x+2y=3+\\lambda$, $2x-y=-1-\\lambda$ da $x=\\tfrac15-\\tfrac15\\lambda$, $y=\\tfrac75+\\tfrac35\\lambda$, $z=\\lambda$: el director que se lee ahí es $(-1,3,5)$,\n\nproporcional al $(1,-3,-5)$ que se obtiene con el producto vectorial.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MR01-4",
+     "type": "formalisation",
+     "title": "Recta que pasa por dos puntos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR01",
+      "C-MR02"
+     ],
+     "objective_ids": [
+      "LO-MR01-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si en vez de un punto y un vector director se conocen **dos puntos** $A(a_1,a_2,a_3)$ y $B(b_1,b_2,b_3)$ de la recta,\n\nel problema se reduce al caso ya conocido: basta tomar uno de los dos puntos (cualquiera de los dos sirve) y usar como vector director\n\n$$\\vec{AB}=(b_1-a_1,\\ b_2-a_2,\\ b_3-a_3)$$\n\nA partir de ahí, las cuatro formas de la ecuación se obtienen exactamente como en los apartados anteriores.\n\nEsta idea se generaliza de inmediato a un problema de decisión frecuente: **¿están alineados tres puntos** $A$, $B$, $C$**?** Lo están si y solo si $\\vec{AB}$ y $\\vec{AC}$ son proporcionales (la misma dirección),\n\nlo que algebraicamente equivale a que su producto vectorial sea el vector nulo, $\\vec{AB}\\times\\vec{AC}=\\vec 0$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MR01-5",
+     "type": "caveat",
+     "title": "Lo que NO es único",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MR01",
+      "C-MR02"
+     ],
+     "objective_ids": [
+      "LO-MR01-1",
+      "LO-MR01-3"
+     ],
+     "provenance": "CURRICULUM_DERIVED",
+     "body": "Es fácil pensar que \"la\" ecuación de una recta es una cosa fija, pero casi nada de lo escrito arriba lo es:\n\n- El **punto** $P_0$ puede ser cualquier punto de la recta, no uno privilegiado.\n- El **vector director** puede sustituirse por cualquier vector proporcional (no nulo): $2\\vec v$, $-\\vec v$ o $\\tfrac13\\vec v$ sirven exactamente igual.\n- Las **ecuaciones implícitas** tampoco son únicas: cualquier combinación lineal de las dos ecuaciones de partida (que siga siendo un sistema de rango 2) describe la misma recta.\n\nLo único que **sí** es invariante es el conjunto de puntos que forman la recta, y la dirección de $\\vec v$ salvo un factor de proporcionalidad.\n\nPor eso, en un examen, dos soluciones con vectores directores o ecuaciones implícitas distintas pueden ser **ambas correctas**: lo que hay que comprobar no es la igualdad literal,\n\nsino si representan el mismo conjunto de puntos (por ejemplo, viendo si son proporcionales, o si un punto de una satisface la otra).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es el vector director de una recta único?**\n\n> No: cualquier múltiplo no nulo sirve igual. $(1,2,3)$ y $(2,4,6)$ definen la misma dirección. Por eso dos rectas pueden parecer distintas y ser la misma, y por eso al comparar directores se busca **proporcionalidad**, no igualdad.\n\n**2. ¿Toda recta admite ecuación continua?**\n\n> No. La forma continua $\\frac{x-x_0}{v_1}=\\frac{y-y_0}{v_2}=\\frac{z-z_0}{v_3}$ exige que **ninguna componente del director sea cero**, porque aparecería un denominador nulo. Si alguna lo es, se usa paramétrica o se escribe el caso con la convención adecuada.\n\n**3. ¿Qué es $\\overrightarrow{OP_0}$ y qué es $\\vec v$?**\n\n> $\\overrightarrow{OP_0}$ localiza **un punto** de la recta; $\\vec v$ da su **dirección**. Son papeles distintos y confundirlos monta la recta equivocada. Y el punto que uses debe pertenecer a la recta: un vector entre un punto de la recta y otro de fuera no es director.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_derivadas.json",
+   "lesson_key": "11_Problemas_de_optimización.json",
+   "title": "Problemas de optimización",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Derivadas",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "SALTO_BRUSCO",
+     "sev": "media",
+     "det": "bloque 2→3 (worked_rule→formalisation) densidad 0.02→0.34"
+    },
+    {
+     "c": "HILO_ROTO",
+     "sev": "media",
+     "det": "1 salto(s) sin enlace ni vocabulario comun: bloque 4→5 (coh 0.036)"
+    },
+    {
+     "c": "PARRAFO_MONOLITO",
+     "sev": "media",
+     "det": "parrafo de 760 caracteres sin respiro"
+    }
+   ],
+   "prioridad": 8.8,
+   "objectives": [
+    {
+     "id": "LO-MD11-1",
+     "statement": "Plantear una función objetivo y sus restricciones (ligaduras) a partir de un enunciado de optimización.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD11-2",
+     "statement": "Reducir la función objetivo a una sola variable, usando la restricción para eliminar las demás.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD11-3",
+     "statement": "Hallar los puntos críticos de la función objetivo de una variable y clasificarlos como máximo o mínimo, usando los criterios de las lecciones 9 y 10.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD11-4",
+     "statement": "Interpretar la solución matemática en el contexto del problema original, comprobando el dominio restringido y el sentido físico del resultado.",
+     "bloom": "evaluar",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD11-1",
+     "statement": "Hallar y clasificar extremos relativos con el criterio de la primera o la segunda derivada (lecciones 9 y 10).",
+     "blocking": true,
+     "why_it_matters": "El paso final de cualquier problema de optimización es, exactamente, hallar y clasificar un extremo de la función objetivo ya reducida a una variable."
+    },
+    {
+     "id": "P-MD11-2",
+     "statement": "Despejar una variable en función de otra a partir de una ecuación (ligadura), y sustituirla en una segunda expresión.",
+     "blocking": true,
+     "why_it_matters": "Reducir la función objetivo a una sola variable exige, precisamente, despejar y sustituir correctamente usando la restricción del problema."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Función objetivo",
+     "definition": "La magnitud que se quiere maximizar o minimizar en un problema de optimización.",
+     "concept_id": "C-MD11"
+    },
+    {
+     "term": "Restricción (ligadura)",
+     "definition": "La condición que limita las variables del problema, usada para reducir la función objetivo a una sola variable.",
+     "concept_id": "C-MD11"
+    },
+    {
+     "term": "Dominio físico",
+     "definition": "El intervalo de valores de la variable que tiene sentido en el contexto del problema (por ejemplo, longitudes positivas).",
+     "concept_id": "C-MD11"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un problema de optimización se resuelve traduciendo el enunciado a una función objetivo y una restricción, usando la restricción para reducir la función a una sola variable, y aplicando los criterios de las lecciones 9 y 10 para hallar y clasificar su extremo, sin olvidar comprobar el dominio físico ni traducir la respuesta al contexto.",
+    "key_points": [
+     "Procedimiento: identificar objetivo y restricción, reducir a una variable, derivar y clasificar, comprobar dominio y dar la respuesta completa.",
+     "Resolver $f'(x)=0$ solo localiza un candidato: siempre hay que clasificarlo (máximo o mínimo).",
+     "El dominio físico de la variable (longitudes positivas, cotas del enunciado) puede descartar soluciones matemáticamente válidas.",
+     "La respuesta final debe traducir el valor de $x$ a todas las magnitudes que pregunta realmente el enunciado."
+    ],
+    "formulas": [
+     "V_{\\text{cilindro}}=\\pi r^2h",
+     "S_{\\text{cilindro}}=2\\pi r^2+2\\pi rh",
+     "f'(x_0)=0,\\ f''(x_0)<0\\Rightarrow\\text{máximo}"
+    ],
+    "what_to_remember_if_nothing_else": "Resolver la ecuación de la derivada es solo la mitad del trabajo: clasifica siempre el extremo, comprueba el dominio físico, y traduce la respuesta al contexto completo del problema."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD11-0",
+     "type": "intuition",
+     "title": "De un problema con palabras a una función de una variable",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Tienes 40 metros de valla y quieres cercar el huerto rectangular más grande posible. Hay infinitas formas de gastar esos 40 metros: $19\\times1$ te da $19\\ \\text{m}^2$, $15\\times5$ te da $75$, $10\\times10$ te da $100$. Alguien tuvo que decidir cuál es la mejor, y esa decisión es un problema de optimización.\n\nUn problema de optimización pide hallar el valor máximo o mínimo de alguna magnitud (área, volumen, coste, tiempo...) sujeta a alguna condición (perímetro fijo, cantidad de material limitada...).\n\nEl truco siempre es el mismo: traducir el enunciado a dos ecuaciones (la magnitud a optimizar, llamada **función objetivo**, y la condición o **restricción**), usar la restricción para dejar la función objetivo en **una sola variable**, y aplicar entonces las herramientas ya conocidas (lecciones 9 y 10) para hallar su extremo.\n\nDos avisos que deciden la nota. El primero: la derivada no se puede aplicar hasta que la función tenga **una sola** variable; mientras queden dos, falta usar la restricción. El segundo: hay que indicar el **dominio real** del problema (un lado no puede medir $-3$ m ni más de 20) y comprobar que el extremo hallado cae dentro. Un máximo matemáticamente correcto fuera del dominio no es una respuesta.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD11-1",
+     "type": "worked_rule",
+     "title": "El procedimiento completo, paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-1",
+      "LO-MD11-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "1. **Identifica** la magnitud que hay que maximizar o minimizar (función objetivo) y la condición que la limita (restricción).\n2. **Escribe** ambas como ecuaciones, usando las variables que haga falta (normalmente dos).\n3. **Despeja** una variable de la restricción y **sustitúyela** en la función objetivo, dejándola en función de una sola variable.\n4. **Deriva** la función objetivo (ya de una variable), resuelve $f'(x)=0$ y **clasifica** el punto crítico (máximo o mínimo) con el criterio de la primera o la segunda derivada.\n5. **Comprueba** que el valor hallado tiene sentido en el contexto del problema (dominio físico razonable) y **traduce** la respuesta completa (valor de $x$, de las demás magnitudes pedidas, y de la función objetivo en ese punto).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD11-2",
+     "type": "formalisation",
+     "title": "Ejemplo guía: área máxima con perímetro fijo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-2",
+      "LO-MD11-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un rectángulo tiene perímetro $20$ m. Si un lado mide $x$, el otro mide $10-x$ (de $2x+2y=20\\Rightarrow x+y=10$, la restricción). Función objetivo (área): $A(x)=x(10-x)=10x-x^2$, con $x\\in(0,10)$ (dominio físico: los dos lados deben ser positivos).\n\n$A'(x)=10-2x=0\\Rightarrow x=5$. $A''(x)=-2<0$: máximo. El rectángulo de área máxima es un cuadrado de lado $5$ m, con área $A(5)=25$ m².",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD11-3",
+     "type": "caveat",
+     "title": "No olvides el dominio ni la respuesta completa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Dos comprobaciones imprescindibles al final de cualquier problema: (1) que el valor de $x$ hallado **caiga dentro del dominio físico** razonable (en el ejemplo anterior, $5\\in(0,10)$, correcto);\n\ny (2) que la respuesta final **responda realmente a la pregunta**, traduciendo el valor de $x$ a las magnitudes pedidas (en el ejemplo, no basta con decir \"$x=5$\": hay que decir que el rectángulo es un cuadrado de lado $5$ m y área $25$ m²).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD11-4",
+     "type": "worked_rule",
+     "title": "Un segundo ejemplo: volumen máximo de una caja",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-2",
+      "LO-MD11-3",
+      "LO-MD11-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "De una lámina cuadrada de lado $12$ cm se recortan cuadrados de lado $x$ en cada esquina y se doblan los bordes hacia arriba para formar una caja sin tapa.\n\nEl volumen es $V(x)=x(12-2x)^2$, con $x\\in(0,6)$ (el lado recortado no puede ser negativo ni superar la mitad del lado de la lámina).\n\nDesarrollando: $V(x)=144x-48x^2+4x^3$. $V'(x)=144-96x+12x^2=12(x-2)(x-6)$, raíces $x=2$ y $x=6$ (esta última queda fuera del dominio abierto $(0,6)$, así que se descarta). $V''(2)=24(2)-96=-48<0$: máximo.\n\nEl volumen máximo se obtiene recortando cuadrados de lado $2$ cm, con $V(2)=2\\cdot8^2=128$ cm³.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD11-5",
+     "type": "worked_rule",
+     "title": "Extremo absoluto, distancia mínima y figuras inscritas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD11"
+     ],
+     "objective_ids": [
+      "LO-MD11-2",
+      "LO-MD11-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "**¿Por qué el extremo relativo hallado es el absoluto que pide el problema?** Hacen falta dos situaciones típicas: (a) si la función objetivo es continua en un intervalo y tiene un ÚNICO punto crítico, que resulta ser mínimo (o máximo) relativo, ese extremo es también absoluto en todo el intervalo; (b) si el dominio es un intervalo cerrado $[a,b]$ (o el punto crítico cae fuera de él), hay que comparar el valor en el punto crítico con los valores en los extremos $a$ y $b$ (teorema de Weierstrass) y quedarse con el mayor o menor según convenga.\n\n**Ejemplo (distancia mínima).** Halla el punto de la curva $y=\\sqrt{x}$ más cercano al punto $(4,0)$. La distancia al cuadrado es $d^2(x)=(x-4)^2+y^2=(x-4)^2+x$ (se minimiza $d^2$ en vez de $d$, que da el mismo punto crítico y evita la raíz). $\\dfrac{d(d^2)}{dx}=2(x-4)+1=2x-7=0\\Rightarrow x=\\dfrac72$. La derivada segunda es $2>0$: mínimo. El punto es $\\left(\\dfrac72,\\sqrt{\\dfrac72}\\right)$, con distancia $d=\\dfrac{\\sqrt{15}}{2}$.\n\n**Ejemplo (figura inscrita).** Halla el rectángulo de área máxima inscrito en una semicircunferencia de radio $R$ (con un lado sobre el diámetro). Si $x$ es la mitad de la base, los vértices superiores están a altura $y=\\sqrt{R^2-x^2}$, así que el área es $A(x)=2x\\sqrt{R^2-x^2}$, $x\\in(0,R)$. Es más cómodo maximizar $A^2=4x^2(R^2-x^2)$: derivando respecto de $u=x^2$, $4uR^2-4u^2$ se maximiza en $u=\\dfrac{R^2}{2}$, es decir $x=\\dfrac{R}{\\sqrt2}$. La base es $2x=R\\sqrt2$, la altura $y=\\dfrac{R}{\\sqrt2}$, y el área máxima es $A=R^2$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba que respondes a lo que se pregunta",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "En optimización la derivada es la parte fácil. Lo que se evalúa es el planteamiento y la respuesta completa. Responde sin mirar.\n\n**1. Resuelves $f'(x)=0$ y obtienes $x=5$. ¿Ya has terminado?**\n\n> Casi nunca. $x=5$ es el valor de la variable que optimiza; el enunciado suele pedir las **dimensiones**, el **área**, el **coste** o el **beneficio**. Hay que sustituir y dar la magnitud pedida, con unidades.\n\n**2. ¿Hace falta comprobar que el punto crítico es máximo si el problema pide un máximo?**\n\n> Sí. $f'(x_0)=0$ solo dice que es candidato. Se justifica con el signo de $f'$ o con $f''(x_0)<0$. Sin esa comprobación el ejercicio está incompleto, aunque el número sea correcto.\n\n**3. El lado de un rectángulo de perímetro $20$ es $x$. ¿Cuál es el dominio de $x$?**\n\n> $0<x<10$, no $\\mathbb{R}$. En optimización la variable tiene un **dominio físico**: longitudes positivas, cantidades que no superan un total. Ignorarlo lleva a aceptar soluciones imposibles y a perder extremos que están en los bordes del intervalo.\n\n**4. ¿Qué dos ecuaciones hay siempre en un problema de optimización?**\n\n> La **función objetivo** (lo que se maximiza o minimiza) y la **restricción** (la condición del enunciado). La restricción sirve para dejar la objetivo en **una sola variable**. Si al derivar te quedan dos variables, no has usado la restricción.\n\n> El fallo de planteamiento más caro es perder un elemento del enunciado: una valla divisoria interior, una tapa que no lleva la caja, un lado pegado a la pared. Relee el enunciado contando lados antes de montar la restricción.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

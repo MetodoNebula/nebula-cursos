@@ -1,0 +1,144 @@
+{
+ "paquete": "SEL_QUIMICA_02",
+ "patches": [
+  {
+   "bundle": "selectividad_quimica__U00_Fundamentos.json",
+   "lesson_key": "F05_Logaritmos_para_el_pH.json",
+   "diagnostico_propio": "El problema real no es la densidad, es que falta el escalón intermedio: el bloque de entrada arranca ya con concentraciones y potencias de diez, y de «se comprime con un logaritmo» se salta directamente a las dos fórmulas, sin decir antes qué es un logaritmo decimal ni de dónde sale el signo menos. Además cada bloque empieza en frío sin recoger el vocabulario del anterior, la fórmula destacada no lleva glosa de símbolos, y la lectura de la escala (pH 7 neutro a 25 °C, sentido invertido, cifras significativas) solo existía en el pie de figura y en el resumen, en ningún bloque de teoría.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-QF05-0",
+     "body": "El zumo de limón, el agua del grifo y un desatascador de tuberías no son «un poco más» o «un poco menos» ácidos entre sí: entre el más ácido y el más básico de los tres hay una diferencia de muchísimos ceros. Si quisiéramos ponerlos en la misma regla anotando la cantidad de ácido tal cual, tendríamos que arrastrar números con una cantidad incómoda de ceros detrás de la coma.\n\nEso es exactamente lo que ocurre en el laboratorio. La concentración de iones H$^+$ en disolución varía en un rango enorme, de $1$ M a $10^{-14}$ M. Manejar esos números con tantos ceros es incómodo, así que se comprime con un **logaritmo**: el pH.\n\nCada unidad de pH equivale a un **factor 10** en la concentración, igual que cada peldaño de la escala de magnitudes de un terremoto. Por eso la escala de colores de la figura no se lee como una regla normal: moverse un solo paso hacia el extremo ácido no significa «algo más ácido», significa diez veces más ácido."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-QF05-0",
+     "block": {
+      "id": "TH-QF05-0B",
+      "type": "intuition",
+      "title": "Qué significa exactamente «tomar el logaritmo»",
+      "scope": "CORE",
+      "body": "Decir que el pH «comprime» con un logaritmo ese rango enorme de concentraciones está muy bien como idea, pero conviene saber qué operación es esa antes de encontrarse con la fórmula.\n\nEl **logaritmo decimal** de un número es el exponente al que hay que elevar 10 para obtener ese número. Si la concentración es una potencia de diez, el logaritmo es simplemente ese exponente: $\\log(10^{-3})=-3$. Nada más. Es la pregunta «¿cuántos ceros?» convertida en operación.\n\nY aquí aparece el detalle que explica todo lo que viene después. Las concentraciones de iones H$^+$ que se manejan en la práctica van de $1$ M hacia abajo, así que sus exponentes son negativos, y el logaritmo saldría negativo casi siempre: $-3$, $-7$, $-11$. Una escala de números negativos es incómoda de usar y de comparar, así que se le cambia el signo y se habla de pH $3$, pH $7$, pH $11$.\n\n[[blue:Esa es la razón del signo menos que verás en la fórmula siguiente: no es un adorno de notación, es lo que convierte exponentes negativos en números positivos cómodos.]]"
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-QF05-1",
+     "body": "Con el logaritmo decimal entendido como «el exponente de 10», y con el signo menos ya justificado, la formalización cabe en dos líneas. Solo hacen falta dos fórmulas, inversas una de otra:\n\n$$\\text{pH}=-\\log[\\text{H}^+]\\qquad\\qquad [\\text{H}^+]=10^{-\\text{pH}}$$\n\ndonde $[\\text{H}^+]$ es la concentración de iones hidrógeno en mol/L, es decir en molaridad (M); $\\log$ es el logaritmo decimal, el de base 10 (la tecla $\\log$ de la calculadora, no la tecla $\\ln$); y el pH es un número **sin unidades**, porque no es otra cosa que un exponente con el signo cambiado.\n\nPara ir de concentración a pH se usa la tecla $\\log$; para volver, la tecla $10^x$ (antilogaritmo). Propiedades útiles: $\\log(10^{-n})=-n$ (de ahí que $[\\text{H}^+]=10^{-3}$ dé pH $=3$), y $\\log(a\\cdot b)=\\log a+\\log b$.\n\nQue las dos fórmulas sean inversas una de otra tiene una consecuencia práctica inmediata: cada una comprueba a la otra. Si calculas un pH a partir de una concentración y después le aplicas $10^{-\\text{pH}}$, tienes que recuperar la concentración de partida."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-QF05-2",
+     "body": "Las dos teclas de la calculadora, $\\log$ y $10^x$, resuelven cualquier caso, pero conviene saber de antemano qué número tiene que salir. Y para eso se usa la misma idea de antes: el pH es el exponente de la potencia de diez, con el signo cambiado.\n\nSi $[\\text{H}^+]$ es una potencia exacta de diez, el pH sale de cabeza: $[\\text{H}^+]=10^{-5}$ → pH $=5$.\n\nSi está entre dos potencias, el pH está entre los dos valores correspondientes: $[\\text{H}^+]=4\\cdot10^{-4}$ está entre $10^{-4}$ (pH 4) y $10^{-3}$ (pH 3), así que el pH está entre 3 y 4 (más cerca de 3, concretamente 3,4).\n\nQue caiga más cerca de 3 que de 4 no es casualidad: $4\\cdot10^{-4}$ es casi la mitad de $10^{-3}$, mientras que es cuatro veces mayor que $10^{-4}$; en concentración está mucho más cerca de $10^{-3}$ que de $10^{-4}$, y el pH lo refleja.\n\nEn el sentido contrario, de pH a concentración, la estimación funciona igual. Un pH de $8{,}3$ está entre 8 y 9, así que $[\\text{H}^+]$ tiene que quedar entre $10^{-8}$ y $10^{-9}$ M; la tecla $10^x$ confirma $5{,}0\\cdot10^{-9}$ M. Si saliera algo como $2\\cdot10^{-6}$, el error estaría en el signo o en la tecla, no en el decimal.\n\nEsta estimación detecta errores de calculadora."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-QF05-2",
+     "block": {
+      "id": "TH-QF05-2B",
+      "type": "caveat",
+      "title": "Límites y avisos al leer la escala de pH",
+      "scope": "CORE",
+      "body": "La estimación de cabeza caza errores de calculadora, pero hay tres avisos más sobre esta escala que conviene tener delante antes de usarla en ácidos y bases, y una aclaración final de encuadre.\n\n**El signo menos y el sentido de la escala.** Un pH **grande** corresponde a una concentración de H$^+$ **pequeña**, y al revés. Es el único punto en el que la intuición falla sistemáticamente: el logaritmo con signo menos invierte el orden, así que un pH de 3 es más ácido que un pH de 5, no menos.\n\n**Dónde está el neutro.** A 25 °C, pH $=7$ es neutro; por debajo de 7 la disolución es ácida y por encima, básica. Es la lectura de la escala de colores de la figura, y la temperatura importa: ese 7 está atado a los 25 °C.\n\n**Qué parte del pH es precisión.** La parte entera del pH solo informa del orden de magnitud de la concentración; las cifras significativas están en los decimales. Por eso un pH de $3{,}4$ y uno de $3{,}40$ no dicen lo mismo, y por eso no tiene sentido dar un pH con cinco decimales a partir de una concentración conocida con una sola cifra.\n\nUn último aviso de encuadre: el intervalo de 0 a 14 que recorre la figura es el que corresponde al rango de concentraciones de $1$ M a $10^{-14}$ M del que partíamos, no un tope infranqueable de la escala."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-QF05-USE",
+     "body": "Las dos fórmulas, la estimación de cabeza y los avisos de signo no se quedan en esta lección de fundamentos: son la herramienta de trabajo de toda la unidad de ácidos y bases.\n\nLos logaritmos son la herramienta directa del bloque de ácido-base (U06): pasar de $[\\text{H}^+]$ a pH y al revés, trabajar con pOH y manejar $\\text{p}K_a$ y $\\text{p}K_b$. También aparecen al interpretar escalas logarítmicas.\n\nLa letra «p» que verás delante de esas magnitudes es siempre esta misma operación: $\\text{p}X=-\\log X$. Es decir, que en pOH, en $\\text{p}K_a$ y en $\\text{p}K_b$ no hay nada nuevo que aprender respecto a lo de aquí; solo cambia qué número se mete dentro del logaritmo."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U05_Equilibrio.json",
+   "lesson_key": "06_Unidades_de_la_constante_de_velocidad_k.json",
+   "diagnostico_propio": "La lección es correcta y bastante completa, pero entra en frío: la primera frase del bloque de intuición ya suelta «en orden total 1, k se mide en s⁻¹» antes de que el alumno sepa de qué va el problema, y la fórmula destacada de $[k]$ se queda sin glosa justo donde hace más falta, porque los corchetes significan aquí «unidades de» y no «concentración de». Falta además el escalón que promete el objetivo 2: deducir el orden total a partir de unas unidades dadas, que se menciona de pasada en la intuición y en el autotest pero no se enseña a hacer en ningún bloque.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-06-1",
+     "body": "Si en una etiqueta lees que algo se consume «a tres», no has entendido el dato hasta que te digan tres qué: tres gramos por hora, tres cucharadas por día. El número solo informa cuando va con su unidad, y la unidad depende de cómo esté montado el cálculo del que ha salido ese número.\n\nA la constante de velocidad le pasa justo eso, con un agravante: su unidad no es siempre la misma, cambia de una reacción a otra. En una reacción de orden total $1$, $k$ se mide en s⁻¹; en una de orden total $2$, en L·mol⁻¹·s⁻¹. No es un capricho de notación: si fuera siempre la misma unidad, la ecuación de velocidad no cuadraría dimensionalmente.\n\nLa velocidad de reacción v se mide en concentración entre tiempo (normalmente mol·L⁻¹·s⁻¹, aunque el tiempo puede darse en min u h), y cada concentración en mol/L.\n\nPero en la ley de velocidad $v=k[\\text{A}]^m[\\text{B}]^n$, el producto $[\\text{A}]^m[\\text{B}]^n$ tiene unidades distintas según el valor de $m+n$.\n\nPara que la ecuación siga siendo dimensionalmente correcta —es decir, para que las unidades de la izquierda coincidan con las de la derecha—, k tiene que «absorber» esa diferencia.\n\nPor eso las unidades de k no son siempre las mismas: dependen del orden total de la reacción.\n\nY de ahí sale una herramienta que vale puntos en los dos sentidos: si te dan las unidades de $k$, puedes **deducir el orden total** sin ningún dato más; y si has calculado un orden, las unidades de $k$ son la comprobación de que no te has equivocado."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-06-2",
+     "body": "Ese «absorber la diferencia» del que acabamos de hablar se puede escribir con símbolos, y el resultado es una sola fórmula que cubre todos los órdenes a la vez. El punto de partida es despejar $k$ de la ley de velocidad.\n\nDespejando k de la ley de velocidad, $k=\\dfrac{v}{[\\text{A}]^m[\\text{B}]^n}$, y sustituyendo las unidades: $v$ en mol·L⁻¹·s⁻¹, y $[\\text{A}]^m[\\text{B}]^n$ en $(\\text{mol}\\cdot\\text{L}^{-1})^{m+n}$ (donde $m+n$ es el orden total, que aquí llamaremos $p$).\n\nSimplificando:\n\n$$[k]=\\text{mol}\\cdot\\text{L}^{-1}\\cdot\\text{s}^{-1}\\cdot(\\text{mol}\\cdot\\text{L}^{-1})^{-p}=\\text{mol}^{1-p}\\cdot\\text{L}^{p-1}\\cdot\\text{s}^{-1}$$\n\ndonde $[k]$ significa «las unidades de $k$» (los corchetes aquí no indican una concentración, como en $[\\text{A}]$, sino «unidades de»); $p$ es el orden total de la reacción, un número sin unidades; mol·L⁻¹ es la unidad de concentración y s⁻¹ la de tiempo inverso.\n\nEs decir, las unidades de k son $\\text{L}^{p-1}\\cdot\\text{mol}^{1-p}\\cdot\\text{s}^{-1}$, donde p es el orden total de la reacción.\n\nMerece la pena fijarse en cómo está construida esa expresión, porque así no hace falta memorizarla. El s⁻¹ está siempre y no depende de $p$: la unidad de tiempo no se mueve. Lo único que cambia con el orden es la pareja litro/mol, y sus exponentes son opuestos entre sí: $p-1$ para los litros, $1-p$ para los moles."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-06-3",
+     "body": "La fórmula $[k]=\\text{L}^{p-1}\\cdot\\text{mol}^{1-p}\\cdot\\text{s}^{-1}$ no hay que rehacerla desde cero cada vez: basta con sustituir $p$ por el orden total y quedarse con el resultado. Aplicando la fórmula anterior a los órdenes más habituales:\n\n- Orden 0 (p=0): $[k]=\\text{mol}\\cdot\\text{L}^{-1}\\cdot\\text{s}^{-1}$ (las mismas unidades que v, porque $[\\text{A}]^0=1$ no aporta unidades).\n- Orden 1 (p=1): $[k]=\\text{s}^{-1}$ (unidades de tiempo inverso, sin concentración).\n- Orden 2 (p=2): $[k]=\\text{L}\\cdot\\text{mol}^{-1}\\cdot\\text{s}^{-1}$.\n- Orden 3 (p=3): $[k]=\\text{L}^{2}\\cdot\\text{mol}^{-2}\\cdot\\text{s}^{-1}$.\n\nUna comprobación rápida de que la fórmula y la lista dicen lo mismo: con $p=2$, los litros quedan con exponente $p-1=1$ y los moles con $1-p=-1$, o sea L·mol⁻¹·s⁻¹, que es justo lo que pone en la línea de orden 2.\n\nConviene memorizar especialmente el caso de orden 1 (s⁻¹, sin ninguna unidad de concentración), porque es el más fácil de confundir con «no tiene unidades».\n\nSi el tiempo se mide en minutos u horas en vez de segundos, la estructura no cambia, solo la unidad de tiempo: por ejemplo, para orden 1, $k(\\text{s}^{-1})=k(\\text{min}^{-1})/60$."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-Q05-06-3",
+     "block": {
+      "id": "TH-Q05-06-3B",
+      "type": "worked_rule",
+      "title": "El camino inverso: de las unidades de k al orden total",
+      "scope": "CORE",
+      "body": "La lista de órdenes anterior se puede leer también de derecha a izquierda, y así es como suele aparecer en los exámenes: te dan las unidades de $k$ y te preguntan el orden total de la reacción. Es la misma fórmula, pero usada al revés.\n\nLa regla práctica es mirar **el exponente del litro**. En $\\text{L}^{p-1}$ ese exponente vale $p-1$, así que el orden total es el exponente del litro más uno:\n\n- $k$ en L·mol⁻¹·s⁻¹: el litro lleva exponente $1$, luego $p-1=1$ y el orden total es $p=2$.\n- $k$ en s⁻¹: no aparece ningún litro, es decir exponente $0$, luego $p-1=0$ y el orden total es $p=1$.\n- $k$ en L²·mol⁻²·s⁻¹: el litro lleva exponente $2$, luego $p-1=2$ y el orden total es $p=3$.\n- $k$ en mol·L⁻¹·s⁻¹: el litro lleva exponente $-1$, luego $p-1=-1$ y el orden total es $p=0$ (y, en efecto, coinciden con las unidades de la velocidad).\n\nDos comprobaciones rápidas antes de dar la respuesta por buena. La primera: el exponente del mol tiene que ser el opuesto del exponente del litro; si no lo es, hay un error al copiar las unidades. La segunda: la unidad de tiempo inverso tiene que estar siempre, y no interviene en el orden, así que unas unidades L·mol⁻¹·min⁻¹ son igualmente de orden total 2."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-06-4",
+     "body": "Todo el razonamiento anterior, tanto la fórmula general como la lectura inversa, parte del orden total $p$ dándolo por conocido. Queda aclarar de dónde sale ese número, porque es donde se pierden más puntos.\n\nEs muy importante no confundir el orden total que determina las unidades de k con los coeficientes estequiométricos de la ecuación ajustada.\n\nSi la reacción es elemental (lección 4: Ley de velocidad), el orden coincide con los coeficientes; en una reacción no elemental pueden coincidir o no, así que la coincidencia no demuestra que sea elemental (solo la discrepancia demuestra que no lo es).\n\nSi el orden total experimental es, por ejemplo, 2, las unidades de k son L·mol⁻¹·s⁻¹, sea cual sea lo que sumen los coeficientes estequiométricos de la ecuación ajustada."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q05-06-5",
+     "body": "Esos dos avisos —el del orden experimental frente a los coeficientes, y el de las unidades que cambian con el orden— son justo los que más se repiten al escribir las unidades de k. Conviene tenerlos juntos como lista de comprobación.\n\nDos errores frecuentes sobre las unidades de k:\n\n- **«k siempre tiene las mismas unidades.»** Dependen del orden total: son distintas para cada orden.\n- **«Las unidades de k se deducen de los coeficientes estequiométricos.»** Se deducen del orden total experimental: si la reacción es elemental, coincide con los coeficientes, pero coincidir no demuestra que lo sea (solo la discrepancia demuestra que no lo es)."
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_quimica__U06_Acido_Base.json",
+   "lesson_key": "06_Fuerza_ácido-base_pKapKb_y_pares_conjugados.json",
+   "diagnostico_propio": "El diagnóstico automático ve un muro simbólico en la derivación, pero el problema de fondo es otro: $K_a\\cdot K_b=K_w$ se anuncia de pasada dentro del bloque de intuición y se demuestra al final en un bloque ADVANCED, de modo que nunca se formaliza en un bloque CORE con la glosa de sus símbolos; el bloque de logaritmos arranca aplicando $-\\log_{10}$ a una fórmula que el alumno todavía no ha visto presentada. A eso se suman dos defectos de maquetación: en la tabla de pares conjugados y en la derivación hay frases partidas por la mitad en dos párrafos, y la derivación encadena ecuaciones destacadas casi sin texto que las guíe.",
+   "ops": [
+    {
+     "op": "insert_block",
+     "after": "TH-Q06-06-1",
+     "block": {
+      "id": "TH-Q06-06-1B",
+      "type": "formalisation",
+      "title": "La relación escrita con símbolos: $K_a\\cdot K_b=K_w$",
+      "scope": "CORE",
+      "body": "La idea del bloque anterior —que un ácido y su base conjugada son la misma sustancia con y sin un protón, y que por eso sus constantes no pueden ser independientes— se escribe en una sola igualdad.\n\nPara un par conjugado cualquiera, el ácido $\\text{HA}$ y su base conjugada $\\text{A}^{-}$:\n\n$$K_a\\cdot K_b=K_w=10^{-14}\\quad\\text{(a 25 °C)}$$\n\ndonde $K_a$ es la constante de acidez del ácido $\\text{HA}$; $K_b$ es la constante de basicidad de **su propia** base conjugada $\\text{A}^{-}$; y $K_w$ es el producto iónico del agua, $K_w=[\\text{H}_3\\text{O}^{+}][\\text{OH}^{-}]$, que vale $10^{-14}$ a 25 °C. Las concentraciones que aparecen dentro de esas constantes se miden en mol·L⁻¹ (M), y los valores de $K_a$, $K_b$ y $K_w$ se manejan como números, sin unidades.\n\nLeída así, la igualdad es una herramienta con dos entradas: si la tabla te da $K_a$, entonces $K_b=K_w/K_a$; y si te da $K_b$, entonces $K_a=K_w/K_b$. Es la multiplicación que se anunciaba al principio, y es la razón de que nunca haga falta buscar las dos constantes de un par.\n\nCon el ácido acético del bloque anterior, por ejemplo: a partir de su $K_a=1{,}8\\times10^{-5}$, la constante de su base conjugada, el acetato, es $K_b=10^{-14}/(1{,}8\\times10^{-5})$, un valor del orden de $10^{-10}$ (aparece en la tabla de más abajo). Fíjate en el tamaño: una constante grande arrastra, por fuerza, una constante minúscula al otro lado.\n\n[[blue:El requisito que no se puede saltar: $K_a$ y $K_b$ tienen que ser del mismo par conjugado. Dos especies cualesquiera de una tabla no cumplen esta relación.]]"
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q06-06-3",
+     "body": "Esa igualdad entre productos, $K_a\\cdot K_b=K_w$, es cómoda para entender la relación pero incómoda para calcular con ella, porque obliga a multiplicar y dividir números en notación científica. Hay una segunda versión, en logaritmos, que evita todo eso y es la que se usa en la práctica.\n\nTomando $-\\log_{10}$ a los dos lados de $K_a\\cdot K_b=K_w$ y usando que el logaritmo de un producto es la suma de los logaritmos:\n\n$$pK_a+pK_b=pK_w=14\\quad\\text{(a 25 °C)}$$\n\ndonde $pK_a=-\\log K_a$, $pK_b=-\\log K_b$ y $pK_w=-\\log K_w$: la «p» delante de una constante significa siempre «menos el logaritmo decimal de», exactamente igual que en el pH. Los tres son números sin unidades, y $pK_w=14$ precisamente porque $K_w=10^{-14}$ a 25 °C.\n\nEsta forma es, en la práctica, más rápida de usar que $K_a\\cdot K_b=K_w$: si se conoce $pK_a$ de un ácido, $pK_b$ de su base conjugada sale restando de 14, sin pasar por ningún número en notación científica.\n\nY la resta se hace de cabeza: un ácido con $pK_a=4{,}74$ tiene una base conjugada con $pK_b=14-4{,}74=9{,}26$. Es el mismo par acético/acetato de antes, ahora sin tocar la calculadora."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q06-06-4",
+     "body": "Las dos formas de la relación, $K_a\\cdot K_b=K_w$ y $pK_a+pK_b=14$, dicen lo mismo. Conviene ahora ver qué consecuencia tienen sobre la fuerza de las especies cuando se mira a datos reales, y no solo a los símbolos.\n\nLa consecuencia cualitativa más importante de $K_a\\cdot K_b=K_w$ (con $K_w$ fijo) es esta: **cuanto más fuerte es un ácido, más débil es, necesariamente, su base conjugada — y viceversa.** No es una tendencia aproximada: es una consecuencia obligada de que el producto de las dos constantes sea siempre el mismo número.\n\nLa tabla compara cuatro pares conjugados reales, ordenados de ácido más fuerte a más débil:\n\n| Ácido | $K_a$ | $pK_a$ | Base conjugada | $K_b$ | $pK_b$ |\n|---|---|---|---|---|---|\n| HF | $7{,}2\\times10^{-4}$ | $3{,}14$ | $\\text{F}^{-}$ | $1{,}39\\times10^{-11}$ | $10{,}86$ |\n| $\\text{CH}_3\\text{COOH}$ | $1{,}8\\times10^{-5}$ | $4{,}74$ | $\\text{CH}_3\\text{COO}^{-}$ | $5{,}50\\times10^{-10}$ | $9{,}26$ |\n| HCN | $6{,}2\\times10^{-10}$ | $9{,}21$ | $\\text{CN}^{-}$ | $1{,}61\\times10^{-5}$ | $4{,}79$ |\n| $\\text{NH}_4^{+}$ | $5{,}50\\times10^{-10}$ | $9{,}26$ | $\\text{NH}_3$ | $1{,}8\\times10^{-5}$ | $4{,}74$ |\n\nObsérvese el patrón: el HF, el ácido más fuerte de la tabla, tiene la base conjugada más débil ($\\text{F}^{-}$, con $K_b$ diminuta); el $\\text{NH}_4^{+}$, el ácido más débil de la tabla ($pK_a=9{,}26$), tiene la base conjugada más fuerte ($\\text{NH}_3$, $pK_b=4{,}74$), seguido muy de cerca por el par HCN/$\\text{CN}^{-}$.\n\nY en todas las filas, $pK_a+pK_b=14{,}00$. Fíjate en la última fila: es el par del amoniaco visto desde el ácido, el ion amonio; los valores $K_b(\\text{NH}_3)=1{,}8\\times10^{-5}$ y $pK_b=4{,}74$ de la lección anterior reaparecen aquí como base conjugada del $\\text{NH}_4^{+}$.\n\nUna forma rápida de leer la tabla entera: al bajar por la columna de $pK_a$ los números crecen (ácidos cada vez más débiles) y, a la vez, la columna de $pK_b$ decrece (bases conjugadas cada vez más fuertes). Las dos columnas se mueven en sentidos contrarios porque están obligadas a sumar 14 en cada fila."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q06-06-5",
+     "body": "La tabla anterior invita a cruzar datos entre filas, y justamente ahí está el primero de los dos límites que tiene esta relación.\n\nDos matices importantes:\n\n- $K_a\\cdot K_b=K_w$ relaciona **exclusivamente** a una especie con su propio conjugado (el mismo compuesto, con o sin un protón). No tiene ningún sentido multiplicar el $K_a$ de un ácido por el $K_b$ de una base cualquiera de la tabla: hay que comprobar primero que de verdad son conjugados entre sí.\n- El valor $K_w=10^{-14}$ (y, por tanto, $pK_a+pK_b=14$) es válido **a 25 °C**. Como $K_w$ depende de la temperatura, a otra temperatura la suma $pK_a+pK_b$ sería un número distinto de 14 — aunque la relación cualitativa (más fuerte uno, más débil el otro) seguiría cumpliéndose igual."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-Q06-06-2",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nQueda por ver por qué el producto $K_a\\cdot K_b$ da exactamente $K_w$ y no cualquier otro número. La justificación es corta y solo usa material conocido: las expresiones de las dos constantes de equilibrio del par conjugado.\n\nSe escriben los dos equilibrios del par conjugado $\\text{HA}/\\text{A}^{-}$ (en otras lecciones de esta unidad el mismo ácido se escribe $\\text{AH}$; son la misma especie, solo cambia el orden en que se escriben los átomos):\n\n$$\\text{HA}+\\text{H}_2\\text{O}\\rightleftharpoons \\text{A}^{-}+\\text{H}_3\\text{O}^{+}\\qquad K_a=\\dfrac{[\\text{A}^{-}][\\text{H}_3\\text{O}^{+}]}{[\\text{HA}]}$$\n\nEl primer equilibrio es el ácido cediendo su protón al agua, y su constante se lee directamente de él, donde $[\\text{A}^{-}]$ y $[\\text{H}_3\\text{O}^{+}]$ son las concentraciones de los dos productos y $[\\text{HA}]$ la del ácido sin disociar, todas en mol·L⁻¹ (M): en el numerador de $K_a$ están los productos y en el denominador el ácido sin disociar.\n\n$$\\text{A}^{-}+\\text{H}_2\\text{O}\\rightleftharpoons \\text{HA}+\\text{OH}^{-}\\qquad K_b=\\dfrac{[\\text{HA}][\\text{OH}^{-}]}{[\\text{A}^{-}]}$$\n\nEl segundo es la misma especie actuando al contrario: la base conjugada quitándole un protón al agua, donde ahora $[\\text{OH}^{-}]$ es la concentración de iones hidroxilo producidos y $[\\text{A}^{-}]$, en el denominador, la de la base de partida (otra vez en mol·L⁻¹). Fíjate en que $[\\text{HA}]$ y $[\\text{A}^{-}]$ aparecen en los dos cocientes, pero en posiciones intercambiadas: lo que en $K_a$ está arriba, en $K_b$ está abajo.\n\nAl multiplicar las dos constantes, $[\\text{HA}]$ y $[\\text{A}^{-}]$ se cancelan:\n\n$$K_a\\cdot K_b=\\dfrac{[\\text{A}^{-}][\\text{H}_3\\text{O}^{+}]}{[\\text{HA}]}\\cdot\\dfrac{[\\text{HA}][\\text{OH}^{-}]}{[\\text{A}^{-}]}=[\\text{H}_3\\text{O}^{+}][\\text{OH}^{-}]=K_w$$\n\nLo único que sobrevive a la cancelación es el producto $[\\text{H}_3\\text{O}^{+}][\\text{OH}^{-}]$, donde $[\\text{H}_3\\text{O}^{+}]$ es la concentración de oxonio y $[\\text{OH}^{-}]$ la de hidroxilo: ese producto es, por definición, $K_w$. Y aquí se ve de dónde viene la exigencia de que las especies sean conjugadas: si $K_a$ y $K_b$ fuesen de dos compuestos distintos, no habría nada que cancelar y el producto no daría $K_w$.\n\nY, en efecto, sumando las dos ecuaciones químicas se obtiene $2\\,\\text{H}_2\\text{O}\\rightleftharpoons \\text{H}_3\\text{O}^{+}+\\text{OH}^{-}$, que es precisamente la autoionización del agua: tiene sentido que el producto de las dos constantes sea $K_w$.\n\nDicho en una frase, y volviendo a lo esencial: el ácido y su base conjugada se reparten un producto fijo, $K_w$, y por eso la fuerza que gana uno la pierde obligatoriamente el otro."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "Posible desajuste numérico NO corregido (lección «Fuerza ácido-base, pKa/pKb y pares conjugados», bloque TH-Q06-06-4): la tabla da para el acetato Kb = 5,50x10^-10, que es el antilogaritmo de pKb = 9,26, mientras que 10^-14/(1,8x10^-5) = 5,56x10^-10. Es una discrepancia de redondeo entre la vía logarítmica y la vía del cociente. He dejado la tabla intacta y en el nuevo bloque TH-Q06-06-1B he evitado dar la cifra: digo «un valor del orden de 10^-10» y remito a la tabla.",
+  "Lección «Fuerza ácido-base»: los bloques del paquete no están en orden de id (el orden real es ...-1, -3, -4, -5, -2, con la derivación ADVANCED al final, que es coherente con su marcador de «segunda lectura»). No lo he cambiado; el nuevo bloque CORE TH-Q06-06-1B va insertado tras TH-Q06-06-1, es decir antes de TH-Q06-06-3, que es donde hacía falta.",
+  "Lección «Fuerza ácido-base»: en los bloques TH-Q06-06-4 y TH-Q06-06-2 había tres frases cortadas por la mitad con línea en blanco (por ejemplo «más débil es, necesariamente,» / «su base conjugada»), lo que el visor renderizaba como dos párrafos. Las he recompuesto sin cambiar ni una palabra. Conviene revisar si el mismo defecto aparece en otros paquetes, porque parece de generación automática.",
+  "Lección «Unidades de la constante de velocidad k»: los bloques TH-Q05-06-4 y TH-Q05-06-5 dicen casi lo mismo (orden experimental frente a coeficientes estequiométricos). No he borrado nada: he enlazado el segundo como lista de comprobación del primero, pero si en una pasada futura se quiere compactar, ese es el solapamiento.",
+  "Lección «Unidades de k»: el original alterna «v» y «k» en texto plano con $v$ y $k$ en matemáticas dentro del mismo bloque. He respetado la convención de cada frase original para no tocar contenido; queda como inconsistencia tipográfica por unificar.",
+  "No he tocado ningún bloque TH-AUTOTEST de las tres lecciones: son autoexplicaciones con formato propio (pregunta en negrita + respuesta en cita) y están bien construidas; el vocabulario que necesitaban del bloque anterior ya lo comparten.",
+  "Los bloques nuevos llevan scope «CORE» en mayúsculas, como el resto de bloques del paquete, y no «core» como en el ejemplo del briefing. Si el aplicador del parche distingue mayúsculas, conviene comprobarlo."
+ ]
+}

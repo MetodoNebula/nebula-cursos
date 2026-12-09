@@ -1,0 +1,1127 @@
+{
+ "paquete": "SEL_MAT_II_04",
+ "area": "SEL_MAT_II",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas__mat_vectores.json",
+   "lesson_key": "04_El_producto_vectorial_y_el_área_de_un_paralelogramo.json",
+   "title": "El producto vectorial y el área de un paralelogramo",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Geometría del espacio",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MV04-1",
+     "det": "los primeros 220 caracteres van al 76% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MV04-2",
+     "det": "los primeros 220 caracteres van al 28% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MV04-3",
+     "det": "los primeros 220 caracteres van al 35% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MV04-2",
+     "det": "cohesion 0.056 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.8,
+   "objectives": [
+    {
+     "id": "LO-MV04-1",
+     "statement": "Calcular el producto vectorial de dos vectores a partir de sus componentes.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV04-2",
+     "statement": "Comprobar que el producto vectorial $u\\times v$ es perpendicular tanto a $u$ como a $v$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV04-3",
+     "statement": "Calcular el área de un paralelogramo o de un triángulo a partir del módulo del producto vectorial de dos de sus lados.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV04-4",
+     "statement": "Relacionar el módulo del producto vectorial con el seno del ángulo entre los vectores, $|u\\times v|=|u||v|\\operatorname{sen}\\theta$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MV08"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MV-10",
+     "statement": "Calcular un determinante $3\\times3$ (o, al menos, aplicar una regla equivalente de signos alternos).",
+     "blocking": true,
+     "why_it_matters": "El producto vectorial se calcula, analíticamente, como un determinante simbólico con los vectores de la base canónica en la primera fila."
+    },
+    {
+     "id": "P-MV-11",
+     "statement": "Comprobar la perpendicularidad de dos vectores mediante el producto escalar (lección 3).",
+     "blocking": true,
+     "why_it_matters": "La propiedad más usada del producto vectorial (que $u\\times v$ es perpendicular a $u$ y a $v$) se verifica, precisamente, con un producto escalar igual a cero."
+    },
+    {
+     "id": "P-MV-12",
+     "statement": "Calcular el módulo de un vector del espacio (lección 1).",
+     "blocking": true,
+     "why_it_matters": "El área del paralelogramo es, exactamente, el módulo del vector $u\\times v$."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Producto vectorial",
+     "definition": "$u\\times v$: vector perpendicular a $u$ y a $v$, con módulo igual al área del paralelogramo que determinan.",
+     "concept_id": "C-MV08"
+    },
+    {
+     "term": "Anticonmutatividad",
+     "definition": "$v\\times u=-(u\\times v)$.",
+     "concept_id": "C-MV08"
+    },
+    {
+     "term": "Área de un paralelogramo (vectorial)",
+     "definition": "$|u\\times v|$, con $u,v$ dos lados que parten del mismo vértice.",
+     "concept_id": "C-MV09"
+    },
+    {
+     "term": "Área de un triángulo (vectorial)",
+     "definition": "$\\dfrac{|\\vec{AB}\\times\\vec{AC}|}{2}$.",
+     "concept_id": "C-MV09"
+    }
+   ],
+   "summary": {
+    "big_idea": "El producto vectorial $u\\times v$ es un vector perpendicular a $u$ y a $v$, cuyo módulo es el área del paralelogramo que ambos determinan.",
+    "key_points": [
+     "$u\\times v$ es siempre otro vector, nunca un número.",
+     "$u\\times v$ es perpendicular tanto a $u$ como a $v$.",
+     "$v\\times u=-(u\\times v)$: no es conmutativo.",
+     "$|u\\times v|=|u||v|\\operatorname{sen}\\theta$: coincide con el área del paralelogramo de lados $u,v$.",
+     "Área del triángulo $ABC=\\dfrac{|\\vec{AB}\\times\\vec{AC}|}{2}$.",
+     "El área NO es, en general, $|u|\\cdot|v|$: solo cuando los lados son perpendiculares."
+    ],
+    "formulas": [
+     "u\\times v=(u_2v_3-u_3v_2,\\ u_3v_1-u_1v_3,\\ u_1v_2-u_2v_1)",
+     "|u\\times v|=|u||v|\\operatorname{sen}\\theta",
+     "\\text{Área}_{\\triangle ABC}=\\dfrac{|\\vec{AB}\\times\\vec{AC}|}{2}"
+    ],
+    "what_to_remember_if_nothing_else": "$u\\times v$ es un vector perpendicular a $u$ y $v$; su módulo es el área del paralelogramo de lados $u,v$ (y la mitad, el área del triángulo correspondiente)."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MV04-0",
+     "type": "intuition",
+     "title": "Otra operación, otro tipo de resultado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV08"
+     ],
+     "objective_ids": [
+      "LO-MV04-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Dos vectores entran en la operación y sale otro vector, no un número. Es el único producto del tema que se comporta así, y esa diferencia es la que decide cuándo usarlo.\n\nEl producto escalar (lección 3) tomaba dos vectores y daba un número. El **producto vectorial** toma también dos vectores, pero da **otro vector**: uno que resulta ser perpendicular a los dos vectores de partida, y cuyo módulo coincide, además, con el área del paralelogramo que ambos determinan.\n\nUna sola operación, dos usos prácticos distintos.\n\nGuárdalos por separado, porque en el examen aparecen en preguntas de aspecto muy distinto: cuando te piden **una dirección perpendicular** a dos vectores (el vector normal de un plano, por ejemplo) usas el vector; cuando te piden **un área**, su módulo. Y hay una propiedad que no se puede olvidar: $\\vec u\\times\\vec v=-\\,\\vec v\\times\\vec u$, así que el orden sí importa, al contrario que en el producto escalar.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV04-1",
+     "type": "formalisation",
+     "title": "Definición analítica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV08"
+     ],
+     "objective_ids": [
+      "LO-MV04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dados $u=(u_1,u_2,u_3)$ y $v=(v_1,v_2,v_3)$, su **producto vectorial** es\n\n$$u\\times v=\\det\\begin{pmatrix}i&j&k\\\\u_1&u_2&u_3\\\\v_1&v_2&v_3\\end{pmatrix}=(u_2v_3-u_3v_2,\\ u_3v_1-u_1v_3,\\ u_1v_2-u_2v_1),$$\n\ndonde $i,j,k$ son los vectores de la base canónica. Cada componente del resultado es, en efecto, un menor $2\\times2$ (análogo a los que aparecen al desarrollar un determinante $3\\times3$ por la primera fila).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV04-2",
+     "type": "worked_rule",
+     "title": "Perpendicularidad al plano de $u$ y $v$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV08"
+     ],
+     "objective_ids": [
+      "LO-MV04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El vector $u\\times v$ es siempre perpendicular tanto a $u$ como a $v$: $(u\\times v)\\cdot u=0$ y $(u\\times v)\\cdot v=0$.\n\nEsta propiedad (verificable con el producto escalar de la lección anterior) es lo que hace al producto vectorial tan útil para hallar un vector perpendicular a un plano dado por dos direcciones.\n\n$u\\times v$ tiene, además de esa dirección perpendicular, un **sentido** concreto, dado por la regla de la mano derecha: si los dedos de la mano derecha giran de $u$ hacia $v$ (por el camino más corto), el pulgar señala el sentido de $u\\times v$.\n\nPara los vectores de la base, esto da $i\\times j=k$, $j\\times k=i$, $k\\times i=j$ (y, por no ser conmutativo, $j\\times i=-k$, etc.).\n\nEl producto vectorial **no es conmutativo**: $v\\times u=-(u\\times v)$: invertir el orden cambia el signo de las tres componentes.\n\nEs, en cambio, distributivo respecto de la suma, $u\\times(v+w)=u\\times v+u\\times w$, y compatible con el producto por un número, $(\\lambda u)\\times v=\\lambda(u\\times v)$.\n\nUna propiedad clave para la práctica: $u\\times v=\\vec0$ si y solo si $u$ y $v$ son paralelos (o alguno de los dos es el vector cero).\n\nPor eso, tres puntos $A,B,C$ están alineados si y solo si $\\vec{AB}\\times\\vec{AC}=\\vec0$: por ejemplo, con $\\vec{AB}=(1,2,1)$ y $\\vec{AC}=(2,4,2)$ (proporcionales, $\\vec{AC}=2\\vec{AB}$),\n\nse obtiene $\\vec{AB}\\times\\vec{AC}=\\vec0$, luego $A,B,C$ están alineados.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV04-3",
+     "type": "formalisation",
+     "title": "Módulo y ángulo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV08"
+     ],
+     "objective_ids": [
+      "LO-MV04-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El módulo del producto vectorial se relaciona con el ángulo $\\theta$ entre $u$ y $v$ mediante\n\n$$|u\\times v|=|u|\\,|v|\\,\\operatorname{sen}\\theta.$$\n\nEsta fórmula es la razón geométrica por la que $|u\\times v|$ coincide con el área de un paralelogramo: la fórmula «base por altura» de un paralelogramo de lados $|u|$ y $|v|$ con ángulo $\\theta$ entre ellos es, precisamente, $|u|\\,(|v|\\operatorname{sen}\\theta)$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV04-4",
+     "type": "worked_rule",
+     "title": "Área de un paralelogramo y de un triángulo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV09"
+     ],
+     "objective_ids": [
+      "LO-MV04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $u,v$ son dos lados (no paralelos) de un paralelogramo que parten del mismo vértice, su **área** es\n\n$$\\text{Área}_{\\text{paralelogramo}}=|u\\times v|.$$\n\nUn triángulo es la mitad de ese paralelogramo (la diagonal lo divide en dos triángulos iguales), así que, si $A,B,C$ son sus vértices,\n\n$$\\text{Área}_{\\triangle ABC}=\\dfrac{|\\vec{AB}\\times\\vec{AC}|}{2}.$$\n\nEsta fórmula **no** es, en general, $|u|\\cdot|v|$: ese producto directo de módulos solo coincide con el área cuando los lados son perpendiculares (caso del rectángulo, $\\operatorname{sen}90°=1$).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: el vectorial da un vector y el orden importa",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es $\\vec u\\times\\vec v$ un número?**\n\n> No: es un **vector**, perpendicular a los dos factores. Esa es su propiedad útil: es la forma de fabricar un vector perpendicular a dos dados, que es justo lo que hace falta para hallar la normal de un plano.\n\n**2. ¿Es $\\vec u\\times\\vec v=\\vec v\\times\\vec u$?**\n\n> No: $\\vec v\\times\\vec u=-(\\vec u\\times\\vec v)$. Cambia el **sentido**. El producto vectorial es anticonmutativo, al contrario que el escalar. Para muchos problemas (hallar una normal) el signo no afecta; para otros (orientación, triple producto) sí.\n\n**3. ¿Qué mide su módulo?**\n\n> El **área del paralelogramo** definido por los dos vectores. Y por tanto el área del triángulo es la mitad. Si el módulo sale cero, los vectores son paralelos (el paralelogramo degenera).",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__fundamentos.json",
+   "lesson_key": "MF06_Probabilidad.json",
+   "title": "Probabilidad básica",
+   "course_label": "Selectividad Matemáticas II",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MF06-1",
+     "det": "los primeros 220 caracteres van al 30% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MF06-1",
+     "det": "cohesion 0.034 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MF06-2",
+     "det": "cohesion 0.025 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MF06-3",
+     "det": "cohesion 0.043 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.046 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.6,
+   "objectives": [
+    {
+     "id": "LO-MF06-1",
+     "statement": "Calcular probabilidades con la regla de Laplace en experimentos equiprobables.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-MF-PROB"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MF06-2",
+     "statement": "Usar un diagrama de árbol para sucesos en varias etapas.",
+     "bloom": "apply",
+     "concept_ids": [
+      "C-MF-PROB"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [],
+   "keywords": [
+    {
+     "term": "Regla de Laplace",
+     "definition": "$P(A)=\\dfrac{\\text{favorables}}{\\text{posibles}}$, válida **solo con equiprobabilidad**."
+    },
+    {
+     "term": "Diagrama de árbol",
+     "definition": "Esquema de varias etapas: se multiplican probabilidades por camino y se suman los caminos; las hojas suman 1."
+    }
+   ],
+   "summary": {
+    "big_idea": "La probabilidad mide la incertidumbre con un número entre 0 y 1. Con equiprobabilidad se usa Laplace (favorables entre posibles); en varias etapas, un árbol donde se multiplica por camino y se suma entre caminos. Es la base de las distribuciones del curso.",
+    "key_points": [
+     "Laplace $P=\\text{fav}/\\text{pos}$ **solo** con equiprobabilidad; si no, frecuencias relativas.",
+     "Árbol: multiplicar por camino, sumar entre caminos; las hojas suman 1.",
+     "Independencia: $P(A\\cap B)=P(A)P(B)$.",
+     "Probabilidad entre 0 y 1."
+    ],
+    "formulas": [
+     "P(A)=\\dfrac{\\text{favorables}}{\\text{posibles}}",
+     "P(A\\cap B)=P(A)P(B)\\ (\\text{indep.})"
+    ],
+    "what_to_remember_if_nothing_else": "Laplace solo con equiprobabilidad; en el árbol, multiplicar por camino y sumar entre caminos."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MF06-0",
+     "type": "intuition",
+     "title": "Medir la incertidumbre con un número entre 0 y 1",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MF-PROB"
+     ],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Si alguien te ofrece una apuesta con probabilidad $1{,}3$, no hace falta saber de qué va: el número ya es imposible.\n\nLa probabilidad de un suceso es un número entre 0 (imposible) y 1 (seguro) que mide cuán verosímil es. Es el prerrequisito de las variables aleatorias y las distribuciones (binomial, normal) del curso.\n\nDos reflejos que te salvarán varias veces: si un resultado sale negativo o mayor que 1, hay un error de planteamiento, no un caso raro; y cuando un enunciado dice «al menos uno», casi siempre sale más corto calcular el **suceso contrario** y restar de 1.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MF06-1",
+     "type": "formalisation",
+     "title": "La regla de Laplace y sus condiciones",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MF-PROB"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "**Cuando todos los resultados elementales son equiprobables**, la probabilidad de un suceso $A$ es:\n\n$$P(A)=\\dfrac{\\text{casos favorables}}{\\text{casos posibles}}$$\n\nLa condición de equiprobabilidad es esencial: la regla de Laplace **no** vale para una chincheta o un dado trucado. Cuando no hay simetría, la probabilidad se estima por **frecuencias relativas** (a posteriori), no con Laplace.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MF06-2",
+     "type": "worked_rule",
+     "title": "Varias etapas: el diagrama de árbol",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MF-PROB"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "Para experimentos en varias etapas, un **árbol** organiza todo: cada rama lleva su probabilidad, se **multiplican** las probabilidades a lo largo de un camino y se **suman** los caminos que llevan al mismo resultado.\n\nLas hojas de un árbol completo **suman 1**, lo que permite hallar una probabilidad que falta.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MF06-3",
+     "type": "connection",
+     "title": "Ampliación — más allá de lo esencial",
+     "scope": "ADVANCED",
+     "concept_ids": [
+      "C-MF-PROB"
+     ],
+     "objective_ids": [],
+     "provenance": "foundations_v2",
+     "body": "**— Con Laplace y el árbol resuelves lo esencial. Lo que sigue amplía. —**\n\nLa **probabilidad condicionada** $P(A|B)=\\dfrac{P(A\\cap B)}{P(B)}$ es la probabilidad de $A$ **sabiendo** que ha ocurrido $B$; es lo que se recorre en la segunda etapa de un árbol.\n\nDos sucesos son **independientes** si $P(A\\cap B)=P(A)P(B)$ (saber uno no cambia el otro). El **teorema de Bayes** 'invierte' el árbol para calcular una causa a partir de un efecto. Todo se construye sobre el árbol básico.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: cuándo vale Laplace y qué se hace en un árbol",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Dos preguntas, y las dos se fallan por aplicar una regla sin condiciones.\n\n- **¿Es la probabilidad siempre «casos favorables entre casos posibles»?**\n Solo si todos los casos son **igualmente probables**. La regla de Laplace exige equiprobabilidad: vale para un dado correcto, no para un dado cargado ni para «llueve o no llueve». Aplicarla sin comprobarlo es el error conceptual del bloque.\n\n- **En un diagrama de árbol, ¿se suman o se multiplican las probabilidades?**\n Las dos cosas, pero en sitios distintos: a lo largo de un camino se **multiplican** (porque son sucesos que ocurren uno tras otro); entre caminos distintos que llevan al mismo resultado se **suman** (porque son alternativas excluyentes). Multiplicar donde toca sumar, o al contrario, es el fallo mecánico más habitual.\n\n> Comprobación rápida que nunca falla: las probabilidades de todas las ramas que salen de un mismo nodo deben sumar $1$. Si no suman $1$, el árbol está mal montado y no merece la pena seguir calculando.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "06_Aproximación_de_la_binomial_por_la_normal.json",
+   "title": "Aproximación de la binomial por la normal",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Distribuciones de probabilidad",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MN06-1",
+     "det": "los primeros 220 caracteres van al 49% de notacion"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-MN06-0",
+     "det": "la leccion abre al 11% de notacion"
+    }
+   ],
+   "prioridad": 5.6,
+   "objectives": [
+    {
+     "id": "LO-MN06-1",
+     "statement": "Reconocer cuándo una binomial $B(n,p)$ puede aproximarse por una normal, comprobando las condiciones $np\\geq5$ y $n(1-p)\\geq5$.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MN10"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MN06-2",
+     "statement": "Obtener los parámetros de la normal aproximante, $\\mu=np$ y $\\sigma=\\sqrt{np(1-p)}$, a partir de los de la binomial.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN10"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MN06-3",
+     "statement": "Aplicar la corrección de continuidad ($\\pm0{,}5$) para traducir un suceso de la variable discreta a un intervalo de la variable continua, antes de tipificar.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN11"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MN08",
+     "statement": "Distribución binomial $B(n,p)$: media $np$ y varianza $np(1-p)$ (lección 2 de esta unidad).",
+     "blocking": true,
+     "why_it_matters": "Los parámetros de la normal aproximante son, literalmente, la media y la desviación típica de la binomial de partida."
+    },
+    {
+     "id": "P-MN09",
+     "statement": "Distribución normal y tipificación: uso de la tabla de la N(0,1) (lección 5 de esta unidad).",
+     "blocking": true,
+     "why_it_matters": "Tras aplicar la corrección de continuidad, el cálculo final es exactamente el de la lección 5: tipificar y usar la tabla."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Aproximación normal de la binomial",
+     "definition": "Sustituir una binomial $B(n,p)$ por una normal $N\\big(np,\\sqrt{np(1-p)}\\big)$ si $np\\geq5$ y $n(1-p)\\geq5$.",
+     "concept_id": "C-MN10"
+    },
+    {
+     "term": "Corrección de continuidad",
+     "definition": "Ajuste de $\\pm0{,}5$ que reparte cada valor entero en un intervalo, al pasar de una variable discreta a una continua.",
+     "concept_id": "C-MN11"
+    }
+   ],
+   "summary": {
+    "big_idea": "Cuando n es grande y p no es extremo, una binomial se aproxima por una normal con los mismos $\\mu$ y $\\sigma$, aplicando siempre la corrección de continuidad antes de tipificar.",
+    "key_points": [
+     "**Condiciones:** $np\\geq5$ Y $n(1-p)\\geq5$ (ambas a la vez).",
+     "**Parámetros:** $\\mu=np$, $\\sigma=\\sqrt{np(1-p)}$ (los mismos que la binomial).",
+     "**Corrección de continuidad:** cada entero k se reparte en $(k-0{,}5,\\,k+0{,}5)$ antes de tipificar.",
+     "**Tras la corrección:** el cálculo final es el mismo que en la lección anterior (tabla de la N(0,1))."
+    ],
+    "formulas": [
+     "\\mu=np",
+     "\\sigma=\\sqrt{np(1-p)}",
+     "P(X\\leq k)\\approx P(Y<k+0{,}5)"
+    ],
+    "what_to_remember_if_nothing_else": "Comprueba $np\\geq5$ y $n(1-p)\\geq5$, usa $\\mu=np$ y $\\sigma=\\sqrt{np(1-p)}$, y aplica siempre la corrección de continuidad antes de tipificar."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MN06-0",
+     "type": "intuition",
+     "title": "Cuando calcular con el número combinatorio es demasiado trabajo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN10"
+     ],
+     "objective_ids": [
+      "LO-MN06-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Calcular $P(X\\geq70)$ en una binomial $B(200,0{,}3)$ exigiría sumar 131 términos con números combinatorios enormes y potencias con muchos decimales: es, en la práctica, inviable a mano.\n\nPero cuando $n$ es grande y $p$ no está muy cerca de 0 ni de 1, la forma de la distribución binomial se parece mucho a una campana de Gauss.\n\nLa idea central de esta lección es sustituir esa binomial 'complicada' por una normal con la MISMA media y la MISMA desviación típica, y trabajar con la tabla de la N(0,1) de la lección anterior en vez de con números combinatorios.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MN06-1",
+     "type": "formalisation",
+     "title": "Condiciones y parámetros de la aproximación",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN10"
+     ],
+     "objective_ids": [
+      "LO-MN06-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Si $X\\sim B(n,p)$ y se cumple $np\\geq5$ y $n(1-p)\\geq5$, entonces $X$ se puede aproximar por una variable normal $Y$ con los mismos momentos: $$Y\\sim N(\\mu,\\sigma) \\qquad \\mu=np \\qquad \\sigma=\\sqrt{np(1-p)}$$ Estos son exactamente la media y la desviación típica de la binomial de partida (lección 2): la aproximación no inventa parámetros nuevos, solo cambia la forma de calcular las probabilidades.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN06-2",
+     "type": "worked_rule",
+     "title": "La corrección de continuidad",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN11"
+     ],
+     "objective_ids": [
+      "LO-MN06-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "$X$ es discreta (solo toma valores enteros) pero $Y$ es continua; para compensar este salto se aplica la **corrección de continuidad**, que reparte cada valor entero $k$ en el intervalo $(k-0{,}5,\\,k+0{,}5)$ antes de tipificar: $$P(X\\leq k)\\approx P(Y<k+0{,}5) \\qquad P(X<k)\\approx P(Y<k-0{,}5)$$ $$P(X\\geq k)\\approx P(Y>k-0{,}5) \\qquad P(X>k)\\approx P(Y>k+0{,}5)$$ $$P(X=k)\\approx P(k-0{,}5<Y<k+0{,}5)$$ Tras aplicar la corrección, el cálculo se reduce exactamente al de la lección anterior: tipificar con $z=(y-\\mu)/\\sigma$ y usar la tabla de la N(0,1).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN06-3",
+     "type": "caveat",
+     "title": "La corrección por continuidad: cuándo y por qué",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN10",
+      "C-MN11"
+     ],
+     "objective_ids": [
+      "LO-MN06-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La binomial es discreta (solo toma valores enteros), pero la normal es continua. Al aproximar, un punto aislado $P(X=k)$ se convierte en el área de una barra de ancho 1 centrada en $k$, es decir, $P(k-0{,}5<Y<k+0{,}5)$ donde $Y\\sim N(np,\\sqrt{npq})$.\n\nEsto se llama **corrección por continuidad** (o corrección de Yates). Las reglas son:\n\n| Binomial | Con corrección |\n|---|---|\n| $P(X=k)$ | $P(k-0{,}5<Y<k+0{,}5)$ |\n| $P(X\\leq k)$ | $P(Y<k+0{,}5)$ |\n| $P(X\\geq k)$ | $P(Y>k-0{,}5)$ |\n| $P(X<k)$ | $P(Y<k-0{,}5)$ |\n| $P(X>k)$ | $P(Y>k+0{,}5)$ |\n\n¿Cuándo usarla? **Siempre mejora** la aproximación, pero la ganancia es más notable cuando $n$ es moderado (50–200). Para $n$ grande ($>500$), la diferencia es despreciable. En PAU, se recomienda aplicarla siempre que el enunciado no diga explícitamente lo contrario.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de aproximar: comprueba las condiciones y el medio punto",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Dos preguntas, y las dos se fallan por saltarse un paso.\n\n- **¿Basta con que $n$ sea grande para aproximar una binomial por una normal?**\n No. La condición es sobre **$np$ y $n(1-p)$**: ambos mayores que 5 (algunos textos piden 10). Con $n=1000$ y $p=0{,}001$ se tiene $np=1$ y la aproximación es mala, por muy grande que sea $n$. Una binomial muy asimétrica no se parece a una normal.\n\n- **Vas a calcular $P(X\\leq 20)$ en la binomial. ¿Qué tipificas?**\n $20{,}5$, no $20$. Es la **corrección de continuidad**: estás sustituyendo barras (valores enteros) por una curva continua, y cada entero ocupa media unidad a cada lado. El signo depende del suceso:\n - $P(X\\leq 20)\\to P(Y<20{,}5)$ — se suma\n - $P(X\\geq 20)\\to P(Y>19{,}5)$ — se resta\n - $P(X=20)\\to P(19{,}5<Y<20{,}5)$ — las dos\n Aplicar siempre $+0{,}5$ sin pensar en el tipo de suceso es el error mecánico del bloque.\n\n> Regla para no dudar del signo: desplaza el límite **hacia el lado que incluye más valores**. Si el suceso es «hasta 20», ensánchalo hasta 20,5.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_distribuciones.json",
+   "lesson_key": "05_La_distribución_normal_y_la_tipificación.json",
+   "title": "La distribución normal y la tipificación",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Distribuciones de probabilidad",
+   "lang": "es",
+   "estimated_difficulty": 4,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MN05-2",
+     "det": "los primeros 220 caracteres van al 27% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MN05-4",
+     "det": "los primeros 220 caracteres van al 55% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MN05-2",
+     "det": "cohesion 0.023 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MN05-4",
+     "det": "cohesion 0.038 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.2,
+   "objectives": [
+    {
+     "id": "LO-MN05-1",
+     "statement": "Reconocer las características de la distribución normal $N(\\mu,\\sigma)$: curva simétrica en forma de campana, con media, mediana y moda coincidentes.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MN08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MN05-2",
+     "statement": "Tipificar una variable normal con $Z=\\dfrac{X-\\mu}{\\sigma}$ y usar la tabla de la $N(0,1)$ para calcular probabilidades.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MN05-3",
+     "statement": "Calcular probabilidades de los tres tipos (menor que, mayor que, entre dos valores) usando la simetría de la normal tipificada.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MN09"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MN07",
+     "statement": "Variable aleatoria continua y función de densidad (lección 4 de esta unidad).",
+     "blocking": true,
+     "why_it_matters": "La normal es una función de densidad concreta; sin saber qué es una función de densidad, la curva de Gauss no tendría ningún significado."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Distribución normal",
+     "definition": "$N(\\mu,\\sigma)$: curva simétrica en forma de campana, con media=mediana=moda=$\\mu$.",
+     "concept_id": "C-MN08"
+    },
+    {
+     "term": "Tipificación",
+     "definition": "$Z=(X-\\mu)/\\sigma\\sim N(0,1)$: convierte cualquier normal en la N(0,1) de la tabla.",
+     "concept_id": "C-MN09"
+    }
+   ],
+   "summary": {
+    "big_idea": "La distribución normal modela variables continuas simétricas en forma de campana; se trabaja siempre tipificando a la N(0,1) y usando su tabla.",
+    "key_points": [
+     "**Normal $N(\\mu,\\sigma)$:** simétrica, media=mediana=moda=$\\mu$.",
+     "**Tipificación:** $Z=(X-\\mu)/\\sigma\\sim N(0,1)$, paso obligatorio antes de usar la tabla.",
+     "**Menor que:** directo. **Mayor que:** $1-\\Phi(z)$. **Menor que negativo:** $1-\\Phi(z)$ por simetría.",
+     "**Entre dos valores:** se restan las dos áreas acumuladas."
+    ],
+    "formulas": [
+     "Z=\\dfrac{X-\\mu}{\\sigma}",
+     "P(Z>z)=1-\\Phi(z)",
+     "P(Z<-z)=1-\\Phi(z)"
+    ],
+    "what_to_remember_if_nothing_else": "Tipificar siempre primero; la tabla da $P(Z<z)$, para 'mayor que' o 'negativo' hay que ajustar con el complementario o la simetría."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MN05-0",
+     "type": "intuition",
+     "title": "La campana de Gauss",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN08"
+     ],
+     "objective_ids": [
+      "LO-MN05-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Muchas variables del mundo real (estaturas, pesos, errores de medida, resultados de un examen con muchos alumnos) se agrupan alrededor de un valor central, con menos casos a medida que uno se aleja de él, de forma simétrica.\n\nEsta forma de 'campana' es la **distribución normal** $N(\\mu,\\sigma)$: una función de densidad particular, con media $\\mu$ y desviación típica $\\sigma$, simétrica respecto a $\\mu$, donde la media, la mediana y la moda coinciden.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MN05-1",
+     "type": "formalisation",
+     "title": "Tipificación: pasar a la N(0,1)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN09"
+     ],
+     "objective_ids": [
+      "LO-MN05-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "La densidad de $N(\\mu,\\sigma)$ no tiene primitiva elemental: no se puede integrar a mano con las técnicas habituales. Por eso se usa siempre una TABLA, construida para el caso particular $N(0,1)$ (media 0, desviación típica 1).\n\nPara usarla con cualquier $X\\sim N(\\mu,\\sigma)$, se **tipifica**: $$Z=\\dfrac{X-\\mu}{\\sigma}\\ \\sim\\ N(0,1)$$ La tabla da $\\Phi(z)=P(Z<z)$ para $z\\geq0$: el área bajo la curva $N(0,1)$ a la izquierda de z.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN05-2",
+     "type": "worked_rule",
+     "title": "Las tres reglas prácticas con la tabla",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN09"
+     ],
+     "objective_ids": [
+      "LO-MN05-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Con $\\Phi(z)=P(Z<z)$ dado por la tabla (para $z\\geq0$), hay cinco reglas prácticas: (1) **Menor que** ($z\\geq0$): se lee DIRECTO, $P(Z<z)=\\Phi(z)$.\n\n(2) **Mayor que** ($z\\geq0$): se usa el complementario, $P(Z>z)=1-\\Phi(z)$. (3) **Menor que un negativo** ($z\\geq0$): se usa la simetría, $P(Z<-z)=1-\\Phi(z)$.\n\n(4) **Mayor que un negativo** ($z\\geq0$): también por simetría, $P(Z>-z)=\\Phi(z)$ (igual que 'menor que z').\n\n(5) **Entre dos valores**: se restan las dos áreas acumuladas, $P(a<Z<b)=\\Phi(b)-\\Phi(a)$ (válido también si $a$ es negativo, usando la regla (3) para calcular $\\Phi(a)$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN05-3",
+     "type": "worked_rule",
+     "title": "Problema inverso: de la probabilidad al valor de $z$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MN09"
+     ],
+     "objective_ids": [
+      "LO-MN05-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "En el problema directo se da $z$ y se calcula $\\Phi(z)$. El **problema inverso** es el contrario: se da una probabilidad $p$ y se busca el valor $z_p$ tal que $P(Z<z_p)=p$. Esto equivale a buscar $p$ dentro de la tabla y leer el $z$ correspondiente.\n\n**Procedimiento:** (1) Si $p>0{,}5$, se busca $p$ en el cuerpo de la tabla y se lee el $z$ de la fila y columna correspondientes. (2) Si $p<0{,}5$, se busca $1-p$ en la tabla (eso da $z_{1-p}>0$) y el valor buscado es $z_p=-z_{1-p}$, por la simetría de la campana. (3) Para volver de $Z$ a $X$: si $P(X<x_0)=p$, entonces $x_0=\\mu+z_p\\cdot\\sigma$.\n\nLos **valores críticos** más usados en PAU: $z_{0{,}975}=1{,}96$ (nivel de confianza 95 %), $z_{0{,}995}=2{,}576$ (nivel 99 %), $z_{0{,}95}=1{,}645$ (nivel 90 %). Conviene memorizarlos.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MN05-4",
+     "type": "caveat",
+     "title": "La regla 68-95-99,7",
+     "scope": "AMPLIATION",
+     "concept_ids": [
+      "C-MN08"
+     ],
+     "objective_ids": [
+      "LO-MN05-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para una distribución normal $N(\\mu,\\sigma)$:\n\n- El $68{,}27\\%$ de los datos cae en $(\\mu-\\sigma,\\,\\mu+\\sigma)$.\n- El $95{,}45\\%$ cae en $(\\mu-2\\sigma,\\,\\mu+2\\sigma)$.\n- El $99{,}73\\%$ cae en $(\\mu-3\\sigma,\\,\\mu+3\\sigma)$.\n\nEstas cifras (a veces llamadas regla empírica o regla 68-95-99,7) se leen directamente de la tabla: $\\Phi(1)\\approx0{,}8413$, luego $P(|Z|<1)=2\\cdot0{,}8413-1\\approx0{,}6827$. Sirven para comprobar rápidamente si un resultado tiene sentido: si un intervalo de un $\\sigma$ a cada lado da una probabilidad de 0,20, algo ha ido mal.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Autotest de normal: la tabla solo entiende de $z$",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Responde de memoria; estos tres pasos son mecánicos y se fallan por prisa.\n\n**1. $X\\sim N(70,8)$ y buscas $P(X<78)$. ¿Entras en la tabla con 78?**\n\n> No. La tabla es de la $N(0,1)$: primero hay que **tipificar**, $z=\\dfrac{x-\\mu}{\\sigma}=\\dfrac{78-70}{8}=1$, y buscar $\\Phi(1)$. Buscar el valor original en la tabla no tiene sentido.\n\n**2. Quieres $P(Z>1{,}5)$ y la tabla te da $\\Phi(1{,}5)=0{,}9332$. ¿Es esa la respuesta?**\n\n> No: la tabla da siempre $P(Z<z)$. Como el total es 1, $P(Z>1{,}5)=1-0{,}9332=0{,}0668$. Dar directamente el valor de la tabla es el error más repetido del tema.\n\n**3. ¿Cómo calculas $P(Z<-1{,}2)$?**\n\n> Por simetría: $\\Phi(-z)=1-\\Phi(z)$, así que $P(Z<-1{,}2)=1-0{,}8849=0{,}1151$. Nunca como $-\\Phi(1{,}2)$: una probabilidad no puede ser negativa, y eso basta para detectar el error.\n\n> Comprobación de sentido que conviene hacer siempre: si el valor queda por encima de la media, la probabilidad acumulada tiene que salir mayor que $0{,}5$. Si no, hay un signo mal.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_representacion.json",
+   "lesson_key": "07_Representar_funciones_racionales.json",
+   "title": "Representar funciones racionales",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Representación de funciones",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-07-1",
+     "det": "los primeros 220 caracteres van al 62% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-07-3",
+     "det": "los primeros 220 caracteres van al 33% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-07-2",
+     "det": "cohesion 0.025 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-07-3",
+     "det": "cohesion 0.023 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.2,
+   "objectives": [
+    {
+     "id": "LO-07-1",
+     "statement": "Aplicar el guion completo de representación a una función racional, incluyendo asíntotas verticales y horizontales u oblicuas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-2",
+     "statement": "Determinar el tipo de asíntota (horizontal, oblicua o ninguna) de una función racional comparando los grados de numerador y denominador, sin calcular límites.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-REP09"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-07-3",
+     "statement": "Relacionar la simetría de una función racional con la de su numerador y su denominador por separado.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-REP09"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-REP09",
+     "statement": "Dominar el cálculo de dominio, cortes y asíntotas de una función racional (L02 y L03), y el guion completo (L05).",
+     "blocking": true,
+     "why_it_matters": "Esta lección no repite esos cálculos: los combina todos en el mismo ejemplo, con el añadido de la monotonía y la curvatura."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Grado relativo",
+     "definition": "Diferencia entre el grado del numerador y el del denominador de una función racional; decide el tipo de asíntota en el infinito.",
+     "concept_id": "C-REP09"
+    }
+   ],
+   "summary": {
+    "big_idea": "Representar una función racional es aplicar el guion completo aprovechando dos atajos propios de esta familia: comparar grados para anticipar el tipo de asíntota, y combinar la paridad de numerador y denominador para la simetría.",
+    "key_points": [
+     "Grado numerador < denominador: horizontal $y=0$. Igual grado: horizontal $y=k$. Numerador un grado más: oblicua. Dos o más: rama parabólica.",
+     "Paridad igual en numerador y denominador: función par. Paridad distinta: función impar.",
+     "Un extremo relativo y una asíntota oblicua pueden coexistir en la misma función."
+    ],
+    "formulas": [
+     "$\\dfrac{P(x)}{Q(x)}=C(x)+\\dfrac{R(x)}{Q(x)}$, con $C$ de grado 1 $\\Rightarrow$ asíntota oblicua $y=C(x)$."
+    ],
+    "what_to_remember_if_nothing_else": "Comparar grados antes de calcular límites, y combinar paridades antes de calcular $f(-x)$: los dos atajos propios de las funciones racionales."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-07-0",
+     "type": "intuition",
+     "title": "Qué tiene de propio una función racional",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP09"
+     ],
+     "objective_ids": [
+      "LO-07-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Un polinomio nunca se escapa al infinito en un punto concreto; una función racional sí, y lo hace exactamente donde el denominador se anula. Toda la diferencia de esta familia está ahí.\n\nUna función racional $f(x)=\\dfrac{P(x)}{Q(x)}$ combina dos polinomios, y hereda de ellos el dominio y los cortes (L02); pero a diferencia de un polinomio, **sí** puede tener asíntotas, porque el denominador puede anularse (asíntota vertical) y el cociente de dos polinomios de grados distintos puede estabilizarse o crecer de forma controlada en el infinito (asíntota horizontal u oblicua).\n\nEsta lección aplica el guion completo a esta familia, prestando atención especial a cómo comparar los grados de $P$ y $Q$ antes de calcular nada.\n\nEsa comparación de grados es un atajo que merece memorizarse, porque decide el dibujo sin ningún límite: si $\\deg P<\\deg Q$, hay asíntota horizontal $y=0$; si son **iguales**, horizontal en el cociente de los coeficientes principales; y si $\\deg P=\\deg Q+1$, no hay horizontal sino **oblicua**. Y un aviso: horizontal y oblicua son incompatibles, así que si te salen las dos, hay un error en alguno de los dos cálculos.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-07-1",
+     "type": "formalisation",
+     "title": "Asíntotas según los grados de $P$ y $Q$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP09"
+     ],
+     "objective_ids": [
+      "LO-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Sea $f(x)=\\dfrac{P(x)}{Q(x)}$:\n\n- Si $\\operatorname{grado} P < \\operatorname{grado} Q$: asíntota horizontal $y=0$.\n- Si $\\operatorname{grado} P = \\operatorname{grado} Q$: asíntota horizontal $y=k$, con $k$ el cociente de los coeficientes principales ($k\\ne0$).\n- Si $\\operatorname{grado} P = \\operatorname{grado} Q + 1$: asíntota oblicua (se calcula dividiendo $P$ entre $Q$, o con $m$ y $n$ como en la lección de asíntotas).\n- Si $\\operatorname{grado} P \\ge \\operatorname{grado} Q + 2$: ni horizontal ni oblicua; rama parabólica.\n\nEsta comparación se hace **antes** de calcular ningún límite, y sirve para anticipar y comprobar el resultado.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-2",
+     "type": "formalisation",
+     "title": "Simetría de un cociente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP09"
+     ],
+     "objective_ids": [
+      "LO-07-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si $P$ y $Q$ tienen la **misma** paridad (ambos pares o ambos impares), el cociente $f=P/Q$ es **par**. Si tienen paridad **distinta**, el cociente es **impar**.\n\nSi alguno de los dos no es ni par ni impar, en general $f$ tampoco lo será. La razón es la misma que para el signo de un cociente de números: «par con par da par»,\n\n«impar con impar da par» (porque los dos signos que cambian se cancelan) e «impar con par da impar».",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-3",
+     "type": "worked_rule",
+     "title": "Asíntotas verticales y huecos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP09"
+     ],
+     "objective_ids": [
+      "LO-07-1",
+      "LO-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En cada punto $a$ donde $Q(a)=0$: si $P(a)\\ne0$, el límite es $\\frac{k}{0}=\\pm\\infty$ y hay asíntota vertical en $x=a$; el signo de cada lado se obtiene con el signo del denominador cerca de $a$ ($\\frac{k}{0^{+}}$, $\\frac{k}{0^{-}}$).\n\nSi $P(a)=Q(a)=0$ hay que simplificar el factor común y calcular el límite de la expresión simplificada: si resulta finito, no hay asíntota sino un «hueco» (discontinuidad evitable); si resulta infinito, sí hay asíntota vertical. Ejemplo: en $f(x)=\\dfrac{x^2-1}{x-1}$, simplificando queda $x+1$ y el límite en $x=1$ es $2$ (finito): hueco, no asíntota.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-07-4",
+     "type": "worked_rule",
+     "title": "Posición de la curva respecto a la asíntota",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP09"
+     ],
+     "objective_ids": [
+      "LO-07-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando hay asíntota horizontal $y=k$ u oblicua $y=mx+n$, conviene saber si la curva queda por encima o por debajo: se estudia el signo de $f(x)-(mx+n)$ (o de $f(x)-k$) cerca del infinito.\n\nEjemplo: $\\dfrac{x^2}{x-1}=x+1+\\dfrac{1}{x-1}$ tiene oblicua $y=x+1$; como $f(x)-(x+1)=\\dfrac{1}{x-1}$, la curva queda por encima de la asíntota si $x>1$ y por debajo si $x<1$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de seguir: la simetría es del cociente entero",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. El numerador de una racional es par. ¿Es par la función?**\n\n> No se puede decidir mirando solo una parte: hay que sustituir $-x$ en **la función completa** y comparar. Un numerador par con denominador impar da una función impar.\n\n**2. ¿Tiene toda función racional asíntota horizontal?**\n\n> No. Depende de los grados: si el del numerador es menor, la horizontal es $y=0$; si son iguales, es el cociente de coeficientes principales; si el numerador tiene **un grado más**, hay asíntota **oblicua** y no horizontal; y si tiene dos o más grados de diferencia, no hay ninguna de las dos.\n\n> Esa comparación de grados es lo primero que conviene mirar en cualquier racional: te dice de antemano qué asíntotas buscar.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas__mat_vectores.json",
+   "lesson_key": "02_Dependencia_e_independencia_lineal.json",
+   "title": "Dependencia e independencia lineal",
+   "course_label": "Matemáticas II · 2.º Bachillerato · Geometría del espacio",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MV02-1",
+     "det": "los primeros 220 caracteres van al 46% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MV02-3",
+     "det": "los primeros 220 caracteres van al 44% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MV02-5",
+     "det": "cohesion 0.052 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.049 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 5.2,
+   "objectives": [
+    {
+     "id": "LO-MV02-1",
+     "statement": "Determinar si un conjunto de vectores es linealmente dependiente o independiente.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MV03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV02-2",
+     "statement": "Usar el determinante de la matriz de componentes para decidir la independencia de tres vectores del espacio.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV02-3",
+     "statement": "Reconocer que dos vectores son paralelos cuando sus componentes son proporcionales, y aplicarlo para decidir paralelismo.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MV04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MV02-4",
+     "statement": "Justificar que cuatro o más vectores del espacio son siempre linealmente dependientes, y estudiar la dependencia en familias de vectores con un parámetro.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MV03"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MV-04",
+     "statement": "Calcular el rango de una matriz por escalonamiento o el determinante de una matriz 3x3.",
+     "blocking": true,
+     "why_it_matters": "El criterio práctico de independencia de vectores en el espacio se reduce, exactamente, a calcular un rango o un determinante de la matriz que forman sus componentes."
+    },
+    {
+     "id": "P-MV-05",
+     "statement": "Expresar un vector como combinación lineal de otros (lección 1).",
+     "blocking": true,
+     "why_it_matters": "La dependencia lineal se define, precisamente, a partir de si un vector se puede escribir o no como combinación lineal de los demás."
+    },
+    {
+     "id": "P-MV-06",
+     "statement": "Reconocer cuándo dos fracciones o razones son iguales.",
+     "blocking": false,
+     "why_it_matters": "El criterio de paralelismo entre dos vectores compara razones entre componentes correspondientes."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Dependencia lineal",
+     "definition": "Existencia de una combinación lineal no trivial de los vectores que da el vector cero.",
+     "concept_id": "C-MV03"
+    },
+    {
+     "term": "Independencia lineal",
+     "definition": "La única combinación lineal que da el vector cero es la trivial (todos los coeficientes nulos).",
+     "concept_id": "C-MV03"
+    },
+    {
+     "term": "Criterio del determinante",
+     "definition": "Para tres vectores del espacio, $\\det\\neq0$ equivale a independencia.",
+     "concept_id": "C-MV04"
+    },
+    {
+     "term": "Vectores paralelos",
+     "definition": "Vectores proporcionales entre sí: $u=k\\,v$ para algún escalar $k$.",
+     "concept_id": "C-MV04"
+    },
+    {
+     "term": "Máximo de vectores independientes en el espacio",
+     "definition": "3; cualquier conjunto de 4 o más vectores del espacio es siempre dependiente.",
+     "concept_id": "C-MV03"
+    }
+   ],
+   "summary": {
+    "big_idea": "Un conjunto de vectores es linealmente dependiente cuando alguno de ellos puede escribirse como combinación lineal de los demás; para tres vectores del espacio, esto se decide de forma rápida con el determinante de la matriz de sus componentes, y nunca puede haber más de tres vectores independientes en el espacio tridimensional.",
+    "key_points": [
+     "Un conjunto de vectores es dependiente si existe una combinación lineal no trivial de ellos que da el vector cero.",
+     "Tres vectores del espacio son independientes si y solo si el determinante de la matriz formada por sus componentes es distinto de cero.",
+     "Dos vectores son paralelos (dependientes) si y solo si sus componentes son proporcionales.",
+     "En el espacio (dimensión 3), cuatro o más vectores son siempre linealmente dependientes.",
+     "Cuando los vectores dependen de un parámetro, su dependencia puede cambiar según el valor de ese parámetro: se estudia factorizando el determinante y analizando sus raíces, igual que en la discusión de sistemas."
+    ],
+    "formulas": [
+     "\\det\\begin{pmatrix}u_1&u_2&u_3\\\\v_1&v_2&v_3\\\\w_1&w_2&w_3\\end{pmatrix}\\neq0 \\Leftrightarrow u,v,w \\text{ independientes}"
+    ],
+    "what_to_remember_if_nothing_else": "Para decidir si tres vectores del espacio son independientes, calcula el determinante de sus componentes: distinto de cero significa independientes; igual a cero significa dependientes."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MV02-0",
+     "type": "intuition",
+     "title": "¿Aporta algo nuevo este vector?",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV03"
+     ],
+     "objective_ids": [
+      "LO-MV02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dado un conjunto de vectores, preguntarse si son \"dependientes\" o \"independientes\" es, en el fondo, preguntarse si alguno de ellos es redundante: si se puede obtener combinando los demás (dependientes), o si cada uno aporta una dirección genuinamente nueva que ninguna combinación de los otros podría reproducir (independientes).\n\nEsta idea, ya usada informalmente al hablar de bases en la lección 1, se precisa ahora con una definición y un criterio de cálculo.\n\nGeométricamente, $u,v,w$ son dependientes si y solo si, dibujados desde un mismo origen, están en un mismo plano (son **coplanarios**); la combinación $w=\\lambda u+\\mu v$ es, dentro de ese plano, la regla del paralelogramo. Si no son coplanarios, ninguno se puede escribir como combinación de los otros dos: son independientes.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV02-1",
+     "type": "formalisation",
+     "title": "Definición formal",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV03"
+     ],
+     "objective_ids": [
+      "LO-MV02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un conjunto de vectores $u_1,u_2,\\dots,u_k$ es **linealmente dependiente** si existen escalares $\\lambda_1,\\dots,\\lambda_k$, **no todos nulos**, tales que $\\lambda_1u_1+\\lambda_2u_2+\\cdots+\\lambda_ku_k=\\vec{0}$.\n\nSi la única forma de conseguir esa igualdad es con todos los escalares nulos ($\\lambda_1=\\lambda_2=\\cdots=\\lambda_k=0$), el conjunto es **linealmente independiente**.\n\nEquivalentemente (y más útil en la práctica): son dependientes si y solo si **alguno** de ellos se puede escribir como combinación lineal de los demás.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV02-2",
+     "type": "worked_rule",
+     "title": "El criterio del determinante (tres vectores)",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV04"
+     ],
+     "objective_ids": [
+      "LO-MV02-1",
+      "LO-MV02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para tres vectores del espacio $u,v,w$, se forma la matriz $M$ cuyas filas (o columnas, da igual) son sus componentes, y se calcula $\\det(M)$:\n\n$$\\det(M)\\neq0 \\ \\Leftrightarrow\\ u,v,w \\text{ son linealmente independientes (forman una base)}$$\n$$\\det(M)=0 \\ \\Leftrightarrow\\ u,v,w \\text{ son linealmente dependientes}$$\n\n(un error frecuente es invertir esta equivalencia). Cuando son dependientes ($\\det=0$) y dos de ellos ya son independientes entre sí, el tercero se puede escribir como combinación lineal de esos dos, resolviendo el sistema correspondiente (lección 1).\n\n**Rango de un conjunto de vectores.** El rango de $\\{u_1,\\dots,u_k\\}$ es el rango de la matriz formada por sus componentes, y coincide con el número máximo de vectores independientes que hay entre ellos: son independientes si y solo si $\\operatorname{rg}=k$. Para tres vectores del espacio: si $\\det\\neq0$, $\\operatorname{rg}=3$ (independientes); si $\\det=0$, el rango es $2$ si existe algún menor $2\\times2$ no nulo (hay al menos dos vectores no proporcionales), o $1$ si los tres son proporcionales entre sí. Para dos vectores, el rango es $2$ si no son proporcionales (independientes) y $1$ si lo son (dependientes, paralelos).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV02-3",
+     "type": "formalisation",
+     "title": "Paralelismo: un caso particular con dos vectores",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV04"
+     ],
+     "objective_ids": [
+      "LO-MV02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Dos vectores no nulos $u=(u_1,u_2,u_3)$ y $v=(v_1,v_2,v_3)$ son **paralelos** (proporcionales) si $u=k\\,v$ para algún escalar $k$, lo que equivale a\n\n$$\\frac{u_1}{v_1}=\\frac{u_2}{v_2}=\\frac{u_3}{v_3}$$\n\n(cuando ninguna componente de $v$ es cero; si alguna lo es, basta con que la componente correspondiente de $u$ también lo sea, manteniendo la misma razón en las demás).\n\nDos vectores paralelos son siempre linealmente dependientes (uno es múltiplo escalar del otro); dos vectores no paralelos (y no nulos) son siempre linealmente independientes entre sí.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MV02-4",
+     "type": "formalisation",
+     "title": "Como mucho tres vectores independientes",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV03"
+     ],
+     "objective_ids": [
+      "LO-MV02-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En el espacio (tres dimensiones), no puede haber más de tres vectores linealmente independientes a la vez: cualquier conjunto de **cuatro o más** vectores es, necesariamente, linealmente dependiente.\n\nHay que distinguir dos casos: si entre los cuatro vectores ya hay tres independientes, como se vio en la lección 1 esos tres forman una base, y entonces **cualquier** otro vector (el cuarto) se puede escribir como combinación lineal de esos tres, lo que hace dependiente al conjunto completo.\n\nSi, en cambio, los tres primeros ya son dependientes entre sí, el conjunto de los cuatro también lo es automáticamente (basta añadir el cuarto vector multiplicado por $0$ a la combinación no trivial que ya anulaba a los tres primeros).",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MV02-5",
+     "type": "caveat",
+     "title": "Un parámetro puede cambiar la dependencia",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MV04"
+     ],
+     "objective_ids": [
+      "LO-MV02-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuando los vectores dependen de un parámetro, el determinante (o el rango) resulta ser una expresión en ese parámetro: sus raíces son los valores concretos en los que el conjunto, que en general es independiente, pasa a ser dependiente.\n\nEl procedimiento es el mismo que la discusión con parámetro de la unidad anterior: se calcula el determinante simbólicamente, se factoriza, y se estudian sus raíces por separado.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: determinante no nulo es independencia",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. El determinante de tres vectores es distinto de cero. ¿Son dependientes o independientes?**\n\n> **Independientes.** La equivalencia es: determinante $=0$ ⟺ dependientes (coplanarios); determinante $\\neq0$ ⟺ independientes (generan todo el espacio). Invertirla es el error central del bloque, y conviene fijarla con un caso conocido: la base canónica tiene determinante $1\\neq0$ y es obviamente independiente.\n\n**2. Dos vectores comparten la primera componente. ¿Son paralelos?**\n\n> No. El paralelismo exige que **todas** las componentes sean proporcionales con la misma constante: $\\frac{u_1}{v_1}=\\frac{u_2}{v_2}=\\frac{u_3}{v_3}$. Que coincida una sola no significa nada.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}

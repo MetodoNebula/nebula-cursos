@@ -1,0 +1,218 @@
+{
+ "paquete": "GCSE_MATES_01",
+ "patches": [
+  {
+   "bundle": "gcse_mates__U00_Foundations.json",
+   "lesson_key": "01_Arithmetic_Fluency.json",
+   "diagnostico_propio": "El contenido es correcto y el orden es bueno, pero la leccion esta escrita como una baraja de fichas de reglas: casi todos los bloques abren con una tabla o una lista de simbolos y ninguno dice que trae del anterior, de ahi las cohesiones a 0.000. Falta ademas el escalon de por que los signos se multiplican como se multiplican (el bloque historico que lo explica esta al final, despues del resumen).",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-01-1",
+     "body": "If arithmetic is the alphabet of mathematics, these four operations are its letters. It is worth being completely clear about what each one does, and about one difference between them that matters later: two of them can be done in either order, and two cannot.\n\nThe four basic operations are:\n\n| Operation | Symbol | Example |\n|---|---|---|\n| Addition | $+$ | $7 + 5 = 12$ |\n| Subtraction | $-$ | $12 - 5 = 7$ |\n| Multiplication | $\\times$ | $4 \\times 6 = 24$ |\n| Division | $\\div$ | $24 \\div 6 = 4$ |\n\n[[green:Addition and multiplication are *commutative*: the order does not matter.]] For example, $3 + 8 = 8 + 3$ and $4 \\times 7 = 7 \\times 4$. Subtraction and division are **not** commutative."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-01-2",
+     "body": "Those four operations do not stay inside the counting numbers. Subtraction in particular can take you below zero: a temperature can fall past freezing, and a bank account can be overdrawn. To work with those values you need a picture of where they live.\n\nNegative numbers sit to the left of zero on the number line. The further left, the smaller the value:\n\n$$\\cdots\\;-3\\;-2\\;-1\\;\\;0\\;\\;1\\;\\;2\\;\\;3\\;\\cdots$$\n\n[[red:$-5$ is *less than* $-2$ because it is further from zero in the negative direction.]]"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-01-3",
+     "body": "On that number line, adding moves you to the right and subtracting moves you to the left. The four sign rules below are nothing but those two movements written in symbols, so if you ever forget one, draw the line again and walk along it.\n\nRules for combining signs:\n\n- $a + (+b) = a + b$ — adding a positive moves right.\n- $a + (-b) = a - b$ — adding a negative moves left.\n- $a - (+b) = a - b$ — subtracting a positive moves left.\n- $a - (-b) = a + b$ — [[green:subtracting a negative moves right (two negatives make a positive).]]\n\n**Example:** $(-3) - (-7) = -3 + 7 = 4$."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-FND-01-3",
+     "block": {
+      "id": "TH-FND-01-3B",
+      "type": "intuition",
+      "title": "Why two negatives make a positive",
+      "scope": "CORE",
+      "body": "Adding and subtracting signs can be walked out along the number line. Multiplying cannot — you cannot take four steps a negative number of times — so the sign rules for multiplication look like something you just have to believe. They are not. They are forced.\n\nStart from a case nobody argues with: $3 \\times (-4) = -12$, a debt of $4$ taken three times. Now keep the $-4$ and count the other factor down. $2 \\times (-4) = -8$, then $1 \\times (-4) = -4$, then $0 \\times (-4) = 0$. Every step DOWN of one in the first factor has added $4$ to the answer.\n\nCarry the same pattern one step further and there is no room to choose: $(-1) \\times (-4) = 4$, and $(-2) \\times (-4) = 8$. A negative times a negative comes out positive because that is the only way the sequence can continue without jumping.\n\nIn the language of money: taking away a debt leaves you better off. That is the same sentence as [[green:subtracting a negative moves right]], and it is what the sign table in the next block records."
+     }
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-01-4",
+     "body": "That descending pattern does not only settle a negative times a negative; it settles every combination of signs at once, because the same argument works whichever factor you count down. Here they are in one place.\n\nWhen multiplying or dividing:\n\n| Signs | Result | Example |\n|---|---|---|\n| $(+) \\times (+)$ | $+$ | $3 \\times 4 = 12$ |\n| $(-) \\times (-)$ | $+$ | $(-3)\\times(-4) = 12$ |\n| $(+) \\times (-)$ | $-$ | $3 \\times (-4) = -12$ |\n| $(-) \\times (+)$ | $-$ | $(-3)\\times 4 = -12$ |\n\n[[green:Same signs → positive. Different signs → negative.]] The same rule applies to division."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-01-7",
+     "body": "BIDMAS fixes the order in which the steps of an expression are taken. It says nothing about how to do each individual step quickly, and in a non-calculator paper that is where the time goes. The trick is always the same: swap the numbers you were given for friendlier numbers that give the same answer.\n\n**Bridging through 10 (or 100):** To add $47 + 36$, think $47 + 3 = 50$, then $50 + 33 = 83$.\n\n**Compensation:** To add $99 + 56$, compute $100 + 56 = 156$, then subtract $1$ to get $155$.\n\nPractise these shortcuts until they feel natural — they save time in exams."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-01-8",
+     "body": "Multiplication has its own versions of those friendlier numbers, built on the same habit of changing the numbers without changing the answer.\n\n**Doubling and halving:** $16 \\times 25 = 8 \\times 50 = 4 \\times 100 = 400$.\n\n**Partitioning:** $13 \\times 7 = 10 \\times 7 + 3 \\times 7 = 70 + 21 = 91$.\n\n**Using near-facts:** $19 \\times 6 = 20 \\times 6 - 1 \\times 6 = 120 - 6 = 114$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-01-9",
+     "body": "Everything so far has been about getting one answer quickly. The rest of the lesson is about a different question: how whole numbers are built out of each other. Three words carry almost all of that vocabulary, and they are easy to mix up because all three are about one whole number dividing exactly into another.\n\n- A **factor** of $n$ divides $n$ exactly. The factors of $12$ are $1, 2, 3, 4, 6, 12$.\n- A **multiple** of $n$ is $n$ times a positive integer. The first five multiples of $7$ are $7, 14, 21, 28, 35$.\n- A **prime number** has exactly two factors: $1$ and itself. The first primes are $2, 3, 5, 7, 11, 13, \\ldots$\n\n[[red:$1$ is **not** a prime because it has only one factor.]]"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-01-10",
+     "body": "Knowing what a factor is and finding EVERY factor of a number are two different skills. The second one needs a system, because without one you will always miss a pair.\n\nTo list all factors of $36$, test divisors from $1$ upward and record both members of each pair:\n\n$1 \\times 36,\\quad 2 \\times 18,\\quad 3 \\times 12,\\quad 4 \\times 9,\\quad 6 \\times 6$\n\nStop when the pairs meet. Factors of $36$: $\\{1, 2, 3, 4, 6, 9, 12, 18, 36\\}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-01-11",
+     "body": "Factors, multiples and primes are about exact answers. Estimating is the opposite habit — giving up precision on purpose to get a rough number you can work out in your head and use to guard the exact one.\n\nTo estimate, round each number to one significant figure, then calculate:\n\n**Example:** Estimate $387 \\times 0.52$.\n\n$387 \\approx 400$, $0.52 \\approx 0.5$\n\n$400 \\times 0.5 = 200$\n\n[[green:An estimate lets you check whether your exact answer is reasonable.]]"
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-FND-01-12",
+     "body": "- Follow BIDMAS for the order of operations — brackets first, then indices, then multiplication/division (left to right), then addition/subtraction (left to right).\n- Same signs multiply to positive; different signs multiply to negative.\n- Subtracting a negative is the same as adding.\n- A factor divides exactly; a multiple is a product.\n- $1$ is not prime; $2$ is the only even prime."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "11_Percentages.json",
+   "diagnostico_propio": "La leccion esta bien construida: abre con la chaqueta rebajada, pone la idea de la base por delante y el multiplicador como columna vertebral. Lo que falla es el acabado de tres bloques: dos arrancan con la formula destacada en crudo, con la glosa pegada en la misma linea con un salto simple, y el de contextos suelta una lista de cuatro definiciones sin decir que son el mismo multiplicador con otros nombres.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-11-3",
+     "body": "Fixing the base also turns the question round. So far the percentage was given and the amount had to be found; now both amounts are on the table — $\\pounds28$ out of $\\pounds80$ — and what is missing is the percentage itself.\n\n$$\\text{percentage}=\\frac{\\text{part}}{\\text{whole}}\\times100\\%.$$\n\nwhere the **part** is the amount you are describing ($\\pounds28$) and the **whole** is the base it is being measured against ($\\pounds80$). Both must be in the same unit, so the division cancels the units and the answer comes out as a percentage, not as an amount of money.\n\nThe \"whole\" is the quantity that comes after \"of\" in the question — the thing you are comparing WITH. If the two quantities are given in different units, convert them to the SAME unit before dividing."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-NUM-11-5",
+     "body": "The multiplier runs forwards: original times multiplier gives the new value. Percentage change is the same relationship read the other way — both values are known and what you report is the size of the step between them, measured against where it started.\n\n$$\\text{percentage change}=\\frac{\\text{actual change}}{\\text{original value}}\\times100\\%.$$\n\nwhere the **actual change** and the **original value** are two amounts in the same unit (pounds, kilograms, degrees), so their ratio is a plain number and the $\\times100\\%$ is what turns it into a percentage.\n\nThe change is **new $-$ original** (positive for an increase, negative for a decrease), and the **original** value is always the denominator — never the new value."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-11-8",
+     "body": "The four contexts below are the ones the exam actually asks about, and none of them is a new method. Each is a sentence about which quantity plays the role of $100\\%$, followed by the same multiplier you have been using all lesson.\n\n- **Profit** $=$ selling price $-$ cost price; **loss** $=$ cost price $-$ selling price. Percentage profit (or loss) is $\\tfrac{\\text{profit (loss)}}{\\text{cost price}}\\times100\\%$ — always measured against the cost price, unless told otherwise.\n- **Discount**: the price is reduced by a percentage; the sale price is the multiplier times the original.\n- **Deposit**: an initial payment made as a percentage of the price; the balance is the rest.\n- **Earnings**: wages, salaries and commission can be raised (or taxed) by a percentage, using exactly the same multiplier method."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "10_Quadratic_Equations.json",
+   "diagnostico_propio": "La leccion tiene una entrada excelente (el producto que vale cero) y un cierre de enriquecimiento muy bueno, asi que el problema no es el relato sino tres acabados: la estrategia de factorizar viene como (1)(2)(3)(4) dentro de un parrafo, el bloque de suma y producto de raices suelta $p+q=-b$ sin decir quien es quien, y la formula cuadratica vive en un parrafo unico de 407 caracteres con el $$ incrustado y sin glosa de $a$, $b$, $c$.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-10-2",
+     "body": "The zero-product principle only pays out when one side really is zero and the other side really is a product. That single condition dictates the order of the work.\n\n1. Rearrange to $ax^2+bx+c=0$ (zero on one side).\n2. Factorise the left-hand side.\n3. Set each factor equal to zero and solve.\n4. Check by substitution.\n\nTo factorise $x^2+bx+c$, find two numbers with PRODUCT $c$ and SUM $b$. For $ax^2+bx+c$, find two numbers with product $ac$ and sum $b$, split the middle term, and factorise by grouping."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-10-4",
+     "body": "Step 4 of that strategy, checking by substitution, means redoing the arithmetic of the whole equation. There is a faster test, and it falls straight out of the factorised form: multiplying out $(x-p)(x-q)$ gives $x^2-(p+q)x+pq$, so the two roots are already visible in the coefficients.\n\nFor $x^2+bx+c=0$ with roots $p$ and $q$: $p+q=-b$ and $pq=c$. Here $p$ and $q$ are the two roots, $b$ is the coefficient of $x$ and $c$ is the constant term, all of them plain numbers with no units attached.\n\nFor $x^2-2x-3=0$: roots $3$ and $-1$ add to $2=-(-2)$ and multiply to $-3$ ✓. This gives a fast check without re-substituting fully."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-10-7",
+     "body": "Completing the square on the general equation $ax^2+bx+c=0$ produces a formula that solves EVERY quadratic:\n\n$$x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}.$$\n\nwhere $a$, $b$ and $c$ are the three coefficients of the equation once it is written in standard form — $a$ multiplying $x^2$, $b$ multiplying $x$, $c$ on its own — each taken WITH its sign. They are plain numbers, so nothing here carries units, and the $\\pm$ is what delivers two roots from one calculation.\n\nThe expression $b^2-4ac$ is the **discriminant**: if it is positive, there are two solutions; if it is zero, one repeated solution; if it is negative, no real solution.\n\nThe formula is given in the exam formula list, but should be usable quickly and confidently."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "20_Functions.json",
+   "diagnostico_propio": "La maquina del bloque 0 es un buen anclaje y los tres hilos (dominio/recorrido, inversa, compuesta) estan bien separados. Los defectos son locales: en el bloque de notacion hay una frase cortada en dos por una linea en blanco, que el visor renderiza como dos parrafos sueltos y deja 'but one input...' empezando parrafo, y los dos bloques de compuestas entran en frio justo donde el alumno viene de hablar de inversas.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG20-1",
+     "body": "One thing about the machine picture has to be pinned down before any notation is useful: the machine must be predictable. Put the same thing in twice and the same thing has to come out, or no one could ever rely on it. That requirement is the whole definition.\n\nA FUNCTION $\\mathrm f$ is a rule that gives, for each allowed input $x$, EXACTLY ONE output $\\mathrm f(x)$. It is written $\\mathrm f(x)=3x-5$ or $\\mathrm f:x\\mapsto3x-5$ (\"f maps $x$ to $3x-5$\"); the letter can be anything ($\\mathrm g,\\mathrm h,\\ldots$). $\\mathrm f(4)$ means: replace every $x$ in the rule by $4$.\n\nA MAPPING DIAGRAM shows inputs on the left and outputs on the right, joined by arrows. Two inputs are allowed to share one output (MANY-TO-ONE, e.g. $\\mathrm f(x)=x^2$ gives $\\mathrm f(-2)=\\mathrm f(2)=4$), but one input must never have two different outputs (ONE-TO-MANY, which is what makes $x\\to\\pm\\sqrt x$ fail to be a function: the input $4$ would need two arrows, to both $2$ and $-2$)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG20-8",
+     "body": "Reflecting in $y=x$ was about one machine run backwards. The other thing you can do with machines is the one promised at the start of the lesson: join two of them in a row and feed the output of the first straight into the second.\n\nA COMPOSITE FUNCTION applies one function after another. $\\mathrm{fg}(x)$ means $\\mathrm f\\big(\\mathrm g(x)\\big)$: do $\\mathrm g$ FIRST, then $\\mathrm f$ (read and work from RIGHT TO LEFT).\n\nIn general $\\mathrm{fg}(x)\\ne\\mathrm{gf}(x)$ — the order matters. The special case $\\mathrm{ff}(x)$ means $\\mathrm f\\big(\\mathrm f(x)\\big)$: the same function applied twice in a row."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG20-9",
+     "body": "Composite notation has one unfortunate feature: written down, two functions side by side look exactly like two things being multiplied. Almost every lost mark on composites comes from reading them that way.\n\n$\\mathrm{fg}(x)$ is NOT $\\mathrm f(x)\\times\\mathrm g(x)$. Write the inner function in brackets first and substitute carefully: for $\\mathrm f(x)=x^2$ and $\\mathrm g(x)=x+1$, $\\mathrm{fg}(x)=(x+1)^2$, not $x^2+1$.\n\nTest a composite with a number: choose a value, compute the inner function then the outer one, and compare with your simplified formula at that same value.\n\nTest an inverse by checking both $\\mathrm f^{-1}\\big(\\mathrm f(x)\\big)=x$ and $\\mathrm f\\big(\\mathrm f^{-1}(x)\\big)=x$."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U06_Trigonometry.json",
+   "lesson_key": "05_Trigonometric_Functions_and_Graphs.json",
+   "diagnostico_propio": "El $\\sin200^{\\circ}$ de la calculadora y el bloque del circulo unidad ya montan muy bien el salto fuera del triangulo, asi que la leccion esta sana. Quedan dos cosas: el primer bloque de grafica entra con $y=\\sin x$ y la lista de valores sin recoger el circulo que el alumno acaba de leer, y el bloque del circulo anuncia el diagrama CAST como 'el bloque siguiente' cuando en el orden real van cinco bloques por medio.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-05-1",
+     "body": "The unit circle hands you a value of sine for every angle, not just for the ones that fit in a triangle. Now do the obvious thing with those values: put the angle along the horizontal axis, the vertical coordinate of $P$ up the vertical axis, and let the rotation draw its own curve.\n\n$y=\\sin x$ for $0^{\\circ}\\le x\\le360^{\\circ}$: starts at $(0^{\\circ},0)$, rises to a maximum of $1$ at $x=90^{\\circ}$, falls back through $0$ at $x=180^{\\circ}$, continues to a minimum of $-1$ at $x=270^{\\circ}$, and returns to $0$ at $x=360^{\\circ}$.\n\nIt is a smooth wave, symmetric about $x=90^{\\circ}$ and about $x=270^{\\circ}$, with **period $360^{\\circ}$** and **amplitude $1$** (oscillating between $-1$ and $1$)."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-TRIG-05-10",
+     "body": "Every value of $\\sin$, $\\cos$ and $\\tan$ — not only those for an angle inside a triangle — comes from one picture.\n\nDraw a circle of radius $1$ centred on the origin, measure the angle $x$ anticlockwise from the positive horizontal axis, and mark the point $P$ where that rotation lands.\n\nFor an angle between $0^{\\circ}$ and $90^{\\circ}$, drop a perpendicular from $P$: the right-angled triangle formed has hypotenuse $1$, so its horizontal side is $1\\times\\cos x$ and its vertical side is $1\\times\\sin x$.\n\nThe coordinates of $P$ ARE the two ratios, and this is what is taken as the definition for every angle:\n\n$$P=(\\cos x,\\ \\sin x),\\qquad \\tan x=\\frac{\\sin x}{\\cos x}.$$\n\nRotating past $90^{\\circ}$ changes nothing except the **signs of the two coordinates**:\n\n- $0^{\\circ}$ to $90^{\\circ}$: both coordinates positive, so all three ratios are positive.\n- $90^{\\circ}$ to $180^{\\circ}$: horizontal negative, vertical positive, so only $\\sin x$ is positive.\n- $180^{\\circ}$ to $270^{\\circ}$: both negative, so $\\sin x$ and $\\cos x$ are negative but their quotient $\\tan x$ is positive.\n- $270^{\\circ}$ to $360^{\\circ}$: horizontal positive, vertical negative, so only $\\cos x$ is positive.\n\nThat list is [[blue:the CAST diagram]] that appears later in this lesson, and nothing more.\n\nThe symmetry rules come from the same picture. Reflecting $P$ in the vertical axis sends the angle $x$ to $180^{\\circ}-x$ and reverses the horizontal coordinate only, so $\\sin(180^{\\circ}-x)=\\sin x$ and $\\cos(180^{\\circ}-x)=-\\cos x$.\n\nReflecting in the horizontal axis sends $x$ to $360^{\\circ}-x$ and reverses the vertical coordinate only, so $\\cos(360^{\\circ}-x)=\\cos x$ and $\\sin(360^{\\circ}-x)=-\\sin x$.\n\nThe same picture explains the asymptotes of $y=\\tan x$: at $x=90^{\\circ}$ and $x=270^{\\circ}$ the horizontal coordinate is $0$, so $\\tan x=\\tfrac{\\sin x}{\\cos x}$ would divide by zero and is undefined."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U01_Number.json",
+   "lesson_key": "02_Powers_and_Roots.json",
+   "diagnostico_propio": "La leccion es solida y el bloque de autoexplicacion es de los mejores del paquete. Lo que le falta es el primer escalon: el bloque de entrada arranca ya con $\\sqrt{x^2}=x$ y solo despues aparece el area y el lado, cuando el orden pedagogico es el contrario; y el bloque de potencias superiores entra sin recoger los cuadrados y cubos que se acaban de ver.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-02-0",
+     "body": "A square patio seven tiles along each edge takes forty-nine tiles. Hand someone a box of forty-nine tiles and ask how long the edge of the patio will be, and it is the same fact asked backwards. Everything in this lesson lives in that pair of questions.\n\nSquaring, cubing and taking roots are [[blue:**inverse**]] operations: $\\sqrt{x^2}=x$ and $\\sqrt[3]{x^3}=x$ for $x\\ge0$.\n\nA square gives an area, a cube gives a volume, and the matching root gives back the side length that produced that area or volume.\n\nHolding onto this picture — area undoes to a side length, volume undoes to an edge length — keeps the notation from ever becoming purely abstract symbol-pushing."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-NUM-02-8",
+     "body": "Squares and cubes are the first two cases of one idea, and perfect squares and cubes were the only roots that came out whole. Nothing stops the count at three, so it is worth seeing the general version and the names that go with it.\n\nA power $a^n$ means $n$ copies of $a$ multiplied together: $a^n=\\underbrace{a\\times a\\times\\cdots\\times a}_{n\\text{ factors}}$. The number $a$ is the **base** and $n$ the **power** (or index).\n\nHigher powers are named by the index ($a^4$ is \"$a$ to the fourth\"), with a matching **fourth root** $\\sqrt[4]{\\ }$: $\\sqrt[4]{81}=3$ because $3^4=81$.\n\n- Powers of $2$ worth knowing: $2,4,8,16,32,64,128,256,512,1024$ (for $2^1$ to $2^{10}$).\n- $10^n$ is $1$ followed by $n$ zeros.\n- A negative base gives alternating signs: $(-2)^3=-8$ and $(-2)^4=16$ — an EVEN power of a negative number is positive, an ODD power keeps the negative sign."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_mates__U02_Algebra_and_Graphs.json",
+   "lesson_key": "02_Simplifying_Expanding_and_Factorising.json",
+   "diagnostico_propio": "El bloque de entrada (las bolsas y las latas, la ley distributiva leida en dos direcciones) es el mejor anclaje del paquete y sostiene toda la leccion. El dano esta en el acabado: tres bloques tienen una frase partida por una linea en blanco — el visor la convierte en dos parrafos y uno de ellos empieza en minuscula — y los productos notables aparecen en $$ sin decir que $x$ y $a$ valen para cualquier cosa que se ponga en su sitio.",
+   "ops": [
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-02-1",
+     "body": "Both directions of the distributive law finish the same way: collect whatever can be collected. So the first question is which terms are even allowed to join up.\n\n**Like terms** have exactly the same letters raised to exactly the same powers; only their coefficients may differ. So $3x$ and $-7x$ are like terms, and so are $2xy$ and $5yx$, but $3x$ and $3x^2$ are **not**, and neither are $4a$ and $4b$.\n\nLike terms can be added or subtracted by adding or subtracting their coefficients: $5x-7x=-2x$. Unlike terms cannot be combined.\n\nTo multiply terms, multiply the numbers and then the letters: $3a\\times4b=12ab$ and $2x\\times5x^2=10x^3$ (since $x\\times x^2=x^3$). To divide, cancel common factors: $\\tfrac{12x^3}{4x}=3x^2$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-ALG-02-4",
+     "body": "With one bracket, each term inside was multiplied by the single thing outside. With two brackets the thing outside is itself a sum of two terms, so the same rule simply has to be applied twice over.\n\nTo expand $(x+a)(x+b)$, every term in the first bracket must multiply every term in the second: four products in total. For $(x+3)(x+2)$: $x\\times x+x\\times2+3\\times x+3\\times2=x^2+2x+3x+6=x^2+5x+6$; the two middle terms are like terms and combine.\n\nA grid is a convenient way to organise the four products when signs get more complicated, e.g. for $(3x-2)(2x-5)$:\n\n| $\\times$ | $2x$ | $-5$ |\n|---|---|---|\n| $3x$ | $6x^2$ | $-15x$ |\n| $-2$ | $-4x$ | $+10$ |\n\nAdding all four entries: $6x^2-15x-4x+10=6x^2-19x+10$."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-02-5",
+     "body": "Two special products come up constantly and are worth recognising on sight:\n\n$$(x+a)^2=x^2+2ax+a^2,\\qquad (x-a)^2=x^2-2ax+a^2,$$\n\n$$(x+a)(x-a)=x^2-a^2.$$\n\nwhere $a$ is any fixed number and $x$ is the term it is being added to or subtracted from; the identities hold whatever is put in their place, so $(y+7)^2=y^2+14y+49$ follows at once. Both sides are expressions, not measurements, so no units are involved — and the middle term is the part that gets lost if you square term by term.\n\nA 'square of a bracket' means the bracket multiplied by itself: $(x+4)^2=(x+4)(x+4)$, never a shortcut that squares each term separately."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-02-10",
+     "body": "To check an expansion, substitute a simple number (not $0$ or $1$ if possible) into both the original and the answer. For $3(2x-5)-2(x-4)$ take $x=2$: $3(-1)-2(-2)=1$ and $4(2)-7=1$. The results agree. ✓\n\nAgreement for one value does not prove the answer is correct for every $x$, but disagreement proves an error."
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-ALG-02-7",
+     "body": "The rule is unchanged for harder products: every term of one factor multiplies every term of the other. With two variables, products such as $a\\times b$ give terms in $ab$; with three brackets, expand two of them first and then multiply the result by the third, collecting like terms at the very end."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "Leccion «Indices I» (05_Indices_I.json): la dejo INTACTA a proposito. Las ocho marcas no se sostienen: TH-NUM-05-0 abre con el papel doblado y 1024 capas (anclaje concreto sin notacion), TH-NUM-05-1 empieza glosando base e indice antes de la tabla de leyes, TH-NUM-05-4 y TH-NUM-05-9 son listas de reglas y un aviso deliberadamente breves, TH-NUM-05-7 abre con una pregunta («What should $9^{1/2}$ mean?») que es justo la entrada que pide el briefing, y TH-NUM-05-5 es un autotest de formato fijo. Las cohesiones bajas de TH-NUM-05-3, -7 y -8 son conceptuales reales (base, indice, reciproco): meter frases de enlace ahi solo habria estorbado.",
+  "Falsos positivos de ENTRADA_SECA que he dejado tal cual en las lecciones que si he tocado, porque el bloque es deliberadamente una tabla, una lista de reglas, un autotest o un ejemplo resuelto: TH-FND-01-5 y TH-FND-01-6 (Arithmetic Fluency), TH-NUM-11-2, TH-NUM-11-6 y TH-NUM-11-11 (Percentages), TH-ALG-10-6 y TH-ALG-10-9 (Quadratic Equations), TH-ALG20-5 y TH-ALG20-6 (Functions), TH-TRIG-05-6 (Trigonometric Functions), TH-NUM-02-5 (Powers and Roots, autotest), TH-ALG-02-2 y TH-ALG-02-6 (Simplifying). El porcentaje de notacion lo dispara el cuerpo de la lista, no la entrada.",
+  "ARRANQUE_FRIO marcado en TH-NUM-11-0 (15%), TH-TRIG-05-0 (18%) y TH-NUM-02-0 (13%): los dos primeros son falsos positivos claros (abren con la chaqueta rebajada y con «Ask your calculator for $\\sin200^{\\circ}$», ambos sin una sola formula en la primera frase). Solo en TH-NUM-02-0 la marca tenia fondo, y ahi si he anadido el anclaje del patio de baldosas delante.",
+  "SALTO_SIN_ENLACE que he dejado sin tocar porque el enlace existe y es conceptual, no lexico: TH-NUM-11-1 (el bloque anterior cierra con «everything else is scaling that quantity up or down» y este empieza escalando), TH-NUM-11-9 (comprobar el tamano de la respuesta), TH-NUM-02-7 y TH-NUM-02-9, TH-ALG-10-1, -3, -5, -8, -10, -11 y -12 (la leccion de cuadraticas enlaza por metodo: factorizar, completar cuadrados, formula), TH-TRIG-05-5 y TH-TRIG-05-9, y TH-ALG20-4 (el bloque anterior ya nombra $\\mathrm f^{-1}$ en su ultima frase). Anadir un «Por tanto» en cualquiera de ellos habria empeorado el texto.",
+  "TH-HIST (Arithmetic Fluency) viene marcado con cohesion 0.010 y lo dejo tal cual: es un bloque de enriquecimiento historico, su enlace con la leccion es explicito en la ultima frase («The rule you are about to practise...») y esta correctamente escrito. Lo que si chirria es su POSICION: va detras del bloque de resumen, y su contenido (las reglas de signos de Brahmagupta) ayudaria mucho mas antes de TH-FND-01-4. No puedo reordenar bloques con las ops disponibles, asi que lo dejo anotado; por eso he insertado TH-FND-01-3B, que cubre el escalon sin duplicar la parte historica.",
+  "Caracter de vineta «• » (no admitido por el visor) en tres bloques de «Arithmetic Fluency»: TH-FND-01-3, TH-FND-01-9 y TH-FND-01-12. Los he pasado a «- » sin tocar una palabra ni un numero. En TH-FND-01-12 el efecto es grande: era un unico parrafo de 386 caracteres con cinco lineas que no se renderizaban como lista.",
+  "Formula destacada $$...$$ incrustada en medio de un parrafo, separada del texto solo por un salto de linea simple (el visor lo convierte en <br>): la he aislado en su propio parrafo en los bloques que ya estaba tocando (TH-NUM-11-3, TH-NUM-11-5, TH-ALG-10-7, TH-ALG-02-5). Quedan dos casos iguales que NO he tocado porque el bloque no necesitaba nada mas: TH-NUM-11-10 (Percentages) y TH-ALG-02-0 (Simplifying). Conviene pasarles el arreglo de sintaxis por script.",
+  "Frases cortadas por la mitad por una linea en blanco, recompuestas uniendo las dos mitades con un espacio y sin cambiar ni una palabra: TH-ALG20-1 (Functions, «...gives $\\mathrm f(-2)=\\mathrm f(2)=4$,» + «but one input must never...»), TH-ALG-02-4 («...$=x^2+5x+6$;» + «the two middle terms...»), TH-ALG-02-7 («...give terms in $ab$;» + «with three brackets...») y TH-ALG-02-10 («...$4(2)-7=1$.» + «The results agree. ✓»). Es el mismo patron que ya se reporto en la primera tanda (corte justo tras una coma o un punto y coma), asi que sigue habiendo paquetes sin barrer.",
+  "POSIBLE ERRATA NO CORREGIDA (Trigonometric Functions, TH-TRIG-05-10): el bloque dice «That list is the CAST diagram of the next block» pero en el orden real del bundle el diagrama CAST es TH-TRIG-05-5, cinco bloques mas adelante (el orden es -0, -10, -1, -2, -3, -4, -5...). He cambiado solo la referencia por «that appears later in this lesson»; no he tocado nada mas del bloque. Si lo que estaba mal era el ORDEN y no la frase, deshacedlo y reordenad.",
+  "POSICION ANOMALA NO CORREGIDA: en el bundle de trigonometria TH-TRIG-05-10 aparece en segundo lugar, entre TH-TRIG-05-0 y TH-TRIG-05-1, pese a su numero. Pedagogicamente ahi esta bien (es el circulo unidad y justifica las graficas), pero si algun proceso reordena por id, el bloque se ira al final y la leccion se queda sin su fundamento. Mismo aviso para TH-ALG-02-7 (Simplifying), que es el ultimo bloque pese a llevar el numero 7.",
+  "Contenido que me ha chirriado y NO he tocado: en «Powers and Roots», TH-NUM-02-4 afirma que $\\sqrt{50}$ esta mas cerca de $7$ porque $7.5^2=56.25$; el razonamiento y el numero son correctos, pero el parentesis siguiente sobre raices cubicas es denso y puede confundir a quien va justo. No es un error, asi que lo dejo como esta. En «Percentages», TH-NUM-11-7 usa $\\tfrac{240}{150}\\times100=160$ sin el simbolo de porcentaje en el resultado de la fraccion aunque la frase ya dice «$160\\%$»: correcto, pero es el tipo de detalle que un auditor de formulas puede marcar."
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "paquete": "GCSE_CHEM_01",
+ "patches": [
+  {
+   "bundle": "gcse_ciencias_chem__U03_Formulas_and_Amounts.json",
+   "lesson_key": "02_Relative_masses_and_direct_proportions.json",
+   "diagnostico_propio": "El contenido es correcto y la entrada de la leccion es buena, pero falta el escalon que explica por que los coeficientes de una ecuacion no son ya una razon de masas: de Mr se salta directamente a la receta. El bloque del ejemplo trabajado es un muro de un solo parrafo con la formula destacada sin glosa.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-C03-02-3",
+     "body": "Ar settles how one atom is compared with another, but hardly anything is weighed out as separate atoms: water, carbon dioxide and salt all arrive as particles built from several atoms each. The same carbon-12 scale copes with them perfectly well, as long as every atom the formula shows gets counted in.\n\n**Relative formula mass, Mr,** is the sum of the Ar values of every atom shown in a formula, counting repeated atoms as many times as the subscript shows. For carbon dioxide, $\\mathrm{CO_{2}}$:\n\n$$M_r(\\mathrm{CO_{2}}) = A_r(\\mathrm{C}) + 2\\times A_r(\\mathrm{O}) = 12 + 2\\times16 = 44.$$\n\nwhere each $A_r$ is the value for that element read off the periodic table, and the $2$ is the subscript in $\\mathrm{CO_{2}}$, applied to the oxygen only; nothing else in the formula is multiplied by it.\n\nFor a substance made of molecules, such as $\\mathrm{CO_{2}}$, this sum is called the **relative molecular mass**; for an ionic compound, such as NaCl, which is not made of molecules, it is called the **relative formula mass**.\n\nBoth use the symbol Mr and are calculated in exactly the same way.\n\nLike Ar, Mr has no unit, for the same reason: it is still a ratio compared with $\\tfrac{1}{12}$ of a carbon-12 atom, just applied to a whole particle instead of a single atom."
+    },
+    {
+     "op": "insert_block",
+     "after": "TH-C03-02-3",
+     "block": {
+      "id": "TH-C03-02-3B",
+      "type": "connection",
+      "title": "A balance weighs, an equation counts",
+      "scope": "CORE",
+      "body": "No balance counts atoms. Tip some magnesium powder onto one and it reports a mass in grams; it has no way of telling you how many atoms are sitting in the dish, and nor has any other instrument in a school laboratory.\n\nA balanced equation is the opposite: it counts, and says nothing at all about mass. In $2\\mathrm{H_{2}} + \\mathrm{O_{2}} \\rightarrow 2\\mathrm{H_{2}O}$ the coefficients 2 and 1 say that two hydrogen molecules react with every one oxygen molecule, which is a statement about numbers of particles.\n\nThat mismatch is why the bare coefficients are not a mass ratio. Reading $2:1$ as '2 g to 1 g' would only be fair if a hydrogen molecule and an oxygen molecule weighed the same, and they are nowhere near it: one of them is sixteen times heavier than the other.\n\nMr is exactly the bridge between the two statements, because it says how heavy one particle of each substance is on that one shared comparison scale. Weighting every coefficient by its own Mr therefore turns a count of particles into a ratio of masses, which is the step set out next."
+     }
+    },
+    {
+     "op": "split_paragraphs",
+     "block_id": "TH-C03-02-4",
+     "body": "A balanced equation already fixes the ratio in which particles react. To turn that into a **mass** ratio, multiply each substance's coefficient by its own Mr; do not use the bare coefficients:\n\n$$\\text{mass ratio term for a substance} = (\\text{its coefficient}) \\times (\\text{its } M_r).$$\n\nwhere the coefficient is the whole number written in front of a formula in the balanced equation, and $M_r$ is that substance's own relative formula mass. Both are pure numbers, so every term of the ratio is unit-free as well; grams enter only when an actual measured mass is brought in, as it is just below.\n\nFor $2\\mathrm{H_{2}} + \\mathrm{O_{2}} \\rightarrow 2\\mathrm{H_{2}O}$, with $A_r(\\mathrm{H})=1$ and $A_r(\\mathrm{O})=16$: $M_r(\\mathrm{H_{2}})=2$, $M_r(\\mathrm{O_{2}})=32$, $M_r(\\mathrm{H_{2}O})=18$, so the mass ratio is $2\\times2: 1\\times32: 2\\times18 = 4:32:36$.\n\nOnce this stoichiometric ratio is known, any single reacting mass can be scaled up or down proportionally: if 8 g of $\\mathrm{H_{2}}$ reacts completely, the scale factor is $8\\div4=2$, so $32\\mathrm{\\ g}$ of $\\mathrm{O_{2}}$ is needed and $36\\times2=72\\mathrm{\\ g}$ of $\\mathrm{H_{2}O}$ is made.\n\nAlways check: $8+64=72$, so mass is conserved."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-C03-02-2",
+     "body": "**Extension (beyond the 0654 syllabus).** 0654 asks you only to *describe* $A_r$ as the average mass of the isotopes of an element compared with $\\tfrac{1}{12}$ of the mass of an atom of $^{12}\\mathrm{C}$; working that average out from isotope abundances is not examined in this course. It is kept here because it explains where a value such as 35.5 comes from.\n\nMost elements exist naturally as a mixture of isotopes: atoms with the same number of protons but different numbers of neutrons, so slightly different masses.\n\nThe Ar printed on a periodic table is the **abundance-weighted average** across all of an element's naturally occurring isotopes, not the mass number of any single isotope.\n\nFor chlorine, about 75% of atoms are $^{35}\\mathrm{Cl}$ and about 25% are $^{37}\\mathrm{Cl}$:\n\n$$A_r(\\mathrm{Cl}) = 0.75\\times35 + 0.25\\times37 = 35.5.$$\n\nwhere $0.75$ and $0.25$ are the abundances written as fractions of all chlorine atoms, so they have no unit and add to 1, while 35 and 37 are the mass numbers of the two isotopes. The weighted total is still a comparison with $\\tfrac{1}{12}$ of a carbon-12 atom, so the 35.5 it gives has no unit either.\n\nNotice that 35.5 is not the mass number of either isotope on its own; it only appears once both isotopes are weighted by how common each one actually is."
+    }
+   ]
+  },
+  {
+   "bundle": "gcse_ciencias_chem__U04_Electrochemistry.json",
+   "lesson_key": "02_Predicting_electrode_products.json",
+   "diagnostico_propio": "La secuencia de ideas es buena, pero la leccion abre directamente con formulas y los dos bloques ADVANCED, colocados al final, entran en frio despues de una tabla de observaciones. Ademas el ultimo bloque tiene una frase cortada por una linea en blanco y las semiecuaciones no dicen que significa $\\mathrm{e^-}$.",
+   "ops": [
+    {
+     "op": "replace_body",
+     "block_id": "TH-C04-02-1",
+     "body": "Electrolysis always comes down to the same question: a current is pushed through a liquid that conducts, something new appears on each of the two rods dipped into it, and you have to say what. The cleanest place to answer it is a compound heated until it melts, because then there is nothing in the dish except the particles the compound itself is built from.\n\nMolten lead(II) bromide, $\\mathrm{PbBr_{2}}$, is the cleanest possible electrolysis to reason about, because exactly two types of ion are present and nothing else: $\\mathrm{Pb^{2+}}$ and $\\mathrm{Br^-}$.\n\nThere is no competition, no third candidate ion, and no water. $\\mathrm{Pb^{2+}}$ migrates to the cathode (opposite charges attract) and is [[blue:**discharged**]] there, meaning it gains electrons and turns into neutral lead atoms, which collect as a silvery liquid bead. $\\mathrm{Br^-}$ migrates to the anode and is discharged there, losing electrons and turning into bromine molecules, $\\mathrm{Br_{2}}$, seen as orange-brown fumes.\n\nEvery other case in this lesson is harder only because more candidate ions are available; the underlying idea, that whichever ion actually arrives and is discharged at an electrode decides the product there, never changes."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-C04-02-4",
+     "body": "Those observations were easy to pin down because the melt gave each electrode nothing to choose from: one candidate ion heading for the cathode, one heading for the anode. Dissolving the compound instead of melting it quietly lengthens both of those lists, and it is worth seeing exactly how before any new rule is stated.\n\nNow dissolve an ionic compound in water instead of melting it. Water itself, $\\mathrm{H_{2}O}$, very slightly provides two extra candidate ions everywhere in the solution: $\\mathrm{H^+}$ (a possible cathode candidate, alongside the solute's metal ion) and $\\mathrm{OH^-}$ (a possible anode candidate, alongside the solute's negative ion, where one is present).\n\nAn aqueous electrolyte therefore usually has two candidates competing at each electrode (dilute sulfuric acid, whose only cation is $\\mathrm{H^+}$ itself, is an exception at the cathode), where a molten electrolyte of the same compound would have had only one.\n\nThis single difference, water present or not, is the entire reason the aqueous and molten cases need separate rules, and why the same compound can give different products depending on its state."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-C04-02-2",
+     "body": "The Core blocks named the product at each electrode and the observation that identifies it. This extension writes those same two changes down in symbols, for the molten lead(II) bromide the lesson opened with.\n\n**Discharge** is the process by which an ion that reaches an electrode loses its charge and becomes a neutral atom or molecule, by gaining or losing electrons.\n\nAt the cathode (reduction, electrons gained): $$\\mathrm{Pb^{2+} + 2e^- \\rightarrow Pb}$$\n\nAt the anode (oxidation, electrons lost): $$\\mathrm{2Br^- \\rightarrow Br_{2} + 2e^-}$$\n\nIn both equations $\\mathrm{e^-}$ stands for one electron, and the side of the arrow it sits on carries the meaning: electrons written on the left are gained by the ion arriving at the electrode, which is reduction at the cathode, while electrons written on the right are lost by it, which is oxidation at the anode. The $2$ in front of $\\mathrm{e^-}$ counts electrons just as the $2$ in front of $\\mathrm{Br^-}$ counts ions, and neither side carries a unit: a half-equation keeps track of particles and charge, not grams.\n\nBoth half-equations balance: charge on the left of the cathode equation is $(+2) + (-2) = 0$, matching the 0 charge of neutral $\\mathrm{Pb}$ on the right; charge on the left of the anode equation is $(-2)$, matching $0 + (-2) = -2$ on the right. The two half-equations also use the same number of electrons (2), so they combine directly into the overall equation $\\mathrm{Pb^{2+} + 2Br^- \\rightarrow Pb + Br_{2}}$."
+    },
+    {
+     "op": "replace_body",
+     "block_id": "TH-C04-02-7",
+     "body": "For *any* molten binary ionic compound (made of just one metal and one non-metal, with no water present), the same two-ion logic as lead(II) bromide always applies, because a molten binary compound never has more than its own two ions to choose from: **the metal forms at the cathode, and the non-metal forms at the anode.**\n\nFor example, molten zinc chloride, $\\mathrm{ZnCl_{2}}$, gives zinc metal at the cathode ($\\mathrm{Zn^{2+} + 2e^- \\rightarrow Zn}$) and chlorine gas at the anode ($\\mathrm{2Cl^- \\rightarrow Cl_{2} + 2e^-}$), by exactly the same reasoning as lead(II) bromide, with no new rule needed.\n\nThis pattern is specifically for the *molten* state. The moment water is added, the Core aqueous rules above take over instead, because water supplies the extra competing candidates that a molten compound never has."
+    }
+   ]
+  }
+ ],
+ "avisos": [
+  "POSIBLE ERRATA DE CONTENIDO, no corregida: GCSE_CHEM_01 / 02_Relative_masses_and_direct_proportions.json / TH-C03-02-4, parrafo del escalado. Con factor de escala 2 y masa estequiometrica 32, el oxigeno necesario son 64 g, pero el texto dice 'so $32\\mathrm{\\ g}$ of $\\mathrm{O_{2}}$ is needed'; el cierre del mismo bloque ya usa 64 ('Always check: $8+64=72$'). El parrafo se ha conservado literal.",
+  "FALSO POSITIVO: ARRANQUE_FRIO en TH-C03-02-1. La leccion abre con 'Individual atoms are far too light to weigh directly...', sin un solo simbolo; el 11% de notacion que mide el auditor viene de los $\\tfrac{1}{12}$ de los parrafos siguientes, que son justamente la definicion. No tocado.",
+  "FALSO POSITIVO PARCIAL: SALTO_SIN_ENLACE en TH-C04-02-7. Ese bloque ya enlazaba de verdad ('the same two-ion logic as lead(II) bromide'). No se ha anadido ninguna frase de enlace: la unica intervencion ha sido recomponer una frase que una linea en blanco partia en dos ('...$\\mathrm{2Cl^- \\rightarrow Cl_{2} + 2e^-}$),' + 'by exactly the same reasoning...'), sin cambiar ninguna palabra, y separar el ejemplo del enunciado del patron.",
+  "Los dos bloques ADVANCED de cada leccion aparecen al final del orden, de modo que su 'bloque anterior' es un bloque CORE de otra seccion; parte de las marcas SALTO_SIN_ENLACE (TH-C04-02-2) y de la sensacion de entrada en frio nacen de ese orden, no del texto. Se ha anadido un enlace explicito en TH-C04-02-2 porque ahi si ayudaba.",
+  "FORMULA_SIN_GLOSA en TH-C04-02-2: la marca se sostiene a medias (son semiecuaciones, sin unidades que glosar), pero no se decia en ninguna parte que $\\mathrm{e^-}$ es un electron ni que el lado de la flecha distingue reduccion de oxidacion. Se ha anadido esa glosa, dejando claro que no llevan unidades.",
+  "No tocado por decision: TH-C04-02-3 es un unico parrafo de 512 caracteres (no marcado). Es una sola idea seguida y partirlo no mejoraba la subida.",
+  "Bloques con tiene_figura: true cuyo texto no menciona la figura: TH-C03-02-4, TH-C04-02-5 y TH-C04-02-2. No se han inventado referencias a figuras que no se pueden ver. TH-C04-02-8 tambien la tiene, pero ahi el contenido visual es la tabla de observaciones.",
+  "El bloque nuevo TH-C03-02-3B copia el convenio del paquete (scope en mayusculas, 'CORE') y usa el tipo 'connection'. No lleva concept_ids ni objective_ids, siguiendo el ejemplo del briefing."
+ ]
+}

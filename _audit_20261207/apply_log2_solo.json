@@ -1,0 +1,27 @@
+[
+ {
+  "paquete": "SEL_MAT_CCSS_01.json",
+  "estado": "ok",
+  "ops": 27,
+  "reemplazos": 26,
+  "inserciones": 0,
+  "errores": [],
+  "avisos_validacion": [
+   "selectividad_matematicas_ccss__mat_derivadas.json/01_La_derivada_en_un_punto_tasa_de_variación_y_límite.json+TH-MD01-3B: el bloque ya existe; la insercion se omite"
+  ],
+  "avisos_agente": [
+   "TH-04-5 (Estimación puntual, «Lo que SÍ y lo que NO significa el nivel de confianza»): el texto escribe 95\\,\\% fuera de modo matemático, tres veces. Sin los $...$ el visor muestra literalmente la barra invertida y la coma. No lo he tocado porque el bloque no necesitaba nada pedagógicamente y esto es un arreglo de sintaxis, no de andamiaje: queda señalado para la pasada de fix_sintaxis.",
+   "TH-MU06-2 (Intervalo para una proporción, «Comparación con el intervalo para la media»): marcado como ENTRADA_SECA, pero el bloque abre con una frase llana («Conviene tener las dos fórmulas una junto a otra…») y lo que dispara la marca son las dos viñetas de comparación, que son justamente el contenido del bloque. Falso positivo: no lo he tocado.",
+   "TH-MU06-4 (Intervalo para una proporción, «Tamaño de muestra sin estimación previa»): marcado como FORMULA_SIN_GLOSA. Los símbolos $z_{1-\\alpha/2}$ y $E$ se glosan en el bloque inmediatamente anterior, al que sí he añadido esa glosa. Repetirla a dos párrafos de distancia no mejora nada: no lo he tocado.",
+   "TH-AUTOTEST de las ocho lecciones: cinco vienen marcados como SALTO_SIN_ENLACE o ENTRADA_SECA. Son bloques de formato fijo (pregunta en negrita, respuesta en cita) que cierran la lección y que por diseño no encadenan con el bloque anterior. No he tocado ninguno.",
+   "TH-03-5 (Proporción muestral, «Qué viene después»): marcado como SALTO_SIN_ENLACE. Es el bloque que cierra la lección mirando hacia la siguiente y abre con «Con la distribución de $\\bar X$ y la de $\\hat p$ ya establecidas», que enlaza con la lección entera y no con el bloque inmediatamente anterior. No le he puesto una frase de enlace artificial.",
+   "TH-MU06-1 y TH-MU06-4 (Intervalo para una proporción): el bloque TH-MU06-1 tenía dos fórmulas destacadas seguidas con los mismos símbolos; he glosado las dos, señalando en la segunda que ahí ya no aparece el $p$ desconocido, que es la diferencia que importa. En TH-MU06-4 no he repetido la glosa (ver aviso anterior).",
+   "Inconsistencia de metadatos, no de contenido: en la lección de regresión, TH-ME02-1 usa type \"formalization\" (grafía inglesa) y TH-ME02-2 usa \"procedure\", mientras el resto del paquete usa \"formalisation\" y \"worked_rule\". No he tocado ningún type existente.",
+   "Contenido que me ha chirriado y NO he corregido: la condición de validez de la aproximación normal se escribe con el parámetro en la lección 03 ($np\\ge5$, $n(1-p)\\ge5$) y con el estimador en la lección 06 ($n\\hat p\\ge5$, $n(1-\\hat p)\\ge5$). Las dos versiones son defendibles, pero el alumno ve dos condiciones distintas y la lección 06 las presenta como «la misma condición de la lección 3».",
+   "TH-04-2 (Estimación puntual, «Qué hace bueno a un estimador»): el propio bloque advierte al final de que llamar «eficiencia» a $n/\\sigma^2$ no es la definición general. La advertencia ya estaba y la he conservado tal cual; solo he recompuesto la frase que estaba partida en dos párrafos.",
+   "TH-PL01-3 (Inecuaciones, «Un atajo: mirar los signos»): 1346 caracteres, y su párrafo final («Del dibujo a la inecuación») mete tres pasos numerados dentro de un párrafo de prosa en lugar de una lista. Queda por debajo del umbral de párrafo largo y el contenido es correcto, así que no lo he tocado; sería la siguiente mejora de esa lección si hay otra pasada.",
+   "Las ocho lecciones del paquete llevan al menos un cambio, pero en siete de ellas son retoques de entrada, glosa de símbolos o recomposición de frases partidas. El único bloque nuevo es TH-MD01-3B (derivadas): es el único sitio donde faltaba un escalón entero, entre «el límite sale» y «el límite puede no existir».",
+   "AVISO DE SINCRONIZACION (no es contenido): apply_patches corrio sobre patches2 a las 02:49 y aplico a los bundles una version anterior de este parche, de 25 ops. El archivo que entrego tiene 27: ademas de los 25 anteriores, lleva TH-ME02-3 y TH-03-4 (dos frases de enlace) y una glosa mas en TH-MU06-1 y en TH-MP06-SEL. Validado contra el estado original del packet: 0 errores. Si se vuelve a pasar apply_patches sobre los bundles ya parcheados, este paquete saldra RECHAZADO por \"id duplicado\" en TH-MD01-3B, porque la insercion ya esta hecha: hay que aplicar solo esas cuatro ops a mano, o rehacer la tanda desde el estado original."
+  ]
+ }
+]

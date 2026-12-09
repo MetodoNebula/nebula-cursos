@@ -1,0 +1,1834 @@
+{
+ "paquete": "SEL_MAT_CCSS_02",
+ "area": "SEL_MAT_CCSS",
+ "idioma": "es",
+ "lecciones": [
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_sistemas.json",
+   "lesson_key": "04_Resolver_un_sistema_con_la_matriz_inversa.json",
+   "title": "Resolver un sistema con la matriz inversa",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Sistemas de ecuaciones",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "FORMULA_SIN_GLOSA",
+     "bloque": "TH-MS04-2",
+     "det": "1 formula(s) destacada(s) sin glosa de simbolos"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-MS04-0",
+     "det": "la leccion abre al 17% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MS04-1",
+     "det": "cohesion 0.043 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MS04-5",
+     "det": "cohesion 0.044 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 8.2,
+   "objectives": [
+    {
+     "id": "LO-MS04-1",
+     "statement": "Escribir un sistema cuadrado de ecuaciones lineales en forma matricial $AX=B$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS04-2",
+     "statement": "Resolver un sistema cuadrado con matriz de coeficientes invertible mediante $X=A^{-1}B$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS04-3",
+     "statement": "Reconocer que, si $A$ no es invertible, el método $X=A^{-1}B$ no se puede aplicar y hay que recurrir a otro método (Gauss).",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MS04-4",
+     "statement": "Valorar la ventaja de este método frente a Gauss cuando se debe resolver el mismo sistema para varios términos independientes distintos.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "scope": "EXTENSION"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MS-10",
+     "statement": "Calcular la matriz inversa de una matriz cuadrada (por el método de Gauss-Jordan u otro ya estudiado en la unidad de matrices).",
+     "blocking": true,
+     "why_it_matters": "Esta lección da por sabido el cálculo de $A^{-1}$; aquí solo se usa como herramienta para resolver un sistema."
+    },
+    {
+     "id": "P-MS-11",
+     "statement": "Multiplicar matrices, incluyendo el producto de una matriz cuadrada por una matriz columna.",
+     "blocking": true,
+     "why_it_matters": "El paso final, $X=A^{-1}B$, es un producto de matrices; un error de multiplicación se traduce directamente en una solución incorrecta."
+    },
+    {
+     "id": "P-MS-12",
+     "statement": "Escribir un sistema de ecuaciones lineales en forma matricial $AX=B$, identificando matriz de coeficientes, de incógnitas y de términos independientes.",
+     "blocking": true,
+     "why_it_matters": "Es el punto de partida de todo el método: sin esta forma matricial no hay nada que invertir."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Forma matricial de un sistema",
+     "definition": "Escritura $AX=B$ de un sistema de ecuaciones lineales mediante matrices.",
+     "concept_id": "C-MS12"
+    },
+    {
+     "term": "Matriz de coeficientes ($A$)",
+     "definition": "Matriz cuadrada formada por los coeficientes de las incógnitas en un sistema.",
+     "concept_id": "C-MS12"
+    },
+    {
+     "term": "Matriz de incógnitas ($X$)",
+     "definition": "Matriz columna cuyas entradas son las incógnitas del sistema.",
+     "concept_id": "C-MS12"
+    },
+    {
+     "term": "Matriz de términos independientes ($B$)",
+     "definition": "Matriz columna formada por los términos independientes de cada ecuación.",
+     "concept_id": "C-MS12"
+    },
+    {
+     "term": "Matriz regular (invertible)",
+     "definition": "Matriz cuadrada cuyo rango coincide con su orden, y que por tanto tiene inversa.",
+     "concept_id": "C-MS12"
+    },
+    {
+     "term": "Método de la matriz inversa",
+     "definition": "Procedimiento que resuelve $AX=B$ calculando $X=A^{-1}B$, aplicable solo si $A$ es invertible.",
+     "concept_id": "C-MS12"
+    }
+   ],
+   "summary": {
+    "big_idea": "Si $A$ es invertible, un sistema $AX=B$ se resuelve directamente como $X=A^{-1}B$, el equivalente matricial de despejar $x=a^{-1}b$.",
+    "key_points": [
+     "Forma matricial: $AX=B$, con $A$ cuadrada, $X$ columna de incógnitas, $B$ columna de términos independientes.",
+     "Si $A$ es invertible: $X=A^{-1}B$, un producto de matrices, nunca una división entrada a entrada.",
+     "Si $A$ **no** es invertible, el método no se puede aplicar; eso no dice nada, por sí solo, sobre si el sistema tiene o no solución.",
+     "El método compensa especialmente cuando hay que resolver el mismo $A$ para varios $B$ distintos: se invierte una sola vez.",
+     "Comprobar siempre la solución en el sistema original detecta errores de signo en el producto final."
+    ],
+    "formulas": [
+     "AX=B \\;\\Longrightarrow\\; X=A^{-1}B\\quad(\\text{si }A\\text{ es invertible})"
+    ],
+    "what_to_remember_if_nothing_else": "$X=A^{-1}B$ es un producto de matrices, aplicable solo si $A$ es invertible; si no lo es, no hay que concluir que el sistema carece de solución, sino cambiar de método."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MS04-0",
+     "type": "intuition",
+     "title": "Despejar una matriz",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "En una ecuación con números, $ax=b$ con $a\\neq0$, se despeja $x$ multiplicando ambos lados por $a^{-1}=1/a$: $x=a^{-1}b$.\n\nLa idea de esta lección es trasladar exactamente ese mismo gesto al mundo de las matrices: si un sistema se escribe como $AX=B$, y $A$ tiene inversa, se puede \"despejar\" $X$ multiplicando ambos lados por $A^{-1}$, igual que se multiplicaba por $a^{-1}$ en el caso numérico.\n\nLa diferencia importante es que, entre matrices, hay que respetar el orden del producto: no se puede \"dividir\", solo multiplicar por la inversa, y siempre por el lado correcto.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MS04-1",
+     "type": "formalisation",
+     "title": "Forma matricial de un sistema",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Un sistema de $n$ ecuaciones lineales con $n$ incógnitas $x_1,\\dots,x_n$ se escribe en **forma matricial** como\n\n$$AX=B,$$\n\ndonde $A$ es la matriz (cuadrada, $n\\times n$) de los coeficientes, $X=\\begin{pmatrix}x_1\\\\\\vdots\\\\x_n\\end{pmatrix}$ es la matriz columna de las incógnitas, y $B$ es la matriz columna de los términos independientes.\n\nPor ejemplo, $\\begin{cases}2x+y=7\\\\ 5x+3y=18\\end{cases}$ se escribe $\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}\\begin{pmatrix}x\\\\y\\end{pmatrix}=\\begin{pmatrix}7\\\\18\\end{pmatrix}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS04-2",
+     "type": "worked_rule",
+     "title": "El método: $X=A^{-1}B$",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si la matriz $A$ de un sistema $AX=B$ es **regular** (tiene inversa), multiplicando ambos lados de la ecuación por $A^{-1}$ **por la izquierda**:\n\n$$A^{-1}(AX)=A^{-1}B \\;\\Longrightarrow\\; (A^{-1}A)X=A^{-1}B \\;\\Longrightarrow\\; IX=A^{-1}B \\;\\Longrightarrow\\; X=A^{-1}B.$$\n\nEl procedimiento completo es: **(1)** escribir el sistema en forma matricial $AX=B$; **(2)** comprobar que $A$ es invertible y calcular $A^{-1}$;\n\n**(3)** multiplicar $A^{-1}\\cdot B$ (producto de matrices, nunca división entrada a entrada); **(4)** leer la solución en la matriz columna resultante.\n\nEl orden del producto importa: se multiplica por $A^{-1}$ **por la izquierda** en ambos lados, porque el producto de matrices no es conmutativo en general; multiplicar por el lado equivocado no simplificaría $A^{-1}A$ a la identidad en el lugar correcto.\n\nSi en cambio la incógnita multiplica a $A$ por la derecha, como en $XA=B$, hay que despejar multiplicando por $A^{-1}$ **por la derecha** en ambos lados: $XAA^{-1}=BA^{-1}\\Rightarrow X=BA^{-1}$.\n\nEl resultado no es el mismo que $A^{-1}B$ en general, porque el producto de matrices no es conmutativo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS04-3",
+     "type": "caveat",
+     "title": "Cuándo este método no es aplicable",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "El método $X=A^{-1}B$ solo es aplicable cuando la matriz de coeficientes es cuadrada e invertible. Si no existe $A^{-1}$, hay que resolver por Gauss.\n\nSegún tu comunidad, puedes comprobar la invertibilidad por Gauss (rango máximo) o con el determinante ($|A|\\neq0$); para $2\\times2$, $A$ es invertible si $ad-bc\\neq0$.\n\nUna forma rápida de detectar que $A$ **no** es invertible, sin terminar de escalonar: si dos filas (o columnas) son proporcionales, o si una fila es combinación lineal de las demás, el rango de $A$ es menor que su orden.\n\nPor ejemplo, $A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$ no es invertible porque $F_2=2F_1$ ($ad-bc=4-4=0$).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS04-5",
+     "type": "caveat",
+     "title": "Un aviso práctico",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Es buena costumbre, al terminar, **comprobar** la solución sustituyéndola en el sistema original ($AX\\stackrel{?}{=}B$ con los valores hallados): un solo error de multiplicación al hacer $A^{-1}B$ se detecta así antes de dar la solución por buena.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MS04-4",
+     "type": "connection",
+     "title": "Cuándo compensa este método",
+     "scope": "EXTENSION",
+     "concept_ids": [
+      "C-MS12"
+     ],
+     "objective_ids": [
+      "LO-MS04-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\nCalcular $A^{-1}$ exige, en general, más cálculo que escalonar una vez por Gauss. Así que, para resolver **un único** sistema **una sola vez**, Gauss suele ser más eficiente.\n\nLa ventaja real del método de la inversa aparece cuando hay que resolver el **mismo sistema de coeficientes** $A$ para **varios términos independientes distintos**, $B_1, B_2, B_3,\\dots$ (por ejemplo, en problemas que piden la solución para distintos escenarios con la misma estructura).\n\nCalculada $A^{-1}$ **una sola vez**, cada solución adicional es solo un producto $A^{-1}B_i$, mucho más barato que reescalonar el sistema entero cada vez desde cero.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: no existe dividir matrices",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Es $X=A^{-1}B$ lo mismo que «$B$ entre $A$»?**\n\n> No: la división de matrices **no existe**. $A^{-1}B$ es un producto fila por columna, no un reparto entrada a entrada. Y el orden importa: $A^{-1}B\\neq BA^{-1}$.\n\n**2. $A$ no tiene inversa. ¿El sistema no tiene solución?**\n\n> No se sigue: lo que ocurre es que **este método no sirve**. El sistema puede ser compatible indeterminado, con infinitas soluciones. Para saberlo hay que ir a Gauss o a Rouché. Confundir «el método falla» con «no hay solución» es el error del bloque.\n\n**3. Cuándo usarlo.**\n\n> Solo con $A$ cuadrada **e** invertible.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_matrices.json",
+   "lesson_key": "04_La_matriz_inversa_por_Gauss-Jordan.json",
+   "title": "La matriz inversa por Gauss-Jordan",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MM04-1",
+     "det": "los primeros 220 caracteres van al 30% de notacion"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM04-1",
+     "det": "parrafo de 799 caracteres"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM04-3",
+     "det": "parrafo de 1296 caracteres"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM04-4",
+     "det": "parrafo de 847 caracteres"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM04-5",
+     "det": "parrafo de 830 caracteres"
+    }
+   ],
+   "prioridad": 7.2,
+   "objectives": [
+    {
+     "id": "LO-MM04-1",
+     "statement": "Enunciar qué es la matriz inversa de una matriz cuadrada y distinguir una matriz regular de una singular, comprobando por multiplicación si una matriz dada es la inversa de otra.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MM11"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM04-2",
+     "statement": "Aplicar las tres transformaciones elementales por filas y justificar por qué cada una es reversible.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM12"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM04-3",
+     "statement": "Calcular la inversa de una matriz de orden 2 y de orden 3 por el método de Gauss-Jordan, y reconocer en el propio proceso cuándo la matriz no tiene inversa.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM12",
+      "C-MM13"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM04-4",
+     "statement": "Usar la matriz inversa para resolver ecuaciones matriciales del tipo $AX = B$ y $XA = B$, respetando el lado por el que se multiplica.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM14"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-10",
+     "statement": "Multiplicar dos matrices con la regla fila por columna.",
+     "blocking": true,
+     "why_it_matters": "La definición de inversa es una igualdad entre productos: sin saber multiplicar no se puede ni comprobar un resultado."
+    },
+    {
+     "id": "P-MM-11",
+     "statement": "Saber que el producto de matrices no es conmutativo y que la matriz unidad cumple $AI = IA = A$.",
+     "blocking": true,
+     "why_it_matters": "La inversa se define exigiendo el producto por los dos lados, y al despejar una ecuación matricial hay que elegir el lado correcto."
+    },
+    {
+     "id": "P-MM-12",
+     "statement": "Operar con fracciones: sumar, multiplicar y simplificar.",
+     "blocking": false,
+     "why_it_matters": "Las inversas suelen tener entradas fraccionarias, y arrastrar fracciones a lo largo de seis u ocho transformaciones es donde se pierden los puntos."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Matriz inversa",
+     "definition": "Matriz $A^{-1}$ que cumple $AA^{-1} = A^{-1}A = I$. Si existe, es única.",
+     "concept_id": "C-MM11"
+    },
+    {
+     "term": "Matriz regular o inversible",
+     "definition": "Matriz cuadrada que tiene inversa.",
+     "concept_id": "C-MM11"
+    },
+    {
+     "term": "Matriz singular",
+     "definition": "Matriz cuadrada que no tiene inversa. Hay muchas, y no solo la nula.",
+     "concept_id": "C-MM13"
+    },
+    {
+     "term": "Transformación elemental por filas",
+     "definition": "Cualquiera de las tres operaciones reversibles: intercambiar dos filas, multiplicar una fila por un número no nulo, o sumar a una fila un múltiplo de otra.",
+     "concept_id": "C-MM12"
+    },
+    {
+     "term": "Matriz ampliada $(A \\mid I)$",
+     "definition": "Disposición en la que se escribe la matriz unidad a la derecha de $A$ para aplicar el método de Gauss-Jordan.",
+     "concept_id": "C-MM12"
+    },
+    {
+     "term": "Método de Gauss-Jordan",
+     "definition": "Procedimiento que transforma $(A \\mid I)$ en $(I \\mid A^{-1})$ mediante transformaciones elementales por filas.",
+     "concept_id": "C-MM12"
+    },
+    {
+     "term": "Pivote",
+     "definition": "Elemento de la diagonal que se lleva a 1 y que se usa para anular el resto de su columna.",
+     "concept_id": "C-MM12"
+    },
+    {
+     "term": "Ecuación matricial",
+     "definition": "Igualdad en la que la incógnita es una matriz. Se resuelve multiplicando por la inversa conservando el lado.",
+     "concept_id": "C-MM14"
+    },
+    {
+     "term": "Matriz involutiva",
+     "definition": "Matriz que cumple $A^2 = I$; es regular y coincide con su propia inversa.",
+     "concept_id": "C-MM11"
+    }
+   ],
+   "summary": {
+    "big_idea": "La matriz inversa es lo que permite deshacer una multiplicación de matrices, y el método de Gauss-Jordan la calcula y, al mismo tiempo, decide si existe: basta registrar en una mitad todo lo que se le hace a la otra.",
+    "key_points": [
+     "**$A^{-1}$ se define por $AA^{-1} = A^{-1}A = I$**, no por una receta sobre los elementos. Solo las matrices cuadradas pueden tenerla, y si existe es única.",
+     "**No toda matriz cuadrada no nula tiene inversa.** Las que no la tienen se llaman singulares, y el propio método las detecta.",
+     "**Gauss-Jordan:** se escribe $(A \\mid I)$, se opera **por filas completas** hasta que la izquierda sea $I$, y entonces la derecha es $A^{-1}$.",
+     "**Criterio de parada:** una fila nula en la mitad **izquierda** significa que no hay inversa, porque esa fila sigue siendo nula en cualquier producto posterior y nunca puede llegar a ser la fila correspondiente de $I$.",
+     "**Al despejar, el lado importa:** $AX=B$ da $X=A^{-1}B$ y $XA=B$ da $X=BA^{-1}$. Y $(AB)^{-1} = B^{-1}A^{-1}$, con el orden invertido."
+    ],
+    "formulas": [
+     "A \\cdot A^{-1} = A^{-1} \\cdot A = I",
+     "(A^{-1})^{-1} = A, \\qquad (A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}",
+     "AX = B \\ \\Rightarrow \\ X = A^{-1}B \\qquad; \\qquad XA = B \\ \\Rightarrow \\ X = BA^{-1}"
+    ],
+    "what_to_remember_if_nothing_else": "$(A \\mid I)$ se transforma por filas en $(I \\mid A^{-1})$; y si aparece una fila nula a la izquierda, no hay inversa."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM04-0",
+     "type": "intuition",
+     "title": "La operación que falta",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM11"
+     ],
+     "objective_ids": [
+      "LO-MM04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Con las matrices se puede sumar, restar, multiplicar por un número y multiplicar entre sí. Falta **deshacer** un producto.\n\nLa necesidad aparece en cuanto se escribe un sistema de ecuaciones en forma matricial, $A X = B$. Si $A$, $X$ y $B$ fueran números, se despejaría dividiendo: $x = b/a$, siempre que $a \\neq 0$.\n\nPero entre matrices no hay división, y no se puede inventar: lo que hay que buscar es una matriz que **anule el efecto** de $A$ al multiplicar.\n\nCon los números, ese papel lo juega el inverso: $a^{-1}a = 1$. Y es exactamente el mismo guion el que se va a seguir aquí, con la matriz unidad $I$ en el papel del 1.\n\nHay dos avisos desde el principio, y los dos marcan la lección:\n\n- **Con los números, todos salvo el 0 tienen inverso. Con las matrices no.** Hay muchas matrices cuadradas no nulas que no tienen inversa, y saber distinguirlas es parte del trabajo.\n- **El producto de matrices no conmuta**, así que habrá que precisar por qué lado se multiplica. Esa precisión, que con números es invisible, aquí decide el resultado.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM04-1",
+     "type": "formalisation",
+     "title": "Definición de matriz inversa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM11"
+     ],
+     "objective_ids": [
+      "LO-MM04-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Dada una matriz cuadrada $A$ de orden $n$, si existe otra matriz cuadrada $A^{-1}$ del mismo orden tal que**\n\n$$A \\cdot A^{-1} = A^{-1} \\cdot A = I_n$$\n\n**se dice que $A$ es regular o inversible, y $A^{-1}$ se llama matriz inversa de $A$. Si no existe tal matriz, $A$ se llama singular.**\n\nCuatro observaciones que conviene fijar:\n\n- **Solo las matrices cuadradas pueden tener inversa.** Si $A$ fuera $m \\times n$ con $m \\neq n$, los productos $AX$ y $XA$ no podrían ser los dos la misma matriz unidad.\n- **Se exige el producto por los dos lados.** Como el producto no conmuta, en principio podrían ser dos condiciones distintas; para matrices cuadradas resulta que una implica la otra, pero la definición las pide juntas y conviene no saltarse ninguna al comprobar.\n- **La inversa, si existe, es única.** Si $B$ y $C$ fueran dos inversas de $A$, entonces $B = BI = B(AC) = (BA)C = IC = C$. La demostración cabe en una línea y solo usa la asociativa y el neutro.\n- **La notación $A^{-1}$ es un nombre, no una potencia de exponente negativo que haya que calcular.** No significa uno partido por $A$: entre matrices no hay cocientes.\n\nPropiedades inmediatas, que se demuestran comprobando la definición:\n\n- $(A^{-1})^{-1} = A$. La inversa de la inversa es la original, porque la igualdad $A A^{-1} = A^{-1}A = I$ se lee igual en los dos sentidos.\n- $(A \\cdot B)^{-1} = B^{-1} \\cdot A^{-1}$, con **el orden cambiado**. En efecto, $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = AA^{-1} = I$. Escribirlo como $A^{-1}B^{-1}$ es el error típico, y la comprobación muestra por qué no funciona: los factores interiores no se encuentran.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM04-2",
+     "type": "formalisation",
+     "title": "Las transformaciones elementales por filas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM12"
+     ],
+     "objective_ids": [
+      "LO-MM04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Las transformaciones elementales por filas son tres, y conviene fijar su notación porque se usa en toda la lección:\n\n- **Intercambiar dos filas**: $F_i \\leftrightarrow F_j$.\n- **Multiplicar una fila por un número no nulo**: $F_i \\to kF_i$, con $k \\neq 0$.\n- **Sumar a una fila un múltiplo de otra**: $F_i \\to F_i + kF_j$, con $i \\neq j$.\n\nLas tres son **reversibles**, y la transformación inversa es del mismo tipo: la inversa de $F_i \\leftrightarrow F_j$ es ella misma; la inversa de $F_i \\to kF_i$ es $F_i \\to \\frac{1}{k}F_i$;\n\nla inversa de $F_i \\to F_i + kF_j$ es $F_i \\to F_i - kF_j$. Por ejemplo, si a la fila $(1,3)$ se le suma el doble de la fila $(0,1)$ se obtiene $(1,5)$, y restando ese mismo doble se recupera $(1,3)$.\n\n**Por qué funciona el método.** Cada transformación elemental equivale a multiplicar por la izquierda por una matriz concreta. Si una secuencia de transformaciones convierte $A$ en $I$, esa secuencia corresponde a multiplicar $A$ por la izquierda por una matriz $E$ (el producto de todas esas matrices) tal que $EA = I$; por definición de inversa, eso significa $E = A^{-1}$. Como en $(A\\mid I)$ las transformaciones se aplican a la fila completa, la misma $E$ multiplica también a la mitad derecha: $EI = E = A^{-1}$. Por eso, cuando la mitad izquierda llega a $I$, lo que queda a la derecha es exactamente $A^{-1}$.\n\nEn Gauss-Jordan se aplican estas transformaciones a $(A\\mid I)$ hasta obtener $(I\\mid A^{-1})$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM04-3",
+     "type": "worked_rule",
+     "title": "El método de Gauss-Jordan, paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM12",
+      "C-MM13"
+     ],
+     "objective_ids": [
+      "LO-MM04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La idea es la siguiente. Se escribe la matriz $A$ y, a su derecha, la matriz unidad del mismo orden, formando la **matriz ampliada** $(A \\mid I)$.\n\nDespués se aplican transformaciones elementales **por filas a toda la fila**, mitad izquierda y mitad derecha a la vez, con un único objetivo: convertir la mitad izquierda en $I$. Cuando se consigue, **la mitad derecha es $A^{-1}$**.\n\nEl procedimiento recomendado:\n\n1. **Escribir $(A \\mid I)$** con una raya vertical separando las dos mitades. Toda transformación afecta a la fila completa, de lado a lado.\n2. **Conseguir un 1 en la posición $(1,1)$**, intercambiando filas si hace falta. Es preferible un intercambio a una división que introduzca fracciones desde el primer paso.\n3. **Anular el resto de la columna 1**, restando a cada fila el múltiplo adecuado de la primera.\n4. **Repetir con la columna 2**, usando el pivote de la posición $(2,2)$, y así sucesivamente hasta la última columna. Si el elemento $(k,k)$ es 0, se intercambia la fila $k$ con una de debajo que tenga un elemento no nulo en esa columna; si todos los elementos de debajo son también 0, la matriz no tiene inversa (al seguir eliminando aparecerá una fila nula). Por ejemplo, en $\\begin{pmatrix}1&1&1\\\\0&0&1\\\\0&0&2\\end{pmatrix}$ no hay pivote posible en $(2,2)$ ni debajo: no tiene inversa. Al terminar esta fase, la mitad izquierda es triangular superior con unos en la diagonal.\n5. **Volver hacia arriba**: anular ahora los elementos **por encima** de cada pivote, empezando por la última columna. Al terminar, la mitad izquierda es $I$.\n6. **Leer la mitad derecha** y, obligatoriamente, **comprobar** multiplicando $A \\cdot A^{-1}$. Es la única verificación que cierra el ejercicio.\n\n**Y el criterio de parada que hay que conocer:** si en algún momento una fila de la **mitad izquierda** queda entera de ceros, el proceso se detiene y la respuesta es que **$A$ no tiene inversa**. La razón es la siguiente: si la mitad izquierda $M$ tiene una fila nula, cualquier producto $M\\cdot X$ tiene también esa fila nula (cada una de sus casillas es $0\\cdot x_{1j}+\\dots+0\\cdot x_{nj}=0$), así que $M\\cdot X$ nunca puede ser $I$: $M$ no tiene inversa. Y como las transformaciones elementales son reversibles, $A$ tampoco la tiene (dicho de otro modo: una fila de $A$ es combinación lineal de las demás, y ninguna transformación arregla eso). No es un fracaso del método, es su respuesta.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM04-4",
+     "type": "worked_rule",
+     "title": "Resolver ecuaciones matriciales con la inversa",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM14"
+     ],
+     "objective_ids": [
+      "LO-MM04-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Aquí está la aplicación que justifica todo lo anterior. Con $A$ regular:\n\n**Caso $A X = B$.** La incógnita está multiplicada **por la izquierda** por $A$, así que se multiplica por $A^{-1}$ por la izquierda en los dos miembros:\n\n$$A^{-1}(AX) = A^{-1}B \\ \\Longrightarrow \\ (A^{-1}A)X = A^{-1}B \\ \\Longrightarrow \\ IX = A^{-1}B \\ \\Longrightarrow \\ X = A^{-1}B$$\n\n**Caso $X A = B$.** Ahora $A$ multiplica por la derecha, luego se multiplica por $A^{-1}$ **por la derecha**:\n\n$$(XA)A^{-1} = BA^{-1} \\ \\Longrightarrow \\ X(AA^{-1}) = BA^{-1} \\ \\Longrightarrow \\ X = BA^{-1}$$\n\n**Las dos soluciones son distintas en general**, porque $A^{-1}B \\neq BA^{-1}$. La regla práctica: $A^{-1}$ entra **por el mismo lado por el que $A$ está pegada a la incógnita**, y así los dos factores se encuentran y se cancelan. Si entra por el otro lado, $A^{-1}$ y $A$ quedan separados por $X$ y no se cancela nada.\n\nUn caso mixto que aparece en examen: $AXB = C$ con $A$ y $B$ regulares. Se despeja por los dos lados, cada uno con el suyo: $X = A^{-1}CB^{-1}$.\n\n**Ecuaciones con más términos.** En examen aparecen a menudo ecuaciones con una suma o un escalar de más, que hay que reducir a uno de los casos anteriores antes de multiplicar por la inversa. (1) $AX+B=C \\Rightarrow AX=C-B \\Rightarrow X=A^{-1}(C-B)$: primero se despeja el término con $X$, igual que en una ecuación numérica. (2) $XA-2X=B$: aquí $X$ aparece dos veces, así que se saca factor común por la derecha, escribiendo el escalar como $2I$ para poder restar matrices: $X(A-2I)=B \\Rightarrow X=B(A-2I)^{-1}$, siempre que $A-2I$ sea regular (si no lo es, la ecuación no tiene esta solución). El procedimiento general es: agrupar los términos con $X$ en un lado, sacar $X$ factor común por el lado que corresponda (escribiendo cualquier escalar suelto como $kI$) y multiplicar por la inversa de lo que quede junto a $X$, por el lado adecuado.\n\n> Y un detalle de método: para resolver $AX=B$ **no** hace falta la inversa si lo único que se pide es $X$; también se puede plantear el sistema casilla por casilla. Pero con la inversa se resuelve una sola vez y sirve para cualquier $B$, y eso es lo que la hace valiosa.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM04-5",
+     "type": "caveat",
+     "title": "Cinco avisos",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM13"
+     ],
+     "objective_ids": [
+      "LO-MM04-1",
+      "LO-MM04-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "- **$A^{-1}$ no se obtiene invirtiendo los elementos.** Es la primera idea que se le ocurre a cualquiera y es falsa. Se comprueba multiplicando.\n- **Que una matriz sea cuadrada no garantiza que tenga inversa.** La condición hay que verificarla, y el propio método de Gauss-Jordan la verifica mientras calcula.\n- **La fila nula debe buscarse en la mitad izquierda.** Que aparezca una fila de ceros en la mitad derecha no significa nada; de hecho no puede ocurrir si se parte de $I$ y se usan transformaciones reversibles.\n- **Todas las transformaciones son por filas y afectan a la fila completa.** Tocar solo la mitad izquierda rompe el método: lo que se está haciendo es registrar en la derecha todo lo que se hace en la izquierda.\n- **$(AB)^{-1} = B^{-1}A^{-1}$, con el orden invertido.** Es la propiedad que más se escribe mal.\n\nY una comprobación barata que conviene hacer siempre: multiplicar la inversa obtenida por la matriz original. Si no sale $I$, hay un error, y suele estar en el último paso.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: la inversa",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Se invierte cada elemento?**\n\n> No: la inversa es la matriz $A^{-1}$ con $A\\cdot A^{-1}=I$, y se obtiene por Gauss-Jordan. Invertir casillas una a una no da nada con sentido, y multiplicar lo comprueba.\n\n**2. ¿Tiene inversa toda matriz cuadrada?**\n\n> No: solo las de rango máximo. Si al escalonar sale una fila de ceros, **no es invertible**: esa es la respuesta, no un error de cálculo.\n\n**3. En la matriz ampliada $(A\\,|\\,I)$, ¿a qué aplicas cada transformación?**\n\n> A la **fila completa**, los dos lados a la vez. Transformar solo la mitad izquierda hace que la derecha deje de registrar lo hecho, y el resultado es falso.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_representacion.json",
+   "lesson_key": "06_Representar_funciones_polinómicas.json",
+   "title": "Representar funciones polinómicas",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Representación de funciones",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-06-1",
+     "det": "los primeros 220 caracteres van al 35% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-06-2",
+     "det": "los primeros 220 caracteres van al 28% de notacion"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-06-0",
+     "det": "la leccion abre al 11% de notacion"
+    }
+   ],
+   "prioridad": 7.2,
+   "objectives": [
+    {
+     "id": "LO-06-1",
+     "statement": "Enunciar las propiedades comunes a toda función polinómica (dominio, continuidad, ausencia de asíntotas, tipo de simetría posible).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-REP08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-2",
+     "statement": "Predecir el comportamiento en el infinito (las dos ramas parabólicas) de una función polinómica a partir del grado y el signo del coeficiente principal.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-REP08"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-06-3",
+     "statement": "Aplicar el guion completo de representación a una función polinómica de grado 3 o 4.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-REP08"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-REP08",
+     "statement": "Dominar el guion completo de representación (lección 05) y el cálculo de monotonía y curvatura mediante $f'$ y $f''$ (lección 01).",
+     "blocking": true,
+     "why_it_matters": "Esta lección no repite el procedimiento: lo aplica directamente a una familia concreta."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Coeficiente principal",
+     "definition": "Coeficiente que multiplica al término de mayor grado de un polinomio.",
+     "concept_id": "C-REP08"
+    },
+    {
+     "term": "Rama parabólica",
+     "definition": "Rama infinita que no se aproxima a ninguna recta; es el único tipo posible en una función polinómica.",
+     "concept_id": "C-REP08"
+    }
+   ],
+   "summary": {
+    "big_idea": "Toda función polinómica comparte dominio $\\mathbb R$, continuidad total y ausencia de asíntotas; lo único que distingue a cada una es su forma concreta, que el término de mayor grado resume en el infinito y que el guion completo detalla cerca del origen.",
+    "key_points": [
+     "Dominio siempre $\\mathbb R$, sin asíntotas de ningún tipo.",
+     "El comportamiento en $\\pm\\infty$ lo decide solo el término de mayor grado.",
+     "Grado par: mismas ramas infinitas; grado impar: ramas opuestas.",
+     "Una raíz de multiplicidad par da tangencia a OX; de multiplicidad impar, cruce."
+    ],
+    "formulas": [],
+    "what_to_remember_if_nothing_else": "El término de mayor grado decide el infinito; todo lo demás (cortes, extremos, inflexiones) se obtiene aplicando el guion completo sin atajos adicionales."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-06-0",
+     "type": "intuition",
+     "title": "Lo que ya se sabe, antes de calcular nada",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP08"
+     ],
+     "objective_ids": [
+      "LO-06-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Ante $f(x)=-x^{3}+6x^{2}$, media hoja del guion está respondida antes de empezar: dominio $\\mathbb{R}$, continua, derivable, sin asíntotas. No es saltarse pasos, es no gastar tiempo en preguntas ya decididas por la familia a la que pertenece.\n\nAntes de aplicar el guion completo a una función polinómica, conviene saber qué preguntas ya están respondidas de antemano, sin ningún cálculo: el dominio siempre es $\\mathbb R$, la función siempre es continua y derivable en todo punto, y nunca tiene asíntotas de ningún tipo (si su grado es $\\ge2$: un polinomio de grado 1, una recta, es su propia asíntota).\n\nEsto no es pereza: es aprovechar que toda la familia comparte esas propiedades, para centrar el esfuerzo en lo que sí distingue a cada polinomio concreto (cortes, extremos, inflexiones).\n\nHay una cosa más que un polinomio regala: su comportamiento en el infinito lo decide **solo el término de mayor grado**. En el ejemplo, $-x^{3}$ manda, así que la curva viene de $+\\infty$ y se va a $-\\infty$. Con eso ya sabes por dónde entra y por dónde sale el dibujo. Y un aviso propio de esta asignatura: cuando el polinomio modela un beneficio o una producción, el dominio **del problema** no es $\\mathbb{R}$, sino $x\\ge0$.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-06-1",
+     "type": "formalisation",
+     "title": "Propiedades comunes a toda función polinómica",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP08"
+     ],
+     "objective_ids": [
+      "LO-06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Sea $f(x)=a_nx^n+\\dots+a_0$ con $n\\ge2$. Entonces: (1) $\\operatorname{Dom}f=\\mathbb R$; (2) $f$ es continua y derivable en todo $\\mathbb R$; (3) $f$ no tiene ninguna asíntota: sus dos ramas infinitas son parabólicas;\n\n(4) $f$ es par o impar solo si todos sus exponentes son pares o todos impares; (5) $f$ tiene como máximo $n$ raíces reales, $n-1$ extremos relativos y $n-2$ puntos de inflexión.\n\n(Si $n=0$ la gráfica es una recta horizontal; si $n=1$, una recta oblicua, que es ella misma su propia asíntota.)",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-2",
+     "type": "worked_rule",
+     "title": "El comportamiento en el infinito lo decide el término de mayor grado",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP08"
+     ],
+     "objective_ids": [
+      "LO-06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para $x$ muy grande en valor absoluto, el término $a_n x^n$ domina sobre el resto, así que el comportamiento de $f$ en $\\pm\\infty$ coincide con el de $a_n x^n$ solo:\n\n| grado $n$ | signo $a_n$ | $x\\to-\\infty$ | $x\\to+\\infty$ |\n|---|---|---|---|\n| par | $a_n>0$ | $+\\infty$ | $+\\infty$ |\n| par | $a_n<0$ | $-\\infty$ | $-\\infty$ |\n| impar | $a_n>0$ | $-\\infty$ | $+\\infty$ |\n| impar | $a_n<0$ | $+\\infty$ | $-\\infty$ |\n\nEsta tabla se deduce de un único hecho: si $n$ es par, $x^n$ tiene el mismo signo en $-\\infty$ y en $+\\infty$; si $n$ es impar, tiene signos opuestos. El coeficiente $a_n$ multiplica (y puede invertir) ese signo.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-06-3",
+     "type": "procedure",
+     "title": "Factorizar el polinomio para encontrarlo todo",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-REP08"
+     ],
+     "objective_ids": [
+      "LO-06-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Antes de aplicar el guion de representación hay que factorizar el polinomio, para hallar sus raíces (cortes con OX) y sus multiplicidades. Tres técnicas cubren casi todos los casos de grado 3 y 4:\n\n- **Factor común**: si todos los términos comparten un factor, se saca fuera. Ej.: $-x^3+3x^2=-x^2(x-3)$: raíz $x=0$ (doble) y $x=3$ (simple).\n- **Regla de Ruffini**: si no hay factor común, se prueban como raíces los divisores del término independiente. Ej.: $x^3-3x+2$; se prueba $x=1$: $1-3+2=0$, es raíz. Dividiendo por Ruffini, $x^3-3x+2=(x-1)(x^2+x-2)=(x-1)(x-1)(x+2)=(x-1)^2(x+2)$: raíz $x=1$ (doble) y $x=-2$ (simple).\n- **Ecuación bicuadrada** ($ax^4+bx^2+c=0$, sin términos de grado impar): se sustituye $t=x^2$ y se resuelve la ecuación de segundo grado en $t$; cada solución positiva de $t$ da dos raíces $x=\\pm\\sqrt t$. Ej.: $x^4-4x^2+3=0$ con $t=x^2$: $t^2-4t+3=0\\Rightarrow t=1$ o $t=3$, luego $x=\\pm1$ y $x=\\pm\\sqrt3$.\n\n**Guion abreviado para polinomios**: (1) factorizar para hallar raíces y multiplicidades; (2) comportamiento en el infinito según el signo del término de mayor grado; (3) simetría según la paridad de los exponentes; (4) monotonía y curvatura con $f'$ y $f''$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: manda el grado mayor",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿De qué depende el comportamiento de un polinomio en el infinito?**\n\n> **Solo** del término de mayor grado: para $x$ grande, $x^{3}$ aplasta a $x^{2}$ y a cualquier constante. Mirar un término intermedio da la respuesta equivocada.\n\n**2. ¿Qué determina la forma de las ramas?**\n\n> El **grado** (par: las dos ramas al mismo lado; impar: a lados opuestos) y el **signo** del coeficiente principal. Con esas dos cosas sabes por dónde entra y sale la gráfica antes de calcular nada.\n\n**3. Grado 4 con una raíz doble y dos simples: ¿cuántos cortes?**\n\n> **Tres** puntos distintos, no cuatro. La multiplicidad cuenta raíces algebraicas, no puntos de la gráfica.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_limites.json",
+   "lesson_key": "01_La_idea_de_límite_y_su_definición.json",
+   "title": "La idea de límite y su definición",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Límites y continuidad",
+   "lang": "es",
+   "estimated_difficulty": 1,
+   "diagnostico": [
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-ML01-0",
+     "det": "la leccion abre al 17% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ML01-1",
+     "det": "cohesion 0.045 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-ML01-3",
+     "det": "cohesion 0.053 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-AUTOTEST",
+     "det": "cohesion 0.037 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 7.0,
+   "objectives": [
+    {
+     "id": "LO-ML01-1",
+     "statement": "Describir, a partir de una tabla de valores o de una gráfica, qué significa que $f(x)$ **tiende** a un número $L$ cuando $x$ tiende a un valor $a$, distinguiendo esa tendencia del valor que la función toma realmente en $a$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML01"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML01-2",
+     "statement": "(Ampliación, no exigida en la PAU de CCSS.) Enunciar la definición de límite mediante entornos: para cualquier margen de error $\\varepsilon>0$ exigido sobre $f(x)$, existe una distancia $\\delta>0$ tal que basta con que $x$ esté a menos de $\\delta$ de $a$ (sin ser $a$) para que $f(x)$ esté a menos de $\\varepsilon$ de $L$.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-ML01"
+     ],
+     "scope": "EXTENSION"
+    },
+    {
+     "id": "LO-ML01-3",
+     "statement": "Calcular el límite de una función polinómica o racional en un punto en el que el denominador no se anula, por sustitución directa.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-ML02"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-ML01-4",
+     "statement": "Reconocer que una función puede tener límite finito en un punto aunque no esté definida en él, y calcular ese límite simplificando la expresión antes de sustituir.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-ML01",
+      "C-ML02"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-ML01-1",
+     "statement": "Manejar la notación de intervalos y el valor absoluto $|x-a|$ como la distancia entre dos números reales.",
+     "blocking": true,
+     "why_it_matters": "La definición de límite se escribe exactamente con esta distancia: $0<|x-a|<\\delta$ y $|f(x)-L|<\\varepsilon$. Sin esto, la definición es una colección de símbolos sin significado."
+    },
+    {
+     "id": "P-ML01-2",
+     "statement": "Factorizar un polinomio de segundo grado y simplificar una fracción algebraica cancelando un factor común.",
+     "blocking": true,
+     "why_it_matters": "Esta lección y casi todas las siguientes piden factorizar numerador y denominador antes de sustituir, para poder simplificar el factor que se anula."
+    },
+    {
+     "id": "P-ML01-3",
+     "statement": "Leer una gráfica cartesiana identificando, para un valor de $x$ dado, el valor de $y$ correspondiente, y al revés.",
+     "blocking": false,
+     "why_it_matters": "Buena parte de la intuición de esta lección se apoya en leer gráficas, no solo en calcular."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Límite",
+     "definition": "Valor al que se acercan los valores de $f(x)$ cuando $x$ se acerca a un punto $a$.",
+     "concept_id": "C-ML01"
+    },
+    {
+     "term": "Entorno $E(a,\\delta)$",
+     "definition": "Intervalo abierto $(a-\\delta,a+\\delta)$ centrado en $a$ con radio $\\delta$.",
+     "concept_id": "C-ML01"
+    },
+    {
+     "term": "Sustitución directa",
+     "definition": "Método para calcular un límite evaluando la función en el punto, válido cuando no produce $0/0$ ni ninguna otra forma no definida.",
+     "concept_id": "C-ML02"
+    },
+    {
+     "term": "Indeterminación $0/0$",
+     "definition": "Resultado de sustituir en una fracción cuyo numerador y denominador se anulan a la vez; exige simplificar antes de concluir el límite.",
+     "concept_id": "C-ML02"
+    },
+    {
+     "term": "Factorización",
+     "definition": "Escritura de un polinomio como producto de factores, necesaria para cancelar el factor que anula el denominador.",
+     "concept_id": "C-ML02"
+    },
+    {
+     "term": "Discontinuidad evitable (primer contacto)",
+     "definition": "Situación en la que el límite existe y es finito pero no coincide con $f(a)$, o $f(a)$ no existe.",
+     "concept_id": "C-ML01"
+    },
+    {
+     "term": "Dominio de una función",
+     "definition": "Conjunto de valores de $x$ para los que la función está definida.",
+     "concept_id": "C-ML01"
+    },
+    {
+     "term": "$\\varepsilon$ (épsilon)",
+     "definition": "Margen de error exigido sobre el valor de $f(x)$ respecto al límite $L$.",
+     "concept_id": "C-ML01"
+    },
+    {
+     "term": "$\\delta$ (delta)",
+     "definition": "Distancia que garantiza el margen $\\varepsilon$ exigido, medida alrededor del punto $a$.",
+     "concept_id": "C-ML01"
+    }
+   ],
+   "summary": {
+    "big_idea": "El límite describe hacia qué número se acercan los valores de una función cerca de un punto, exista o no la función exactamente en ese punto.",
+    "key_points": [
+     "$\\lim_{x\\to a} f(x) = L$ significa que $f(x)$ se acerca a $L$ tanto como se quiera, con $x$ suficientemente cerca de $a$ (sin ser $a$).",
+     "La definición formal usa entornos: $0<|x-a|<\\delta \\Rightarrow |f(x)-L|<\\varepsilon$, para cualquier $\\varepsilon>0$.",
+     "Si $f$ es polinómica, o racional con denominador no nulo en $a$, el límite se calcula por sustitución directa.",
+     "Si la sustitución da $0/0$, se factoriza numerador y denominador y se cancela el factor común antes de sustituir de nuevo.",
+     "El límite y el valor $f(a)$ son preguntas independientes: pueden coincidir, diferir, o que solo exista una de las dos."
+    ],
+    "formulas": [
+     "\\lim_{x\\to a} f(x) = L \\iff \\forall \\varepsilon>0\\ \\exists \\delta>0: 0<|x-a|<\\delta \\Rightarrow |f(x)-L|<\\varepsilon",
+     "a^2-b^2=(a-b)(a+b)"
+    ],
+    "what_to_remember_if_nothing_else": "El límite habla de lo que pasa alrededor de un punto, no en él; si la sustitución directa da $0/0$, factoriza y simplifica antes de volver a sustituir."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-ML01-0",
+     "type": "intuition",
+     "title": "Qué pregunta responde un límite",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML01"
+     ],
+     "objective_ids": [
+      "LO-ML01-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Estudia la función $f(x)=\\dfrac{x^2-9}{x-3}$. Para $x=3$ el denominador se anula, así que **$f$ no está definida en $x=3$**: el punto $x=3$ ni siquiera pertenece al dominio.\n\nPero nada impide preguntarse qué les ocurre a los valores de $f(x)$ cuando $x$ se acerca a 3 sin llegar a serlo. Con la calculadora:\n\n| $x$ | 2,9 | 2,99 | 2,999 |... | 3,001 | 3,01 | 3,1 |\n|---|---|---|---|---|---|---|---|\n| $f(x)$ | 5,9 | 5,99 | 5,999 |... | 6,001 | 6,01 | 6,1 |\n\nPor los dos lados, $f(x)$ se acerca a $6$ cuanto más se acerca $x$ a $3$. Esa tendencia es lo que llamamos **límite**, y se escribe:\n\n$$\\lim_{x\\to 3} f(x) = 6.$$\n\nFíjate en que $6$ no es un valor aproximado ni redondeado: es el número exacto al que se acerca $f(x)$, y en el ejemplo resuelto 3 se verá por qué, factorizando, sin necesidad de ninguna tabla.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML01-1",
+     "type": "formalisation",
+     "title": "Definición intuitiva de límite",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML01"
+     ],
+     "objective_ids": [
+      "LO-ML01-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Decimos que el **límite de $f(x)$ cuando $x$ tiende a $a$ es $L$**, y se escribe\n\n$$\\lim_{x\\to a} f(x) = L,$$\n\nsi los valores de $f(x)$ se acercan a $L$ tanto como se quiera, con solo exigir que $x$ esté suficientemente cerca de $a$ (sin que $x$ llegue a valer $a$).\n\nDos ideas quedan ya fijadas en esta frase:\n\n- **No importa qué pasa exactamente en $a$.** Solo importa qué pasa **alrededor** de $a$.\n- **\"Tanto como se quiera\"** no es una frase vaga: en el bloque siguiente se convierte en una condición matemática precisa, con un margen de error $\\varepsilon$ y una distancia $\\delta$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML01-3",
+     "type": "worked_rule",
+     "title": "Cuándo basta con sustituir",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML02"
+     ],
+     "objective_ids": [
+      "LO-ML01-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Para muchas funciones, calcular el límite es tan simple como sustituir $x$ por $a$:\n\n- Si $f$ es un **polinomio**, $\\lim_{x\\to a} f(x) = f(a)$ para cualquier $a$: no hay ningún valor prohibido.\n- Si $f(x)=\\dfrac{p(x)}{q(x)}$ es una **función racional** y $q(a)\\neq 0$, entonces $\\lim_{x\\to a} f(x) = \\dfrac{p(a)}{q(a)}$.\n\nEl único caso en el que la sustitución directa **no** sirve es cuando $q(a)=0$: ahí aparece una fracción con denominador cero, y hay que trabajar algo más, que se explica en el bloque siguiente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML01-3B",
+     "type": "worked_rule",
+     "title": "Si la sustitución da 0/0 o k/0",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML02"
+     ],
+     "objective_ids": [
+      "LO-ML01-3",
+      "LO-ML01-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuando $q(a)=0$, la sustitución directa no sirve, pero el resultado que da dice mucho sobre cómo seguir:\n\n- Si el numerador **no** se anula en $a$ (resultado $\\dfrac{k}{0}$ con $k\\neq0$), el límite **no es finito**: el denominador se hace tan pequeño como se quiera y el cociente crece sin cota. Este caso se estudia con detalle en la lección de límites infinitos.\n- Si el numerador **también** se anula en $a$ (resultado $\\dfrac{0}{0}$), entonces $(x-a)$ es un factor común del numerador y del denominador, y hay que seguir tres pasos:\n\n1. **Factorizar** numerador y denominador. Según el grado, se usa la diferencia de cuadrados $p^2-q^2=(p-q)(p+q)$, las raíces de un trinomio de segundo grado, o, para polinomios de grado 3 o más, la **regla de Ruffini**: si $p(a)=0$, entonces $(x-a)$ divide exactamente a $p(x)$, y el cociente se obtiene dividiendo por Ruffini.\n2. **Cancelar** el factor común $(x-a)$: es válido porque, al calcular un límite, siempre $x\\neq a$.\n3. **Sustituir** $x=a$ en la expresión ya simplificada.\n\nEjemplo: $\\lim_{x\\to3}\\dfrac{x^2-9}{x-3}=\\lim_{x\\to3}\\dfrac{(x-3)(x+3)}{x-3}=\\lim_{x\\to3}(x+3)=6$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML01-4",
+     "type": "caveat",
+     "title": "El límite no es el valor de la función",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML01"
+     ],
+     "objective_ids": [
+      "LO-ML01-1",
+      "LO-ML01-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Conviene separar, desde el principio, dos preguntas que parecen la misma y no lo son:\n\n- **¿Cuánto vale $f(a)$?** Es una pregunta sobre el dominio: hay que sustituir y ver si el resultado existe.\n- **¿Cuánto vale $\\lim_{x\\to a} f(x)$?** Es una pregunta sobre el comportamiento de $f$ **alrededor** de $a$, exista o no $f(a)$.\n\nEn el ejemplo de esta lección, $f(3)$ no existe (denominador cero) y, sin embargo, $\\lim_{x\\to 3} f(x) = 6$ existe y es finito.\n\nCuando esto ocurre —el límite existe pero no coincide con el valor de la función, o la función ni siquiera está definida— se dice que hay una discontinuidad **evitable**, un nombre que se justificará del todo más adelante en esta unidad.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML01-5",
+     "type": "connection",
+     "title": "Qué queda por afinar",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-ML01"
+     ],
+     "objective_ids": [
+      "LO-ML01-1"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Esta definición todavía esconde una pregunta: ¿tiene que acercarse $f(x)$ al mismo número $L$ tanto si $x$ llega a $a$ por la izquierda como si llega por la derecha?\n\nLa respuesta es sí, y eso da pie a los **límites laterales** de la próxima lección. Más adelante se estudiará también qué ocurre cuando $x$ tiende a $\\pm\\infty$,\n\no cuando el propio límite vale $\\pm\\infty$, y qué hacer cuando la sustitución directa produce expresiones como $\\dfrac{0}{0}$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-ML01-2",
+     "type": "formalisation",
+     "title": "Definición matemática: entornos",
+     "scope": "EXTENSION",
+     "concept_ids": [
+      "C-ML01"
+     ],
+     "objective_ids": [
+      "LO-ML01-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**— Hasta aquí, lo esencial. Lo que sigue amplía o justifica con más profundidad, y puede dejarse para una segunda lectura. —**\n\n**Ampliación.** En la PAU de Matemáticas Aplicadas a las CCSS no se pide esta definición métrica; basta con entender la idea intuitiva de acercamiento del bloque anterior. Si tu asignatura la incluye como ampliación, aquí tienes la versión precisa.\n\nSe llama **entorno de centro $a$ y radio $\\delta$**, y se representa por $E(a,\\delta)$, al intervalo abierto $(a-\\delta,\\ a+\\delta)$, es decir, al conjunto de puntos $x$ que cumplen $|x-a|<\\delta$.\n\nCon esta notación, la definición de límite se escribe así:\n\n$$\\lim_{x\\to a} f(x) = L \\iff \\text{para todo } \\varepsilon>0 \\text{ existe } \\delta>0 \\text{ tal que, si } 0<|x-a|<\\delta, \\text{ entonces } |f(x)-L|<\\varepsilon.$$\n\nLéela como un juego de retos: alguien propone un margen de error $\\varepsilon$ tan pequeño como quiera sobre el valor de $f(x)$ respecto de $L$;\n\npara que el límite exista, **siempre** tiene que poder encontrarse una distancia $\\delta$ alrededor de $a$ que garantice ese margen.\n\nLa condición $0<|x-a|$ (y no solo $|x-a|$) es la que excluye expresamente el propio punto $x=a$: lo que ocurra allí es irrelevante para el límite.\n\nEn la figura, con $\\varepsilon=1$ alrededor de $L=6$ basta tomar $\\delta=1$ alrededor de $a=3$: toda la franja vertical cae dentro de la franja horizontal.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Comprueba antes de practicar",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. $f(a)$ no existe. ¿Tampoco el límite?**\n\n> **Puede existir perfectamente.** El límite describe a qué valor se **acerca** $f$, y para eso no importa qué pase exactamente en $a$. $\\dfrac{x^{2}-9}{x-3}$ no está definida en $x=3$ y su límite vale 6.\n\n**2. ¿Puedes cancelar términos sueltos en $\\dfrac{x^{2}-9}{x-3}$?**\n\n> No: solo se cancelan **factores**, no sumandos. Hay que **factorizar** primero: $\\dfrac{(x-3)(x+3)}{x-3}=x+3$. Tachar el 9 con el 3 es un error de álgebra, no de límites, y es sorprendentemente frecuente.\n\n**3. ¿Es el límite un valor aproximado?**\n\n> No: es **exacto**. La aproximación está en el proceso, no en el resultado.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_matrices.json",
+   "lesson_key": "02_Suma_de_matrices_y_producto_por_un_escalar.json",
+   "title": "Suma de matrices y producto por un escalar",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MM02-1",
+     "det": "los primeros 220 caracteres van al 41% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MM02-2",
+     "det": "los primeros 220 caracteres van al 32% de notacion"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM02-3",
+     "det": "parrafo de 800 caracteres"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM02-4",
+     "det": "parrafo de 792 caracteres"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MM02-3",
+     "det": "cohesion 0.059 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 7.0,
+   "objectives": [
+    {
+     "id": "LO-MM02-1",
+     "statement": "Sumar y restar matrices comprobando previamente la condición de dimensión, y justificar por qué la suma no está definida cuando las dimensiones difieren.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM05"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM02-2",
+     "statement": "Multiplicar una matriz por un número real y calcular combinaciones lineales del tipo $\\alpha A + \\beta B$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM06"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM02-3",
+     "statement": "Enunciar las propiedades de la suma y del producto por un escalar, identificando el elemento neutro y el opuesto, y usarlas para despejar una matriz incógnita.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MM07"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM02-4",
+     "statement": "Resolver ecuaciones y sistemas matriciales sencillos en los que la incógnita es una matriz, trabajando con la matriz como un objeto único.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM07"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-04",
+     "statement": "Saber qué es la dimensión de una matriz y localizar el elemento $a_{ij}$.",
+     "blocking": true,
+     "why_it_matters": "La suma se define posición a posición: sin la noción de posición no hay definición que aplicar."
+    },
+    {
+     "id": "P-MM-05",
+     "statement": "Operar con números enteros y racionales con signo, incluidos productos como $-3 \\cdot (-2)$.",
+     "blocking": true,
+     "why_it_matters": "Cada casilla de una suma o de un producto por un escalar es una operación con signos, y son muchas: un error de signo en una sola casilla invalida el resultado."
+    },
+    {
+     "id": "P-MM-06",
+     "statement": "Despejar una incógnita en una ecuación del tipo $2x - a = b$.",
+     "blocking": false,
+     "why_it_matters": "Las ecuaciones matriciales de esta lección se despejan exactamente igual; lo único nuevo es que la incógnita es una matriz."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Suma de matrices",
+     "definition": "Operación entre matrices de la misma dimensión que da otra matriz de esa dimensión, con $c_{ij} = a_{ij}+b_{ij}$.",
+     "concept_id": "C-MM05"
+    },
+    {
+     "term": "Escalar",
+     "definition": "Número real que multiplica a una matriz. Se llama así para distinguirlo de las matrices con las que opera.",
+     "concept_id": "C-MM06"
+    },
+    {
+     "term": "Producto por un escalar",
+     "definition": "Operación que multiplica todos los elementos de una matriz por un mismo número: $kA = (k\\,a_{ij})$.",
+     "concept_id": "C-MM06"
+    },
+    {
+     "term": "Matriz opuesta",
+     "definition": "La matriz $-A = (-1)A$, formada por los opuestos de los elementos de $A$. Cumple $A+(-A)=0$.",
+     "concept_id": "C-MM07"
+    },
+    {
+     "term": "Matriz nula como elemento neutro",
+     "definition": "La matriz de todo ceros de dimensión $m \\times n$, que cumple $A+0=A$ para toda matriz $A$ de esa dimensión.",
+     "concept_id": "C-MM07"
+    },
+    {
+     "term": "Combinación lineal de matrices",
+     "definition": "Expresión del tipo $\\alpha A + \\beta B$ con $\\alpha, \\beta$ escalares y $A$, $B$ de la misma dimensión.",
+     "concept_id": "C-MM06"
+    },
+    {
+     "term": "Ecuación matricial",
+     "definition": "Igualdad entre expresiones de matrices en la que una matriz es la incógnita. Con solo sumas y escalares se despeja como una ecuación numérica.",
+     "concept_id": "C-MM07"
+    },
+    {
+     "term": "Propiedad distributiva mixta",
+     "definition": "Las dos reglas que relacionan escalares y matrices: $k(A+B)=kA+kB$ y $(k+l)A=kA+lA$.",
+     "concept_id": "C-MM07"
+    }
+   ],
+   "summary": {
+    "big_idea": "Sumar matrices y multiplicarlas por un número son operaciones casilla a casilla que no mezclan posiciones; por eso heredan las propiedades de los números reales y permiten tratar una tabla entera como un solo objeto algebraico.",
+    "key_points": [
+     "**$A+B$ solo está definida si $A$ y $B$ tienen la misma dimensión**, y entonces $c_{ij} = a_{ij}+b_{ij}$. El resultado conserva la dimensión.",
+     "**$kA = (k\\,a_{ij})$:** el escalar multiplica a todos los elementos, ceros incluidos. En particular $-A = (-1)A$ y $0 \\cdot A$ es la matriz nula.",
+     "**Las ocho propiedades** (asociativa, conmutativa, neutro, opuesto, las dos distributivas, asociativa mixta y unidad) permiten operar como con números mientras solo haya sumas y escalares.",
+     "**El neutro es la matriz nula de la dimensión correspondiente**, y una matriz nunca es igual a un número.",
+     "**Una ecuación matricial de este tipo se despeja primero y se sustituye después.** Sustituir antes obliga a resolver tantas ecuaciones numéricas como casillas tenga la matriz, en lugar de una sola ecuación matricial."
+    ],
+    "formulas": [
+     "(A+B)_{ij} = a_{ij} + b_{ij} \\quad (A, B \\text{ de dimensión } m \\times n)",
+     "kA = (k\\,a_{ij}), \\qquad -A = (-1)A, \\qquad A - B = A + (-B)",
+     "k(A+B) = kA + kB, \\qquad (k+l)A = kA + lA, \\qquad k(lA) = (kl)A"
+    ],
+    "what_to_remember_if_nothing_else": "Misma dimensión para sumar, y el escalar entra en todas las casillas; con eso, una matriz se despeja como un número."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM02-0",
+     "type": "intuition",
+     "title": "Dos semanas de la misma tabla",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM05",
+      "C-MM06"
+     ],
+     "objective_ids": [
+      "LO-MM02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Una recogida solidaria lleva el recuento por tipos de juguete. La primera semana se apunta en una matriz y la segunda, en otra con **exactamente la misma estructura**: las mismas filas significan lo mismo y las mismas columnas también.\n\nSi alguien pregunta cuánto se ha recogido en total, la respuesta es inmediata: casilla por casilla. Los juguetes tradicionales de la primera semana con los de la segunda, los juegos de mesa con los juegos de mesa. Nadie dudaría.\n\nEsa operación evidente **es** la suma de matrices, y toda la teoría que viene a continuación no hace más que escribirla con precisión y averiguar qué propiedades tiene.\n\nY ahora una variante. Supongamos que, además del recuento, hay una tabla con los puntos de premio asignados a cada tipo de juguete en cada semana —la misma estructura de filas y columnas que las anteriores—.\n\nEl equipo directivo decide **duplicar los premios**: no cambia qué se da, cambia cuánto. La tabla de premios se multiplica entera por 2. Esa es la segunda operación de la lección, el producto de una matriz por un número.\n\nLas dos operaciones tienen algo en común que conviene subrayar desde el principio: **no mezclan casillas**. Cada posición del resultado depende únicamente de la misma posición de los datos.\n\nEso las hace fáciles, y es también lo que las distingue del producto de matrices, que hará justo lo contrario.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM02-1",
+     "type": "formalisation",
+     "title": "Suma de matrices",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM05"
+     ],
+     "objective_ids": [
+      "LO-MM02-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Dadas dos matrices $A = (a_{ij})$ y $B = (b_{ij})$ de la misma dimensión $m \\times n$, su suma es la matriz $C = A + B$, también $m \\times n$, cuyos elementos son**\n\n$$c_{ij} = a_{ij} + b_{ij}$$\n\nTres lecturas de esa línea que no conviene saltarse:\n\n- **La condición de dimensión no es un requisito añadido, es parte de la definición.** La fórmula pide el elemento $(i,j)$ de las dos matrices; si en una de ellas esa posición no existe, no hay nada que calcular. Por eso una matriz $2 \\times 3$ y una $3 \\times 2$ **no se suman**: no es que la suma dé un resultado raro, es que la suma no existe.\n- **El resultado conserva la dimensión.** Sumar no agranda la tabla ni la encoge.\n- **La resta no es una operación nueva.** Se define como $A - B = A + (-B)$, donde $-B$ es la matriz de los opuestos, y en la práctica se resta casilla por casilla.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM02-2",
+     "type": "formalisation",
+     "title": "Producto de un número por una matriz",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM06"
+     ],
+     "objective_ids": [
+      "LO-MM02-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Dado un número real $k$ y una matriz $A = (a_{ij})$ de dimensión $m \\times n$, el producto $kA$ es la matriz $m \\times n$ de elementos**\n\n$$k A = (k \\, a_{ij})$$\n\nEl número $k$ se llama **escalar** —es un número suelto, no una matriz— y multiplica a **todos** los elementos sin excepción, ceros incluidos. Si $A$ es $3 \\times 4$, calcular $kA$ son doce multiplicaciones.\n\nDos casos particulares que se usarán constantemente:\n\n- $(-1)A = -A$ es la **matriz opuesta** de $A$, la que tiene los elementos opuestos.\n- $0 \\cdot A$ es la **matriz nula** de dimensión $m \\times n$.\n\nCon la suma y el producto por un escalar ya se pueden formar **combinaciones lineales** de matrices, que es como aparecerán casi siempre en los ejercicios:\n\n$$\\alpha A + \\beta B \\quad \\text{con } \\alpha, \\beta \\in \\mathbb{R}, \\ A \\text{ y } B \\text{ de la misma dimensión}$$",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM02-3",
+     "type": "formalisation",
+     "title": "Las propiedades, y qué permite hacer cada una",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM07"
+     ],
+     "objective_ids": [
+      "LO-MM02-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Como la suma de matrices se reduce a sumar números casilla por casilla, **hereda las propiedades de la suma de números reales**. Esto no es una coincidencia: es la consecuencia directa de que la definición no mezcle posiciones.\n\nPara $A$, $B$, $C$ de la misma dimensión $m \\times n$ y $k$, $l$ reales:\n\n| Propiedad | Enunciado | Para qué sirve |\n|---|---|---|\n| Asociativa | $(A+B)+C = A+(B+C)$ | Sumar varias matrices sin preocuparse por los paréntesis |\n| Conmutativa | $A+B = B+A$ | Reordenar sumandos libremente |\n| Elemento neutro | $A + 0 = A$, con $0$ la matriz nula $m \\times n$ | Añadir o quitar una matriz nula sin alterar nada |\n| Elemento opuesto | $A + (-A) = 0$ | Cancelar una matriz pasándola al otro miembro |\n| Distributiva respecto de la suma de matrices | $k(A+B) = kA + kB$ | Sacar o meter un factor común |\n| Distributiva respecto de la suma de escalares | $(k+l)A = kA + lA$ | Agrupar coeficientes de la misma matriz |\n| Asociativa mixta | $k(lA) = (kl)A$ | Multiplicar dos escalares antes de tocar la matriz |\n| Unidad | $1 \\cdot A = A$ | Justifica escribir $A$ en lugar de $1A$ |\n\nLa consecuencia práctica es grande y conviene enunciarla aparte: **con estas ocho propiedades se puede operar con matrices como con números, siempre que solo intervengan sumas y productos por escalares.** De ahí que una ecuación como $3X - A = B$ se despeje con los pasos de siempre.\n\n> Para quien quiera ampliar: un conjunto con una suma y un producto por escalares que cumple estas propiedades recibe, en cursos posteriores, el nombre de **espacio vectorial**. Aquí basta con saber manejar las ocho propiedades; no hace falta nada más.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM02-4",
+     "type": "worked_rule",
+     "title": "Estrategia para una ecuación matricial de esta lección",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM07"
+     ],
+     "objective_ids": [
+      "LO-MM02-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Cuando la incógnita es una matriz $X$ y en la ecuación solo hay sumas y productos por escalares, se procede en este orden:\n\n1. **Despejar $X$ simbólicamente, sin tocar números.** Se opera con $A$, $B$ y $X$ como si fueran números: agrupar los términos con $X$, pasar el resto al otro miembro, dividir por el coeficiente. Es aquí donde se usa que la suma tiene opuesto y que el producto por escalares es distributivo.\n2. **Comprobar la dimensión de la expresión obtenida.** Todas las matrices que aparezcan sumadas deben tener la misma dimensión, y esa será la dimensión de $X$.\n3. **Sustituir y calcular, casilla por casilla.** Primero la suma o resta de matrices, después el producto por el escalar; o al revés, que da lo mismo por la distributiva.\n4. **Verificar.** Sustituir la $X$ obtenida en la ecuación original. Es una comprobación barata, y en una ecuación con doce casillas detecta cualquier error de signo.\n\nEl paso 1 es el que ahorra trabajo: despejar antes permite escribir una sola expresión matricial y sustituir una sola vez.\n\nQuien sustituye primero acaba resolviendo $m \\cdot n$ ecuaciones numéricas por separado: el mismo cálculo, resuelto casilla a casilla en lugar de una sola vez en forma matricial.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM02-5",
+     "type": "caveat",
+     "title": "Lo que todavía no se puede hacer",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM05",
+      "C-MM06"
+     ],
+     "objective_ids": [
+      "LO-MM02-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "Con lo visto hasta aquí hay operaciones que **aún no tienen significado**, y conviene no inventarlas:\n\n- **Multiplicar dos matrices entre sí.** No es multiplicar casilla por casilla; tiene una definición propia, bastante distinta, que es el contenido de la lección siguiente.\n- **Dividir entre una matriz.** No existe la división de matrices. Lo que existe, y solo para algunas matrices cuadradas, es la matriz inversa.\n- **Sumar una matriz y un número.** $A + 3$ no está definido. Lo que sí se puede escribir es $A + 3I$ cuando $A$ es cuadrada, porque entonces los dos sumandos son matrices de la misma dimensión.\n- **Elevar una matriz al cuadrado.** $A^2$ significa $A \\cdot A$, que todavía no se ha definido; no significa elevar cada casilla al cuadrado.\n\nEn cambio, dividir una matriz **entre un número** sí es correcto: $\\dfrac{A}{3}$ es otra forma de escribir $\\dfrac{1}{3}A$, y el escalar entra en todas las casillas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: sumar exige misma dimensión",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Se pueden sumar una $2\\times3$ y una $3\\times2$?**\n\n> No: hace falta **exactamente la misma dimensión**, no el mismo número de elementos. La suma es casilla con casilla, y si las formas no encajan no hay casillas que emparejar.\n\n**2. $4\\cdot A$: ¿a qué afecta el 4?**\n\n> A **todos** los elementos, ceros y negativos incluidos. Aplicarlo solo a una fila es un error mecánico de prisa.\n\n**3. Lectura práctica.**\n\n> Sumar dos matrices de ventas mensuales da el total del bimestre; multiplicar por un escalar aplica un mismo porcentaje a toda la tabla, por ejemplo una subida general de precios.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_matrices.json",
+   "lesson_key": "06_El_rango_de_una_matriz_por_Gauss.json",
+   "title": "El rango de una matriz por Gauss",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Matrices",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MM06-0",
+     "det": "los primeros 220 caracteres van al 35% de notacion"
+    },
+    {
+     "c": "PARRAFO_LARGO",
+     "bloque": "TH-MM06-3",
+     "det": "parrafo de 762 caracteres"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-MM06-0",
+     "det": "la leccion abre al 25% de notacion"
+    }
+   ],
+   "prioridad": 7.0,
+   "objectives": [
+    {
+     "id": "LO-MM06-1",
+     "statement": "Explicar qué significa que unas filas sean linealmente dependientes y reconocer una fila que es combinación lineal de las demás.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MM19"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM06-2",
+     "statement": "Definir el rango de una matriz y acotarlo con $\\mathrm{rg}(A) \\le \\min(m,n)$ antes de calcularlo.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MM20"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM06-3",
+     "statement": "Calcular el rango de una matriz llevándola a forma escalonada por transformaciones elementales y contando las filas no nulas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MM21"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MM06-4",
+     "statement": "Discutir el rango de una matriz que depende de un parámetro, distinguiendo los casos en los que un pivote se anula.",
+     "bloom": "analizar",
+     "concept_ids": [
+      "C-MM22"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MM-16",
+     "statement": "Aplicar las tres transformaciones elementales por filas y saber que son reversibles.",
+     "blocking": true,
+     "why_it_matters": "El cálculo del rango es exactamente una secuencia de transformaciones elementales; la reversibilidad es lo que garantiza que el rango no cambia por el camino."
+    },
+    {
+     "id": "P-MM-17",
+     "statement": "Calcular combinaciones lineales de matrices fila, del tipo $2F_1 - 3F_2$.",
+     "blocking": true,
+     "why_it_matters": "La definición de rango habla de filas que se obtienen a partir de las demás, y eso es una combinación lineal."
+    },
+    {
+     "id": "P-MM-18",
+     "statement": "Resolver una ecuación de primer o segundo grado con un parámetro, del tipo $a-6=0$ o $(a-1)^2=0$.",
+     "blocking": false,
+     "why_it_matters": "En la discusión con parámetro, los casos especiales aparecen al anular un pivote, y eso es resolver una ecuación."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Combinación lineal de filas",
+     "definition": "Suma de múltiplos de varias filas, del tipo $\\alpha F_1 + \\beta F_2$.",
+     "concept_id": "C-MM19"
+    },
+    {
+     "term": "Filas linealmente dependientes",
+     "definition": "Conjunto de filas en el que al menos una es combinación lineal de las demás.",
+     "concept_id": "C-MM19"
+    },
+    {
+     "term": "Filas linealmente independientes",
+     "definition": "Conjunto de filas en el que ninguna es combinación lineal de las otras.",
+     "concept_id": "C-MM19"
+    },
+    {
+     "term": "Rango",
+     "definition": "Número máximo de filas (equivalentemente, de columnas) linealmente independientes de una matriz. Se escribe $\\mathrm{rg}(A)$.",
+     "concept_id": "C-MM20"
+    },
+    {
+     "term": "Forma escalonada",
+     "definition": "Matriz con las filas nulas al final y con el pivote de cada fila estrictamente más a la derecha que el de la anterior.",
+     "concept_id": "C-MM21"
+    },
+    {
+     "term": "Pivote",
+     "definition": "Primer elemento no nulo de una fila en una matriz escalonada.",
+     "concept_id": "C-MM21"
+    },
+    {
+     "term": "Método de Gauss",
+     "definition": "Procedimiento que lleva una matriz a forma escalonada mediante transformaciones elementales por filas.",
+     "concept_id": "C-MM21"
+    },
+    {
+     "term": "Discusión con parámetro",
+     "definition": "Estudio del rango distinguiendo los valores del parámetro que anulan algún pivote de los que no.",
+     "concept_id": "C-MM22"
+    },
+    {
+     "term": "Matriz de rango máximo",
+     "definition": "Matriz cuyo rango alcanza la cota $\\min(m,n)$. Si es cuadrada, equivale a ser regular.",
+     "concept_id": "C-MM20"
+    }
+   ],
+   "summary": {
+    "big_idea": "El rango mide cuánta información independiente contiene una matriz: cuántas de sus filas no se pueden reconstruir a partir de las demás. Se calcula escalonando por transformaciones elementales, que no lo alteran, y contando filas no nulas.",
+    "key_points": [
+     "**Rango = número máximo de filas linealmente independientes**, y coincide con el de columnas independientes. De ahí la cota $\\mathrm{rg}(A) \\le \\min(m,n)$.",
+     "**La dependencia no es proporcionalidad:** cualquier combinación lineal cuenta, y por eso el rango se calcula y no se mira.",
+     "**Las transformaciones elementales no cambian el rango**, porque son reversibles. En una matriz escalonada, el rango es el número de filas no nulas.",
+     "**No se divide para normalizar pivotes.** Solo importa si un pivote es cero, y dividir por una expresión con parámetro hace perder el caso crítico.",
+     "**Una matriz cuadrada de orden $n$ tiene inversa si y solo si su rango es $n$**, que es la versión en una frase del criterio de la fila nula."
+    ],
+    "formulas": [
+     "\\mathrm{rg}(A) \\le \\min(m,n), \\qquad \\mathrm{rg}(A)=0 \\iff A = 0",
+     "\\mathrm{rg}(A) = \\text{número de filas no nulas de cualquier forma escalonada de } A",
+     "A \\text{ cuadrada de orden } n \\text{ es regular} \\iff \\mathrm{rg}(A)=n"
+    ],
+    "what_to_remember_if_nothing_else": "Se escalona por filas y se cuentan las filas no nulas; y con parámetro, se abre un caso por cada valor que anule un pivote."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MM06-0",
+     "type": "intuition",
+     "title": "Información repetida",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM19"
+     ],
+     "objective_ids": [
+      "LO-MM06-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Considérese esta tabla de tres filas:\n\n$$A = \\begin{pmatrix} 0 & 1 & -3 \\\\ 1 & 0 & -4 \\\\ 1 & 1 & -7 \\end{pmatrix}$$\n\nMirando con un poco de atención se ve algo: **la tercera fila es la suma de las dos primeras**. Es decir, la tercera fila no aporta nada que no estuviera ya: si se borrase, se podría reconstruir.\n\nEsa es la pregunta de esta lección. Una matriz tiene $m$ filas escritas, pero puede que algunas sean **recuperables** a partir de las otras. Las que de verdad aportan información son menos, y a cuántas son se le llama **rango**.\n\nLa idea tiene una lectura muy concreta. Si una matriz guarda los datos de un problema, el rango dice cuántos datos **independientes** hay realmente.\n\nY eso decide cosas importantes: cuando en el tema de sistemas de ecuaciones haya que saber si un sistema tiene solución, y cuántas, la respuesta vendrá dada por un rango.\n\nEl problema práctico es que la dependencia **no suele verse**. En el ejemplo anterior era la suma de dos filas, que es fácil; pero podría ser $F_3 = 2F_1 - 5F_2$, y ahí no hay vista que llegue.\n\nHace falta un procedimiento, y el procedimiento ya está disponible: las transformaciones elementales por filas.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM06-1",
+     "type": "formalisation",
+     "title": "Dependencia lineal y rango",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM19",
+      "C-MM20"
+     ],
+     "objective_ids": [
+      "LO-MM06-1",
+      "LO-MM06-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "**Una fila de una matriz es combinación lineal de otras si se puede escribir como una suma de múltiplos de ellas.** Por ejemplo, $F_3 = 2F_1 - 5F_2$ dice que la tercera fila es combinación lineal de la primera y la segunda.\n\n**Un conjunto de filas es linealmente dependiente si al menos una de ellas es combinación lineal de las demás; y linealmente independiente si ninguna lo es.**\n\nCon eso ya se puede definir lo que interesa:\n\n> **Se llama rango de una matriz $A$, y se escribe $\\mathrm{rg}(A)$, al número máximo de filas linealmente independientes que tiene.**\n\nTres observaciones de uso inmediato:\n\n- **Cota superior:** $\\mathrm{rg}(A) \\le m$, porque no se pueden escoger más filas que las que hay. Pero hay más: se demuestra que el número máximo de filas independientes **coincide** con el de columnas independientes, de modo que también $\\mathrm{rg}(A) \\le n$. Juntando las dos,\n\n$$\\mathrm{rg}(A) \\le \\min(m, n)$$\n\n- **El rango puede ser mucho menor que esa cota.** Una matriz $4 \\times 4$ con las cuatro filas proporcionales tiene rango 1.\n- **El rango es 0 solo para la matriz nula.** Cualquier matriz con un elemento no nulo tiene rango al menos 1.\n\nEl hecho de que el rango por filas coincida con el rango por columnas es un resultado de fondo y aquí se usará sin demostrarlo.\n\nSu consecuencia práctica es grande: permite trabajar con filas o con columnas, lo que convenga, y permite acotar el rango por el menor de los dos tamaños.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM06-2",
+     "type": "formalisation",
+     "title": "Por qué sirve el método de Gauss",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM21"
+     ],
+     "objective_ids": [
+      "LO-MM06-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "La herramienta es la que ya se usó para calcular inversas. Y lo que la hace válida aquí es un hecho que conviene enunciar aparte:\n\n> **Las transformaciones elementales por filas no cambian el rango de una matriz.**\n\nLa razón es la reversibilidad. Intercambiar dos filas no toca el conjunto de filas, solo su orden. Multiplicar una fila por $k \\neq 0$ no altera qué combinaciones son posibles, porque siempre se puede volver dividiendo.\n\nY sumar a una fila un múltiplo de otra tampoco: cualquier fila que se pudiera construir antes se puede construir después, y al revés, porque la operación se deshace restando.\n\nSi alguna transformación **no** fuera reversible —como multiplicar una fila por 0—, el rango podría bajar, y de ahí la condición $k \\neq 0$.\n\nAhora el objetivo. Se llama **forma escalonada** a una matriz en la que:\n\n- las filas nulas, si hay alguna, están todas al final;\n- en cada fila no nula, el primer elemento no nulo —su **pivote**— está estrictamente más a la derecha que el pivote de la fila anterior.\n\nEn una matriz escalonada el rango se lee directamente:\n\n> **El rango de una matriz escalonada es el número de sus filas no nulas.**\n\nY esto se puede justificar: cada fila no nula tiene un pivote en una columna donde todas las filas posteriores tienen ceros, de modo que ninguna fila no nula puede obtenerse combinando las de debajo, ni las de encima pueden producirla sin estropear esa columna.\n\nLas filas no nulas son, por tanto, independientes; y las nulas no aportan nada.\n\n**Juntando las dos cosas:** se lleva la matriz a forma escalonada con transformaciones elementales (que no cambian el rango) y se cuentan las filas no nulas.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM06-3",
+     "type": "worked_rule",
+     "title": "El procedimiento, paso a paso",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM21",
+      "C-MM22"
+     ],
+     "objective_ids": [
+      "LO-MM06-3",
+      "LO-MM06-4"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "1. **Acotar antes de empezar.** Escribir $\\mathrm{rg}(A) \\le \\min(m,n)$. Si al final sale un número mayor, hay un error seguro.\n2. **Elegir el primer pivote.** Se busca un elemento no nulo en la primera columna y, si conviene, se intercambia su fila con la primera. Es preferible llevar arriba una fila que empiece por 1, para no manejar fracciones.\n3. **Anular el resto de la primera columna**, restando a cada fila el múltiplo adecuado de la primera.\n4. **Repetir con la submatriz que queda** (de la fila 2 hacia abajo, de la columna 2 hacia la derecha). Si toda una columna está ya a cero, se pasa a la siguiente: el pivote se corre a la derecha, y eso es normal.\n5. **Terminar cuando no queden filas por tratar** y contar las filas no nulas. Ese es el rango.\n\nDos consejos que ahorran trabajo real:\n\n- **No hace falta llegar a la identidad.** Esto no es el cálculo de una inversa: basta la forma escalonada, con lo que hay por encima de los pivotes sin tocar.\n- **No hace falta que los pivotes valgan 1.** Para contar filas no nulas da igual que el pivote sea un 7. Dividir solo introduce fracciones.\n\n**Y el aviso que decide los ejercicios de examen:** si en algún paso hay que **dividir por una expresión que contiene un parámetro**, o multiplicar una fila por ella, hay que **abrir un caso** para el valor que la anula. Ahí es donde el rango baja, y ahí está casi siempre la pregunta.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MM06-4",
+     "type": "caveat",
+     "title": "Lo que no se puede hacer al calcular un rango",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM21"
+     ],
+     "objective_ids": [
+      "LO-MM06-3"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "- **Multiplicar una fila por 0.** No es una transformación elemental. Anularía una fila y el rango podría bajar artificialmente (no es reversible).\n- **Sustituir una fila por una combinación en la que ella misma tenga coeficiente 0**, del tipo $F_3 \\to F_1 + F_2$. Eso **borra** $F_3$ y no se puede deshacer: la información se pierde y el rango puede cambiar.\n- **Dividir por una expresión que puede ser cero.** El caso típico es el parámetro. Hay que abrir casos.\n- **Suprimir una fila nula y seguir como si la matriz fuera más pequeña está bien** para contar el rango, pero conviene no borrarla del papel: en la discusión con parámetro esa fila puede dejar de ser nula para otro valor.\n\nUna cuestión de notación: el rango se escribe $\\mathrm{rg}(A)$ o $\\mathrm{rango}(A)$, y es un número natural, no una matriz. Escribir $\\mathrm{rg}(A) = \\begin{pmatrix} \\cdots \\end{pmatrix}$ no tiene sentido.\n\n> Sobre las transformaciones por columnas: también conservan el rango, y a veces simplifican mucho (por ejemplo, si dos columnas son iguales). Pero mezclar filas y columnas invita a errores, así que **en el cálculo de un rango conviene trabajar solo por filas** y dejar las columnas para cuando una simplificación sea evidente.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MM06-5",
+     "type": "connection",
+     "title": "Para qué se calculará un rango",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MM20"
+     ],
+     "objective_ids": [
+      "LO-MM06-2"
+     ],
+     "provenance": "GENERATED_EXPLANATION",
+     "body": "El rango no se estudia por sí mismo. Es la herramienta que responde a dos preguntas que vendrán después.\n\n**¿Tiene inversa esta matriz?** En la lección de la matriz inversa (lección 4) se vio que una matriz cuadrada no tiene inversa cuando al hacer el Gauss-Jordan aparece una fila nula en la mitad izquierda. Ahora eso se puede decir con una palabra: **una matriz cuadrada de orden $n$ tiene inversa si y solo si su rango es $n$.** Es exactamente la misma condición, vista desde el otro lado: si el rango es menor que $n$, al escalonar aparece una fila nula y la identidad es inalcanzable.\n\n**¿Tiene solución este sistema de ecuaciones, y cuántas?** Un sistema lineal se escribe $AX=B$, y la respuesta depende de comparar el rango de $A$ con el rango de la matriz que resulta de añadirle la columna $B$. Ese será el contenido del tema de sistemas, y el rango es la pieza que lo hace posible.\n\nMerece la pena ver el caso más simple ahora mismo, porque aclara qué mide el rango. Si las filas de $A$ son las ecuaciones de un sistema y una de ellas es combinación lineal de las otras, esa ecuación **no añade ninguna restricción**: lo que dice ya se deduce de las demás.\n\nEl rango cuenta cuántas restricciones independientes hay de verdad, y por eso decide la forma de la solución.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: el rango se calcula",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. Una matriz es $3\\times4$. ¿Puede tener rango 4?**\n\n> No: el rango no supera $\\min(m,n)$, aquí 3. Y tampoco es «el número de filas» por defecto: hay que **calcularlo** escalonando y contando las filas no nulas.\n\n**2. Ninguna fila es múltiplo de otra. ¿Son independientes?**\n\n> No se puede concluir: la dependencia puede ser una **combinación** de varias. Una fila puede ser la suma de las otras dos sin ser múltiplo de ninguna. Por eso se escalona en lugar de mirar a ojo.\n\n**3. Para qué sirve aquí.**\n\n> El rango es la herramienta con la que Rouché clasifica un sistema, y por tanto lo que decide si un problema con enunciado tiene solución única, ninguna o infinitas.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_derivadas.json",
+   "lesson_key": "04_La_función_derivada_y_las_reglas_de_derivación.json",
+   "title": "La función derivada y las reglas de derivación",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Derivadas",
+   "lang": "es",
+   "estimated_difficulty": 2,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD04-2",
+     "det": "los primeros 220 caracteres van al 38% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-MD04-3",
+     "det": "los primeros 220 caracteres van al 43% de notacion"
+    },
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-AUTOTEST",
+     "det": "los primeros 220 caracteres van al 37% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MD04-3",
+     "det": "cohesion 0.036 con el bloque anterior y sin frase de enlace"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-MD04-4",
+     "det": "cohesion 0.028 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 6.8,
+   "objectives": [
+    {
+     "id": "LO-MD04-1",
+     "statement": "Definir la función derivada $f'(x)$ como la que asocia a cada $x$ la derivada de $f$ en ese punto (cuando existe).",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD04-2",
+     "statement": "Aplicar las reglas básicas de derivación: constante, potencia, múltiplo constante, suma y resta.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD04-3",
+     "statement": "Aplicar la regla del producto y la regla del cociente para derivar funciones construidas a partir de otras más sencillas.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD04-4",
+     "statement": "Aplicar las derivadas de las funciones elementales: potencias y raíces, exponenciales y logarítmicas (de base $e$ y de base $a$).",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-MD04-5",
+     "statement": "(Ampliación, fuera del temario ordinario de Matemáticas CCSS) Aplicar las derivadas de las funciones trigonométricas: seno, coseno y tangente.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "scope": "EXTENSION"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-MD04-1",
+     "statement": "Definir y calcular la derivada en un punto mediante el límite de la definición (lección 1).",
+     "blocking": true,
+     "why_it_matters": "Todas las reglas de esta lección son, en el fondo, el mismo límite de la lección 1 aplicado de forma general y sistematizado en una fórmula reutilizable."
+    },
+    {
+     "id": "P-MD04-2",
+     "statement": "Operar con potencias, fracciones algebraicas y propiedades de logaritmos.",
+     "blocking": true,
+     "why_it_matters": "Aplicar correctamente las reglas de derivación exige simplificar después expresiones con potencias, fracciones y logaritmos."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Función derivada",
+     "definition": "La función $f'(x)$ que asigna a cada punto $x$ la derivada de $f$ ahí.",
+     "concept_id": "C-MD04"
+    },
+    {
+     "term": "Regla de la potencia",
+     "definition": "$(x^n)'=nx^{n-1}$.",
+     "concept_id": "C-MD04"
+    },
+    {
+     "term": "Regla del producto",
+     "definition": "$(fg)'=f'g+fg'$.",
+     "concept_id": "C-MD04"
+    },
+    {
+     "term": "Regla del cociente",
+     "definition": "$(f/g)'=\\dfrac{f'g-fg'}{g^2}$.",
+     "concept_id": "C-MD04"
+    }
+   ],
+   "summary": {
+    "big_idea": "La función derivada $f'(x)$ se calcula aplicando un catálogo de reglas (potencia, producto, cociente, funciones elementales) que son consecuencia de la definición por límite de la lección 1, pero que evitan repetir ese límite cada vez.",
+    "key_points": [
+     "$(x^n)'=nx^{n-1}$; $(kf)'=kf'$; $(f\\pm g)'=f'\\pm g'$.",
+     "$(fg)'=f'g+fg'$ (nunca $f'g'$); $(f/g)'=\\dfrac{f'g-fg'}{g^2}$ (nunca $f'/g'$).",
+     "$(e^x)'=e^x$, $(a^x)'=a^x\\ln a$; $(\\ln x)'=1/x$, $(\\log_ax)'=\\dfrac{1}{x\\ln a}$.",
+     "(Ampliación) $(\\operatorname{sen}x)'=\\cos x$; $(\\cos x)'=-\\operatorname{sen}x$; $(\\operatorname{tg}x)'=\\dfrac{1}{\\cos^2x}=1+\\operatorname{tg}^2x$."
+    ],
+    "formulas": [
+     "(x^n)'=nx^{n-1}",
+     "(fg)'=f'g+fg'",
+     "(f/g)'=\\dfrac{f'g-fg'}{g^2}"
+    ],
+    "what_to_remember_if_nothing_else": "Identifica siempre la operación más externa (producto, cociente o suma) antes de derivar, y nunca derives un producto o un cociente \"término a término\" como si fuera una suma."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-MD04-0",
+     "type": "intuition",
+     "title": "De un número a una función",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-1"
+     ],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Si la dirección te pide el coste marginal para una producción de 100, 250 y 400 unidades, puedes hacer tres límites o puedes derivar **una vez** y sustituir tres veces. Lo segundo es lo que convierte la derivada en una herramienta de trabajo y no en un ejercicio.\n\nEn la lección 1, $f'(a)$ era un número calculado para un punto $a$ fijo. Si se repite ese mismo cálculo dejando $a$ libre (llamándolo $x$), se obtiene una **nueva función**, $f'(x)$, la **función derivada**: para cada $x$ del dominio donde $f$ sea derivable, $f'(x)$ da la pendiente de la tangente en ese punto.\n\nCalcular $f'(x)$ una sola vez, de forma general, es mucho más práctico que repetir el límite de la lección 1 para cada punto por separado: para eso sirven las reglas de esta lección.\n\nGuarda la diferencia de categoría, porque los enunciados la usan sin avisar: $C'(x)$ es la **función** coste marginal, válida para cualquier producción; $C'(250)$ es **un número**, el coste marginal de la unidad 251. La primera se deriva, el segundo se sustituye.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-MD04-1",
+     "type": "formalisation",
+     "title": "Reglas básicas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Estas reglas se demuestran a partir de la definición de la lección 1, pero aquí nos centramos en su aplicación directa:\n\n- **Constante**: $(k)'=0$.\n- **Potencia**: $(x^n)'=n\\,x^{n-1}$, válida para cualquier exponente real $n$ (entero, negativo o fraccionario).\n- **Múltiplo constante**: $(k\\,f)'=k\\,f'$.\n- **Suma y resta**: $(f\\pm g)'=f'\\pm g'$.\n\nEjemplo: $f(x)=3x^4-5x^2+7$ tiene $f'(x)=12x^3-10x$ (la derivada de la constante $7$ es $0$, así que desaparece).",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD04-2",
+     "type": "formalisation",
+     "title": "Regla del producto y del cociente",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "- **Producto**: $(f\\cdot g)'=f'g+fg'$ (nunca $f'g'$).\n- **Cociente**: $\\left(\\dfrac{f}{g}\\right)'=\\dfrac{f'g-fg'}{g^2}$ (nunca $f'/g'$).\n\nAmbas se pueden comprobar con un caso donde también se sepa derivar directamente: por ejemplo, $x^2\\cdot x^3=x^5$, cuya derivada directa es $5x^4$, y que la regla del producto reproduce exactamente: $f'g+fg'=2x\\cdot x^3+x^2\\cdot3x^2=2x^4+3x^4=5x^4$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD04-3",
+     "type": "formalisation",
+     "title": "Derivadas de las funciones elementales",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Derivadas elementales del temario:\n\n| Función | Derivada |\n|---|---|\n| $k$ (constante) | $0$ |\n| $x^n$ | $nx^{n-1}$ |\n| $\\sqrt{x}$ | $\\dfrac{1}{2\\sqrt{x}}$ |\n| $\\dfrac1x$ | $-\\dfrac{1}{x^2}$ |\n| $e^x$ | $e^x$ |\n| $a^x$ | $a^x\\ln a$ |\n| $\\ln x$ ($x>0$) | $\\dfrac1x$ |\n| $\\log_a x$ ($x>0$) | $\\dfrac{1}{x\\ln a}$ |\n\nEjemplos: $(x^5)'=5x^4$; $(\\sqrt{x})'=\\dfrac{1}{2\\sqrt x}$; $\\left(\\dfrac1x\\right)'=-\\dfrac1{x^2}$; $(e^x)'=e^x$; $(3^x)'=3^x\\ln3$; $(\\ln x)'=\\dfrac1x$; $(\\log_2x)'=\\dfrac1{x\\ln2}$.\n\n**Ampliación (trigonométricas, fuera del temario ordinario de CCSS):** $(\\operatorname{sen}x)'=\\cos x$, $(\\cos x)'=-\\operatorname{sen}x$ y $(\\operatorname{tg}x)'=\\dfrac{1}{\\cos^2x}=1+\\operatorname{tg}^2x$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-MD04-4",
+     "type": "worked_rule",
+     "title": "Combinando varias reglas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-MD04"
+     ],
+     "objective_ids": [
+      "LO-MD04-3",
+      "LO-MD04-4"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando una función mezcla varias operaciones, se identifica primero la operación \"más externa\" (producto, cociente, suma) y se aplica su regla, derivando cada pieza por separado con las reglas que le correspondan.\n\nEjemplo: $f(x)=x^3e^x$ es un producto de $x^3$ (potencia) y $e^x$ (exponencial): $f'(x)=3x^2\\cdot e^x+x^3\\cdot e^x=x^2e^x(x+3)$, sacando factor común $x^2e^x$ al final.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Compruébalo: producto y cociente",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "Di si cada igualdad es verdadera y corrige las falsas:\n\n1. $(f\\cdot g)'=f'\\cdot g'$\n2. $\\left(\\dfrac{f}{g}\\right)'=\\dfrac{f'}{g'}$\n\n> Las **dos son falsas**, y son las que más puntos cuestan.\n> 1. $(fg)'=f'g+fg'$: la derivada no se reparte sobre el producto.\n> 2. $\\left(\\dfrac{f}{g}\\right)'=\\dfrac{f'g-fg'}{g^{2}}$: fíjate en el **signo menos** y en el cuadrado del denominador.\n\n**Y una de método:** antes de derivar $\\dfrac{1}{x^{3}}$, ¿qué conviene hacer?\n\n> Reescribirla como $x^{-3}$. Con la regla de la potencia sale en un paso; dejarla como cociente invita a usar la regla del cociente y a equivocarse. Ese atajo aparece constantemente en funciones de coste medio.",
+     "tiene_figura": false
+    }
+   ]
+  },
+  {
+   "bundle": "selectividad_matematicas_ccss__mat_integrales.json",
+   "lesson_key": "03_Integración_por_cambio_de_variable.json",
+   "title": "Integración por cambio de variable",
+   "course_label": "Matemáticas Aplicadas a las CCSS II · 2.º Bachillerato · Integrales",
+   "lang": "es",
+   "estimated_difficulty": 3,
+   "diagnostico": [
+    {
+     "c": "ENTRADA_SECA",
+     "bloque": "TH-03-1",
+     "det": "los primeros 220 caracteres van al 31% de notacion"
+    },
+    {
+     "c": "ARRANQUE_FRIO",
+     "bloque": "TH-03-0",
+     "det": "la leccion abre al 12% de notacion"
+    },
+    {
+     "c": "SALTO_SIN_ENLACE",
+     "bloque": "TH-03-1",
+     "det": "cohesion 0.024 con el bloque anterior y sin frase de enlace"
+    }
+   ],
+   "prioridad": 6.6,
+   "objectives": [
+    {
+     "id": "LO-03-1",
+     "statement": "Reconocer cuándo un integrando contiene una función compuesta junto con (un múltiplo de) la derivada de su interior.",
+     "bloom": "comprender",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-2",
+     "statement": "Aplicar el cambio de variable $u=g(x)$, $du=g'(x)dx$ para transformar la integral en una inmediata en $u$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "scope": "CORE"
+    },
+    {
+     "id": "LO-03-3",
+     "statement": "Deshacer el cambio de variable al final, devolviendo el resultado en términos de $x$.",
+     "bloom": "aplicar",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "scope": "CORE"
+    }
+   ],
+   "prerequisites": [
+    {
+     "id": "P-INT03",
+     "statement": "Tabla de integrales inmediatas y linealidad (lección 02), y la regla de la cadena para derivar funciones compuestas.",
+     "blocking": true,
+     "why_it_matters": "El cambio de variable es, en esencia, la regla de la cadena aplicada al revés: sin reconocer la estructura función compuesta por su derivada interior, no se puede identificar cuándo usar esta técnica."
+    }
+   ],
+   "keywords": [
+    {
+     "term": "Cambio de variable",
+     "definition": "Técnica de integración que sustituye $u=g(x)$ para convertir una integral compuesta en una inmediata en $u$.",
+     "concept_id": "C-INT03"
+    },
+    {
+     "term": "Deshacer el cambio",
+     "definition": "Último paso del cambio de variable: sustituir de nuevo $u$ por $g(x)$ para expresar el resultado en la variable original.",
+     "concept_id": "C-INT03"
+    }
+   ],
+   "summary": {
+    "big_idea": "El cambio de variable deshace la regla de la cadena: si el integrando es una función compuesta multiplicada por (un múltiplo de) la derivada de su interior, llamar $u$ a esa parte interior convierte la integral en una inmediata en $u$, que luego hay que devolver a la variable $x$.",
+    "key_points": [
+     "Se necesita que el integrando contenga, multiplicando a la composición, un factor igual o proporcional a $g'(x)$.",
+     "Procedimiento: $u=g(x)$, $du=g'(x)dx$, sustituir todo en $u$, integrar, deshacer el cambio.",
+     "Si tras el cambio queda alguna $x$ suelta, la técnica no sirve para esa integral."
+    ],
+    "formulas": [
+     "\\int f(g(x))\\,g'(x)\\,dx = \\int f(u)\\,du,\\quad u=g(x)"
+    ],
+    "what_to_remember_if_nothing_else": "Busca siempre, antes de proponer un cambio de variable, el factor que sea (un múltiplo de) la derivada de la parte interior de la composición; sin ese factor, la técnica no funciona."
+   },
+   "theory_blocks": [
+    {
+     "id": "TH-03-0",
+     "type": "intuition",
+     "title": "Deshacer la regla de la cadena",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Al derivar una función compuesta $F(g(x))$, la regla de la cadena da $F'(g(x))\\cdot g'(x)$: aparece la derivada de la función exterior evaluada en $g(x)$, multiplicada por la derivada de la interior.\n\nEl cambio de variable consiste en reconocer esta estructura en un integrando y deshacerla, tratando $u=g(x)$ como una variable nueva.",
+     "tiene_figura": true
+    },
+    {
+     "id": "TH-03-1",
+     "type": "formalisation",
+     "title": "Procedimiento del cambio de variable",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "objective_ids": [
+      "LO-03-2",
+      "LO-03-3"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Para calcular $\\displaystyle\\int f(g(x))\\cdot g'(x)\\,dx$:\n\n1. Se llama $u=g(x)$.\n2. Se deriva: $du=g'(x)\\,dx$, y se despeja $dx$ si hace falta.\n3. Se sustituye en la integral, que debe quedar **completamente** en términos de $u$ (sin ninguna $x$ suelta): $\\displaystyle\\int f(u)\\,du$.\n4. Se resuelve esta integral en $u$ (suele ser ya inmediata).\n5. Se **deshace el cambio**, sustituyendo $u=g(x)$ de nuevo, para dar el resultado en términos de $x$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-2",
+     "type": "worked_rule",
+     "title": "Cuándo NO sirve el cambio de variable",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "objective_ids": [
+      "LO-03-1"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Si, tras proponer $u=g(x)$, queda alguna $x$ suelta en la integral que no se puede expresar en términos de $u$, el cambio de variable **no simplifica nada** y hay que abandonarlo (o ajustar qué $g$ se elige).\n\nEs un error frecuente intentar forzar un cambio de variable cuando el integrando no contiene, ni siquiera salvo una constante, la derivada de la función interior.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-03-3",
+     "type": "formalisation",
+     "title": "Inmediatas compuestas",
+     "scope": "CORE",
+     "concept_ids": [
+      "C-INT03"
+     ],
+     "objective_ids": [
+      "LO-03-2"
+     ],
+     "provenance": "SOURCE_DERIVED",
+     "body": "Cuando el cambio de variable es $u=f(x)$ y el resultado final solo depende de $f(x)$, se puede atajar el procedimiento reconociendo directamente estas filas:\n\n| Integrando | Primitiva |\n|---|---|\n| $f'\\cdot f^n$ ($n\\ne-1$) | $\\dfrac{f^{n+1}}{n+1}+C$ |\n| $\\dfrac{f'}{f}$ | $\\ln\\lvert f\\rvert +C$ |\n| $f'\\cdot e^f$ | $e^f+C$ |\n| $f'\\cdot a^f$ | $\\dfrac{a^f}{\\ln a}+C$ |\n\nSi falta exactamente el factor $f'(x)$ pero aparece un múltiplo constante, se completa multiplicando y dividiendo por esa constante: $\\displaystyle\\int x\\,e^{x^2}dx=\\frac12\\int2x\\,e^{x^2}dx=\\frac12e^{x^2}+C$.",
+     "tiene_figura": false
+    },
+    {
+     "id": "TH-AUTOTEST",
+     "type": "self_explanation",
+     "title": "Antes de cambiar de variable",
+     "scope": "CORE",
+     "concept_ids": [],
+     "objective_ids": [],
+     "provenance": "audit_pedagogica_v2_2026-11-30",
+     "body": "**1. ¿Basta con ver una composición para hacer el cambio?**\n\n> No: tiene que estar también (salvo constante) la **derivada de la parte interior**. En $\\int 2x\\,e^{x^{2}}dx$ el cambio $u=x^{2}$ funciona porque el $2x$ está. Sin ese factor, no hay nada que hacer.\n\n**2. Llegas a $e^{u}+C$. ¿Terminado?**\n\n> No: **deshaz el cambio** y devuelve la respuesta en la variable original. Entregarla en $u$ deja el ejercicio sin acabar.\n\n**3. ¿Y si la constante no coincide?**\n\n> Se ajusta multiplicando y dividiendo por el número. Lo que no puedes es inventar una $x$ que no esté en el integrando.",
+     "tiene_figura": false
+    }
+   ]
+  }
+ ]
+}
