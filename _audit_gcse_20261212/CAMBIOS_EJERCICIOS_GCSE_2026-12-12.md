@@ -53,6 +53,44 @@ Las pestañas son `-ejercicios` (incluye resueltos, guiados, examen y challenge)
 | `/#l-2-1-1-ejercicios` | `EX-NUM-02-S12`: ahora pide dibujar $y=x^2$ y leer de su propia gráfica |
 | `/#l-3-13-4-ejercicios` | banco de Chemistry: `Figure 5.1` eliminada (el resto conserva su SVG) |
 
+
+## Segunda vuelta: figura propia en lugar de datos en el enunciado
+
+Volcar los puntos de la curva en el texto resolvía la dependencia pero destruía el ejercicio: en una pregunta de *leer* una
+gráfica, dar los valores ya leídos la convierte en aritmética. Los 13 ejercicios cuya tarea real era leer una figura tienen
+ahora **figura propia en SVG**, en el mismo estilo que los 52 assets dibujados a mano que ya había en el repositorio, y
+**varias preguntas sobre ella**.
+
+**`l-3-1-2` — curvas de calentamiento y enfriamiento (5 figuras).** Cada ejercicio lleva una curva distinta (sustancias X, Y,
+Z, W y una sin nombre para el de examen), ninguna igual a la de la teoría, con las cinco secciones rotuladas A–E. Las preguntas
+pasan de una a varias: punto de fusión, punto de ebullición, duración de cada meseta con su resta, qué sección es líquido solo,
+en cuáles coexisten dos estados. El de examen conserva sus 4 marcas de descripción y suma dos lecturas (6 marcas en total).
+
+**Estadística y probabilidad (7 figuras).**
+
+| Ejercicio | Figura nueva | Preguntas |
+|---|---|---|
+| `EX-STA-06-S4` | curva de frecuencia acumulada, 50 alturas | mediana, percentil 90, cuántos > 175 cm, RIC |
+| `EX-STA-06-G2` | curva del gimnasio, 60 socios | mediana y RIC, con pistas |
+| `EX-STA-06-G3` | la misma curva | cuántos > 40 años (lectura inversa + resta) |
+| `EX-STA-07-S6` | histograma de la biblioteca | nº entre 30 y 50, nº > 50 y %, y qué clase tiene más gente aunque no sea la barra más alta |
+| `EX-PROB-02-S11` | frecuencia relativa frente a nº de tiradas | mejor estimación, punto más fiable, ¿hay sesgo? |
+| `EX-STA-08-043` | dos curvas acumuladas, pilas A y B | cuartiles de cada marca, RIC, cómo se anunciarían |
+| `EX-P06-03-B3` y `EX-P06-08-010` | espejo plano sobre cuadrícula de 1 cm | dónde está la imagen, por qué, y qué cambia si se mueve el ojo |
+
+**El MCQ queda fuera.** `renderMcq` no llama a `assetsHtml`, así que la pestaña Test no puede mostrar figuras.
+`MCQ-STATES-03-4` se dejó como pregunta conceptual sin gráfica.
+
+Las figuras se generan con `~/fig/gen.py` y `~/fig/gen2.py` (en el equipo), revisadas una a una en el navegador antes de
+incrustarlas. Vista rápida sin levantar el servidor: `preview_l312.html` y `preview_rest.html`, en esta misma carpeta.
+
+| Comprobación final | Resultado |
+|---|---|
+| Ejercicios con figura propia | 235 → **248** |
+| Volcados de datos en ejercicios de leer figura | **0** |
+| Referencias externas no resolubles | **0** |
+| JSON válidos / IDs conservados | **36 / 7.989** |
+
 ## Pendiente (no es del tipo que pedías arreglar)
 
 Sigue abierto lo de trazabilidad del temario, que es independiente de esto: 2.658 ejercicios sin `objective_ids`, 107 objetivos sin ejercicio, 50 lecciones sin códigos de syllabus, 15 con IDs huérfanos, y la decisión de fondo sobre si Chemistry y Physics son Cambridge 0654/0973 (Co-ordinated) o 0971/0972 (separate sciences, que es lo que hay en `entrada/`).
