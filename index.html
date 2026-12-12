@@ -390,7 +390,22 @@ function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 function mdTable(lines){
   const sep = lines[1].trim().replace(/^\|/,'').replace(/\|$/,'');
   if (!/^[\s:|-]+$/.test(sep)) return null;
-  const cells = l => l.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c => c.trim());
+  /* Partir por '|' RESPETANDO los tramos de matematicas: en las tablas hay celdas como
+     $|v|=\omega\sqrt{...}$ (valor absoluto), y partir a ciegas desplazaba todas las columnas
+     siguientes. Nueve tablas de fisica se pintaban descuadradas por esto. */
+  const cells = l => {
+    const t = l.trim().replace(/^\|/,'').replace(/\|$/,'');
+    const out = []; let cur = ''; let dollar = false;
+    for (let i = 0; i < t.length; i++){
+      const c = t[i];
+      if (c === '\\' && i + 1 < t.length){ cur += c + t[i+1]; i++; continue; }  /* \| escapado */
+      if (c === '$'){ dollar = !dollar; cur += c; continue; }
+      if (c === '|' && !dollar){ out.push(cur.trim()); cur = ''; continue; }
+      cur += c;
+    }
+    out.push(cur.trim());
+    return out;
+  };
   const head = cells(lines[0]);
   const rows = lines.slice(2).map(cells);
   return '<div class="kwwrap"><table class="mdtable"><thead><tr>' + head.map(c => `<th>${c}</th>`).join('') +
@@ -771,6 +786,9 @@ function renderUnit(i,j){
 }
 
 const FCARD_LABEL = {
+  check:{es:'Comprueba',en:'Check'}, concept:{es:'Concepto',en:'Concept'},
+  'concepto':{es:'Concepto',en:'Concept'}, 'procedimiento':{es:'Procedimiento',en:'Procedure'},
+  'definición':{es:'Definición',en:'Definition'}, 'dato':{es:'Dato',en:'Key fact'},
   misconception:{es:'Error común',en:'Misconception'}, application:{es:'Aplicación',en:'Application'},
   formula:{es:'Fórmula',en:'Formula'}, 'fórmula':{es:'Fórmula',en:'Formula'}, recall:{es:'Recuerda',en:'Recall'}, comparison:{es:'Comparación',en:'Comparison'},
   transfer:{es:'Transferencia',en:'Transfer'}, condition:{es:'Condición',en:'Condition'}, conceptual:{es:'Concepto',en:'Concept'},
@@ -796,7 +814,7 @@ const TABS = Object.entries(TABS_I18N).map(([id, labels]) => [id, labels]);
    aparecer (en vez de aparecer y mostrar "vacio"). */
 function tabContentFlags(d){
   return {
-    teoria: !!(d.objectives?.length || d.theory_blocks?.length || d.summary?.big_idea ||
+    teoria: !!(d.objectives?.length || d.theory_blocks?.length || (typeof d.summary === 'string' && d.summary.trim()) || d.summary?.big_idea ||
       d.summary?.key_points?.length || d.summary?.formulas?.length || d.summary?.what_to_remember_if_nothing_else),
     fichas: !!(d.flashcards?.length),
     test: !!(d.mcq?.length),
@@ -852,6 +870,10 @@ async function renderLesson(i,j,k,tab){
 
 /* --- Teoría --- */
 const BLOCK_LABEL = {
+  core:{es:'Idea central',en:'Core idea'}, intro:{es:'Introducción',en:'Introduction'},
+  theory:{es:'Teoría',en:'Theory'}, reasoning:{es:'Razonamiento',en:'Reasoning'},
+  explanation:{es:'Explicación',en:'Explanation'}, context:{es:'Contexto',en:'Context'},
+  extension:{es:'Ampliación',en:'Extension'},
   intuition:{es:'Intuición',en:'Intuition'}, formalisation:{es:'Formalización',en:'Formalisation'},
   caveat:{es:'Atención',en:'Watch out'}, worked_rule:{es:'Para recordar',en:'Key rule'}, connection:{es:'Conexión',en:'Connection'},
   derivation:{es:'Derivación',en:'Derivation'}, self_explanation:{es:'Autoexplicación',en:'Self-explanation'},
@@ -874,6 +896,11 @@ function viewTeoria(d){
       d.objectives.map(o => `<li>${mdi(o.statement)}</li>`).join('') + '</ul></div>';
   }
   const s = d.summary;
+  /* en 12 lecciones (los bancos PAU de Matematicas II) `summary` es una cadena en vez de un
+     objeto, asi que `s.big_idea` daba undefined y el resumen escrito no se pintaba nunca */
+  if (typeof s === 'string' && s.trim()){
+    out += `<div class="overview"><span class="tag">${t('vistazo')}</span><p>${mdi(s)}</p></div>`;
+  }
   if (s?.big_idea){
     out += `<div class="overview"><span class="tag">${t('vistazo')}</span><p>${mdi(s.big_idea)}</p></div>`;
   }
@@ -897,6 +924,15 @@ function viewTeoria(d){
 }
 /* algunos campos llegan como texto suelto en vez de lista: se normalizan para no romper la pestaña */
 function asList(x){ return Array.isArray(x) ? x : (x == null || x === '' ? [] : [x]); }
+/* En una leccion (CCSS muestreo, la 504) `mcq[].options` viene como objeto {A:'texto',...}
+   en vez de lista de {key,text}. El visor hacia .slice()/.forEach() sobre el -> TypeError:
+   no se pintaba su pestana Test Y se rompia el cuestionario global al salir una de sus 4
+   preguntas. Se normaliza aqui en vez de cambiar el JSON, igual que asList. */
+function asOptions(x){
+  if (Array.isArray(x)) return x;
+  if (x && typeof x === 'object') return Object.keys(x).map(k => ({ key: k, text: x[k] }));
+  return [];
+}
 function str(x){ if (x==null) return ''; if (typeof x==='string') return x; if (Array.isArray(x)) return x.map(str).join(' · '); if (typeof x==='object') return Object.values(x).map(str).join(' — '); return String(x); }
 
 /* --- Fichas (flashcards) --- */
@@ -946,7 +982,7 @@ function viewTest(el, d){
   /* Opciones barajadas al renderizar y reetiquetadas A,B,C,D: evita que la respuesta correcta
      caiga siempre en la misma posicion (sesgo de posicion). La clave correcta se remapea. */
   const qs = (d.mcq || []).map(q => {
-    const opts = (q.options || []).slice();
+    const opts = asOptions(q.options).slice();
     for (let i = opts.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
     const LT = 'ABCDEFGH';
     const ci = opts.findIndex(o => o.key === q.correct);
@@ -1073,7 +1109,11 @@ function exBlock(e, extra, unitId, conceptMap){
   let sol = '';
   if (!e.reasoning?.length && !e.steps?.length) sol += conceptHint(conceptMap, e.concept_ids);
   if (e.reasoning?.length) sol += '<div class="sol-flow">'+e.reasoning.map(x=>`<div class="sol-part">${md(str(x))}</div>`).join('')+'</div>';
-  if (e.steps?.length) sol += '<div class="sol-flow sol-steps">'+e.steps.map((x,i)=>`<div class="sol-step"><span class="sol-n">${i+1}</span><div>${md(str(x))}</div></div>`).join('')+'</div>';
+  /* En 519 de los ejemplos resueltos `steps` es identico a `reasoning`, asi que pintar los dos
+     seguidos hacia que el alumno leyera la misma lista de pasos dos veces. */
+  const mismosPasos = e.steps?.length && e.reasoning?.length &&
+    JSON.stringify(e.steps.map(str)) === JSON.stringify(e.reasoning.map(str));
+  if (e.steps?.length && !mismosPasos) sol += '<div class="sol-flow sol-steps">'+e.steps.map((x,i)=>`<div class="sol-step"><span class="sol-n">${i+1}</span><div>${md(str(x))}</div></div>`).join('')+'</div>';
   /* antes, si habia reasoning (el planteamiento) se ocultaba solution (la resolucion con los numeros):
      ~2.500 ejemplos resueltos mostraban solo el "que hacer" sin el calculo. Ahora se muestran los dos,
      salvo que la resolucion ya este contenida en el razonamiento. */
@@ -2604,7 +2644,9 @@ function viewRepaso(d){
   const examNotes = asList(d.exam_notes), miscs = asList(d.misconceptions);
   if (examNotes.length)
     out += `<div class="block"><span class="tag">${t('notas_examen')}</span><ul>` +
-      examNotes.map(x => `<li>${mdi(str(x))}</li>`).join('') + '</ul></div>';
+      /* en 37 lecciones exam_notes son objetos {id, note}: str() juntaba sus valores y el
+         alumno leia "EN-F01-1 — En examenes, ...", con el id interno delante. */
+      examNotes.map(x => `<li>${mdi((x && typeof x === 'object' && x.note) ? str(x.note) : str(x))}</li>`).join('') + '</ul></div>';
   if (miscs.length){
     out += `<h2>${t('conceptos_erroneos')}</h2>`;
     miscs.forEach(m => {
@@ -2944,7 +2986,7 @@ function renderQuizQuestion(){
   out += '<div class="qz-card">';
   out += `<div class="qz-stem">${md(q.stem || q.question)}</div>`;
   out += '<div class="qz-opts">';
-  q.options.forEach(o => {
+  asOptions(q.options).forEach(o => {
     let cls = 'qz-opt';
     if (answered){
       cls += ' locked';
@@ -2958,7 +3000,7 @@ function renderQuizQuestion(){
 
   if (answered){
     const correct = answers[current] === q.correct;
-    const chosen = q.options.find(o => o.key === answers[current]);
+    const chosen = asOptions(q.options).find(o => o.key === answers[current]);
     out += `<div class="qz-feedback ${correct?'ok':'ko'}">`;
     if (correct) out += '<strong>Correct!</strong> ';
     else out += `<strong>Incorrect.</strong> `;
